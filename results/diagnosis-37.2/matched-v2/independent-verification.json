@@ -1,0 +1,1204 @@
+{
+  "status": "PASS",
+  "method": "Independent CPU-only SHA-256 and raw indexed gzip analysis. No simulator games were generated. Paired inference resamples whole game indices jointly. All primary intervals match the evaluation artifacts.",
+  "scope": "First-lobby 37.2 simulator; episode zero; seven recorded opponent seats on a known eleven-source bank; uncertainty conditional on that bank and one common training seed schedule per arm. Human gameplay and other original-source samples have not been tested. End-recruit medians condition on a recorded end action; reaching the next recruit is counted across all 384 games.",
+  "build": {
+    "version": "37.2.0.258741",
+    "source_hash": "6c2afe6701810e7c",
+    "release_core_sha256": "c496b06aa0cad3958c85641323c98abd87f4d618fe4530e2056a4908e5348b09",
+    "current_against_alternative_source_tree": true,
+    "rules": {
+      "turn_action_caps": [
+        50
+      ],
+      "timewarp_enabled": true
+    },
+    "full_training_gate": "HOLD",
+    "cold_parity": "PASS"
+  },
+  "source_isolation": {
+    "source_ids": {
+      "sealed": [
+        "606be26b014fe92d12ec-1",
+        "be36eab6dcd1d0f9f6c1-1",
+        "db0da433e7224b73c760-1",
+        "db0da433e7224b73c760-2",
+        "db0da433e7224b73c760-3",
+        "db0da433e7224b73c760-4",
+        "db0da433e7224b73c760-5",
+        "db0da433e7224b73c760-6",
+        "db0da433e7224b73c760-7",
+        "db0da433e7224b73c760-8",
+        "db0da433e7224b73c760-9"
+      ],
+      "train": [
+        "db0da433e7224b73c760-10",
+        "db0da433e7224b73c760-11"
+      ],
+      "validation": [
+        "38c384a09a332d944e98-1"
+      ]
+    },
+    "row_counts": {
+      "sealed": 116,
+      "train": 25,
+      "validation": 9
+    },
+    "audit": "Re-extracted board keys from original local Power logs using existing read-only parser. All 116 unique frozen rows matched exactly 11 original source groups, 25 training and 9 validation rows matched their stated sources, and the validation source has evidence of hero selection. No shared source IDs or visible board signatures among roles."
+  },
+  "seed_isolation": {
+    "training_seed_base": 121000000,
+    "validation_seed_base": 131000000,
+    "sealed_seed_base": 132000000,
+    "validation_games": 128,
+    "sealed_games": 384,
+    "actual_first_lobby_seeds": "Recomputed batch.rs nested splitmix64 seeds for all 32 lanes per cohort; zero collisions across train/validation/sealed. Training arms intentionally share the update seed schedule.",
+    "training_seed_count_by_arm": {
+      "script": 14976,
+      "mixed": 22784
+    }
+  },
+  "training": {
+    "mixed": {
+      "updates": 300,
+      "admitted_decisions": 3000000,
+      "ppo_minibatch_steps": 900,
+      "finished_first_lobbies": 22784,
+      "min_max_batch_seed": [
+        121000000,
+        123990001
+      ],
+      "injected_boards": 720579,
+      "minor_observed": 22784,
+      "major_observed": 21360,
+      "mean_kl": 0.0010800280208328708,
+      "mean_clip_fraction": 0.00841292269696411
+    },
+    "script": {
+      "updates": 300,
+      "admitted_decisions": 3000000,
+      "ppo_minibatch_steps": 900,
+      "finished_first_lobbies": 14976,
+      "min_max_batch_seed": [
+        121000000,
+        123990000
+      ],
+      "injected_boards": 0,
+      "minor_observed": 14976,
+      "major_observed": 14222,
+      "mean_kl": 0.0011861637560436021,
+      "mean_clip_fraction": 0.010445752289208457
+    }
+  },
+  "weights": {
+    "script": {
+      "filename": null,
+      "sha256_or_bot_identity": "native-bot_action"
+    },
+    "A1": {
+      "filename": "results/stage-a/policy.pt",
+      "sha256_or_bot_identity": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9"
+    },
+    "G1": {
+      "filename": "results/stage-g/policy.pt",
+      "sha256_or_bot_identity": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f"
+    },
+    "D1": {
+      "filename": "results/stage-d/policy.pt",
+      "sha256_or_bot_identity": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b"
+    },
+    "mixed-100000": {
+      "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\mixed\\policy-100000.pt",
+      "sha256_or_bot_identity": "17443c7e52e8b1d848c71beceb6237294f50aea605d9ce3c8b70ca27409de25a"
+    },
+    "mixed-1000000": {
+      "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\mixed\\policy-1000000.pt",
+      "sha256_or_bot_identity": "0a1dbd3227a1ac220a3fa7669bf5bb8a48732faea8cb98fefecbc6a1ca48afaa"
+    },
+    "mixed-3000000": {
+      "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\mixed\\policy-3000000.pt",
+      "sha256_or_bot_identity": "7cb683e1b68ce5af603f1715160974bbab08174fe5b0bf8635a6fa767cba1a9b"
+    },
+    "script-100000": {
+      "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\script\\policy-100000.pt",
+      "sha256_or_bot_identity": "58ff3e6f06915ebc1f4a25e7fd2978b5400f0262e1e72867e3a4b2b44506d640"
+    },
+    "script-1000000": {
+      "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\script\\policy-1000000.pt",
+      "sha256_or_bot_identity": "0c14a166421a6ca294feb6d13e708555f09a66c7fe136c5b31290d9279a2337b"
+    },
+    "script-3000000": {
+      "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\script\\policy-3000000.pt",
+      "sha256_or_bot_identity": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958"
+    }
+  },
+  "initial_transferred": {
+    "file": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\A1-transferred.pt",
+    "file_sha256": "0017dceff301a3de0b8b5d1f396b8dc3cf0fd21084f5fc049e7c7756fe705117",
+    "weights_sha256_protocol": "ce19a05bc18052c595284c0f43dc6d689de9696233ea071db66e7f51b2287085"
+  },
+  "run_manifest": {
+    "filename": "C:\\Users\\Limit\\.local\\share\\heartstone-37.2\\runs\\cold-matched-v1\\checkpoints.json",
+    "sha256": "66bb74dbbc5c608ad5aa91c2f2c6c1fabfbc1966ac2da7cb128a25cbf403fe60",
+    "protocol_sha256": "4d5e66d1c5a8362d373320307da831643846bf133a297bb571c049352c75bbb3",
+    "evaluation_driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+    "selection_code_sha256": "d35719638e0e799adedb3def08f8c2571c238c464fa70499e62ef8fa304e111d"
+  },
+  "selection": {
+    "frozen_candidate": "script-3000000",
+    "eligible": [
+      "mixed-1000000",
+      "mixed-3000000",
+      "script-1000000",
+      "script-3000000"
+    ],
+    "validation_scores": {
+      "native": {
+        "script": {
+          "mean": 4.703125,
+          "top4_n": 60
+        },
+        "A1": {
+          "mean": 5.7734375,
+          "top4_n": 31
+        },
+        "G1": {
+          "mean": 5.8046875,
+          "top4_n": 30
+        },
+        "D1": {
+          "mean": 6.140625,
+          "top4_n": 19
+        },
+        "mixed-100000": {
+          "mean": 5.9296875,
+          "top4_n": 26
+        },
+        "mixed-1000000": {
+          "mean": 5.0546875,
+          "top4_n": 51
+        },
+        "mixed-3000000": {
+          "mean": 4.09375,
+          "top4_n": 75
+        },
+        "script-100000": {
+          "mean": 5.7578125,
+          "top4_n": 34
+        },
+        "script-1000000": {
+          "mean": 4.28125,
+          "top4_n": 70
+        },
+        "script-3000000": {
+          "mean": 3.2421875,
+          "top4_n": 92
+        }
+      },
+      "one-recorded": {
+        "script": {
+          "mean": 4.828125,
+          "top4_n": 59
+        },
+        "A1": {
+          "mean": 5.7578125,
+          "top4_n": 29
+        },
+        "G1": {
+          "mean": 5.765625,
+          "top4_n": 28
+        },
+        "D1": {
+          "mean": 5.8671875,
+          "top4_n": 24
+        },
+        "mixed-100000": {
+          "mean": 5.6953125,
+          "top4_n": 32
+        },
+        "mixed-1000000": {
+          "mean": 4.8984375,
+          "top4_n": 52
+        },
+        "mixed-3000000": {
+          "mean": 4.109375,
+          "top4_n": 77
+        },
+        "script-100000": {
+          "mean": 5.6484375,
+          "top4_n": 32
+        },
+        "script-1000000": {
+          "mean": 4.375,
+          "top4_n": 72
+        },
+        "script-3000000": {
+          "mean": 3.671875,
+          "top4_n": 94
+        }
+      }
+    },
+    "validation_final_time_order_verified": true,
+    "selection_file_mtime_utc": "2026-12-02T07:52:54.740536+00:00",
+    "earliest_sealed_raw_mtime_utc": "2026-12-02T07:53:16.399889+00:00"
+  },
+  "bootstrap": {
+    "primary": {
+      "seed": 179,
+      "draws": 10000
+    },
+    "sensitivity": {
+      "seed": 608112,
+      "draws": 25000
+    },
+    "statistic": "Two-sided percentile 95%; by matched index within exam, lower placement is better"
+  },
+  "sealed": {
+    "recorded": {
+      "A1": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/recorded-A1.games.jsonl.gz",
+        "raw_sha256": "2bf65da95f1e15a44e74a1571d4e7df8af40ee88d4b832ec49cdf400b3740362",
+        "n": 384,
+        "mean": 7.205729166666667,
+        "top4_n": 6,
+        "top4_rate": 0.015625,
+        "seventh_n": 106,
+        "eighth_n": 195,
+        "reach_next": {
+          "8": {
+            "n": 383,
+            "rate": 0.9973958333333334
+          },
+          "9": {
+            "n": 327,
+            "rate": 0.8515625
+          },
+          "10": {
+            "n": 169,
+            "rate": 0.4401041666666667
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 80.5
+            }
+          },
+          "8": {
+            "observed": 383,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 89.0
+            }
+          },
+          "9": {
+            "observed": 327,
+            "median": {
+              "tier": 5.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 104.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 327
+        },
+        "mean_ci95": [
+          7.104166666666667,
+          7.299479166666667
+        ]
+      },
+      "script": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/recorded-script.games.jsonl.gz",
+        "raw_sha256": "8cddf00c05ef76c713ccc45668c8b22d8ed7eb4296a6c8d631535f6694f839ff",
+        "n": 384,
+        "mean": 7.138020833333333,
+        "top4_n": 5,
+        "top4_rate": 0.013020833333333334,
+        "seventh_n": 105,
+        "eighth_n": 186,
+        "reach_next": {
+          "8": {
+            "n": 382,
+            "rate": 0.9947916666666666
+          },
+          "9": {
+            "n": 306,
+            "rate": 0.796875
+          },
+          "10": {
+            "n": 166,
+            "rate": 0.4322916666666667
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 76.0
+            }
+          },
+          "8": {
+            "observed": 382,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 112.0
+            }
+          },
+          "9": {
+            "observed": 305,
+            "median": {
+              "tier": 5.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 137.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 306
+        },
+        "mean_ci95": [
+          7.033854166666667,
+          7.239583333333333
+        ]
+      },
+      "G1": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/recorded-G1.games.jsonl.gz",
+        "raw_sha256": "72bf42125bf2f8ae639b14b748a384935ce5badeda696b84e4d16f11a84b54c0",
+        "n": 384,
+        "mean": 7.200520833333333,
+        "top4_n": 5,
+        "top4_rate": 0.013020833333333334,
+        "seventh_n": 105,
+        "eighth_n": 195,
+        "reach_next": {
+          "8": {
+            "n": 383,
+            "rate": 0.9973958333333334
+          },
+          "9": {
+            "n": 350,
+            "rate": 0.9114583333333334
+          },
+          "10": {
+            "n": 192,
+            "rate": 0.5
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 383,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 81.0
+            }
+          },
+          "8": {
+            "observed": 383,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 88.0
+            }
+          },
+          "9": {
+            "observed": 350,
+            "median": {
+              "tier": 3.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 98.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 350
+        },
+        "mean_ci95": [
+          7.098958333333333,
+          7.296875
+        ]
+      },
+      "D1": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/recorded-D1.games.jsonl.gz",
+        "raw_sha256": "0951e208fa5f0ae62d5dac2bed2624ef92fdfde8da2577f315cb4266f93d102c",
+        "n": 384,
+        "mean": 7.111979166666667,
+        "top4_n": 3,
+        "top4_rate": 0.0078125,
+        "seventh_n": 138,
+        "eighth_n": 158,
+        "reach_next": {
+          "8": {
+            "n": 383,
+            "rate": 0.9973958333333334
+          },
+          "9": {
+            "n": 333,
+            "rate": 0.8671875
+          },
+          "10": {
+            "n": 190,
+            "rate": 0.4947916666666667
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 3.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 76.0
+            }
+          },
+          "8": {
+            "observed": 383,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 82.0
+            }
+          },
+          "9": {
+            "observed": 333,
+            "median": {
+              "tier": 5.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 99.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 333
+        },
+        "mean_ci95": [
+          7.018229166666667,
+          7.205729166666667
+        ]
+      },
+      "script-3000000": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/recorded-script-3000000.games.jsonl.gz",
+        "raw_sha256": "d183e4f022f67e3508d318f700c2c638439d99136ac2a028875b00e45ee55b03",
+        "n": 384,
+        "mean": 6.466145833333333,
+        "top4_n": 30,
+        "top4_rate": 0.078125,
+        "seventh_n": 107,
+        "eighth_n": 100,
+        "reach_next": {
+          "8": {
+            "n": 384,
+            "rate": 1.0
+          },
+          "9": {
+            "n": 370,
+            "rate": 0.9635416666666666
+          },
+          "10": {
+            "n": 296,
+            "rate": 0.7708333333333334
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 6.0,
+              "total_atk_hp": 97.0
+            }
+          },
+          "8": {
+            "observed": 383,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 6.0,
+              "total_atk_hp": 125.0
+            }
+          },
+          "9": {
+            "observed": 367,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 6.0,
+              "total_atk_hp": 187.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 370
+        },
+        "mean_ci95": [
+          6.3359375,
+          6.59375
+        ]
+      },
+      "mixed-3000000": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/recorded-mixed-3000000.games.jsonl.gz",
+        "raw_sha256": "218c4912d681378bf2ffe9994b14c04f9b859d12dc1174eff39e32b9fa2a2b33",
+        "n": 384,
+        "mean": 6.502604166666667,
+        "top4_n": 20,
+        "top4_rate": 0.052083333333333336,
+        "seventh_n": 91,
+        "eighth_n": 104,
+        "reach_next": {
+          "8": {
+            "n": 383,
+            "rate": 0.9973958333333334
+          },
+          "9": {
+            "n": 372,
+            "rate": 0.96875
+          },
+          "10": {
+            "n": 291,
+            "rate": 0.7578125
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 1.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 101.0
+            }
+          },
+          "8": {
+            "observed": 383,
+            "median": {
+              "tier": 1.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 124.0
+            }
+          },
+          "9": {
+            "observed": 372,
+            "median": {
+              "tier": 1.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 158.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 372
+        },
+        "mean_ci95": [
+          6.380208333333333,
+          6.625
+        ]
+      }
+    },
+    "native": {
+      "A1": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/native-A1.games.jsonl.gz",
+        "raw_sha256": "387b85458d39307c85ca5a7dae7263899d73878771b77c2a5a6af092f0ec5396",
+        "n": 384,
+        "mean": 5.661458333333333,
+        "top4_n": 95,
+        "top4_rate": 0.24739583333333334,
+        "seventh_n": 89,
+        "eighth_n": 59,
+        "reach_next": {
+          "8": {
+            "n": 383,
+            "rate": 0.9973958333333334
+          },
+          "9": {
+            "n": 363,
+            "rate": 0.9453125
+          },
+          "10": {
+            "n": 296,
+            "rate": 0.7708333333333334
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 3.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 81.0
+            }
+          },
+          "8": {
+            "observed": 383,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 91.0
+            }
+          },
+          "9": {
+            "observed": 363,
+            "median": {
+              "tier": 5.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 107.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 363
+        },
+        "mean_ci95": [
+          5.481770833333333,
+          5.841145833333333
+        ]
+      },
+      "script": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/native-script.games.jsonl.gz",
+        "raw_sha256": "dc521217edf2de87564c7327e413c26cca7cbbc0a80109b57b12d358a85120fe",
+        "n": 384,
+        "mean": 4.390625,
+        "top4_n": 193,
+        "top4_rate": 0.5026041666666666,
+        "seventh_n": 61,
+        "eighth_n": 35,
+        "reach_next": {
+          "8": {
+            "n": 380,
+            "rate": 0.9895833333333334
+          },
+          "9": {
+            "n": 367,
+            "rate": 0.9557291666666666
+          },
+          "10": {
+            "n": 328,
+            "rate": 0.8541666666666666
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 77.0
+            }
+          },
+          "8": {
+            "observed": 380,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 115.0
+            }
+          },
+          "9": {
+            "observed": 367,
+            "median": {
+              "tier": 5.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 138.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 367
+        },
+        "mean_ci95": [
+          4.1640625,
+          4.6171875
+        ]
+      },
+      "G1": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/native-G1.games.jsonl.gz",
+        "raw_sha256": "d2db7c4668a4592fdb54554e86cff05c6e3a22bc20a067b5be3e42203a8a5f36",
+        "n": 384,
+        "mean": 5.932291666666667,
+        "top4_n": 70,
+        "top4_rate": 0.18229166666666666,
+        "seventh_n": 86,
+        "eighth_n": 73,
+        "reach_next": {
+          "8": {
+            "n": 381,
+            "rate": 0.9921875
+          },
+          "9": {
+            "n": 365,
+            "rate": 0.9505208333333334
+          },
+          "10": {
+            "n": 296,
+            "rate": 0.7708333333333334
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 80.5
+            }
+          },
+          "8": {
+            "observed": 381,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 89.0
+            }
+          },
+          "9": {
+            "observed": 365,
+            "median": {
+              "tier": 3.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 100.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 365
+        },
+        "mean_ci95": [
+          5.770768229166666,
+          6.09375
+        ]
+      },
+      "D1": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/native-D1.games.jsonl.gz",
+        "raw_sha256": "51c847cc30d26b4e195506c83b016f7e5b4161c64144fe3a5b81fd767a693324",
+        "n": 384,
+        "mean": 5.888020833333333,
+        "top4_n": 77,
+        "top4_rate": 0.20052083333333334,
+        "seventh_n": 96,
+        "eighth_n": 73,
+        "reach_next": {
+          "8": {
+            "n": 384,
+            "rate": 1.0
+          },
+          "9": {
+            "n": 361,
+            "rate": 0.9401041666666666
+          },
+          "10": {
+            "n": 285,
+            "rate": 0.7421875
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 3.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 76.5
+            }
+          },
+          "8": {
+            "observed": 384,
+            "median": {
+              "tier": 4.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 84.5
+            }
+          },
+          "9": {
+            "observed": 361,
+            "median": {
+              "tier": 5.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 97.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 361
+        },
+        "mean_ci95": [
+          5.71875,
+          6.065104166666667
+        ]
+      },
+      "script-3000000": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/native-script-3000000.games.jsonl.gz",
+        "raw_sha256": "559a986737a0a6fef394a05342406f6701d1c93f3129d6112c578a0d8cf400d4",
+        "n": 384,
+        "mean": 3.265625,
+        "top4_n": 283,
+        "top4_rate": 0.7369791666666666,
+        "seventh_n": 17,
+        "eighth_n": 13,
+        "reach_next": {
+          "8": {
+            "n": 384,
+            "rate": 1.0
+          },
+          "9": {
+            "n": 380,
+            "rate": 0.9895833333333334
+          },
+          "10": {
+            "n": 373,
+            "rate": 0.9713541666666666
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 6.0,
+              "total_atk_hp": 95.0
+            }
+          },
+          "8": {
+            "observed": 384,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 6.0,
+              "total_atk_hp": 126.0
+            }
+          },
+          "9": {
+            "observed": 379,
+            "median": {
+              "tier": 2.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 181.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 380
+        },
+        "mean_ci95": [
+          3.0703125,
+          3.4609375
+        ]
+      },
+      "mixed-3000000": {
+        "file": "results/diagnosis-37.2/matched-v2/sealed/native-mixed-3000000.games.jsonl.gz",
+        "raw_sha256": "95d6fa7f4ffdd475ed893bbef5f686300da7f92e59ca3ff30eeb5bebd32eba51",
+        "n": 384,
+        "mean": 4.190104166666667,
+        "top4_n": 224,
+        "top4_rate": 0.5833333333333334,
+        "seventh_n": 33,
+        "eighth_n": 13,
+        "reach_next": {
+          "8": {
+            "n": 384,
+            "rate": 1.0
+          },
+          "9": {
+            "n": 383,
+            "rate": 0.9973958333333334
+          },
+          "10": {
+            "n": 375,
+            "rate": 0.9765625
+          }
+        },
+        "end_recruit": {
+          "7": {
+            "observed": 384,
+            "median": {
+              "tier": 1.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 99.0
+            }
+          },
+          "8": {
+            "observed": 384,
+            "median": {
+              "tier": 1.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 121.0
+            }
+          },
+          "9": {
+            "observed": 383,
+            "median": {
+              "tier": 1.0,
+              "gold": 0.0,
+              "board_size": 7.0,
+              "total_atk_hp": 155.0
+            }
+          }
+        },
+        "observed_timewarp": {
+          "6": 384,
+          "9": 383
+        },
+        "mean_ci95": [
+          4.013020833333333,
+          4.369791666666667
+        ]
+      }
+    }
+  },
+  "paired": {
+    "recorded": {
+      "script-3000000 vs A1": {
+        "mean_difference": -0.7395833333333334,
+        "ci95": [
+          -0.8932291666666666,
+          -0.5885416666666666
+        ],
+        "sensitivity_ci95": [
+          -0.8880208333333334,
+          -0.5911458333333334
+        ]
+      },
+      "script-3000000 vs script": {
+        "mean_difference": -0.671875,
+        "ci95": [
+          -0.828125,
+          -0.5234375
+        ],
+        "sensitivity_ci95": [
+          -0.8255208333333334,
+          -0.5208333333333334
+        ]
+      },
+      "script-3000000 vs G1": {
+        "mean_difference": -0.734375,
+        "ci95": [
+          -0.8697916666666666,
+          -0.5963541666666666
+        ],
+        "sensitivity_ci95": [
+          -0.8723958333333334,
+          -0.5988932291666724
+        ]
+      },
+      "script-3000000 vs D1": {
+        "mean_difference": -0.6458333333333334,
+        "ci95": [
+          -0.7890625,
+          -0.5026041666666666
+        ],
+        "sensitivity_ci95": [
+          -0.7916666666666666,
+          -0.5052083333333334
+        ]
+      },
+      "mixed-3000000 vs A1": {
+        "mean_difference": -0.703125,
+        "ci95": [
+          -0.8412109375,
+          -0.5651041666666666
+        ],
+        "sensitivity_ci95": [
+          -0.8411458333333334,
+          -0.5651041666666666
+        ]
+      },
+      "mixed-3000000 vs script": {
+        "mean_difference": -0.6354166666666666,
+        "ci95": [
+          -0.7838541666666666,
+          -0.4921875
+        ],
+        "sensitivity_ci95": [
+          -0.7813151041666666,
+          -0.4895833333333333
+        ]
+      },
+      "mixed-3000000 vs G1": {
+        "mean_difference": -0.6979166666666666,
+        "ci95": [
+          -0.8333333333333334,
+          -0.5598958333333334
+        ],
+        "sensitivity_ci95": [
+          -0.8359375,
+          -0.5625
+        ]
+      },
+      "mixed-3000000 vs D1": {
+        "mean_difference": -0.609375,
+        "ci95": [
+          -0.7552083333333334,
+          -0.4661458333333333
+        ],
+        "sensitivity_ci95": [
+          -0.75,
+          -0.46875
+        ]
+      },
+      "mixed-3000000 vs script-3000000": {
+        "mean_difference": 0.036458333333333336,
+        "ci95": [
+          -0.11979166666666667,
+          0.19277343749999906
+        ],
+        "sensitivity_ci95": [
+          -0.12239583333333333,
+          0.1953125
+        ]
+      }
+    },
+    "native": {
+      "script-3000000 vs A1": {
+        "mean_difference": -2.3958333333333335,
+        "ci95": [
+          -2.6484375,
+          -2.140625
+        ],
+        "sensitivity_ci95": [
+          -2.6484375,
+          -2.140625
+        ]
+      },
+      "script-3000000 vs script": {
+        "mean_difference": -1.125,
+        "ci95": [
+          -1.4010416666666667,
+          -0.8515625
+        ],
+        "sensitivity_ci95": [
+          -1.4010416666666667,
+          -0.8515625
+        ]
+      },
+      "script-3000000 vs G1": {
+        "mean_difference": -2.6666666666666665,
+        "ci95": [
+          -2.9088541666666665,
+          -2.4166666666666665
+        ],
+        "sensitivity_ci95": [
+          -2.90625,
+          -2.4166666666666665
+        ]
+      },
+      "script-3000000 vs D1": {
+        "mean_difference": -2.6223958333333335,
+        "ci95": [
+          -2.8645833333333335,
+          -2.390625
+        ],
+        "sensitivity_ci95": [
+          -2.8541666666666665,
+          -2.3854166666666665
+        ]
+      },
+      "mixed-3000000 vs A1": {
+        "mean_difference": -1.4713541666666667,
+        "ci95": [
+          -1.7005208333333333,
+          -1.244726562500001
+        ],
+        "sensitivity_ci95": [
+          -1.703125,
+          -1.2421875
+        ]
+      },
+      "mixed-3000000 vs script": {
+        "mean_difference": -0.20052083333333334,
+        "ci95": [
+          -0.4791666666666667,
+          0.08333333333333333
+        ],
+        "sensitivity_ci95": [
+          -0.4817708333333333,
+          0.07819010416666099
+        ]
+      },
+      "mixed-3000000 vs G1": {
+        "mean_difference": -1.7421875,
+        "ci95": [
+          -1.9688151041666666,
+          -1.5130208333333333
+        ],
+        "sensitivity_ci95": [
+          -1.96875,
+          -1.515625
+        ]
+      },
+      "mixed-3000000 vs D1": {
+        "mean_difference": -1.6979166666666667,
+        "ci95": [
+          -1.9296875,
+          -1.4661458333333333
+        ],
+        "sensitivity_ci95": [
+          -1.9296875,
+          -1.46875
+        ]
+      },
+      "mixed-3000000 vs script-3000000": {
+        "mean_difference": 0.9244791666666666,
+        "ci95": [
+          0.6744791666666666,
+          1.1744791666666667
+        ],
+        "sensitivity_ci95": [
+          0.6744791666666666,
+          1.1692708333333333
+        ]
+      }
+    }
+  },
+  "verdict": {
+    "independently_promoted": true,
+    "official_matches": true,
+    "existing_leader": "D1",
+    "native_ci_upper_margin": 0.2
+  }
+}

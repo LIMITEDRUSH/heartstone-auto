@@ -1,0 +1,7471 @@
+{
+  "protocol_sha256": "838f2d0bf97cdea9738cd03c9ed248f7a84bd98d9a47b8c32396eb46dafd471a",
+  "availability": {
+    "19001": {
+      "paid": 238,
+      "free": 0
+    },
+    "29003": {
+      "paid": 244,
+      "free": 0
+    }
+  },
+  "source_manifest_sha256": {
+    "19001": "2b2ec34fced22f40f050270553127ab60250abb7494a422e8cfc23b7fa7675ef",
+    "29003": "a69993e448c7b8a57dd3672c3ee147ce8d1271da17b93bba329096421171fb53"
+  },
+  "raw_receipt_sha256": {
+    "19001-00.json.gz": "36484bef714f94d8a7221fa2bb143d6360bbe7e8f9af123415f672069a552ef5",
+    "19001-02.json.gz": "4f8691035682f553693de589b3937bf87337fcc2db00d09328a259141a8322bd",
+    "19001-04.json.gz": "d4deb5f56ff6659d23d49edc253b7596b8925bc13a1bafe7c8d5983b12200ddc",
+    "19001-06.json.gz": "81777b2813e60303c3f94db123e71f83b114cf4697ddf6027e3df5bd69193c56",
+    "19001-08.json.gz": "e5cddcec06982434ac38183882f2afba5d92a48aa2f4aa01133690dcb3da8924",
+    "19001-10.json.gz": "de1e52d74429154eb171f1021bab12dc317f443380630d17d60e0a98dc05794c",
+    "19001-12.json.gz": "b4e98a57fda4fbded2da09da13ff9d0fd2b384c99fcf90bfa913346b78c6324b",
+    "19001-14.json.gz": "f6c5447769787a6a3c56456b3c44279ad47b41141f9a364c4135aed29ff992e6",
+    "29003-00.json.gz": "d2046b7ceda49017f49ac575a982ad55d8203f9c7883ee20f178161d22f41f26",
+    "29003-02.json.gz": "f3db39fc9fb75cdfc70473a2280358416beca1ca9370df1ad51570729a54660d",
+    "29003-04.json.gz": "c9f85518167cc75ee709c9e429433140de390ec10b716f610dbdf0b3630e80f2",
+    "29003-06.json.gz": "bc726819a5c6489b90185ead002d5d8c5404b8bbc68f548fd404bb44e30174e9",
+    "29003-08.json.gz": "6692e12e182df316d235326c210728938ac4b2a8a21d95a96ab9f0f4f3156d70",
+    "29003-10.json.gz": "4fab66b4aff859e09d58a433c5a7b0349672f74455f1afe5b30ff65f6b8b181e",
+    "29003-12.json.gz": "78714c23a4fd0e84ccd0c34b5a291089ce286192f72361c5c3459c32853d8dfb",
+    "29003-14.json.gz": "fb9c1940f3d2ad769a214440d643108a6f5ecbdeab3af8db69119eb1f244d769"
+  },
+  "roots": 32,
+  "futures": 8,
+  "terminal_rows": 1024,
+  "effects": {
+    "route-minus-model": {
+      "placement": {
+        "mean": -0.671875,
+        "ci95": [
+          -0.9296875,
+          -0.40234375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 16,
+          "mean": -0.8359375
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 16,
+          "mean": -0.5078125
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -0.8359375,
+          "ci95": [
+            -1.234375,
+            -0.40625
+          ],
+          "independent_roots": 16
+        },
+        "29003": {
+          "mean": -0.5078125,
+          "ci95": [
+            -0.8203125,
+            -0.171875
+          ],
+          "independent_roots": 16
+        }
+      },
+      "top_four": {
+        "mean": -0.17578125,
+        "ci95": [
+          -0.24609375,
+          -0.10546875
+        ],
+        "independent_roots": 32
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 32
+      },
+      "avoid_eighth": {
+        "mean": -0.12890625,
+        "ci95": [
+          -0.18359375,
+          -0.078125
+        ],
+        "independent_roots": 32
+      }
+    },
+    "upgrade-and-end-only-minus-model": {
+      "placement": {
+        "mean": -0.671875,
+        "ci95": [
+          -0.9453125,
+          -0.3984375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 16,
+          "mean": -0.71875
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 16,
+          "mean": -0.625
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -0.71875,
+          "ci95": [
+            -1.1015625,
+            -0.3359375
+          ],
+          "independent_roots": 16
+        },
+        "29003": {
+          "mean": -0.625,
+          "ci95": [
+            -1.0,
+            -0.234375
+          ],
+          "independent_roots": 16
+        }
+      },
+      "top_four": {
+        "mean": -0.17578125,
+        "ci95": [
+          -0.24609375,
+          -0.10546875
+        ],
+        "independent_roots": 32
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 32
+      },
+      "avoid_eighth": {
+        "mean": -0.15625,
+        "ci95": [
+          -0.21875,
+          -0.09765625
+        ],
+        "independent_roots": 32
+      }
+    },
+    "route-minus-upgrade-and-end-only": {
+      "placement": {
+        "mean": 0.0,
+        "ci95": [
+          -0.1484375,
+          0.1484375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 16,
+          "mean": -0.1171875
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 16,
+          "mean": 0.1171875
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -0.1171875,
+          "ci95": [
+            -0.28125,
+            0.0546875
+          ],
+          "independent_roots": 16
+        },
+        "29003": {
+          "mean": 0.1171875,
+          "ci95": [
+            -0.11738281249999982,
+            0.359375
+          ],
+          "independent_roots": 16
+        }
+      },
+      "top_four": {
+        "mean": 0.0,
+        "ci95": [
+          -0.04296875,
+          0.04296875
+        ],
+        "independent_roots": 32
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 32
+      },
+      "avoid_eighth": {
+        "mean": 0.02734375,
+        "ci95": [
+          -0.0078125,
+          0.0625
+        ],
+        "independent_roots": 32
+      }
+    },
+    "route-minus-raw-close-route": {
+      "placement": {
+        "mean": 0.1875,
+        "ci95": [
+          -0.01953125,
+          0.3671875
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 16,
+          "mean": 0.3984375
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 16,
+          "mean": -0.0234375
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": 0.3984375,
+          "ci95": [
+            -0.015625,
+            0.75
+          ],
+          "independent_roots": 16
+        },
+        "29003": {
+          "mean": -0.0234375,
+          "ci95": [
+            -0.0703125,
+            0.0
+          ],
+          "independent_roots": 16
+        }
+      },
+      "top_four": {
+        "mean": 0.00390625,
+        "ci95": [
+          -0.04296875,
+          0.04296875
+        ],
+        "independent_roots": 32
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 32
+      },
+      "avoid_eighth": {
+        "mean": 0.0390625,
+        "ci95": [
+          -0.01171875,
+          0.08984375
+        ],
+        "independent_roots": 32
+      }
+    },
+    "raw-close-route-minus-model": {
+      "placement": {
+        "mean": -0.859375,
+        "ci95": [
+          -1.12890625,
+          -0.5859375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 16,
+          "mean": -1.234375
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 16,
+          "mean": -0.484375
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -1.234375,
+          "ci95": [
+            -1.65625,
+            -0.796875
+          ],
+          "independent_roots": 16
+        },
+        "29003": {
+          "mean": -0.484375,
+          "ci95": [
+            -0.8203125,
+            -0.1328125
+          ],
+          "independent_roots": 16
+        }
+      },
+      "top_four": {
+        "mean": -0.1796875,
+        "ci95": [
+          -0.25,
+          -0.109375
+        ],
+        "independent_roots": 32
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 32
+      },
+      "avoid_eighth": {
+        "mean": -0.16796875,
+        "ci95": [
+          -0.23046875,
+          -0.109375
+        ],
+        "independent_roots": 32
+      }
+    }
+  },
+  "counts": {
+    "model": {
+      "terminal_rows": 256,
+      "mean_placement": 5.24609375,
+      "rank_counts": {
+        "2": 5,
+        "3": 21,
+        "4": 64,
+        "5": 48,
+        "6": 65,
+        "7": 40,
+        "8": 13
+      },
+      "top_four": 90,
+      "first": 0,
+      "eighth": 13,
+      "early_fights": {
+        "0": {
+          "observed": 256,
+          "win": 194,
+          "loss": 17,
+          "tie": 45
+        },
+        "1": {
+          "observed": 256,
+          "win": 201,
+          "tie": 16,
+          "loss": 39
+        }
+      },
+      "paths": {
+        "unassisted": 256
+      },
+      "fallbacks": {},
+      "deviations": 0,
+      "deliveries": {}
+    },
+    "route": {
+      "terminal_rows": 256,
+      "mean_placement": 5.91796875,
+      "rank_counts": {
+        "2": 2,
+        "3": 16,
+        "4": 27,
+        "5": 58,
+        "6": 52,
+        "7": 55,
+        "8": 46
+      },
+      "top_four": 45,
+      "first": 0,
+      "eighth": 46,
+      "early_fights": {
+        "0": {
+          "observed": 256,
+          "win": 38,
+          "loss": 136,
+          "tie": 82
+        },
+        "1": {
+          "observed": 256,
+          "loss": 116,
+          "win": 109,
+          "tie": 31
+        }
+      },
+      "paths": {
+        "complete": 253,
+        "partial": 3
+      },
+      "fallbacks": {
+        "planned_native_route_delivered": 253,
+        "no_legal_affordable_fresh_T3_tier_2_purchase": 3
+      },
+      "deviations": 655,
+      "deliveries": {
+        "T2-upgrade:True": 256,
+        "T2-direct-end:True": 256,
+        "opening-shop-buy:True": 253,
+        "field-bought-entity:True": 253
+      }
+    },
+    "upgrade-and-end-only": {
+      "terminal_rows": 256,
+      "mean_placement": 5.91796875,
+      "rank_counts": {
+        "2": 3,
+        "3": 13,
+        "4": 29,
+        "5": 64,
+        "6": 48,
+        "7": 46,
+        "8": 53
+      },
+      "top_four": 45,
+      "first": 0,
+      "eighth": 53,
+      "early_fights": {
+        "0": {
+          "observed": 256,
+          "win": 38,
+          "loss": 136,
+          "tie": 82
+        },
+        "1": {
+          "observed": 256,
+          "loss": 117,
+          "win": 108,
+          "tie": 31
+        }
+      },
+      "paths": {
+        "complete": 256
+      },
+      "fallbacks": {
+        "planned_native_route_delivered": 256
+      },
+      "deviations": 392,
+      "deliveries": {
+        "T2-upgrade:True": 256,
+        "T2-direct-end:True": 256
+      }
+    },
+    "raw-close-route": {
+      "terminal_rows": 256,
+      "mean_placement": 6.10546875,
+      "rank_counts": {
+        "3": 17,
+        "4": 27,
+        "5": 40,
+        "6": 56,
+        "7": 60,
+        "8": 56
+      },
+      "top_four": 44,
+      "first": 0,
+      "eighth": 56,
+      "early_fights": {
+        "0": {
+          "observed": 256,
+          "win": 38,
+          "loss": 136,
+          "tie": 82
+        },
+        "1": {
+          "observed": 256,
+          "loss": 124,
+          "win": 93,
+          "tie": 39
+        }
+      },
+      "paths": {
+        "complete": 212,
+        "partial": 44
+      },
+      "fallbacks": {
+        "planned_native_route_delivered": 212,
+        "no_legal_affordable_opening_tier_2_purchase": 44
+      },
+      "deviations": 490,
+      "deliveries": {
+        "T2-upgrade:True": 256,
+        "opening-shop-buy:True": 212,
+        "field-bought-entity:True": 212
+      }
+    }
+  },
+  "first_divergences": [
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2101,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2102,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2103,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2104,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2105,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2106,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2107,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2108,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2101,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2102,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2103,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2104,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2105,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2106,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2107,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2108,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.142.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.245.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.053.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.180.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.023.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.117.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.148.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.176.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.204.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.252.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.098.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.231.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.185.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.186.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.165.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.19001.026.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.082.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.178.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.039.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.014.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.145.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.159.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.196.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.034.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.160.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.096.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.033.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.135.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.241.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.095.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.219.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2101,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2102,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2103,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2104,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2105,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2106,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2107,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "confirm.29003.028.t2",
+      "future": 2108,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    }
+  ]
+}

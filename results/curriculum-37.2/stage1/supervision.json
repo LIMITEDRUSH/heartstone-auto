@@ -1,0 +1,53 @@
+{
+  "state": "accepted",
+  "pid": 42920,
+  "utc": "2026-12-02T23:16:15.046817+00:00",
+  "milestone": 3000000,
+  "budget": {
+    "measured_by_seed": {
+      "19001": {
+        "ppo_decisions": 3000000,
+        "collected_decisions": 4364151,
+        "games": 32960,
+        "iteration": 301,
+        "active_seconds": 2975.0059776000708,
+        "next_rollout_seed": 403010000
+      },
+      "29003": {
+        "ppo_decisions": 3000000,
+        "collected_decisions": 3725389,
+        "games": 43456,
+        "iteration": 300,
+        "active_seconds": 3014.748588299917,
+        "next_rollout_seed": 503000000
+      }
+    },
+    "stage1_target_per_seed": 3000000,
+    "stage1_active_seconds": 5989.754565899988,
+    "stage1_ppo_per_active_second": 1001.7104931407941,
+    "stage1_remaining_ppo": 0,
+    "stage1_remaining_training_hours": 0,
+    "total_occupancy_budget_hours": 336,
+    "charged_occupancy_hours": 1.7596096676944422,
+    "remaining_occupancy_hours": 334.24039033230554,
+    "accounting": {
+      "budget_hours": 336,
+      "preexisting_training_seconds": 46.411941599988495,
+      "worker_seconds": 6288.182862100003,
+      "active": null,
+      "reconciled": [
+        {
+          "scope": "Pre-upgrade continuous supervisor from first initial-policy evaluation through saved training pause, conservatively includes inter-worker overhead",
+          "started": "2026-12-02T21:30:57.913723+00:00",
+          "ended": "2026-12-02T21:33:51.060664+00:00",
+          "charged_seconds": 173.146941
+        }
+      ]
+    },
+    "stage6_decisions": 310000000,
+    "stage6_projected_training_hours": 85.96407015874982,
+    "stage6_rate_source": "stage 1 rate scenario only",
+    "stage1_plus_stage6_exceeds_remaining_occupancy": false,
+    "scope": "Training-time projection. Middle stages, evaluations, and future pauses are unpriced."
+  }
+}

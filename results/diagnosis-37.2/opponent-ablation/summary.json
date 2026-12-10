@@ -1,0 +1,1149 @@
+{
+  "build": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "exam_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+  "seed_start": 99100000,
+  "games_per_mode": 128,
+  "tested_seat": 0,
+  "native_rules": {
+    "num_players": 8,
+    "content": "Implemented",
+    "start_gold": 3,
+    "gold_increment": 1,
+    "gold_refill_cap": 10,
+    "buy_cost": 3,
+    "sell_value": 1,
+    "refresh_cost": 1,
+    "upgrade_costs": [
+      5,
+      7,
+      8,
+      11,
+      11,
+      10
+    ],
+    "upgrade_discount_per_turn": 1,
+    "max_regular_tier": 6,
+    "shop_minion_slots": [
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6
+    ],
+    "shop_spell_slots": 1,
+    "shop_max_cards": 7,
+    "board_size": 7,
+    "hand_size": 10,
+    "pool_copies_by_tier": [
+      15,
+      15,
+      13,
+      11,
+      9,
+      7,
+      5
+    ],
+    "spell_copies_by_tier": [
+      5,
+      7,
+      9,
+      11,
+      9,
+      7
+    ],
+    "strict_pool_tag": true,
+    "excluded_cards": [],
+    "hero_power_discover_excluded": [
+      "TB_BaconShop_HP_001",
+      "BG21_HERO_000p",
+      "TB_BaconShop_HP_056"
+    ],
+    "silas_ticket_pct": 30,
+    "lobby_races": 5,
+    "aberration_forced": false,
+    "lobby_types": [],
+    "hero_choices": 2,
+    "hero_type_filter": true,
+    "guaranteed_heroes": [
+      "BG36_HERO_000",
+      "BG36_HERO_002"
+    ],
+    "hero_pool": [],
+    "damage_caps": [
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        8,
+        15
+      ]
+    ],
+    "damage_cap_until_alive": 4,
+    "max_combat_attacks": 400,
+    "max_effect_depth": 64,
+    "lesser_trinket_turn": 4294967295,
+    "greater_trinket_turn": 4294967295,
+    "trinket_choices": 4,
+    "trinket_type_min": [
+      2,
+      3
+    ],
+    "trinket_pivot_discount": 2,
+    "trinket_likely_pct": 200,
+    "effect_casts_count": false,
+    "dark_gift_unlock_turn": 4294967295,
+    "dark_gift_rare_pct": 50,
+    "harpy_rally_mult": 2,
+    "dark_gift_cost": 3,
+    "dark_gift_uses": 3,
+    "dark_gift_choices": 3,
+    "dark_gift_t9_first_t5_pct": 50,
+    "dark_gift_late_t6_pct": 50,
+    "volumizer_attached_grow": false,
+    "timewarp_enabled": true,
+    "timewarp_turns": [
+      6,
+      9
+    ],
+    "timewarp_chronum": 2,
+    "timewarp_type_min": [
+      2,
+      3
+    ],
+    "triple_copies": 3,
+    "deity_threshold": 4,
+    "max_turns": 100,
+    "max_actions_per_turn": 200,
+    "turn_action_caps": [
+      50
+    ],
+    "record_log": false
+  },
+  "batch_size": 32,
+  "driver_threads": 6,
+  "tested_policy": "native bot_action(0)",
+  "shared_seat_key": 1,
+  "frozen_source_games": 11,
+  "frozen_board_rows_by_turn": {
+    "1": 9,
+    "2": 11,
+    "3": 11,
+    "4": 10,
+    "5": 9,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 9,
+    "10": 7,
+    "11": 5,
+    "12": 5,
+    "13": 6,
+    "14": 4
+  },
+  "validation_source_games": 1,
+  "validation_board_rows_by_turn": {
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "modes": {
+    "independent": {
+      "placements": [
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        7,
+        8,
+        7,
+        8,
+        8,
+        4,
+        8,
+        8,
+        7,
+        7,
+        8,
+        6,
+        8,
+        8,
+        6,
+        7,
+        5,
+        8,
+        8,
+        5,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        5,
+        8,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        7,
+        6,
+        4,
+        8,
+        6,
+        8,
+        4,
+        6,
+        6,
+        8,
+        8,
+        8,
+        5,
+        8,
+        7,
+        5,
+        8,
+        7,
+        6,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        6,
+        7,
+        7,
+        6,
+        4,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        7,
+        7,
+        8,
+        7,
+        6,
+        7,
+        8,
+        6,
+        8,
+        6,
+        7,
+        8,
+        7,
+        8,
+        6,
+        8,
+        8,
+        6,
+        8,
+        7,
+        8,
+        7,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        5,
+        8,
+        7,
+        8,
+        7,
+        8,
+        6,
+        8,
+        7,
+        7
+      ],
+      "placement_summary": {
+        "mean": 7.09375,
+        "first": 0.0,
+        "top4": 0.03125
+      },
+      "place_counts": {
+        "4": 4,
+        "5": 6,
+        "6": 22,
+        "7": 38,
+        "8": 58
+      },
+      "turns": {
+        "1": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 2,
+          "end_action_medians": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 1.0,
+            "total_atk_hp": 5.0
+          }
+        },
+        "2": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 2.0,
+            "total_atk_hp": 11.0
+          }
+        },
+        "3": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 2.0,
+            "gold": 1.0,
+            "board_size": 2.0,
+            "total_atk_hp": 14.0
+          }
+        },
+        "4": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 4.0,
+            "total_atk_hp": 27.0
+          }
+        },
+        "5": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 1,
+          "end_action_medians": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 5.0,
+            "total_atk_hp": 31.0
+          }
+        },
+        "6": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 128,
+          "end_action_medians": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 61.5
+          }
+        },
+        "7": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 127,
+          "eliminated_by_end_of_turn": 1,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 75.0
+          }
+        },
+        "8": {
+          "reached_recruit": 127,
+          "reached_next_recruit": 104,
+          "eliminated_by_end_of_turn": 24,
+          "end_action_n": 127,
+          "timewarp_observed_games": 6,
+          "end_action_medians": {
+            "tier": 4.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 110.0
+          }
+        },
+        "9": {
+          "reached_recruit": 104,
+          "reached_next_recruit": 49,
+          "eliminated_by_end_of_turn": 79,
+          "end_action_n": 102,
+          "timewarp_observed_games": 104,
+          "end_action_medians": {
+            "tier": 5.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 132.0
+          }
+        },
+        "10": {
+          "reached_recruit": 49,
+          "reached_next_recruit": 21,
+          "eliminated_by_end_of_turn": 107,
+          "end_action_n": 48,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 5.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 208.0
+          }
+        },
+        "11": {
+          "reached_recruit": 21,
+          "reached_next_recruit": 4,
+          "eliminated_by_end_of_turn": 124,
+          "end_action_n": 21,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 6.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 232.0
+          }
+        },
+        "12": {
+          "reached_recruit": 4,
+          "reached_next_recruit": 2,
+          "eliminated_by_end_of_turn": 126,
+          "end_action_n": 4,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 6.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 345.0
+          }
+        },
+        "13": {
+          "reached_recruit": 2,
+          "reached_next_recruit": 0,
+          "eliminated_by_end_of_turn": 128,
+          "end_action_n": 2,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 6.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 657.5
+          }
+        }
+      },
+      "tier3_games": 128,
+      "any_representative_games": {
+        "shown": 89,
+        "buyable": 88,
+        "bought": 27,
+        "played": 31
+      },
+      "representative_games_by_card": {
+        "BG25_032": {
+          "shown": 20,
+          "buyable": 18,
+          "bought": 4,
+          "played": 5
+        },
+        "BG27_005": {
+          "shown": 53,
+          "buyable": 48,
+          "bought": 5,
+          "played": 6
+        },
+        "BG32_235": {
+          "shown": 22,
+          "buyable": 21,
+          "bought": 1,
+          "played": 2
+        },
+        "BG37_050": {
+          "shown": 26,
+          "buyable": 25,
+          "bought": 3,
+          "played": 5
+        },
+        "BG26_810": {
+          "shown": 16,
+          "buyable": 14,
+          "bought": 2,
+          "played": 2
+        },
+        "BG34_500": {
+          "shown": 20,
+          "buyable": 19,
+          "bought": 7,
+          "played": 7
+        },
+        "BG37_039": {
+          "shown": 21,
+          "buyable": 19,
+          "bought": 7,
+          "played": 8
+        }
+      },
+      "hero_check": {
+        "hero_matches": 65,
+        "hero_comparisons": 8273
+      },
+      "corrected_reference_placements_equal": true,
+      "board_draws_by_turn": {
+        "1": {
+          "pool_turn": 1,
+          "pool_rows": 9,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.15625,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 7
+        },
+        "2": {
+          "pool_turn": 2,
+          "pool_rows": 11,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.3671875,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 7
+        },
+        "3": {
+          "pool_turn": 3,
+          "pool_rows": 11,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.40625,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 7
+        },
+        "4": {
+          "pool_turn": 4,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.1875,
+          "min_distinct_injected_rows": 4,
+          "max_distinct_injected_rows": 7
+        },
+        "5": {
+          "pool_turn": 5,
+          "pool_rows": 9,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.1484375,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 7
+        },
+        "6": {
+          "pool_turn": 6,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.2578125,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 7
+        },
+        "7": {
+          "pool_turn": 7,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 5.2734375,
+          "min_distinct_injected_rows": 4,
+          "max_distinct_injected_rows": 7
+        },
+        "8": {
+          "pool_turn": 8,
+          "pool_rows": 10,
+          "rounds_with_injections": 127,
+          "mean_injected_seats": 6.968503937007874,
+          "mean_distinct_injected_rows": 5.275590551181103,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 7
+        },
+        "9": {
+          "pool_turn": 9,
+          "pool_rows": 9,
+          "rounds_with_injections": 104,
+          "mean_injected_seats": 6.778846153846154,
+          "mean_distinct_injected_rows": 4.980769230769231,
+          "min_distinct_injected_rows": 2,
+          "max_distinct_injected_rows": 7
+        },
+        "10": {
+          "pool_turn": 10,
+          "pool_rows": 7,
+          "rounds_with_injections": 49,
+          "mean_injected_seats": 6.061224489795919,
+          "mean_distinct_injected_rows": 4.244897959183674,
+          "min_distinct_injected_rows": 2,
+          "max_distinct_injected_rows": 6
+        },
+        "11": {
+          "pool_turn": 11,
+          "pool_rows": 5,
+          "rounds_with_injections": 21,
+          "mean_injected_seats": 5.285714285714286,
+          "mean_distinct_injected_rows": 3.6666666666666665,
+          "min_distinct_injected_rows": 3,
+          "max_distinct_injected_rows": 5
+        },
+        "12": {
+          "pool_turn": 12,
+          "pool_rows": 5,
+          "rounds_with_injections": 4,
+          "mean_injected_seats": 4.0,
+          "mean_distinct_injected_rows": 3.25,
+          "min_distinct_injected_rows": 2,
+          "max_distinct_injected_rows": 4
+        },
+        "13": {
+          "pool_turn": 13,
+          "pool_rows": 6,
+          "rounds_with_injections": 2,
+          "mean_injected_seats": 3.0,
+          "mean_distinct_injected_rows": 2.0,
+          "min_distinct_injected_rows": 2,
+          "max_distinct_injected_rows": 2
+        }
+      }
+    },
+    "shared": {
+      "placements": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "placement_summary": {
+        "mean": 7.9375,
+        "first": 0.0,
+        "top4": 0.0
+      },
+      "place_counts": {
+        "6": 1,
+        "7": 6,
+        "8": 121
+      },
+      "turns": {
+        "1": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 2,
+          "end_action_medians": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 1.0,
+            "total_atk_hp": 5.0
+          }
+        },
+        "2": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 1.0,
+            "gold": 0.5,
+            "board_size": 2.0,
+            "total_atk_hp": 10.5
+          }
+        },
+        "3": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 2.0,
+            "gold": 1.0,
+            "board_size": 2.0,
+            "total_atk_hp": 14.0
+          }
+        },
+        "4": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 4.0,
+            "total_atk_hp": 26.0
+          }
+        },
+        "5": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 1,
+          "end_action_medians": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 5.0,
+            "total_atk_hp": 33.0
+          }
+        },
+        "6": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 128,
+          "end_action_medians": {
+            "tier": 3.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 60.5
+          }
+        },
+        "7": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 128,
+          "eliminated_by_end_of_turn": 0,
+          "end_action_n": 128,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 72.0
+          }
+        },
+        "8": {
+          "reached_recruit": 128,
+          "reached_next_recruit": 107,
+          "eliminated_by_end_of_turn": 21,
+          "end_action_n": 128,
+          "timewarp_observed_games": 11,
+          "end_action_medians": {
+            "tier": 4.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 109.5
+          }
+        },
+        "9": {
+          "reached_recruit": 107,
+          "reached_next_recruit": 57,
+          "eliminated_by_end_of_turn": 71,
+          "end_action_n": 107,
+          "timewarp_observed_games": 107,
+          "end_action_medians": {
+            "tier": 5.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 133.0
+          }
+        },
+        "10": {
+          "reached_recruit": 57,
+          "reached_next_recruit": 22,
+          "eliminated_by_end_of_turn": 106,
+          "end_action_n": 57,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 5.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 238.0
+          }
+        },
+        "11": {
+          "reached_recruit": 22,
+          "reached_next_recruit": 3,
+          "eliminated_by_end_of_turn": 125,
+          "end_action_n": 22,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 6.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 277.5
+          }
+        },
+        "12": {
+          "reached_recruit": 3,
+          "reached_next_recruit": 1,
+          "eliminated_by_end_of_turn": 127,
+          "end_action_n": 3,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 6.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 917.0
+          }
+        },
+        "13": {
+          "reached_recruit": 1,
+          "reached_next_recruit": 0,
+          "eliminated_by_end_of_turn": 128,
+          "end_action_n": 1,
+          "timewarp_observed_games": 0,
+          "end_action_medians": {
+            "tier": 6.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 683.0
+          }
+        }
+      },
+      "tier3_games": 128,
+      "any_representative_games": {
+        "shown": 97,
+        "buyable": 95,
+        "bought": 35,
+        "played": 43
+      },
+      "representative_games_by_card": {
+        "BG25_032": {
+          "shown": 27,
+          "buyable": 26,
+          "bought": 2,
+          "played": 3
+        },
+        "BG27_005": {
+          "shown": 43,
+          "buyable": 43,
+          "bought": 9,
+          "played": 13
+        },
+        "BG32_235": {
+          "shown": 28,
+          "buyable": 27,
+          "bought": 4,
+          "played": 4
+        },
+        "BG37_050": {
+          "shown": 28,
+          "buyable": 27,
+          "bought": 4,
+          "played": 4
+        },
+        "BG26_810": {
+          "shown": 14,
+          "buyable": 13,
+          "bought": 3,
+          "played": 3
+        },
+        "BG34_500": {
+          "shown": 23,
+          "buyable": 21,
+          "bought": 7,
+          "played": 10
+        },
+        "BG37_039": {
+          "shown": 21,
+          "buyable": 18,
+          "bought": 10,
+          "played": 12
+        }
+      },
+      "hero_check": {
+        "hero_matches": 59,
+        "hero_comparisons": 8494
+      },
+      "board_draws_by_turn": {
+        "1": {
+          "pool_turn": 1,
+          "pool_rows": 9,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "2": {
+          "pool_turn": 2,
+          "pool_rows": 11,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "3": {
+          "pool_turn": 3,
+          "pool_rows": 11,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "4": {
+          "pool_turn": 4,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "5": {
+          "pool_turn": 5,
+          "pool_rows": 9,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "6": {
+          "pool_turn": 6,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "7": {
+          "pool_turn": 7,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "8": {
+          "pool_turn": 8,
+          "pool_rows": 10,
+          "rounds_with_injections": 128,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "9": {
+          "pool_turn": 9,
+          "pool_rows": 9,
+          "rounds_with_injections": 107,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "10": {
+          "pool_turn": 10,
+          "pool_rows": 7,
+          "rounds_with_injections": 57,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "11": {
+          "pool_turn": 11,
+          "pool_rows": 5,
+          "rounds_with_injections": 22,
+          "mean_injected_seats": 6.909090909090909,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "12": {
+          "pool_turn": 12,
+          "pool_rows": 5,
+          "rounds_with_injections": 3,
+          "mean_injected_seats": 6.333333333333333,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        },
+        "13": {
+          "pool_turn": 13,
+          "pool_rows": 6,
+          "rounds_with_injections": 1,
+          "mean_injected_seats": 7.0,
+          "mean_distinct_injected_rows": 1.0,
+          "min_distinct_injected_rows": 1,
+          "max_distinct_injected_rows": 1
+        }
+      }
+    }
+  },
+  "shared_minus_independent": {
+    "mean_placement_difference": 0.84375,
+    "paired_seed_ci95": [
+      0.6640625,
+      1.03125
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "seed": 19001,
+  "arm": "A",
+  "valid_archive_sha256": "468e0785cc68c6dffa9191a2acfe90cfe295db8da683aadc7035d7f8d3e8514a",
+  "damaged_copy_expected_sha256": "717169d753e6990419df5303774522774c07d6d72b620108c5b4209f5ca873a1",
+  "cases": {
+    "incomplete_newer_partial": {
+      "ppo_decisions": 10000,
+      "next_rollout_seed": 1120010000,
+      "adamw_step": 4,
+      "tensor_device": "cpu"
+    },
+    "corrupt_newer_generation": {
+      "ppo_decisions": 10000,
+      "next_rollout_seed": 1120010000,
+      "adamw_step": 4,
+      "tensor_device": "cpu"
+    }
+  },
+  "scope": "CPU-only process used the real branch loader. Only copies in a separate temporary directory were damaged; the GPU worker's checkpoints were never changed."
+}

@@ -178,7 +178,7 @@ def load_model(path):
 
 
 @torch.inference_mode()
-def evaluate_games(model, bank, seed, games, level_curve=()):
+def evaluate_games(model, bank, seed, games, level_curve=(), *, config=None):
     from bgagent.bootcamp import LevelCurve, F_TURN
 
     out = []
@@ -188,7 +188,10 @@ def evaluate_games(model, bank, seed, games, level_curve=()):
         block_seed = seed + first
         controlled = tuple(range(8)) if bank is not None else (0,)
         env = taverngym.BatchEnv(count, seed=block_seed, controlled=controlled,
-                                config=rules_config("full"), threads=6)
+                                config=rules_config("full") if config is None else config, threads=6)
+        if config is not None and "timewarp_enabled" in config:
+            if orjson.loads(env.save(0))["game"]["cfg"]["timewarp_enabled"] != config["timewarp_enabled"]:
+                raise ValueError("The active native lobby has a different Timewarp rule")
         k = len(controlled)
         mine = np.arange(env.n_slots) % k == 0
         seats = RecordedSeats(env, tuple(range(1, 8)), bank, block_seed) if bank is not None else None

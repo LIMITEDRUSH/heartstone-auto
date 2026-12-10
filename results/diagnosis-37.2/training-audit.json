@@ -1,0 +1,170 @@
+{
+  "old_build": "36.6.3.253932",
+  "transfer_build": "37.2.0.258741",
+  "lineage": {
+    "G1": "A1 -> D1 at update 8 -> supervised G1",
+    "F1": "A1 -> D1 -> widened E1 -> F1"
+  },
+  "weights_sha256": {
+    "a": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+    "d": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b",
+    "e": "b183016bd872de1e7ec9614a5d8acf6b42c49348815154d8c1af437967c25587",
+    "f": "f4e4a6dcf858484a84aa050acb9ce85c825a0b420247bce01973170613ca8277",
+    "g": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f"
+  },
+  "A1_ppo": {
+    "iterations": 80,
+    "decisions": 2635281,
+    "mean_logged_kl": 0.005526375,
+    "max_logged_clipfrac": 0.11914
+  },
+  "subsequent_ppo": {
+    "D1": {
+      "all": {
+        "iterations": 32,
+        "decisions": 265872,
+        "mean_logged_kl": 0.00438375,
+        "max_logged_clipfrac": 0.18384
+      },
+      "selected": {
+        "iterations": 8,
+        "decisions": 66012,
+        "mean_logged_kl": 0.0069575,
+        "max_logged_clipfrac": 0.18384
+      },
+      "logged_metrics_sha256": "4d8a09d13a5b24c71e77b42b7da9a9b5cf991669c9f2d42e1ebebe0600f6dae3"
+    },
+    "E1": {
+      "all": {
+        "iterations": 24,
+        "decisions": 198884,
+        "mean_logged_kl": 0.002647916666666667,
+        "max_logged_clipfrac": 0.07434
+      },
+      "selected": {
+        "iterations": 24,
+        "decisions": 198884,
+        "mean_logged_kl": 0.002647916666666667,
+        "max_logged_clipfrac": 0.07434
+      },
+      "logged_metrics_sha256": "826e6c5c52558f485cd4143f7f6efe9634548a6013d36a3aa027aceebfd34ef4"
+    },
+    "F1": {
+      "all": {
+        "iterations": 12,
+        "decisions": 296084,
+        "mean_logged_kl": 5e-06,
+        "max_logged_clipfrac": 0.0
+      },
+      "selected": {
+        "iterations": 4,
+        "decisions": 98657,
+        "mean_logged_kl": 1.25e-05,
+        "max_logged_clipfrac": 0.0
+      },
+      "logged_metrics_sha256": "0c04ec3ff0e8da60c3c123429b08f1e55877feca34e6960007bf78f6d5fced45"
+    }
+  },
+  "D_E_F_all_updates": 760840,
+  "paper_late_stage_decisions_approx": 310000000,
+  "G1_inherited_ppo_after_A1": 66012,
+  "paper_source": "https://arxiv.org/html/2610.33845v1#S6",
+  "G1_supervision": {
+    "training_games": 3072,
+    "continuations_per_action": 24,
+    "retained": 615,
+    "targets": {
+      "refresh": 69,
+      "discover": 282,
+      "upgrade": 85,
+      "buy": 175,
+      "end": 4
+    },
+    "selected_epoch": 16,
+    "all_failed_game_guard": true,
+    "parent_validation": {
+      "recorded": {
+        "mean": 6.197916666666667,
+        "first": 0.0,
+        "top4": 0.125
+      },
+      "script": {
+        "mean": 3.0625,
+        "first": 0.20833333333333334,
+        "top4": 0.8125
+      }
+    },
+    "chosen_validation": {
+      "recorded": {
+        "mean": 6.322916666666667,
+        "first": 0.0,
+        "top4": 0.125
+      },
+      "script": {
+        "mean": 3.3854166666666665,
+        "first": 0.13541666666666666,
+        "top4": 0.7708333333333334
+      }
+    }
+  },
+  "strategy_correct_by_required_action": {
+    "A1": {
+      "Spell": 1,
+      "Minion": 2,
+      "upgrade": 17,
+      "refresh": 0
+    },
+    "D1": {
+      "Spell": 0,
+      "Minion": 3,
+      "upgrade": 18,
+      "refresh": 0
+    },
+    "G1": {
+      "Spell": 6,
+      "Minion": 12,
+      "upgrade": 5,
+      "refresh": 0
+    },
+    "paper": {
+      "Spell": 7,
+      "Minion": 21,
+      "upgrade": 13,
+      "refresh": 1
+    }
+  },
+  "recorded_old_splits": {
+    "train": {
+      "games": 49,
+      "rows": 568
+    },
+    "validation": {
+      "games": 10,
+      "rows": 107
+    },
+    "test": {
+      "games": 11,
+      "rows": 131
+    }
+  },
+  "old_holdout": {
+    "n": 384,
+    "mean": 5.971354166666667,
+    "first": 0.005208333333333333,
+    "top4": 0.19270833333333334
+  },
+  "transfer_recorded": {
+    "gradients": 0,
+    "n": 128,
+    "mean": 7.296875,
+    "first": 0.0,
+    "top4": 0.0078125
+  },
+  "earlier_level_curve": {
+    "mean_placement_difference": 0.546875,
+    "paired_seed_ci95": [
+      0.32421875,
+      0.76953125
+    ]
+  }
+}

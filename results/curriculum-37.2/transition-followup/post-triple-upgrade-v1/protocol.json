@@ -1,0 +1,122 @@
+{
+  "native": "6c2afe6701810e7c",
+  "build": "37.2.0.258741",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "prior_factorial_sha256": "6449003408b730ae54db289c36ea1f7d8a02bd9391889ca1c95fc474e4ba81cd",
+  "source_sha256": {
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "report_post_triple37.py": "37150ad9b380e6b3b2599d4ce4d54c862b35c0658772a891c6e2d8e0d17dab78",
+    "evaluate_transition_followup37.py": "48987d50dafe82d7fe3f12319664d49a101c6a3483b688e60a71cf2666550869",
+    "evaluate_triple_upgrade37.py": "eee8fa9b827761156e22a4eca3b8a1c76896829db9d5f059840ca05cadeffafa",
+    "test_upgrade_routes37.py": "1c736e5a34b6db3d02b83d1061aff0b0484f000a97c1f4a94ac6e6cf2d770f15",
+    "build_operations_foundation37.py": "b622a06ae514ce43b8289e3ea55f7683a6dc6e189ed1a46e3db0c3ada2edb0ce",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "upgrade_route_policy37.py": "ffc992dbf40c64f522561d17b9c195d2f38e5d33b0d2094c9bd51f8c9321a6b9"
+  },
+  "halls_per_seed_phase": 192,
+  "phases": {
+    "pilot": {
+      "starts": {
+        "19001": 1932000000,
+        "29003": 1933000000
+      },
+      "quota": 2,
+      "futures": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "confirm": {
+      "starts": {
+        "19001": 1934000000,
+        "29003": 1935000000
+      },
+      "quota": 8,
+      "futures": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ]
+    }
+  },
+  "arms": {
+    "up-model": [
+      true,
+      false,
+      true
+    ],
+    "defer-model": [
+      false,
+      false,
+      true
+    ],
+    "up-growth": [
+      true,
+      true,
+      true
+    ],
+    "defer-growth": [
+      false,
+      true,
+      true
+    ],
+    "up-atomic": [
+      true,
+      false,
+      false
+    ],
+    "defer-atomic": [
+      false,
+      false,
+      false
+    ]
+  },
+  "atomic_futures": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316
+  ],
+  "capture": "Run the frozen greedy policy in fresh native lobbies through turn 8. Force at most one purchase in each lobby. At the first ordinary T5\u20138 tier-one decision with life >=18, at most 30 prior turn decisions, an affordable legal upgrade and affordable legal third copy, buy the lowest legal slot with exactly two visible owned normal copies confirmed by native state. Verify that actual native batch purchase created a golden. Capture only the very next learner decision with the same turn/tier, ordinary recruit choice, effective/legal upgrade and a distinct non-upgrade action. The latter is highest ranked by the frozen model with upgrade masked. End turn and position changes are eligible ordinary actions. Stratify by post-purchase upgrade price paid/free; take key-sorted lobbies within each cell. All selected data and both action choices precede outcome rollouts.",
+  "treatment": "Primary four arms force immediate Upgrade or the same locked visible non-upgrade action in both continuation profiles. All arms suppress subsequent root-turn upgrade. At later turns the paired policy is free to upgrade. Growth uses the existing visible reserve rule and assistant for elapsed turns 0\u20134, then resumes the same frozen model. Atomic arms force only step one and then permit every action allowed by the same frozen model and native masks. Elapsed turn thresholds use each branch's current turn; no branch receives future state.",
+  "pairing": "All arms for a root/future restore the same verified native bytes and external counters after rerandomizing only a fresh independent RNG state and opponent draw key. Later stream consumption can diverge. Terminal rank has lower-is-better convention; paired effects are positive for up.",
+  "analysis": "Pilot lobbies/streams are engineering only. Report full confirm set using last 12 futures, average within native lobby first, equally weight four seed-price cells, and bootstrap 10,000 resamples stratified by these cells. Report marginal and stratum effects for placement, top four, first, and eighth. Screen the first 4 futures of each confirm root for either matched direction with mean advantage >=0.25 places and at least 2 wins in both profiles. Atomic shortlist requires same direction, mean advantage >=0.50 and positive in both halves of the 12 confirm streams in both primary profiles. Select at most two per seed-price cell ordered by the smaller of the two matched advantages then locked root ID. Atomic preference requires >=0.50-place advantage, paired percentile 95% lower bound >0, positive means in both eight-future halves, and one-sided exact conditional sign test with Holm 0.05 familywise cutoff across all shortlisted roots. These are direct labels only for the common root's two chosen actions and put both directions through the same gates.",
+  "scope": "Frozen original curriculum; only 185 local training replay sources. No sealed holdout access or play."
+}

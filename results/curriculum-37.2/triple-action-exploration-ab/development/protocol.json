@@ -1,0 +1,89 @@
+{
+  "native": "6c2afe6701810e7c",
+  "build": "37.2.0.258741",
+  "fields": {
+    "recorded": [
+      1971000000,
+      256
+    ],
+    "script": [
+      1972000000,
+      128
+    ]
+  },
+  "validation_bank": {
+    "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+    "source_games": 40,
+    "recorders": 40,
+    "boards": 336
+  },
+  "inputs": {
+    "19001-parent": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003-parent": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+    "19001-A": "e41b63e4fb6ea6dba940e1e39276a2049ec56c6169638c45d7a4bbc03d8a058d",
+    "19001-B": "4cf810d1e9e73cfa5b5745cb53672d3b86b47f1e70180fddd50c4742c57a7590",
+    "29003-A": "45a037f34cf72d1f88dc13c36b9637586026d6f6ee8c4904ed3fee08b278975e",
+    "29003-B": "c721959aff005dc674ed358d401574d60323a4be3efe2e2575f503ffa15b481b"
+  },
+  "receipts": {
+    "19001-A": {
+      "arm": "A",
+      "seed": 19001,
+      "identity": "4bd4c9e8fa88dfc329d37a10bb51ba47239d224e7e33c0146a5e12c0ccabb941",
+      "added_ppo": 40000,
+      "cumulative_ppo": 6040000,
+      "parent_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "policy_sha256": "e41b63e4fb6ea6dba940e1e39276a2049ec56c6169638c45d7a4bbc03d8a058d",
+      "optimizer_steps": 16,
+      "exported_policy_bias": 0,
+      "zero_offset_ppo": 40000
+    },
+    "19001-B": {
+      "arm": "B",
+      "seed": 19001,
+      "identity": "4bd4c9e8fa88dfc329d37a10bb51ba47239d224e7e33c0146a5e12c0ccabb941",
+      "added_ppo": 40000,
+      "cumulative_ppo": 6040000,
+      "parent_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "policy_sha256": "4cf810d1e9e73cfa5b5745cb53672d3b86b47f1e70180fddd50c4742c57a7590",
+      "optimizer_steps": 16,
+      "exported_policy_bias": 0,
+      "zero_offset_ppo": 20000
+    },
+    "29003-A": {
+      "arm": "A",
+      "seed": 29003,
+      "identity": "a9412bda8f94ad0c4c852a23ad3bc45b8d79a9e1a0a07ad1f410eaaaee8676cc",
+      "added_ppo": 40000,
+      "cumulative_ppo": 6040000,
+      "parent_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+      "policy_sha256": "45a037f34cf72d1f88dc13c36b9637586026d6f6ee8c4904ed3fee08b278975e",
+      "optimizer_steps": 16,
+      "exported_policy_bias": 0,
+      "zero_offset_ppo": 40000
+    },
+    "29003-B": {
+      "arm": "B",
+      "seed": 29003,
+      "identity": "a9412bda8f94ad0c4c852a23ad3bc45b8d79a9e1a0a07ad1f410eaaaee8676cc",
+      "added_ppo": 40000,
+      "cumulative_ppo": 6040000,
+      "parent_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+      "policy_sha256": "c721959aff005dc674ed358d401574d60323a4be3efe2e2575f503ffa15b481b",
+      "optimizer_steps": 16,
+      "exported_policy_bias": 0,
+      "zero_offset_ppo": 20000
+    }
+  },
+  "isolation": {
+    "development": 384,
+    "prior": 2816,
+    "ppo": 480,
+    "overlap": 0,
+    "train_protocol_sha256": "a66155d4b1b4ed755b6ab486bb3685ba78085085f64db4ab3c3d9aba9323df56"
+  },
+  "statistical_rule": "Paired original simulator lobbies, using the same fixed 40-source development archive. Two seed results separately; paired lobbies averaged over the two frozen seeds before resampling.",
+  "candidate_mean_gain_minimum": 0.2,
+  "evaluator_sha256": "8e8061dde61baf26d81eebac3d13688f8999314d2c12411e2d3d6d66d05ddca5",
+  "scope": "Fresh normal starts for development only. No sealed holdout and no production promotion."
+}

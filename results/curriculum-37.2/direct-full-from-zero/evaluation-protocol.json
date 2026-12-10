@@ -1,0 +1,19 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "seeds": [19001, 29003],
+  "budgets": [1000000, 3000000, 6000000],
+  "primary_budget": 6000000,
+  "games_per_field_per_policy": 256,
+  "lobbies_per_block": 32,
+  "fields": {
+    "script": {"first_seed": 1771000000},
+    "validation": {"first_seed": 1772000000, "ordinary_source_games": 40, "recorder_groups": 40, "boards": 336, "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b", "source_set_sha256": "88a61bb2db6e7f0568a01333c31fdba3f8abe9a9620521d150c64e2a9d654548"}
+  },
+  "environment": "Full rules with Timewarp, five random tribes, all eight previous warbands empty, episode zero, learner seat zero. Script uses seven native bots. Firestone uses seven turn-keyed draws from the isolated December 5 validation partition, unit strength, same sampler as the earlier pilot.",
+  "inference": "Greedy CUDA BF16 with the checkpoint's page-aware action filter. Native bot baseline uses bot_action(0). Same fixed block size, lane order and initial state across policies/budgets within field, separate fields. No policy receives extra observation features.",
+  "comparisons": "New complete-from-zero minus original curriculum, separately for each training seed and field. At cumulative 1M/3M the original weights are Stage 1 checkpoints. At 6M the original is 3M simple followed by 3M full. Report both training seeds, no selection. Intermediate contrasts descriptive, primary endpoints at 6M. No selection or automatic expansion.",
+  "endpoints": "Paired mean final placement, lower is better. Report first/top-four/eighth rates. Distinguish the probability of a voluntary upgrade ever and by recruit turn nine (all lobbies) from R9 tier-one share among survivors with a snapshot. Report first upgrade turn distribution, elimination without upgrade, victory without upgrade, T7-9 survival, tier distribution upon entering recruitment and at observed End Recruit, end-warband size and stats. Entry tier is the first observed focal recruitment decision. End Recruit can be missing when the engine ends a turn automatically, so report the snapshot denominator.",
+  "free_opportunity": "At each live focal recruit decision action 3 must be legal in the native mask and feature 11 must be zero (the engine's effective, hero-adjusted price). Count decisions, distinct eligible rounds and lobbies, plus adoption at each scale; report round-level counts. A voluntary upgrade is an accepted focal action 3 at any price. Hero/card-driven passive tier changes are visible in tier summaries but do not count as button presses.",
+  "intervals": "Percentile 95% intervals from 10,000 paired complete-lobby bootstrap draws, NumPy PCG64(179). For survivor/end-snapshot prevalence retain numerator and denominator in each resample. Intervals condition on fixed checkpoints and the fixed validation bank. They exclude uncertainty from a new source-game sample or new training seeds. No multiplicity adjustment."
+}

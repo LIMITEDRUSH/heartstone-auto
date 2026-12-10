@@ -1,0 +1,58 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "native_starts": {
+    "19001": 2015000000,
+    "29003": 2016000000
+  },
+  "fork_arena": 2017000000,
+  "halls_per_seed": 192,
+  "arms": [
+    "buy-now",
+    "alternative-now"
+  ],
+  "futures": [
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210,
+    1211,
+    1212
+  ],
+  "roots_per_seed_price": {
+    "model-declines": 6,
+    "model-buys": 2
+  },
+  "source_sha256": {
+    "evaluate_post_upgrade_buy37.py": "86366662b79013114cb953af9857199bc422cedee62ea60804e8fe2620847802",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "report_post_triple37.py": "37150ad9b380e6b3b2599d4ce4d54c862b35c0658772a891c6e2d8e0d17dab78",
+    "evaluate_triple_upgrade37.py": "eee8fa9b827761156e22a4eca3b8a1c76896829db9d5f059840ca05cadeffafa",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "build_operations_foundation37.py": "b622a06ae514ce43b8289e3ea55f7683a6dc6e189ed1a46e3db0c3ada2edb0ce",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f",
+    "test_upgrade_routes37.py": "1c736e5a34b6db3d02b83d1061aff0b0484f000a97c1f4a94ac6e6cf2d770f15"
+  },
+  "capture": "First episode, original frozen greedy policy until its first T5\u20138 ordinary tier-one decision with legal Upgrade, life at least 18, at most 30 prior turn actions and an affordable legal third normal copy with exactly two matching visible owned copies. Require enough gold for both actions. Deliver one actual native Upgrade. Capture the very next learner decision only if still on the same recruit turn, at tier two, and the original normal ShopSlot and minion entity survive as a legal purchase. Snapshot before observing any branch outcome. Deterministic seed-keyed selection within each checkpoint \u00d7 immediate Upgrade price \u00d7 raw-model action cell. Sparse cells stay sparse.",
+  "intervention": "From the exact post-Upgrade state, buy the original shop entity or take the raw greedy alternative chosen with just that action excluded from the unmodified policy scores. Both arms freely follow the same raw masked frozen model after step one, including buying the original entity in a later decision. Verify consumption of the original shop entity and creation of a new native golden entity in Buy-Now.",
+  "pairing": "Each pair starts with identical native bytes, opponent bookkeeping and action-filter counters, after independently keyed replacement of native RNG and seat draw stream for each lobby and future. Each branch reaches an actual terminal. The two paths may consume random draws differently after the first action.",
+  "primary": "Terminal placement improvement for Buy-Now when the raw model actually declines the buy on the common root. Average futures within native lobby, then equally weight represented checkpoint-price cells. 10,000 root-bootstrap resamples within each cell. Report root and matched-pair counts and show all cells. Already-buying roots are a descriptive buy-removal comparison, because Buy-Now follows their greedy default.",
+  "secondary": "Top four, first, avoiding eighth, root-turn purchase crossover, and descriptive groups by initial Upgrade price, checkpoint, recruit turn and alternative action kind.",
+  "scope": "Two fixed parent checkpoints and 185 train replay sources. No training, label export, validation board data or sealed holdout access."
+}

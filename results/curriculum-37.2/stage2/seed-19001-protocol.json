@@ -1,0 +1,134 @@
+{
+  "stage": 2,
+  "build": "37.2.0.258741",
+  "engine": "6c2afe6701810e7c",
+  "trainer": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "cold_gate": {
+    "parity_sha256": "6afd8c674c940be20eedf9cafb82a2996947563795dd14529fa477f56506f7ad",
+    "timewarp_audit_sha256": "475ad9ac3d4eb5f72378821c35de53969b4f389347a12ea6b1c3e85372f3f6dd",
+    "release_gate_sha256": "e01f105ff46d2e3aa7105624089de4daf6e2a70a797848d576355bcf5076acaa",
+    "audited_single_control_rejections": 0,
+    "audited_all_seat_rejections": 1,
+    "effective_rules_sha256": "ce19e8a54dca2f1a0d9a6f6c9bffd47d9f676a07ba698737e7ca221db2fe2a6c",
+    "audited_timewarp_counts": {
+      "6": 128,
+      "9": 117
+    },
+    "scope": "fresh_batch_episode_zero_all_eight_empty",
+    "unrestricted_gate": "HOLD"
+  },
+  "parent_budget": 3000000,
+  "parent_policy_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+  "parent_acceptance": {
+    "acceptance_sha256": "8b2c71121e9d5f50fc28a61b34d56579660c1393b46c7225f66de300a3948d23",
+    "selection_sha256": "737838323c0396c1a8c80667de0c95666950425a1b163b16a6073a0f704ba9f6",
+    "extension_decision_sha256": "770a318a88ba5cd96ceb80404bdeebfde1d57cdc70c91a46dbc02657886acf99",
+    "validation_sha256": {
+      "19001": "4bdc22f8594264ec905c301473314f3c2e7f07544fddd3d28696b80aad9dfbea",
+      "29003": "0208acd5a0a4df679d3562f2cc3dd1d559728f30ecf7630a6afed42c582d0f03"
+    },
+    "confirmation_sha256": {
+      "19001": "63a7045281f4dcba1b530d79e5df28efde8d54fc5ba9de091afa3b35682c3cf7",
+      "29003": "6a96482f8eab0ce0aa369635e613c40442a1aa561822ba579db185ff9902e45d"
+    },
+    "policy_sha256": {
+      "19001": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+      "29003": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e"
+    }
+  },
+  "parent_protocol_sha256": "1677b9fde52b4671e4228a3dfb67c2e0bd846b77875b53266c87409a53d87f96",
+  "config": {
+    "model": "full",
+    "rules": "full",
+    "opponents": "bots",
+    "learner_seats": [
+      0
+    ],
+    "snapshot_seats": [],
+    "library_path": "",
+    "exam_path": "",
+    "exam_difficulties": [
+      0.0,
+      1.0,
+      5.0
+    ],
+    "exam_games": 128,
+    "difficulty": 0.0,
+    "difficulty_step": 0.05,
+    "difficulty_up": 4.0,
+    "difficulty_down": 5.0,
+    "difficulty_min": 0.0,
+    "library_sigma": 0.25,
+    "init_from": "",
+    "league_size": 8,
+    "snapshot_every": 25,
+    "eval_every": 10,
+    "eval_games": 256,
+    "bench_dir": "",
+    "move_cost": 0.0,
+    "placement_utility": [],
+    "anchor_coef": 0.0,
+    "anchor_iters": 100,
+    "level_curve": [],
+    "level_force": 1.0,
+    "level_force_decay": [],
+    "torch_threads": 3,
+    "factored": true,
+    "move_cap": 6,
+    "no_refreeze": true,
+    "cancel_cap": 2,
+    "n_games": 64,
+    "threads": 6,
+    "decisions_per_iter": 10000,
+    "iterations": 300,
+    "lr": 0.00015,
+    "lr_final": 0.00015,
+    "lr_schedule_iters": 0,
+    "gamma": 1.0,
+    "lam": 0.995,
+    "clip": 0.2,
+    "target_kl": 0.05,
+    "epochs": 1,
+    "minibatch": 2500,
+    "micro_batch": 80,
+    "ent_coef": 0.002,
+    "vf_coef": 0.5,
+    "aux_coef": 0.1,
+    "combat_coef": 0.0,
+    "max_grad_norm": 1.0,
+    "seed": 19001,
+    "checkpoint_every": 5,
+    "max_traj_len": 4000,
+    "device": "auto",
+    "gpu_mem_fraction": 0.78
+  },
+  "network": {
+    "d": 384,
+    "layers": 8,
+    "heads": 8,
+    "ff_mult": 4,
+    "dropout": 0.0,
+    "factored": true,
+    "move_cap": 6,
+    "no_refreeze": true,
+    "cancel_cap": 2,
+    "combat_head": false
+  },
+  "seed_base": 600000000,
+  "optimizer": "fresh AdamW, then restore only Stage 2 states",
+  "sampling": "all eight cold starts, seat 0 stochastic policy, seats 1\u20137 script; complete GAE then uniform without replacement",
+  "source": {
+    "train_curriculum37.py": "1840d8021387b7c5d694112ed71029de3f48fdc8f3dda3b8f55369ef4d6ea2bf",
+    "curriculum37_model.py": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "curriculum37_rules.py": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "paper_card_features.py": "572df85c693fd33ed5f6712d88cb75a6598b4b6666be4eecb613dacf147f1b29",
+    "cold_start_rollouts.py": "420b944647c3ef07a2e4ff194dbd57001ab7e249d7048a565d62a1cce191338b",
+    "train_curriculum37_stage2.py": "c497b9b15ab484fa7848eda17fdea6af20ad5df34d36032e865568f1f2ed41b7"
+  }
+}

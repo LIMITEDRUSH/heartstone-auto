@@ -1,0 +1,66 @@
+{
+  "native": "6c2afe6701810e7c",
+  "build": "37.2.0.258741",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "source_sha256": {
+    "evaluate_upgrade_stabilizer37.py": "0f457016eab43b6041253c9a951de909f93a4317449f11bc970f56059010084c",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb"
+  },
+  "starts": {
+    "pilot": {
+      "starts": {
+        "19001": 2035000000,
+        "29003": 2036000000
+      },
+      "quota": 2,
+      "futures": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "confirm": {
+      "starts": {
+        "19001": 2037000000,
+        "29003": 2038000000
+      },
+      "quota": 8,
+      "futures": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ]
+    }
+  },
+  "arms": [
+    "model",
+    "upgrade",
+    "buy-deploy",
+    "upgrade-buy-deploy"
+  ],
+  "halls_per_seed_phase": 104,
+  "eligibility": "T5\u20138 ordinary tier-one recruit, life at least 18, no more than 30 past root-turn actions, open board slot, effective legal Upgrade and enough remaining gold for actual positive displayed cost. Highest visible stat/keyword score then lowest cost and position. Exact original non-triple shop SID/minion EID. Outcome-blind native clone checks both prefixes consume the same offer and land that EID on board with positive net attack+health. Exclude unresolved decisions during feasibility.",
+  "design": "Independent pilot/confirm native lobbies, two checkpoints and paid/free costs, one root per lobby, keyed order and quota, freeze all routine eligibility before any terminal outcomes. Compare free frozen model, upgrade only, buy/deploy at current tier, upgrade then buy/deploy. All resume the same unrestricted frozen greedy policy immediately after assigned prefix, including upgrades or buying the target later. Unexpected delivery failures remain in assigned group and fall back to legal frozen play.",
+  "primary": "On 12 fresh confirmation streams, mean terminal placement for upgrade-buy-deploy relative to both unrestricted frozen model and buy-deploy matched prefix. Positive means better placement. Average streams within native lobby then weight represented seed-price cells equally. Paired 10,000 draw root bootstrap. Report top-four, first, avoiding eighth, upgrade-only contrasts and entity landmark delivery.",
+  "scope": "185 historical training replay opponents only, no candidate labels or sealed data. Firestone winner sequences supply candidate inspiration, not simulated outcomes or reconstructed data rows."
+}

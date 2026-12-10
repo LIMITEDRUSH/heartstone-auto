@@ -1,0 +1,44 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "scope": "fresh_batch_episode_zero_all_eight_empty",
+  "acceptance_sha256": "6c8c37559ac46fb3f8ca27f10e4d4eb062522da363ae2533910745d6d65d7894",
+  "stage2_start": 1000000,
+  "stage2_target": 3000000,
+  "starting_checkpoints": {
+    "19001": {
+      "policy_sha256": "87a611323fc504a15cacbaff5f4767de694d0369439919a5227b4a1262b6b806",
+      "state_sha256": "e4db4bb91b6dc306497a0bb24d06b593f38bf7e973a74ba1bcf7d70a3e854502",
+      "configuration_sha256": "0982cfabe6340cc12985dc2cf375215ecb949b283e0e3e0eb43964d991bbeced",
+      "starting_seconds": 919.7856233999773
+    },
+    "29003": {
+      "policy_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a",
+      "state_sha256": "269a5fdfac10718598504e5b2b0db09fde86f71a64693a407b14759a23d8b06b",
+      "configuration_sha256": "46a7533544ee5edfa23a7d0803dc3f03580a3d08cd69f878473a0781f7ad41d3",
+      "starting_seconds": 1025.3958081999735
+    }
+  },
+  "freeze": "continue original model, AdamW moments, constant LR, sampler sequence, reward and seven script seats",
+  "evaluation": {
+    "seeds": {
+      "script": 958000000,
+      "recorded": 959000000
+    },
+    "games_per_condition": 256,
+    "batch": 32,
+    "reference": 1000000,
+    "endpoints": [
+      "mean placement (paired 95% interval)",
+      "first",
+      "top4",
+      "eighth",
+      "T7\u20139 recruitment"
+    ],
+    "interpretation": "paired within each training seed and exam; replay uncertainty conditional on 11 source games"
+  },
+  "prior_seconds": 8649.296319200002,
+  "exam_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+  "retained_generations": 2,
+  "commit": "end of each complete PPO update, at most 10000 effective decisions"
+}

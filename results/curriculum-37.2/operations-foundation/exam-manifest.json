@@ -1,0 +1,6028 @@
+{
+  "protocol_sha256": "6d9234cb90fe89d02ddc90a9c48cf579626470f5eff06bb393e9e54697db7e6a",
+  "kind": "exam",
+  "eligible": {
+    "engine2-full": {
+      "measured": 9,
+      "patient": 35
+    },
+    "tempo": {
+      "19001": 57,
+      "29003": 64
+    },
+    "transition": {
+      "19001": 91,
+      "29003": 120
+    },
+    "engine2": {
+      "native": 19,
+      "measured": 29,
+      "patient": 66
+    },
+    "engine3": {
+      "native": 55,
+      "measured": 49,
+      "patient": 68
+    },
+    "engine4": {
+      "native": 96,
+      "measured": 74,
+      "patient": 41
+    }
+  },
+  "items": [
+    {
+      "id": "exam.measured.18.engine2",
+      "family": "engine2",
+      "producer": "measured",
+      "hall": 18,
+      "native_seed": 17508348461761138543,
+      "initial_sha256": "b8b78c383cbbf9a0ddd2651dbb863920aa1b29572852ee7089464097f2a0a5f8",
+      "state_sha256": "7c41d4dee6ce3476e117c6371f91d1acb4f898c768d5ef19d019765e09e54ebc",
+      "feature_sha256": "fb968acad79efa8036c4214c43cf388abf87e25d4bb3259ed90038b05b110311",
+      "cards_sha256": "e6103ad9e33f77bbda58babc72bfb69198cd1951ea904a3d808adc9b918d8243",
+      "native_mask_sha256": "5fcb44aabe34bcb620493315f2dca4d0434c9ab5318004c71b99ddfabf9d6ce3",
+      "effective_mask_sha256": "5fcb44aabe34bcb620493315f2dca4d0434c9ab5318004c71b99ddfabf9d6ce3",
+      "root": {
+        "turn": 6,
+        "tier": 2,
+        "health": 30,
+        "armor": 16,
+        "gold": 8,
+        "upgrade_price": 5,
+        "board_size": 7,
+        "total_atk_hp": 103,
+        "board": [
+          {
+            "card": "BGS_004",
+            "tier": 1,
+            "atk": 7,
+            "hp": 9,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Wrath Weaver",
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2."
+          },
+          {
+            "card": "BG31_815_G",
+            "tier": 1,
+            "atk": 17,
+            "hp": 9,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game twice."
+          },
+          {
+            "card": "BG36_099",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Brain Rotter",
+            "text": "Activate (0): Discard a card to give your Deity +2/+2."
+          },
+          {
+            "card": "BG32_860",
+            "tier": 2,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Shoalfin Mystic",
+            "text": "When you sell this, your Tavern spells give an extra +1/+1 this game."
+          },
+          {
+            "card": "BG26_174_G",
+            "tier": 2,
+            "atk": 8,
+            "hp": 12,
+            "golden": true,
+            "growth": true,
+            "mission_open": false,
+            "title": "Soul Rewinder",
+            "text": "After your hero takes damage, rewind it and give this +4 Health."
+          },
+          {
+            "card": "BG37_015",
+            "tier": 3,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tsunami Surfer",
+            "text": "At the end of your turn, get a random Elemental Invocation."
+          },
+          {
+            "card": "BG37_008",
+            "tier": 3,
+            "atk": 10,
+            "hp": 12,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Imp-erial",
+            "text": "Taunt, Resilient Mission: Once this is attacked 5 times, get a random Golden Demon. (5 left!)"
+          }
+        ],
+        "growth_sources": [
+          "BGS_004",
+          "BG26_174_G"
+        ],
+        "hand": [],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG26_174",
+            "title": "Soul Rewinder",
+            "minion": true,
+            "tier": 2,
+            "text": "After your hero takes damage, rewind it and give this +2 Health.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG36_110",
+            "title": "Joyous",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give your Deity +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG29_300",
+            "title": "Very Hungry Winterfinner",
+            "minion": true,
+            "tier": 2,
+            "text": "Taunt Whenever this takes damage, give a minion in your hand +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 6
+          },
+          {
+            "slot": 3,
+            "card": "BG37_005",
+            "title": "Hardy Felhound",
+            "minion": true,
+            "tier": 2,
+            "text": "Resilient",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "EBG_Spell_014",
+            "title": "Pointy Arrow",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +4 Attack.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "sell",
+        "card": "BG32_860",
+        "index": 19
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG26_174",
+        "index": 8
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BG29_300",
+        "tier": 2,
+        "price": 3,
+        "atk": 2,
+        "hp": 6,
+        "eligible": false,
+        "value": 13.0
+      },
+      "growth_target": {
+        "action": 8,
+        "card": "BG26_174",
+        "source": "shop",
+        "tier": 2,
+        "reason": "After your hero takes damage, rewind it and give this +2 Health."
+      }
+    },
+    {
+      "id": "exam.patient.00.engine2",
+      "family": "engine2",
+      "producer": "patient",
+      "hall": 0,
+      "native_seed": 6853727184661669329,
+      "initial_sha256": "faa0f45e48e3ca53e3d0d05b5bafc613b35a5768d64c2f4ad1c6aaa22115946a",
+      "state_sha256": "cfccf01c57e9154de3f52850074d38d5453b4c1865c3720a9f320f6eed781aff",
+      "feature_sha256": "8be9bda2ba9bab07fd82704d67bf80a0d365b03f16b446454e4670875b3f7b04",
+      "cards_sha256": "1b43f6856f8727946eb5096737ad68ff082308e6b5fe85ba284bf22404a7c5c5",
+      "native_mask_sha256": "05b751d37e57c5e30578dd410a41105dd507828ca1db6607b57ae5ab58471f03",
+      "effective_mask_sha256": "dc7f6795f04d81e795f7e20ac06e25643dab80068e2a8bd435c97d1451227437",
+      "root": {
+        "turn": 5,
+        "tier": 2,
+        "health": 30,
+        "armor": 15,
+        "gold": 3,
+        "upgrade_price": 6,
+        "board_size": 7,
+        "total_atk_hp": 38,
+        "board": [
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          },
+          {
+            "card": "BG37_238_G",
+            "tier": 1,
+            "atk": 8,
+            "hp": 4,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cut-rate Crewman",
+            "text": "Taunt This costs (2)."
+          },
+          {
+            "card": "BG37_031",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Hostile Haggler",
+            "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1)."
+          },
+          {
+            "card": "BG37_238",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cut-rate Crewman",
+            "text": "Taunt This costs (2)."
+          },
+          {
+            "card": "BG_CFM_315",
+            "tier": 1,
+            "atk": 1,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Alleycat",
+            "text": "Battlecry: Summon a 1/1 Cat."
+          },
+          {
+            "card": "BG_CFM_315t",
+            "tier": 1,
+            "atk": 1,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tabbycat",
+            "text": ""
+          },
+          {
+            "card": "BG37_031",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Hostile Haggler",
+            "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1)."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "atk": 1,
+            "hp": 1
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_314",
+            "title": "Ambitious Cannoneer",
+            "minion": true,
+            "tier": 2,
+            "text": "Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 7
+          },
+          {
+            "slot": 1,
+            "card": "BG19_010",
+            "title": "Sewer Rat",
+            "minion": true,
+            "tier": 2,
+            "text": "Deathrattle: Summon a 2/3 Turtle with Taunt.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG32_860",
+            "title": "Shoalfin Mystic",
+            "minion": true,
+            "tier": 2,
+            "text": "When you sell this, your Tavern spells give an extra +1/+1 this game.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 3,
+            "card": "BG32_860",
+            "title": "Shoalfin Mystic",
+            "minion": true,
+            "tier": 2,
+            "text": "When you sell this, your Tavern spells give an extra +1/+1 this game.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 4,
+            "card": "BG37_031",
+            "title": "Hostile Haggler",
+            "minion": true,
+            "tier": 2,
+            "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 4
+          },
+          {
+            "slot": 5,
+            "card": "BG28_827",
+            "title": "Leaf Through the Pages",
+            "minion": false,
+            "tier": 2,
+            "text": "Gain 2 free Refreshes.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "sell",
+        "card": "BG_CFM_315",
+        "index": 20
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG37_031",
+        "index": 12
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG37_314",
+        "tier": 2,
+        "price": 3,
+        "atk": 1,
+        "hp": 7,
+        "eligible": false,
+        "value": 10.0
+      },
+      "growth_target": {
+        "action": 12,
+        "card": "BG37_031",
+        "source": "shop",
+        "tier": 2,
+        "reason": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1)."
+      }
+    },
+    {
+      "id": "exam.19001.03.tempo",
+      "family": "tempo",
+      "producer": "19001",
+      "hall": 3,
+      "native_seed": 14762393979258623573,
+      "initial_sha256": "5e94f439755e8f16425c89b47cbc1792dbad2a239e4a5cdd7d360b99f2ec878e",
+      "state_sha256": "f7ac0a31d0fd455ed2dcdac8f151d1a99b02bea18390442b78428617de5fcaf9",
+      "feature_sha256": "0795d20560ed2164a3ef7ec2bbbde15a6a44b3b4cede2850d412da006c908006",
+      "cards_sha256": "761ae97bb4ca8bb599dd5ac25f7a938c170bab3261144b93673b8e1a2ea4aa58",
+      "native_mask_sha256": "644922dc29c9e376210cf74ebae8d22ac216e3d104b10d57ce18108c96b90bf0",
+      "effective_mask_sha256": "82983c13dbf8fe0adad79283ddf7daf8ad8e58b9891278413d3a0b25a30fdb8f",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 10,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 3,
+        "total_atk_hp": 22,
+        "board": [
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 4,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 1,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 7,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG32_236_G",
+            "title": "Aureate Laureate",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward.",
+            "atk": 2,
+            "hp": 2
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG37_238",
+            "title": "Cut-rate Crewman",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt This costs (2).",
+            "cost": 2,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "EBG_Spell_014",
+            "title": "Pointy Arrow",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +4 Attack.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG37_238",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG37_238",
+        "tier": 1,
+        "price": 2,
+        "atk": 2,
+        "hp": 2,
+        "eligible": false,
+        "value": 4.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.31.tempo",
+      "family": "tempo",
+      "producer": "29003",
+      "hall": 31,
+      "native_seed": 590504180701900010,
+      "initial_sha256": "f45ec204779bb0bada0ffc6910831cb36a1903a0b0bc1d6e18aafccd0b536022",
+      "state_sha256": "c3e06ce2fd9420c21c0a0ff6dd1d5867663b80194d03c093da6ddcb0e72116ef",
+      "feature_sha256": "cca053267d604f86f20aba00ae3a42de81129b4bea83317da942fba134a891b2",
+      "cards_sha256": "c5cc082669248978c2e02adfa851fe5c8c10646f8afab16177cdf2c2c9a8a52a",
+      "native_mask_sha256": "670dc2c23370e00928b533d68f1ce1429356f48ab39be3fe7b568eaca763e45b",
+      "effective_mask_sha256": "2054e4645a60aeae37f1ba1ab0690ff295beffce82f3879289dd963f014ef655",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 4,
+        "total_atk_hp": 19,
+        "board": [
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG25_001",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG36_098",
+            "title": "Zoatroid",
+            "minion": true,
+            "tier": 1,
+            "text": "When you sell this, get a 1/1 Tentacle.",
+            "atk": 3,
+            "hp": 2
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG26_800",
+            "title": "Manasaber",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG26_800",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG26_800",
+        "tier": 1,
+        "price": 3,
+        "atk": 4,
+        "hp": 1,
+        "eligible": false,
+        "value": 5.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.04.tempo",
+      "family": "tempo",
+      "producer": "19001",
+      "hall": 4,
+      "native_seed": 10027678794718104138,
+      "initial_sha256": "0ccce9c33624b377940d0c2517c1c1bef346c43220b27be62fe2cabc7c2d0177",
+      "state_sha256": "6f125b644c7ee118048f60bd12314d275cb2a189bd3eb13ec53da155e771ed80",
+      "feature_sha256": "93423957dd3376a95c4e19e85adde57d2352bf85b70613a5926421f4b841fe47",
+      "cards_sha256": "f6f96f24df02f5bc8a551c13e24dcf173485c49d37ebbf2839764afc4aa22b2e",
+      "native_mask_sha256": "cbe175fc9fc1f403a14d141a01bac34cc3ac7b3e6e59c627fcb0a97deb35ad5c",
+      "effective_mask_sha256": "c72b006dc1b91512d96342041c555ba34f31e12ff31551fb021c863b3031289d",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 16,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 2,
+        "total_atk_hp": 8,
+        "board": [
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          },
+          {
+            "card": "TB_BaconShop_HP_033t",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Amalgam",
+            "text": "Venomous"
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_400_G",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +4/+2 permanently.",
+            "atk": 8,
+            "hp": 9
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG31_815",
+            "title": "Dune Dweller",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG31_149",
+            "title": "Bubble Gunner",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Gain a random Bonus Keyword.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG33_101",
+            "title": "A New Sprout",
+            "minion": false,
+            "tier": 1,
+            "text": "Discover a Tier 1 minion.",
+            "cost": 3,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG31_815",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG31_815",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.36.tempo",
+      "family": "tempo",
+      "producer": "29003",
+      "hall": 36,
+      "native_seed": 2671458214118922600,
+      "initial_sha256": "886abff1262745e07bf756569aa1cf57f33aa0e527ee9a96528f1d69f13fbad6",
+      "state_sha256": "44f680c07b63b00dc4de026927b5a1971ce03d279a75979fe69767e34713e07b",
+      "feature_sha256": "380b413848783cb62bb8974f58d31d69c4e6fe968ed729ce69b3e9bc23f2f773",
+      "cards_sha256": "b506e0d8c78f9388ec6dd43e26db610554100d4b445e2272d28165fbd5a32b04",
+      "native_mask_sha256": "9aab955af00900770420d6352253db5277ecc9b3dc2bda0cbdf47112b70482b2",
+      "effective_mask_sha256": "9aab955af00900770420d6352253db5277ecc9b3dc2bda0cbdf47112b70482b2",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 1,
+        "total_atk_hp": 5,
+        "board": [
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG29_611_G",
+            "title": "Cord Puller",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Deathrattle: Summon a 2/2 Microbot.",
+            "atk": 6,
+            "hp": 5
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG31_149",
+            "title": "Bubble Gunner",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Gain a random Bonus Keyword.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG36_110",
+            "title": "Joyous",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give your Deity +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG36_110",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG36_110",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 3,
+        "eligible": false,
+        "value": 5.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.62.tempo",
+      "family": "tempo",
+      "producer": "19001",
+      "hall": 62,
+      "native_seed": 11796357898724657643,
+      "initial_sha256": "5ac46c90626da2bc2b7612da93146f3f1133286d8d3d0bedbef387b38a21b7c3",
+      "state_sha256": "46da8c797dd803f5c57683f1c2b3b219ff8813d9656662fd5f62ee7d2193b4c6",
+      "feature_sha256": "07565fe1f7fcf9c482b3a2a368c02a13588eb1726cbdbd6852184c0af2996bb4",
+      "cards_sha256": "7ed0b970a97da53eb3644306903776c744791e8eaf82071031c7ba8bd062ae04",
+      "native_mask_sha256": "cbe175fc9fc1f403a14d141a01bac34cc3ac7b3e6e59c627fcb0a97deb35ad5c",
+      "effective_mask_sha256": "c72b006dc1b91512d96342041c555ba34f31e12ff31551fb021c863b3031289d",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 0,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 2,
+        "total_atk_hp": 10,
+        "board": [
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG26_800",
+            "tier": 1,
+            "atk": 4,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Manasaber",
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG28_590_G",
+            "title": "Emerald Proto-Whelp",
+            "minion": true,
+            "tier": 1,
+            "text": "At the end of your turn, gain +2/+2.",
+            "atk": 5,
+            "hp": 11
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG28_503",
+            "title": "Fortify",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +3 Health and Taunt.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG35_814",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG35_814",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.37.tempo",
+      "family": "tempo",
+      "producer": "29003",
+      "hall": 37,
+      "native_seed": 5308788686921445674,
+      "initial_sha256": "8d86d7f276b38eb4d2033a41b9fe62f283abd2ee11a182326031a8f8c470d5bd",
+      "state_sha256": "c03988715889059dae70b227f8079ec16fa917db6dfdc09cb6b7f21ead1dde27",
+      "feature_sha256": "197e34dc8a650249299f26b2bcbc0f85378c4bc68530fdc55b21429121239f33",
+      "cards_sha256": "1bf087f59940f44bbae6774a8676ef051992aa3b83ecc8d442169431d20c9ff8",
+      "native_mask_sha256": "96687fecb739dbc3fa831c82ec99c2e6c26809da415e5d8a96c5edc491fdceeb",
+      "effective_mask_sha256": "5b3d4f386683daf124ebe4166ce3edc68811d0143532a5717229d902a1886a38",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 4,
+        "total_atk_hp": 20,
+        "board": [
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 5,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BG33_886",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tusked Camper",
+            "text": "Rally: This plays a Blood Gem on itself."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "atk": 3,
+            "hp": 3
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG26_146",
+            "title": "Lullabot",
+            "minion": true,
+            "tier": 1,
+            "text": "Magnetic At the end of your turn, gain +1 Health.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG37_238",
+            "title": "Cut-rate Crewman",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt This costs (2).",
+            "cost": 2,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG26_146",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG26_146",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 2,
+        "eligible": false,
+        "value": 9.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.23.tempo",
+      "family": "tempo",
+      "producer": "19001",
+      "hall": 23,
+      "native_seed": 11898653729076713424,
+      "initial_sha256": "6f746b77610c43b29813ee8e49acdef67a8cbea2220f8b93fac44c1ba252245a",
+      "state_sha256": "cb65ac5ddf5699f1710ab082efa22646b3a70cf778713668197108975a84aa97",
+      "feature_sha256": "6a5cf1aa00a79ac79846502b81cb6edd349e10c2799752d15b15ef5e699a7032",
+      "cards_sha256": "c27313578dbb4811f9e1a4f1ba7564df214e48fa2a1f9a8ff6c2f8c5db7f7d6a",
+      "native_mask_sha256": "e91615f2cb954c6b3d1ab42c6a904f9551f000d17fbb8f8c248efff9c08fb894",
+      "effective_mask_sha256": "7cc254eeaee82da1441b651b515b62292f10c3941e80107867a8920016970ce3",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 16,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 3,
+        "total_atk_hp": 19,
+        "board": [
+          {
+            "card": "BG36_116",
+            "tier": 2,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Underrot Spawn",
+            "text": "Deathrattle: Summon a 1/1 Tentacle. Give your minions +1 Attack."
+          },
+          {
+            "card": "BG37_400_G",
+            "tier": 1,
+            "atk": 4,
+            "hp": 6,
+            "golden": true,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +4/+2 permanently."
+          },
+          {
+            "card": "BG26_800",
+            "tier": 1,
+            "atk": 4,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Manasaber",
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_400",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+            "atk": 2,
+            "hp": 3
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_400",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG26_800",
+            "title": "Manasaber",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BGS_119",
+            "title": "Crackling Cyclone",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Windfury",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG26_800",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG26_800",
+        "tier": 1,
+        "price": 3,
+        "atk": 4,
+        "hp": 1,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.54.tempo",
+      "family": "tempo",
+      "producer": "29003",
+      "hall": 54,
+      "native_seed": 17041825762748804941,
+      "initial_sha256": "01eb03be0c032d9f43afa10e8c7709147662eef9935835befb2c92edddac2eee",
+      "state_sha256": "e9e7ee213b80d0442a0737fcd09535e2bc77add3db9bf78c359ef083b454c224",
+      "feature_sha256": "03acae0dffdd486f05d52d5cbb6b568c1fd97be4ddbb7cd5526f70b700f7558d",
+      "cards_sha256": "b314e519aee8f227bbaac823121daac9b73153e89f6728910b27c81befeeb870",
+      "native_mask_sha256": "897b6cc11f8a5a34c65c3ee186789e74e93aaf853c12f241145aff201ebdcd18",
+      "effective_mask_sha256": "6eb80850429655088781ae72bf2ff89303ff0e1a7a26c6db98b69c1467881895",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 3,
+        "total_atk_hp": 22,
+        "board": [
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 5,
+            "hp": 8,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG28_590",
+            "title": "Emerald Proto-Whelp",
+            "minion": true,
+            "tier": 1,
+            "text": "At the end of your turn, gain +1/+1.",
+            "atk": 0,
+            "hp": 3
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG25_001",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG25_001",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 1,
+        "eligible": false,
+        "value": 5.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.32.tempo",
+      "family": "tempo",
+      "producer": "19001",
+      "hall": 32,
+      "native_seed": 16592286000216587445,
+      "initial_sha256": "2cca134672135498a93fb2aaef5653816f824b6651d7acfffcdc4fed73d3e4b5",
+      "state_sha256": "2d2a918788fd2653375856becbc968ae77b2d0494dfcb67190953ba5edadbe9d",
+      "feature_sha256": "06d8411ee01b6261777d5b02632efa7349d92c8486c3d10eb48842d8cb9627d6",
+      "cards_sha256": "a3e877f539bcfff7cd19a5cae4505d8f10591c4307140d3b314f7e96dc67e93d",
+      "native_mask_sha256": "e91615f2cb954c6b3d1ab42c6a904f9551f000d17fbb8f8c248efff9c08fb894",
+      "effective_mask_sha256": "7cc254eeaee82da1441b651b515b62292f10c3941e80107867a8920016970ce3",
+      "root": {
+        "turn": 4,
+        "tier": 1,
+        "health": 30,
+        "armor": 11,
+        "gold": 3,
+        "upgrade_price": 2,
+        "board_size": 3,
+        "total_atk_hp": 21,
+        "board": [
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 4,
+            "hp": 7,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG26_800",
+            "tier": 1,
+            "atk": 4,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Manasaber",
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt."
+          }
+        ],
+        "growth_sources": [
+          "BG28_590"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "atk": 3,
+            "hp": 3
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG35_814",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG35_814",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 7.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.22.tempo",
+      "family": "tempo",
+      "producer": "29003",
+      "hall": 22,
+      "native_seed": 7151560746742016181,
+      "initial_sha256": "175238db85d708cc3a6b9d3a9dc880f46c07a127d26d4bdee90ffa421a3e1a04",
+      "state_sha256": "05ededefd3316d1f4399b898b275d234e1638552b6b1395e4436110c939f6a80",
+      "feature_sha256": "dcbc4ff56918a4302c2da7b08afb180fba4bd623873c45ec2c2bb4b5d450ef9f",
+      "cards_sha256": "e88eb775acb5dd16932c453686e8d2ef135cdca1747c612fd5e9db01b234e821",
+      "native_mask_sha256": "044690c4e706bb0d2dc66230bfc64267a49338f51002a54f723541d905f5c278",
+      "effective_mask_sha256": "cc40d987d0581619e5feae778abb124c7772a7d46bf6bd6a15a1925cd32a3ca9",
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 4,
+        "total_atk_hp": 51,
+        "board": [
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 3,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG36_098",
+            "tier": 1,
+            "atk": 3,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Zoatroid",
+            "text": "When you sell this, get a 1/1 Tentacle."
+          },
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 17,
+            "hp": 16,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BGS_119",
+            "title": "Crackling Cyclone",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Windfury",
+            "atk": 2,
+            "hp": 1
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG31_815",
+            "title": "Dune Dweller",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG31_815",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG31_815",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.55.tempo",
+      "family": "tempo",
+      "producer": "19001",
+      "hall": 55,
+      "native_seed": 9795640049334045624,
+      "initial_sha256": "4a4009b1fdafef13449aac9b6eb869b375c5b5cb50ecb2d7c4b325517ffa3adb",
+      "state_sha256": "666fcb1269d13661783d4a6808e8684f34fdd3807e32c9995f1baa43d445ebac",
+      "feature_sha256": "cde188c8c3964134246281b11fd1b645cc9f6472268b55efb20c8ba67f383608",
+      "cards_sha256": "34654fe7bc2bb27d9e4fac8e84a1079edaa84cf43a017de5157bee6659ee44a6",
+      "native_mask_sha256": "b750a33376a848102df6067fb47c26b7229abc2d13178c22173c0a4ae8173777",
+      "effective_mask_sha256": "dc7f47d75cd8cf0378a8b49fa95c98751cffefe560efbf473af9cdbad8fd1e75",
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 5,
+        "total_atk_hp": 33,
+        "board": [
+          {
+            "card": "BG25_001",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          },
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG25_001",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 10,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "EBG_Spell_014",
+            "title": "Pointy Arrow",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +4 Attack."
+          },
+          {
+            "slot": 1,
+            "card": "BG31_815",
+            "title": "Dune Dweller",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game.",
+            "atk": 3,
+            "hp": 3
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG28_300",
+            "title": "Harmless Bonehead",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 1/1 Skeletons.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG32_330",
+            "title": "Flighty Scout",
+            "minion": true,
+            "tier": 1,
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG32_330",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG32_330",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 7.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.04.tempo",
+      "family": "tempo",
+      "producer": "29003",
+      "hall": 4,
+      "native_seed": 9465626312583657489,
+      "initial_sha256": "9cadafe3e91833b07f234551baef994c692202e0d296ca3b48e37afd7b5a6fa8",
+      "state_sha256": "fff28f011b8aaea7174fb8d9f07962023f171227b99ce6174c4e2c08459b2b5b",
+      "feature_sha256": "1f3fe8c92318205a024c12961bb76cb7fcbb276c5228a06a0639e75b130854a3",
+      "cards_sha256": "d90c2dbb74556471d13c80dce12de2e75eb619f58da1da7b71fecd5030d9d7f2",
+      "native_mask_sha256": "9bd5e9b3babe287a325faf3d0191debd1905e386ae1193ec3ea29df50f100bec",
+      "effective_mask_sha256": "59562385ccef1adddd6ba04d3b0bb410009ccf7a126960cf5868512a1cd2db78",
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 5,
+        "total_atk_hp": 48,
+        "board": [
+          {
+            "card": "BG26_800",
+            "tier": 1,
+            "atk": 5,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Manasaber",
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt."
+          },
+          {
+            "card": "BGS_004",
+            "tier": 1,
+            "atk": 2,
+            "hp": 4,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Wrath Weaver",
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2."
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 4,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BG31_815",
+            "tier": 1,
+            "atk": 5,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 7,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          }
+        ],
+        "growth_sources": [
+          "BGS_004"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "EBG_Spell_014",
+            "title": "Pointy Arrow",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +4 Attack."
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG36_110",
+            "title": "Joyous",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give your Deity +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG36_110",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG36_110",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 3,
+        "eligible": false,
+        "value": 5.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.00.transition",
+      "family": "transition",
+      "producer": "19001",
+      "hall": 0,
+      "native_seed": 5978931233278560301,
+      "initial_sha256": "5ca25c686562138b6aa785b6070f05f5cd414d7bec5e2085503deed06fc39f03",
+      "state_sha256": "4a937230a1c168810e04d48d721fa7d96d5b1b65d71217b31c7e49b116b6b10f",
+      "feature_sha256": "e2fb536acfe9b75dfeb6908c9600dbcf156ec4347c2133082ffd4a1f16166b1b",
+      "cards_sha256": "10ee4257428c9ea193a1f8bd91c8f0e34f1ad8c9c8fb1eedb3a3cb279702d9e6",
+      "native_mask_sha256": "abcfff839a3f790527fac9105fc8fe230ce11c73185f7d9c0f5fe8ef60d8dd49",
+      "effective_mask_sha256": "abcfff839a3f790527fac9105fc8fe230ce11c73185f7d9c0f5fe8ef60d8dd49",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 12,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 27,
+        "board": [
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 2,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG25_001",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          },
+          {
+            "card": "BG37_238",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cut-rate Crewman",
+            "text": "Taunt This costs (2)."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_238",
+            "title": "Cut-rate Crewman",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt This costs (2).",
+            "cost": 2,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG28_300",
+            "title": "Harmless Bonehead",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 1/1 Skeletons.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG26_800",
+            "title": "Manasaber",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_504",
+            "title": "Recruit a Trainee",
+            "minion": false,
+            "tier": 1,
+            "text": "Get a random Tier 1 minion.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG37_238",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG37_238",
+        "tier": 1,
+        "price": 2,
+        "atk": 2,
+        "hp": 2,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.33.transition",
+      "family": "transition",
+      "producer": "29003",
+      "hall": 33,
+      "native_seed": 17312348786285887095,
+      "initial_sha256": "4a8f94f59d27976a06969fee56463752f8255fa4cf1711f07563be39a12f712a",
+      "state_sha256": "af7aeaa6511723006e0e23513119149ba0052858cf30298f1419ef16a75ce0b8",
+      "feature_sha256": "6e081cc7bd7d1945c4bde4d19466bc70d2f3dfadbbf61294ede4a7f5dad7b6d9",
+      "cards_sha256": "307c6062166afc9b729bd7edeeeb9ffb5beb10c843447826ce3d7db33f41b41d",
+      "native_mask_sha256": "d6dd05f1c8ac862f6627280a8c3ec7e68c518e8489f8dd1b91a422fcde58f460",
+      "effective_mask_sha256": "d6dd05f1c8ac862f6627280a8c3ec7e68c518e8489f8dd1b91a422fcde58f460",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 36,
+        "board": [
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG36_098",
+            "tier": 1,
+            "atk": 3,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Zoatroid",
+            "text": "When you sell this, get a 1/1 Tentacle."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG29_611_G",
+            "tier": 1,
+            "atk": 8,
+            "hp": 6,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 2/2 Microbot."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 1,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG34_Treasure_917",
+            "title": "Timewarped New Recruit",
+            "minion": false,
+            "tier": 3,
+            "text": "Give minions in the Tavern +2/+2 this game. The Tavern always has 7 cards this game."
+          },
+          {
+            "slot": 1,
+            "card": "BG34_Giant_007",
+            "title": "Timewarped Annoy-o-Tron",
+            "minion": true,
+            "tier": 3,
+            "text": "Taunt Divine Shield Reborn",
+            "atk": 6,
+            "hp": 6
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG32_236_G",
+            "title": "Aureate Laureate",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG32_236_G",
+            "title": "Aureate Laureate",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG36_110",
+            "title": "Joyous",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give your Deity +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 3,
+            "card": "BG28_966",
+            "title": "Them Apples",
+            "minion": false,
+            "tier": 1,
+            "text": "Give minions in the Tavern +1/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG36_110",
+        "index": 10
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BG36_110",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 3,
+        "eligible": false,
+        "value": 7.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.34.transition",
+      "family": "transition",
+      "producer": "19001",
+      "hall": 34,
+      "native_seed": 7303521340753389192,
+      "initial_sha256": "ede5bb0a3a5feede63ed8f5c54a64705904dab207aff30c6c0c4bf92e88ab146",
+      "state_sha256": "87674bf1bdd332fb92f7a466e834009dd864d2bc58cc140f8531124e3058f829",
+      "feature_sha256": "b3cd69dcb92d4983c29553dd93260faaedc16d8f4cd5a015948049d1bb8984ac",
+      "cards_sha256": "66a98a5a4e1f3a835e65a451b9a28197390b96b42a1cb939a36d568e01346a18",
+      "native_mask_sha256": "61234a7245488c212172862cb027e32875721314a270da66f84bddc22963d48a",
+      "effective_mask_sha256": "61234a7245488c212172862cb027e32875721314a270da66f84bddc22963d48a",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 50,
+        "board": [
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG25_001",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          },
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG26_146",
+            "tier": 1,
+            "atk": 10,
+            "hp": 18,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Lullabot",
+            "text": "Magnetic At the end of your turn, gain +1 Health."
+          }
+        ],
+        "growth_sources": [
+          "BG26_146"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG34_Giant_017",
+            "title": "Timewarped Scourfin",
+            "minion": true,
+            "tier": 3,
+            "text": "Taunt. Deathrattle: Give a random minion in your hand +7/+7 and summon it for this combat only.",
+            "atk": 7,
+            "hp": 7
+          },
+          {
+            "slot": 1,
+            "card": "BG34_Treasure_610",
+            "title": "Timewarped Scroll",
+            "minion": false,
+            "tier": 3,
+            "text": "Each turn this is in your hand, transform into a random 2-Cost card from the Minor Timewarp."
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG28_300",
+            "title": "Harmless Bonehead",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 1/1 Skeletons.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG36_098",
+            "title": "Zoatroid",
+            "minion": true,
+            "tier": 1,
+            "text": "When you sell this, get a 1/1 Tentacle.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG36_098",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG36_098",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 2,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.63.transition",
+      "family": "transition",
+      "producer": "29003",
+      "hall": 63,
+      "native_seed": 6000802934296745120,
+      "initial_sha256": "98e648c2de4c7424cc79469995184a065a5a6f08122d27164090a9f56a4ad43e",
+      "state_sha256": "076577f020a115e06f0d71b2d9aaa479d2d1d9b90548e27588956d67eaea01ae",
+      "feature_sha256": "33d888b734c69f69f7a35da739d339796766bdf8bf16c52235a754746d87526a",
+      "cards_sha256": "55a5b17c85ac1a3360665b67e50bc5a040b5b229531fe95d770ddf82377d2a8b",
+      "native_mask_sha256": "39cc06c179e1f3a9df04a81b1f11e2a7f861ea9d9ebe3aaddf075b51e40f3ab1",
+      "effective_mask_sha256": "39cc06c179e1f3a9df04a81b1f11e2a7f861ea9d9ebe3aaddf075b51e40f3ab1",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 94,
+        "board": [
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 9,
+            "hp": 10,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 15,
+            "hp": 9,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 6,
+            "hp": 8,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 10,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          }
+        ],
+        "growth_sources": [
+          "BG28_590",
+          "BG28_590"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_Giant_307",
+            "title": "Timewarped Traverser",
+            "minion": true,
+            "tier": 3,
+            "text": "At the end of your turn, get a random Chromadrake and trigger its Battlecry.",
+            "atk": 6,
+            "hp": 8
+          },
+          {
+            "slot": 1,
+            "card": "BG34_Giant_066",
+            "title": "Timewarped Lubber",
+            "minion": true,
+            "tier": 3,
+            "text": "The Tavern always offers 1 extra Tavern spell. Your Tavern spells give an extra +2/+2.",
+            "atk": 5,
+            "hp": 7
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG32_330",
+            "title": "Flighty Scout",
+            "minion": true,
+            "tier": 1,
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 5
+          },
+          {
+            "slot": 1,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG32_330",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG32_330",
+        "tier": 1,
+        "price": 3,
+        "atk": 4,
+        "hp": 5,
+        "eligible": false,
+        "value": 9.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.48.transition",
+      "family": "transition",
+      "producer": "19001",
+      "hall": 48,
+      "native_seed": 1492024334300884619,
+      "initial_sha256": "7d751c0c9aabd766f55d20d52cb438b0659b3b96443581e9474d3fed9aa38ef4",
+      "state_sha256": "c7bf03a79596df8c94610ff83c8e2912eb3f1a5ea6460418c03f4eae7bb36c64",
+      "feature_sha256": "73741a1c3ed174a456282484a128a110746d7b5228fb39d1f90782b417d1ffd8",
+      "cards_sha256": "1ae66d96732ebcf58d785ad0302511be2208b0eda8067558e3516310a66da88e",
+      "native_mask_sha256": "d291806c698aa82183ddee94c8a3ba3160c0b688631978203b635dcbb55c99e5",
+      "effective_mask_sha256": "d291806c698aa82183ddee94c8a3ba3160c0b688631978203b635dcbb55c99e5",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 76,
+        "board": [
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 5,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 7,
+            "hp": 8,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG26_146",
+            "tier": 1,
+            "atk": 10,
+            "hp": 12,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Lullabot",
+            "text": "Magnetic At the end of your turn, gain +1 Health."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 7,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          }
+        ],
+        "growth_sources": [
+          "BG28_590",
+          "BG26_146"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern."
+          },
+          {
+            "slot": 2,
+            "card": "BG34_Giant_064",
+            "title": "Timewarped Whelp Smuggler",
+            "minion": true,
+            "tier": 3,
+            "text": "Whenever a friendly minion gains Attack, give it +3 Health.",
+            "atk": 3,
+            "hp": 8
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BGS_004",
+            "title": "Wrath Weaver",
+            "minion": true,
+            "tier": 1,
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_966",
+            "title": "Them Apples",
+            "minion": false,
+            "tier": 1,
+            "text": "Give minions in the Tavern +1/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG35_814",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG35_814",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 8.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.05.transition",
+      "family": "transition",
+      "producer": "29003",
+      "hall": 5,
+      "native_seed": 16872794481573008519,
+      "initial_sha256": "9a71eeeb9e1fa7d7c9d5f69d18ca15aced38b4e84af906979577b6b980b5b628",
+      "state_sha256": "fa5a0bf5af43f04e76b5ecea11003ab41eea0f8604c8a66d42322d427182dadf",
+      "feature_sha256": "533eeb09bb8641ec01137c309e3ebaf533c3e768607003f32a3e38b68d096757",
+      "cards_sha256": "733f73253c83fce723dc15ad3a97bb25f90a84687989325fa9db57eb8a0095fd",
+      "native_mask_sha256": "d2e8168115a7189cdbe759832dc88ecee071a6c43189bd68ac01c25f0068f4ac",
+      "effective_mask_sha256": "d2e8168115a7189cdbe759832dc88ecee071a6c43189bd68ac01c25f0068f4ac",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 44,
+        "board": [
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 3,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 6,
+            "hp": 9,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 2,
+            "hp": 5,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG31_815",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game."
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 3,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          }
+        ],
+        "growth_sources": [
+          "BG28_590",
+          "BG28_590"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_Giant_306",
+            "title": "Timewarped Reverber Drake",
+            "minion": true,
+            "tier": 3,
+            "text": "Activate (0): Cast Echoing Roar on this and another friendly minion.",
+            "atk": 4,
+            "hp": 4
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG32_236_G",
+            "title": "Aureate Laureate",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG32_236_G",
+            "title": "Aureate Laureate",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BGS_119",
+            "title": "Crackling Cyclone",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Windfury",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 2
+          },
+          {
+            "slot": 3,
+            "card": "BG28_966",
+            "title": "Them Apples",
+            "minion": false,
+            "tier": 1,
+            "text": "Give minions in the Tavern +1/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BGS_119",
+        "index": 10
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BGS_119",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 2,
+        "eligible": false,
+        "value": 10.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.10.transition",
+      "family": "transition",
+      "producer": "19001",
+      "hall": 10,
+      "native_seed": 14950673087323280312,
+      "initial_sha256": "c3b7cf5f9a045e68f1d89299763f0bcebdd237e5bcef6c72b1b7b2bc1b27c7dd",
+      "state_sha256": "ed5879c0a3c0ce7703f1c8b74e719dea17c32eec2fb9a673c0114f33f5086a71",
+      "feature_sha256": "74572c7772d88d880840016a8b2f7ab78ef4c2a2482ddd3fc6ab75ea810ad95b",
+      "cards_sha256": "170ab2ef3a808071af263fae18b0432124a82d0b5a1b1e26d086c82a0d032996",
+      "native_mask_sha256": "d6dd05f1c8ac862f6627280a8c3ec7e68c518e8489f8dd1b91a422fcde58f460",
+      "effective_mask_sha256": "d6dd05f1c8ac862f6627280a8c3ec7e68c518e8489f8dd1b91a422fcde58f460",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 42,
+        "board": [
+          {
+            "card": "BG31_330",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Ominous Seer",
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less."
+          },
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 11,
+            "hp": 9,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 1,
+            "hp": 4,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG33_886",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tusked Camper",
+            "text": "Rally: This plays a Blood Gem on itself."
+          },
+          {
+            "card": "BG32_860",
+            "tier": 2,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Shoalfin Mystic",
+            "text": "When you sell this, your Tavern spells give an extra +1/+1 this game."
+          }
+        ],
+        "growth_sources": [
+          "BG28_590"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG34_Treasure_610",
+            "title": "Timewarped Scroll",
+            "minion": false,
+            "tier": 3,
+            "text": "Each turn this is in your hand, transform into a random 2-Cost card from the Minor Timewarp."
+          },
+          {
+            "slot": 1,
+            "card": "BG37_Giant_815",
+            "title": "Timewarped Prophet of the Boar",
+            "minion": true,
+            "tier": 3,
+            "text": "Taunt After you play a Quilboar, get a Blood Gem and play another on this.",
+            "atk": 4,
+            "hp": 8
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG28_590",
+            "title": "Emerald Proto-Whelp",
+            "minion": true,
+            "tier": 1,
+            "text": "At the end of your turn, gain +1/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 0,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BGS_004",
+            "title": "Wrath Weaver",
+            "minion": true,
+            "tier": 1,
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG28_590",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG28_590",
+        "tier": 1,
+        "price": 3,
+        "atk": 0,
+        "hp": 3,
+        "eligible": false,
+        "value": 9.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.57.transition",
+      "family": "transition",
+      "producer": "29003",
+      "hall": 57,
+      "native_seed": 11578647628171592009,
+      "initial_sha256": "c63ffd26a5f91611673210f4a178a565488e73992d25c60fc99d9cb45744ecbb",
+      "state_sha256": "95b7ecd08e65f101ceeb784c3f360e84ccb1d64c9eebc713f6ad29f3f2790be7",
+      "feature_sha256": "04f622681cddb5571a0dc3b2d7f41feedd8d983f2e2206617376e270f800d480",
+      "cards_sha256": "8f5329dc2f67ff591ae6a102cceb16c2686038a3946ab22f55b71c42630c0bca",
+      "native_mask_sha256": "c38a4891c82eb29c2b8314ec5bbe2a6a70dbc75e9501ad28a5c8f7434460cc46",
+      "effective_mask_sha256": "c38a4891c82eb29c2b8314ec5bbe2a6a70dbc75e9501ad28a5c8f7434460cc46",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 4,
+        "total_atk_hp": 41,
+        "board": [
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 1,
+            "hp": 4,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG29_611_G",
+            "tier": 1,
+            "atk": 12,
+            "hp": 13,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 2/2 Microbot."
+          }
+        ],
+        "growth_sources": [
+          "BG28_590"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_Giant_306",
+            "title": "Timewarped Reverber Drake",
+            "minion": true,
+            "tier": 3,
+            "text": "Activate (0): Cast Echoing Roar on this and another friendly minion.",
+            "atk": 4,
+            "hp": 4
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG32_330",
+            "title": "Flighty Scout",
+            "minion": true,
+            "tier": 1,
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BGS_004",
+            "title": "Wrath Weaver",
+            "minion": true,
+            "tier": 1,
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 3,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BGS_004",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BGS_004",
+        "tier": 1,
+        "price": 3,
+        "atk": 1,
+        "hp": 3,
+        "eligible": false,
+        "value": 8.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.13.transition",
+      "family": "transition",
+      "producer": "19001",
+      "hall": 13,
+      "native_seed": 10026431083192510694,
+      "initial_sha256": "4dd1055710d557cb5dabf852346d244951ebefb7e6690d5c7f0847de83dc64ca",
+      "state_sha256": "2f434cb894276811e4fd1d298d2e33e602e5406d0b217313e8ab32fac3e1662e",
+      "feature_sha256": "0bb8e291a930b0d63590289b73373bf81363dfbca3aea99937e528a36d6ca566",
+      "cards_sha256": "63ec3f50612d9376d8f6db4200d9daa2e2a7f942447a1f33af23c618823c300a",
+      "native_mask_sha256": "7e2055b1e1dca8992af7f8862f4c71b47c1720dca5ec35e3305fa36797b9f30e",
+      "effective_mask_sha256": "7e2055b1e1dca8992af7f8862f4c71b47c1720dca5ec35e3305fa36797b9f30e",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 10,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 76,
+        "board": [
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 6,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 13,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG37_400",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 3,
+            "card": "BG28_512",
+            "title": "Enchanted Lasso",
+            "minion": false,
+            "tier": 1,
+            "text": "Steal a random minion from the Tavern.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG25_001",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG25_001",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 1,
+        "eligible": false,
+        "value": 5.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.59.transition",
+      "family": "transition",
+      "producer": "29003",
+      "hall": 59,
+      "native_seed": 13207992181414308407,
+      "initial_sha256": "fa75a0d2fe45416e28c9d87e2840a16fd984ef5e0689613bcfa16677196be4a1",
+      "state_sha256": "243014dcf79a29d1277853855d3d1e32f793225619eed0ee977f7fcc5c1c5019",
+      "feature_sha256": "7ddf511ccfc2492bba717435494fef9931e3547e92d53689b616432876e5fa20",
+      "cards_sha256": "43062d86f05189a9109d4600882c53bc3075f063928fd599e391c0269087ea65",
+      "native_mask_sha256": "641579b61614dbe9bc8f734e4da8b74109fa25a8d1b9054dcfebe19252772a67",
+      "effective_mask_sha256": "641579b61614dbe9bc8f734e4da8b74109fa25a8d1b9054dcfebe19252772a67",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 70,
+        "board": [
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 7,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 18,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG20_101",
+            "tier": 2,
+            "atk": 2,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Roadboar",
+            "text": "Rally: Get a Blood Gem."
+          },
+          {
+            "card": "BG37_400_G",
+            "tier": 1,
+            "atk": 10,
+            "hp": 6,
+            "golden": true,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +4/+2 permanently."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 7,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG20_GEM",
+            "title": "Blood Gem",
+            "minion": false,
+            "tier": 0,
+            "text": "Give a minion +1/+1."
+          },
+          {
+            "slot": 1,
+            "card": "BG37_Giant_306",
+            "title": "Timewarped Reverber Drake",
+            "minion": true,
+            "tier": 3,
+            "text": "Activate (0): Cast Echoing Roar on this and another friendly minion.",
+            "atk": 4,
+            "hp": 4
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG20_100",
+            "title": "Razorfen Geomancer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Get 2 Blood Gems.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG20_100",
+            "title": "Razorfen Geomancer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Get 2 Blood Gems.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_503",
+            "title": "Fortify",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +3 Health and Taunt.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG20_100",
+        "index": 8
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 8,
+        "id": "BG20_100",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 7.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.19001.45.transition",
+      "family": "transition",
+      "producer": "19001",
+      "hall": 45,
+      "native_seed": 13180054659333065741,
+      "initial_sha256": "e7082bbee8ac0ffbee1442eada69e0d4746d21fbc37b0b7cb0b41634927d798a",
+      "state_sha256": "ed4c1a2ad67dc74209cb90201c9787b47243b842b9ea0c4a60d929653cb6edd9",
+      "feature_sha256": "153a8844a8bbce14d70bb110d5ef0fa20c7a46f8662b4be285a45f343f7fd43e",
+      "cards_sha256": "959c601ab310b6fa1cee039790e8d0f5cea3b699b811537dfd4d83aa9f1b3423",
+      "native_mask_sha256": "784f55936d9d8d9137d298d910ee36c4f9ba9faef5162baea96a244b3491c04b",
+      "effective_mask_sha256": "784f55936d9d8d9137d298d910ee36c4f9ba9faef5162baea96a244b3491c04b",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 6,
+        "total_atk_hp": 81,
+        "board": [
+          {
+            "card": "BG36_098",
+            "tier": 1,
+            "atk": 5,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Zoatroid",
+            "text": "When you sell this, get a 1/1 Tentacle."
+          },
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 8,
+            "hp": 8,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 11,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 4,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 10,
+            "hp": 13,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 4,
+            "hp": 3,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG34_320",
+            "title": "The Last One Standing",
+            "minion": true,
+            "tier": 7,
+            "text": "Rally: Give a friendly minion of each type +10/+10 permanently and improve this.",
+            "atk": 10,
+            "hp": 10
+          },
+          {
+            "slot": 1,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2."
+          },
+          {
+            "slot": 2,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2."
+          },
+          {
+            "slot": 3,
+            "card": "BG34_Giant_604",
+            "title": "Timewarped Tipper",
+            "minion": true,
+            "tier": 3,
+            "text": "Activate (1): Increase your maximum Gold by 1.",
+            "atk": 6,
+            "hp": 8
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG33_886",
+            "title": "Tusked Camper",
+            "minion": true,
+            "tier": 1,
+            "text": "Rally: This plays a Blood Gem on itself.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG32_236_G",
+            "title": "Aureate Laureate",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG36_110",
+            "title": "Joyous",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Give your Deity +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 3,
+            "card": "EBG_Spell_014",
+            "title": "Pointy Arrow",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +4 Attack.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG32_236_G",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG32_236_G",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 2,
+        "eligible": false,
+        "value": 7.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.29003.01.transition",
+      "family": "transition",
+      "producer": "29003",
+      "hall": 1,
+      "native_seed": 2808372495015508657,
+      "initial_sha256": "ab0b867d6342557ee8dce33b521304b967bf8a354f91c2b0311d41f41fe07849",
+      "state_sha256": "c630ac5ce348f963dcb180a2b2c4a9150e3468c80b30e04519af2b517b30f010",
+      "feature_sha256": "24d77a43421acdd1d4a99f82a0bb4947df7e1f44a4fc2cee7079b978d482a85f",
+      "cards_sha256": "4435c1d5580e4a64fccde89b4b864b916ffe63430ad0c56b587890c64d1c1f75",
+      "native_mask_sha256": "0a566397f9af7669fcb1cb50cfc6860aada67e3799a263624ae394e1656d39a3",
+      "effective_mask_sha256": "0a566397f9af7669fcb1cb50cfc6860aada67e3799a263624ae394e1656d39a3",
+      "root": {
+        "turn": 6,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 8,
+        "upgrade_price": 0,
+        "board_size": 4,
+        "total_atk_hp": 49,
+        "board": [
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG29_611_G",
+            "tier": 1,
+            "atk": 11,
+            "hp": 17,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 2/2 Microbot."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG36_098",
+            "tier": 1,
+            "atk": 4,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Zoatroid",
+            "text": "When you sell this, get a 1/1 Tentacle."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_Giant_520",
+            "title": "Timewarped Necromancer",
+            "minion": true,
+            "tier": 3,
+            "text": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn.",
+            "atk": 4,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG34_Treasure_610",
+            "title": "Timewarped Scroll",
+            "minion": false,
+            "tier": 3,
+            "text": "Each turn this is in your hand, transform into a random 2-Cost card from the Minor Timewarp."
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG33_886",
+            "title": "Tusked Camper",
+            "minion": true,
+            "tier": 1,
+            "text": "Rally: This plays a Blood Gem on itself.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BGS_119",
+            "title": "Crackling Cyclone",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Windfury",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG33_886",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "upgrade",
+        "card": null,
+        "index": 3
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG33_886",
+        "tier": 1,
+        "price": 3,
+        "atk": 2,
+        "hp": 3,
+        "eligible": false,
+        "value": 5.0
+      },
+      "growth_target": null
+    },
+    {
+      "id": "exam.native.26.engine2",
+      "family": "engine2",
+      "producer": "native",
+      "hall": 26,
+      "native_seed": 13146389327151863998,
+      "initial_sha256": "8dbfa5b4f830d79c89f1058bf20a2a1dd3f9a5d3c402d1aa682831c6a0465bdf",
+      "state_sha256": "865429ac0e8f70635061a9926d31aad8c0de46a741880e711cab252b3af1ec46",
+      "feature_sha256": "a063c91aebfe210eb21322921e5647c381d94e5a64c034fc30d6cd4e0bd8eadc",
+      "cards_sha256": "6f6326ccf075e494f977274a7c50e0a35cd30143e861b7a0503007d729c56d68",
+      "native_mask_sha256": "3b5858d9cbec08d5f33c0255a9c2003d97376d1837b594750db8751980fe6363",
+      "effective_mask_sha256": "3b5858d9cbec08d5f33c0255a9c2003d97376d1837b594750db8751980fe6363",
+      "root": {
+        "turn": 4,
+        "tier": 2,
+        "health": 30,
+        "armor": 10,
+        "gold": 6,
+        "upgrade_price": 6,
+        "board_size": 2,
+        "total_atk_hp": 15,
+        "board": [
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG31_815",
+            "tier": 1,
+            "atk": 3,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG29_300",
+            "title": "Very Hungry Winterfinner",
+            "minion": true,
+            "tier": 2,
+            "text": "Taunt Whenever this takes damage, give a minion in your hand +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 6
+          },
+          {
+            "slot": 1,
+            "card": "BG22_202",
+            "title": "Tad",
+            "minion": true,
+            "tier": 2,
+            "text": "When you sell this, get a random Murloc.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG20_100",
+            "title": "Razorfen Geomancer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Get 2 Blood Gems.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 3,
+            "card": "BG21_015",
+            "title": "Tarecgosa",
+            "minion": true,
+            "tier": 2,
+            "text": "This permanently keeps Bonus Keywords and stats gained in combat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "BG28_571",
+            "title": "Hasty Excavation",
+            "minion": false,
+            "tier": 2,
+            "text": "Gain 1 Gold. This costs Health to buy instead of Gold.",
+            "cost": 3,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG21_015",
+        "index": 11
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG29_300",
+        "index": 8
+      },
+      "tempo_offer": {
+        "action": 11,
+        "id": "BG21_015",
+        "tier": 2,
+        "price": 3,
+        "atk": 4,
+        "hp": 4,
+        "eligible": false,
+        "value": 8.0
+      },
+      "growth_target": {
+        "action": 8,
+        "card": "BG29_300",
+        "source": "shop",
+        "tier": 2,
+        "reason": "Taunt Whenever this takes damage, give a minion in your hand +2/+1."
+      }
+    },
+    {
+      "id": "exam.measured.12.engine2",
+      "family": "engine2",
+      "producer": "measured",
+      "hall": 12,
+      "native_seed": 18408180508411390010,
+      "initial_sha256": "ad2fdcb8474f823873b7b13fb4de0d58d1a4ebf43c4defeace277d177170ee4a",
+      "state_sha256": "fcf5c879eb1dcdfafdc29d5ab8b901804690af539ec9bb13626fb561df638dc8",
+      "feature_sha256": "519c00bbfe1d22c01dbba9667b8f2ae993233ef94bd829dc6c9ac2f90b622258",
+      "cards_sha256": "9d8f2565f144a1dbacca33879084ac205e6dde70458f4d742e579c92ec63f124",
+      "native_mask_sha256": "b3aa3e0cd93e4b66bb6f234e39c46293ba728cdf2ef211c0016a7f6a017a67df",
+      "effective_mask_sha256": "b3aa3e0cd93e4b66bb6f234e39c46293ba728cdf2ef211c0016a7f6a017a67df",
+      "root": {
+        "turn": 5,
+        "tier": 2,
+        "health": 29,
+        "armor": 0,
+        "gold": 7,
+        "upgrade_price": 6,
+        "board_size": 5,
+        "total_atk_hp": 31,
+        "board": [
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 4,
+            "hp": 4,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          },
+          {
+            "card": "BG26_146",
+            "tier": 1,
+            "atk": 2,
+            "hp": 4,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Lullabot",
+            "text": "Magnetic At the end of your turn, gain +1 Health."
+          },
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          }
+        ],
+        "growth_sources": [
+          "BG26_146"
+        ],
+        "hand": [],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_400",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG36_520",
+            "title": "Bilgewater Breakout",
+            "minion": true,
+            "tier": 2,
+            "text": "Battlecry: Get a Lockbox. If you already have one, it opens 1 turn sooner instead.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG29_300",
+            "title": "Very Hungry Winterfinner",
+            "minion": true,
+            "tier": 2,
+            "text": "Taunt Whenever this takes damage, give a minion in your hand +2/+1.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 6
+          },
+          {
+            "slot": 3,
+            "card": "BG32_860",
+            "title": "Shoalfin Mystic",
+            "minion": true,
+            "tier": 2,
+            "text": "When you sell this, your Tavern spells give an extra +1/+1 this game.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 4,
+            "card": "BG28_966",
+            "title": "Them Apples",
+            "minion": false,
+            "tier": 1,
+            "text": "Give minions in the Tavern +1/+2.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG32_860",
+        "index": 11
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG29_300",
+        "index": 10
+      },
+      "tempo_offer": {
+        "action": 11,
+        "id": "BG32_860",
+        "tier": 2,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 8.0
+      },
+      "growth_target": {
+        "action": 10,
+        "card": "BG29_300",
+        "source": "shop",
+        "tier": 2,
+        "reason": "Taunt Whenever this takes damage, give a minion in your hand +2/+1."
+      }
+    },
+    {
+      "id": "exam.native.51.engine3",
+      "family": "engine3",
+      "producer": "native",
+      "hall": 51,
+      "native_seed": 11512170374365797449,
+      "initial_sha256": "5948b1a25f3c3b13020b598def7490d3a375526c86112ee7d9afd6c75aae1d51",
+      "state_sha256": "7d9a7099cea2d8225b0bec20d1b4f958da21b59e1c9339fd5e835446e069fbf4",
+      "feature_sha256": "8f7c5980532cfbbee802f7b954e1493819a9876f4a4c5369d9de8e47b30d10df",
+      "cards_sha256": "e2db7e2f53cb84b1c624c5fcfe109b6588796442efef00f5978755f3c5e60cdb",
+      "native_mask_sha256": "f9e143a5312c93653b0b860e98b96680d79215ef997d4ca77877d33484dd359f",
+      "effective_mask_sha256": "f9e143a5312c93653b0b860e98b96680d79215ef997d4ca77877d33484dd359f",
+      "root": {
+        "turn": 6,
+        "tier": 3,
+        "health": 30,
+        "armor": 7,
+        "gold": 8,
+        "upgrade_price": 7,
+        "board_size": 5,
+        "total_atk_hp": 42,
+        "board": [
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 6,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BGS_004",
+            "tier": 1,
+            "atk": 3,
+            "hp": 5,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Wrath Weaver",
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2."
+          },
+          {
+            "card": "BG31_818",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Snow Baller",
+            "text": "When you sell this, give your minions +1 Health. Improve your future Ballers."
+          },
+          {
+            "card": "BG31_816",
+            "tier": 2,
+            "atk": 4,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Fire Baller",
+            "text": "When you sell this, give your minions +1 Attack. Improve your future Ballers."
+          },
+          {
+            "card": "BG37_008",
+            "tier": 3,
+            "atk": 4,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Imp-erial",
+            "text": "Taunt, Resilient Mission: Once this is attacked 5 times, get a random Golden Demon. (5 left!)"
+          }
+        ],
+        "growth_sources": [
+          "BGS_004"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_Giant_835",
+            "title": "Timewarped Outpourer",
+            "minion": true,
+            "tier": 3,
+            "text": "Whenever you play an Elemental, cast a random Elemental Invocation on it.",
+            "atk": 6,
+            "hp": 6
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BGS_119",
+            "title": "Crackling Cyclone",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Windfury",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG34_856",
+            "title": "Waveling",
+            "minion": true,
+            "tier": 3,
+            "text": "Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +4/+4.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 5,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BGS_004",
+            "title": "Wrath Weaver",
+            "minion": true,
+            "tier": 1,
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 3
+          },
+          {
+            "slot": 3,
+            "card": "BG_CFM_315",
+            "title": "Alleycat",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Summon a 1/1 Cat.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 4,
+            "card": "BG30_804",
+            "title": "Robust Evolution",
+            "minion": false,
+            "tier": 3,
+            "text": "Choose a minion. Transform it into a random minion of a higher Tier. It keeps its stats.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BGS_004",
+        "index": 10
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG34_856",
+        "index": 9
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BGS_004",
+        "tier": 1,
+        "price": 3,
+        "atk": 1,
+        "hp": 3,
+        "eligible": false,
+        "value": 10.0
+      },
+      "growth_target": {
+        "action": 9,
+        "card": "BG34_856",
+        "source": "shop",
+        "tier": 3,
+        "reason": "Deathrattle: After the Tavern is Refreshed this game, give a random minion in it +4/+4."
+      }
+    },
+    {
+      "id": "exam.measured.35.engine3",
+      "family": "engine3",
+      "producer": "measured",
+      "hall": 35,
+      "native_seed": 10084153917320751185,
+      "initial_sha256": "9249e412ae4e71be6627944e8a59967264c5506b188f47207cf0c455d645f752",
+      "state_sha256": "4424ab03593eefc024df5ab4b5ce18b8a9926b612e2b680c4fa06b5bc100e91e",
+      "feature_sha256": "26b3a1badad911e06ee9fa2b3f013f2691b231cfb94e24319155429cd026b06b",
+      "cards_sha256": "e8a10bc25a4d9dd5585b0b3489540038421a56382b25d175d9fc73cd54aac868",
+      "native_mask_sha256": "b72897ebf1c64c500e1f211198fd45a46cdb21f41cf06c23cb41a5df7f352890",
+      "effective_mask_sha256": "b72897ebf1c64c500e1f211198fd45a46cdb21f41cf06c23cb41a5df7f352890",
+      "root": {
+        "turn": 8,
+        "tier": 3,
+        "health": 19,
+        "armor": 0,
+        "gold": 10,
+        "upgrade_price": 6,
+        "board_size": 7,
+        "total_atk_hp": 91,
+        "board": [
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 8,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BG31_815",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game."
+          },
+          {
+            "card": "BG31_815",
+            "tier": 1,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game."
+          },
+          {
+            "card": "BG36_110",
+            "tier": 1,
+            "atk": 6,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Joyous",
+            "text": "Battlecry: Give your Deity +2/+1."
+          },
+          {
+            "card": "BG37_Giant_835",
+            "tier": 3,
+            "atk": 14,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Timewarped Outpourer",
+            "text": "Whenever you play an Elemental, cast a random Elemental Invocation on it."
+          },
+          {
+            "card": "BG36_100",
+            "tier": 2,
+            "atk": 5,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Wandering Willbreaker",
+            "text": "When you sell this, get 2 random Tavern spells. When you cast one, discard the other."
+          },
+          {
+            "card": "BG37_015",
+            "tier": 3,
+            "atk": 11,
+            "hp": 11,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tsunami Surfer",
+            "text": "At the end of your turn, get a random Elemental Invocation."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG34_322",
+            "title": "Stalwart Kodo",
+            "minion": true,
+            "tier": 7,
+            "text": "After you summon a different minion in combat, give it double this minion's maximum stats. (3 times per combat.)",
+            "atk": 15,
+            "hp": 30
+          },
+          {
+            "slot": 1,
+            "card": "BG37_891",
+            "title": "Invocation of Earth",
+            "minion": false,
+            "tier": 2,
+            "text": "Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn."
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_031",
+            "title": "Hostile Haggler",
+            "minion": true,
+            "tier": 2,
+            "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 4
+          },
+          {
+            "slot": 1,
+            "card": "BG27_084",
+            "title": "Sprightly Scarab",
+            "minion": true,
+            "tier": 3,
+            "text": "Choose One - Give a Beast +1/+1 and Reborn; or +4 Attack and Windfury.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG31_816",
+            "title": "Fire Baller",
+            "minion": true,
+            "tier": 2,
+            "text": "When you sell this, give your minions +1 Attack. Improve your future Ballers.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 6,
+            "hp": 5
+          },
+          {
+            "slot": 3,
+            "card": "BG27_000",
+            "title": "Iron Groundskeeper",
+            "minion": true,
+            "tier": 3,
+            "text": "Battlecry: Get 2 copies of Fortify.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 4,
+            "card": "BG36_624",
+            "title": "Repair Job",
+            "minion": false,
+            "tier": 3,
+            "text": "Give a minion +4/+8.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "sell",
+        "card": "BG31_815",
+        "index": 17
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG37_031",
+        "index": 8
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BG31_816",
+        "tier": 2,
+        "price": 3,
+        "atk": 6,
+        "hp": 5,
+        "eligible": false,
+        "value": 13.0
+      },
+      "growth_target": {
+        "action": 8,
+        "card": "BG37_031",
+        "source": "shop",
+        "tier": 2,
+        "reason": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1)."
+      }
+    },
+    {
+      "id": "exam.patient.12.engine3",
+      "family": "engine3",
+      "producer": "patient",
+      "hall": 12,
+      "native_seed": 8545831184052776895,
+      "initial_sha256": "14db5cdcc2e4a649b7c761daa398b14b7e837e29713ff07aafd257cb8fd84965",
+      "state_sha256": "b6e2b0b5d4ad8a5b832320c5ebb374a23f7a1cdb1fb524fd757bf17ca9370cf8",
+      "feature_sha256": "3461b8566ac20f5e94549692bf5753f6c730a5bb2e16b830e769f362e1ceaf40",
+      "cards_sha256": "b08fe550bf17e91e8d1e067ecc0f953c5eead525fff50707090eeeaa6be9c8e5",
+      "native_mask_sha256": "9b33863d0dad7af508784eeba5a497f913857d70dba1da94a6e68d2c237dc6f1",
+      "effective_mask_sha256": "9b33863d0dad7af508784eeba5a497f913857d70dba1da94a6e68d2c237dc6f1",
+      "root": {
+        "turn": 8,
+        "tier": 3,
+        "health": 30,
+        "armor": 9,
+        "gold": 7,
+        "upgrade_price": 8,
+        "board_size": 7,
+        "total_atk_hp": 78,
+        "board": [
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 9,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BGS_004",
+            "tier": 1,
+            "atk": 9,
+            "hp": 7,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Wrath Weaver",
+            "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2."
+          },
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 4,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG35_150",
+            "tier": 2,
+            "atk": 4,
+            "hp": 9,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Laboratory Assistant",
+            "text": "Battlecry: Add a Fodder to your next 3 Refreshes."
+          },
+          {
+            "card": "BG31_816",
+            "tier": 2,
+            "atk": 5,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Fire Baller",
+            "text": "When you sell this, give your minions +1 Attack. Improve your future Ballers."
+          },
+          {
+            "card": "BG37_Giant_306",
+            "tier": 3,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Timewarped Reverber Drake",
+            "text": "Activate (0): Cast Echoing Roar on this and another friendly minion."
+          },
+          {
+            "card": "BG26_174",
+            "tier": 2,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Soul Rewinder",
+            "text": "After your hero takes damage, rewind it and give this +2 Health."
+          }
+        ],
+        "growth_sources": [
+          "BGS_004",
+          "BG26_174"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG_TTN_401",
+            "title": "Ancestral Automaton",
+            "minion": true,
+            "tier": 2,
+            "text": "Has +3/+2 for each other Ancestral Automaton you've summoned this game (wherever this is).",
+            "atk": 3,
+            "hp": 4
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_009",
+            "title": "Future Fighter",
+            "minion": true,
+            "tier": 2,
+            "text": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG29_611",
+            "title": "Cord Puller",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG36_099",
+            "title": "Brain Rotter",
+            "minion": true,
+            "tier": 2,
+            "text": "Activate (0): Discard a card to give your Deity +2/+2.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 4
+          },
+          {
+            "slot": 3,
+            "card": "BG37_400",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 4,
+            "card": "BG28_810",
+            "title": "Tavern Coin",
+            "minion": false,
+            "tier": 1,
+            "text": "Gain 1 Gold.",
+            "cost": 1,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG36_099",
+        "index": 10
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG37_009",
+        "index": 8
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BG36_099",
+        "tier": 2,
+        "price": 3,
+        "atk": 3,
+        "hp": 4,
+        "eligible": false,
+        "value": 7.0
+      },
+      "growth_target": {
+        "action": 8,
+        "card": "BG37_009",
+        "source": "shop",
+        "tier": 2,
+        "reason": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1)."
+      }
+    },
+    {
+      "id": "exam.native.44.engine3",
+      "family": "engine3",
+      "producer": "native",
+      "hall": 44,
+      "native_seed": 3924495217031017718,
+      "initial_sha256": "0b16024d68ea8324f5e48ad1c6c4c1435a025da879ed00758c3d419647c31f59",
+      "state_sha256": "b04b08c0f9b26f3cf7c99fc3921d682e7686fa465778ef36619a36b7f3809fac",
+      "feature_sha256": "e3aa4d853fd02423b3c9e78722e7034443839753383a9f87e7c1440295946c34",
+      "cards_sha256": "0346b7cefb379d20a212fd227ac003bdd9f7b2bf83e7ffa69f93b68b33966054",
+      "native_mask_sha256": "f9e143a5312c93653b0b860e98b96680d79215ef997d4ca77877d33484dd359f",
+      "effective_mask_sha256": "f9e143a5312c93653b0b860e98b96680d79215ef997d4ca77877d33484dd359f",
+      "root": {
+        "turn": 6,
+        "tier": 3,
+        "health": 30,
+        "armor": 7,
+        "gold": 8,
+        "upgrade_price": 7,
+        "board_size": 5,
+        "total_atk_hp": 22,
+        "board": [
+          {
+            "card": "BG26_800",
+            "tier": 1,
+            "atk": 4,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Manasaber",
+            "text": "Deathrattle: Summon two 0/1 Cublings with Taunt."
+          },
+          {
+            "card": "BG28_300",
+            "tier": 1,
+            "atk": 1,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Harmless Bonehead",
+            "text": "Deathrattle: Summon two 1/1 Skeletons."
+          },
+          {
+            "card": "BG37_238",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cut-rate Crewman",
+            "text": "Taunt This costs (2)."
+          },
+          {
+            "card": "BG25_011",
+            "tier": 2,
+            "atk": 1,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Nerubian Deathswarmer",
+            "text": "Battlecry: Your Undead have +1 Attack this game (wherever they are)."
+          },
+          {
+            "card": "BG31_815",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Dune Dweller",
+            "text": "Battlecry: Give Elementals in the Tavern +1/+1 this game."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG34_Giant_038",
+            "title": "Timewarped Elise",
+            "minion": true,
+            "tier": 3,
+            "text": "After you Refresh 5 times, make the highest-Tier minion in the Tavern Golden. (5 left!)",
+            "atk": 6,
+            "hp": 7
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG27_005",
+            "title": "Timecap'n Hooktail",
+            "minion": true,
+            "tier": 3,
+            "text": "Whenever you cast a Tavern spell, give your minions +1 Attack.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 4
+          },
+          {
+            "slot": 1,
+            "card": "BGS_119",
+            "title": "Crackling Cyclone",
+            "minion": true,
+            "tier": 1,
+            "text": "Divine Shield Windfury",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 2
+          },
+          {
+            "slot": 2,
+            "card": "BG25_011",
+            "title": "Nerubian Deathswarmer",
+            "minion": true,
+            "tier": 2,
+            "text": "Battlecry: Your Undead have +1 Attack this game (wherever they are).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 4
+          },
+          {
+            "slot": 3,
+            "card": "BG32_235",
+            "title": "Surfing Sylvar",
+            "minion": true,
+            "tier": 3,
+            "text": "At the end of your turn, give adjacent minions +2 Attack. Repeat for each friendly Golden minion.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "BG33_811",
+            "title": "Healthy Bounty",
+            "minion": false,
+            "tier": 3,
+            "text": "Give four friendly minions +4 Health.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG32_235",
+        "index": 11
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG27_005",
+        "index": 8
+      },
+      "tempo_offer": {
+        "action": 11,
+        "id": "BG32_235",
+        "tier": 3,
+        "price": 3,
+        "atk": 2,
+        "hp": 4,
+        "eligible": false,
+        "value": 11.0
+      },
+      "growth_target": {
+        "action": 8,
+        "card": "BG27_005",
+        "source": "shop",
+        "tier": 3,
+        "reason": "Whenever you cast a Tavern spell, give your minions +1 Attack."
+      }
+    },
+    {
+      "id": "exam.native.00.engine4",
+      "family": "engine4",
+      "producer": "native",
+      "hall": 0,
+      "native_seed": 8458451847988512734,
+      "initial_sha256": "796e331a3e621b75f5e27e7f7cea05eed7d29af84c5105366a7aa4d815458c44",
+      "state_sha256": "a138787511ca1945221c3cf27a03db2579834d5dceb4a4922b25b4f6eea57a95",
+      "feature_sha256": "ca218886c2e2f627fe19f6e51c7e742f4dff3f93acda5ad7232fc72d5ed9bb33",
+      "cards_sha256": "ed9c5419486b5d8cacc84223c7c7fbcef7d140224e3730eecb7319340217fa9a",
+      "native_mask_sha256": "1292743162a31e6037460cfc0a3036f5b49cea0f46eb8428bed483e7e048cb0c",
+      "effective_mask_sha256": "1292743162a31e6037460cfc0a3036f5b49cea0f46eb8428bed483e7e048cb0c",
+      "root": {
+        "turn": 7,
+        "tier": 4,
+        "health": 30,
+        "armor": 3,
+        "gold": 3,
+        "upgrade_price": 11,
+        "board_size": 7,
+        "total_atk_hp": 54,
+        "board": [
+          {
+            "card": "BG33_886",
+            "tier": 1,
+            "atk": 6,
+            "hp": 5,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tusked Camper",
+            "text": "Rally: This plays a Blood Gem on itself."
+          },
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG29_611",
+            "tier": 1,
+            "atk": 6,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cord Puller",
+            "text": "Divine Shield Deathrattle: Summon a 1/1 Microbot."
+          },
+          {
+            "card": "BG36_520",
+            "tier": 2,
+            "atk": 3,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bilgewater Breakout",
+            "text": "Battlecry: Get a Lockbox. If you already have one, it opens 1 turn sooner instead."
+          },
+          {
+            "card": "BG26_963",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Electric Synthesizer",
+            "text": "Battlecry and Start of Combat: Give your other Dragons +1/+1."
+          },
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG_TTN_401",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Ancestral Automaton",
+            "text": "Has +3/+2 for each other Ancestral Automaton you've summoned this game (wherever this is)."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG36_520t",
+            "title": "Lockbox",
+            "minion": false,
+            "tier": 0,
+            "text": "Unplayable. In 5 turns, break this open and get a random Golden minion with a type! (5 turns left!)"
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_001",
+            "title": "Obsessive Artisan",
+            "minion": true,
+            "tier": 2,
+            "text": "Mission: Buy 5 cards to Discover a Tier 4 minion. (5 left!)",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 4
+          },
+          {
+            "slot": 1,
+            "card": "BG27_556",
+            "title": "Diremuck Forager",
+            "minion": true,
+            "tier": 3,
+            "text": "Once you have space each combat, summon the highest- Attack Murloc from your hand for this combat only.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 5
+          },
+          {
+            "slot": 2,
+            "card": "BG_TTN_401",
+            "title": "Ancestral Automaton",
+            "minion": true,
+            "tier": 2,
+            "text": "Has +3/+2 for each other Ancestral Automaton you've summoned this game (wherever this is).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 6,
+            "hp": 6
+          },
+          {
+            "slot": 3,
+            "card": "BG37_031",
+            "title": "Hostile Haggler",
+            "minion": true,
+            "tier": 2,
+            "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "BG36_624",
+            "title": "Repair Job",
+            "minion": false,
+            "tier": 3,
+            "text": "Give a minion +4/+8.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "sell",
+        "card": "BG36_520",
+        "index": 19
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG_TTN_401",
+        "index": 10
+      },
+      "tempo_offer": {
+        "action": 10,
+        "id": "BG_TTN_401",
+        "tier": 2,
+        "price": 3,
+        "atk": 6,
+        "hp": 6,
+        "eligible": true,
+        "value": 14.0
+      },
+      "growth_target": {
+        "action": 10,
+        "card": "BG_TTN_401",
+        "source": "shop",
+        "tier": 2,
+        "reason": "Has +3/+2 for each other Ancestral Automaton you've summoned this game (wherever this is)."
+      }
+    },
+    {
+      "id": "exam.measured.45.engine4",
+      "family": "engine4",
+      "producer": "measured",
+      "hall": 45,
+      "native_seed": 18029362555001091059,
+      "initial_sha256": "a5fe7f3aa811b3d8e7e203fe7227d855e9c166800a0ff77d7aa769a70ca6cba5",
+      "state_sha256": "89177213f664fdb6e899d8c3fe882759c2d8f39abc7e1e819da88482c279f06b",
+      "feature_sha256": "c5f89683b3f546405e5a64559922efd10bc1878cfb0ef4a308f9e28901052251",
+      "cards_sha256": "f05c1de53a7e95ecc5e8dd8a1f3993449d7e0e9084101f981b41e0f50b249dab",
+      "native_mask_sha256": "a6526be57865441c4cb88db9c392923fde6e37a779be4c1c4699baf57d12bd39",
+      "effective_mask_sha256": "a6526be57865441c4cb88db9c392923fde6e37a779be4c1c4699baf57d12bd39",
+      "root": {
+        "turn": 8,
+        "tier": 4,
+        "health": 24,
+        "armor": 0,
+        "gold": 4,
+        "upgrade_price": 11,
+        "board_size": 7,
+        "total_atk_hp": 55,
+        "board": [
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG32_330",
+            "tier": 1,
+            "atk": 3,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Flighty Scout",
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it."
+          },
+          {
+            "card": "BG37_001",
+            "tier": 2,
+            "atk": 7,
+            "hp": 7,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Obsessive Artisan",
+            "text": "Mission: Buy 5 cards to Discover a Tier 4 minion. (5 left!)"
+          },
+          {
+            "card": "BG37_Giant_911",
+            "tier": 3,
+            "atk": 5,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Timewarped Amalgam of the Deep",
+            "text": "Activate (1): Choose another friendly minion. Discover a minion of the same type."
+          },
+          {
+            "card": "BG37_863",
+            "tier": 3,
+            "atk": 4,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Greymist Infiltrator",
+            "text": "Mission: Once this takes 20 damage, get a Big Brann Play. (20 left!)"
+          }
+        ],
+        "growth_sources": [],
+        "hand": [],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_009",
+            "title": "Future Fighter",
+            "minion": true,
+            "tier": 2,
+            "text": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1).",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BG35_814",
+            "title": "Scarlet Survivor",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG30_103",
+            "title": "Free Travel Winner",
+            "minion": true,
+            "tier": 2,
+            "text": "Mission: Once this minion survives combat, get a Triple Reward.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 3,
+            "card": "BG37_005",
+            "title": "Hardy Felhound",
+            "minion": true,
+            "tier": 2,
+            "text": "Resilient",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "BG28_884",
+            "title": "Overconfidence",
+            "minion": false,
+            "tier": 3,
+            "text": "If you win your next combat, gain 3 Gold. If you tie, gain 1.",
+            "cost": 0,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BG35_814",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG37_009",
+        "index": 8
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG35_814",
+        "tier": 1,
+        "price": 3,
+        "atk": 3,
+        "hp": 3,
+        "eligible": false,
+        "value": 6.0
+      },
+      "growth_target": {
+        "action": 8,
+        "card": "BG37_009",
+        "source": "shop",
+        "tier": 2,
+        "reason": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1)."
+      }
+    },
+    {
+      "id": "exam.patient.24.engine4",
+      "family": "engine4",
+      "producer": "patient",
+      "hall": 24,
+      "native_seed": 6671280682247639474,
+      "initial_sha256": "66f9277bf036a3eae5dc1b22920e154a8aa8e86cad15e18b6060222221f98aff",
+      "state_sha256": "00b473829a6b6944bb1be057462120860685ea7a99ecc00fa311531520bdb35a",
+      "feature_sha256": "900c5c9918b58359ecc93e989262bfbf3922ef0d662aa7de92af5cddd9ad187b",
+      "cards_sha256": "e0b41bd1c3a826d3be00b42645305bad9f774d92bd3c7f3a1f9e7a429760b107",
+      "native_mask_sha256": "221537f8e8e1fb6ae51c3614a138a5c7cf2aeed2d94e976e778a9199ea1ed64a",
+      "effective_mask_sha256": "221537f8e8e1fb6ae51c3614a138a5c7cf2aeed2d94e976e778a9199ea1ed64a",
+      "root": {
+        "turn": 9,
+        "tier": 4,
+        "health": 1,
+        "armor": 0,
+        "gold": 4,
+        "upgrade_price": 11,
+        "board_size": 6,
+        "total_atk_hp": 72,
+        "board": [
+          {
+            "card": "BG33_886",
+            "tier": 1,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tusked Camper",
+            "text": "Rally: This plays a Blood Gem on itself."
+          },
+          {
+            "card": "BG25_022",
+            "tier": 2,
+            "atk": 7,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Skull",
+            "text": "Reborn Deathrattle: Give a friendly Undead +1/+2."
+          },
+          {
+            "card": "BG37_887",
+            "tier": 3,
+            "atk": 12,
+            "hp": 12,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Driftaway Djinni",
+            "text": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4."
+          },
+          {
+            "card": "BG31_816",
+            "tier": 2,
+            "atk": 4,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Fire Baller",
+            "text": "When you sell this, give your minions +1 Attack. Improve your future Ballers."
+          },
+          {
+            "card": "BG37_515",
+            "tier": 5,
+            "atk": 12,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Timewarped Replicator",
+            "text": "Deathrattle: Discard your 2 right-most cards to summon a Timewarped Replicator."
+          },
+          {
+            "card": "BG36_099",
+            "tier": 2,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Brain Rotter",
+            "text": "Activate (0): Discard a card to give your Deity +2/+2."
+          }
+        ],
+        "growth_sources": [
+          "BG37_887"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_887",
+            "title": "Driftaway Djinni",
+            "minion": true,
+            "tier": 3,
+            "text": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4.",
+            "atk": 6,
+            "hp": 5
+          },
+          {
+            "slot": 1,
+            "card": "BG37_037",
+            "title": "Tenacious Thorn-witch",
+            "minion": true,
+            "tier": 3,
+            "text": "Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+3 this game. (8 left!)",
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG26_160",
+            "title": "Prickly Piper",
+            "minion": true,
+            "tier": 3,
+            "text": "Deathrattle: Your Blood Gems give an extra +1 Attack this game.",
+            "atk": 5,
+            "hp": 1
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG27_000",
+            "title": "Iron Groundskeeper",
+            "minion": true,
+            "tier": 3,
+            "text": "Battlecry: Get 2 copies of Fortify.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          },
+          {
+            "slot": 1,
+            "card": "BGS_126",
+            "title": "Wildfire Elemental",
+            "minion": true,
+            "tier": 3,
+            "text": "After this attacks and kills a minion, deal excess damage to an adjacent enemy.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 6,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG35_432",
+            "title": "Bristleback Bully",
+            "minion": true,
+            "tier": 2,
+            "text": "Taunt Deathrattle: Get a Blood Gem that also gives a Quilboar Taunt.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 2
+          },
+          {
+            "slot": 3,
+            "card": "BG28_303",
+            "title": "Disguised Graverobber",
+            "minion": true,
+            "tier": 3,
+            "text": "Battlecry: Destroy a friendly Undead to get a plain copy of it.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "BG36_624",
+            "title": "Repair Job",
+            "minion": false,
+            "tier": 3,
+            "text": "Give a minion +4/+8.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "buy",
+        "card": "BGS_126",
+        "index": 9
+      },
+      "growth_plan": {
+        "kind": "play",
+        "card": "BG37_887",
+        "index": 52
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BGS_126",
+        "tier": 3,
+        "price": 3,
+        "atk": 6,
+        "hp": 3,
+        "eligible": false,
+        "value": 11.0
+      },
+      "growth_target": {
+        "action": 52,
+        "card": "BG37_887",
+        "source": "hand",
+        "tier": 3,
+        "reason": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4."
+      }
+    },
+    {
+      "id": "exam.native.34.engine4",
+      "family": "engine4",
+      "producer": "native",
+      "hall": 34,
+      "native_seed": 5858694340608944359,
+      "initial_sha256": "fe7ae76dab979968e6ab7f8d9013c1640f5ea888ec48555e54ed143c7b726e5b",
+      "state_sha256": "221fcf79786d21af1b14051d950748e5b7b29153547d53ba07bcba45b4dd4063",
+      "feature_sha256": "a3fb687cc65c423172ccc5b802f41ef16dbd2f3f9e8c6c8b1a5d2de2ab00a0fb",
+      "cards_sha256": "4d9951ed2ba6407e38a6eeb15547a33b09acd2f77db8da239bbc6c9dbd795b01",
+      "native_mask_sha256": "09c6f2760582e050548c53e509fa1c2e74d89c06f9d22a17ac3696891e393932",
+      "effective_mask_sha256": "09c6f2760582e050548c53e509fa1c2e74d89c06f9d22a17ac3696891e393932",
+      "root": {
+        "turn": 8,
+        "tier": 4,
+        "health": 27,
+        "armor": 0,
+        "gold": 10,
+        "upgrade_price": 10,
+        "board_size": 7,
+        "total_atk_hp": 70,
+        "board": [
+          {
+            "card": "BG_BOT_911",
+            "tier": 2,
+            "atk": 2,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Annoy-o-Module",
+            "text": "Magnetic Divine Shield Taunt"
+          },
+          {
+            "card": "BG25_022",
+            "tier": 2,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Skull",
+            "text": "Reborn Deathrattle: Give a friendly Undead +1/+2."
+          },
+          {
+            "card": "BG25_001",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          },
+          {
+            "card": "BG25_001_G",
+            "tier": 1,
+            "atk": 4,
+            "hp": 5,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Risen Rider",
+            "text": "Taunt Reborn"
+          },
+          {
+            "card": "BG20_104",
+            "tier": 4,
+            "atk": 5,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bonker",
+            "text": "Windfury Rally: This plays a Blood Gem on all your other minions."
+          },
+          {
+            "card": "BG34_Giant_362",
+            "tier": 5,
+            "atk": 12,
+            "hp": 12,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Timewarped Goldrinn",
+            "text": "Deathrattle: Cast Goldrinn's Blessing twice."
+          },
+          {
+            "card": "BG33_886_G",
+            "tier": 1,
+            "atk": 4,
+            "hp": 6,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Tusked Camper",
+            "text": "Rally: This plays 2 Blood Gems on itself."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG33_885",
+            "title": "Sanguine Refiner",
+            "minion": true,
+            "tier": 5,
+            "text": "Rally: Your Blood Gems give an extra +1/+1 this game.",
+            "atk": 4,
+            "hp": 9
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_041",
+            "title": "Patrolling Gargoyle",
+            "minion": true,
+            "tier": 2,
+            "text": "Battlecry: Get an Unholy Ritual.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 3,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG37_039",
+            "title": "Saronite Colossus",
+            "minion": true,
+            "tier": 4,
+            "text": "Whenever you would summon an excess minion, give your highest-Health minion +10/+10.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 6
+          },
+          {
+            "slot": 2,
+            "card": "BG32_340",
+            "title": "Maw Caster",
+            "minion": true,
+            "tier": 4,
+            "text": "Battlecry: Destroy a friendly Undead to Discover an Undead.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 4,
+            "hp": 5
+          },
+          {
+            "slot": 3,
+            "card": "BG_BOT_911",
+            "title": "Annoy-o-Module",
+            "minion": true,
+            "tier": 2,
+            "text": "Magnetic Divine Shield Taunt",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 4
+          },
+          {
+            "slot": 4,
+            "card": "BG24_715",
+            "title": "Patient Scout",
+            "minion": true,
+            "tier": 2,
+            "text": "When you sell this, Discover a Tier 1 minion. (Improves each turn!)",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          },
+          {
+            "slot": 5,
+            "card": "BG28_845",
+            "title": "Natural Blessing",
+            "minion": false,
+            "tier": 4,
+            "text": "Choose a minion. Give all minions that share a type with it +2/+2.",
+            "cost": 2,
+            "can_buy": true
+          }
+        ]
+      },
+      "tempo_plan": {
+        "kind": "sell",
+        "card": "BG25_022",
+        "index": 17
+      },
+      "growth_plan": {
+        "kind": "buy",
+        "card": "BG37_039",
+        "index": 9
+      },
+      "tempo_offer": {
+        "action": 9,
+        "id": "BG37_039",
+        "tier": 4,
+        "price": 3,
+        "atk": 4,
+        "hp": 6,
+        "eligible": false,
+        "value": 16.0
+      },
+      "growth_target": {
+        "action": 9,
+        "card": "BG37_039",
+        "source": "shop",
+        "tier": 4,
+        "reason": "Whenever you would summon an excess minion, give your highest-Health minion +10/+10."
+      }
+    }
+  ],
+  "archive_sha256": "1ea8e789eac340f99e33d547c46f37213134c899ac06c36011dedd04ae9c6f35"
+}

@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "status_scope": "stage1 simple rules",
+  "seed": 209371000,
+  "native_source_hash": "6c2afe6701810e7c",
+  "control_hash": "e697e29a6f4b1d97",
+  "control": "Master Thief 902 candidate bit toggled",
+  "identical_cold_native_traces": true,
+  "simple_rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "experimental_mode": false,
+    "timewarp_enabled": false,
+    "lesser_trinket_turn": 4294967295,
+    "greater_trinket_turn": 4294967295,
+    "dark_gift_unlock_turn": 4294967295,
+    "lobby_races": 3,
+    "lobby_types": [
+      "BEAST",
+      "MECHANICAL",
+      "MURLOC"
+    ],
+    "aberration_forced": false,
+    "hero_pool": [
+      "BG20_HERO_301",
+      "BG21_HERO_000",
+      "BG22_HERO_000",
+      "BG22_HERO_305",
+      "TB_BaconShop_HERO_01",
+      "TB_BaconShop_HERO_11",
+      "TB_BaconShop_HERO_12",
+      "TB_BaconShop_HERO_14",
+      "TB_BaconShop_HERO_22",
+      "TB_BaconShop_HERO_34",
+      "TB_BaconShop_HERO_35",
+      "TB_BaconShop_HERO_36",
+      "TB_BaconShop_HERO_38",
+      "TB_BaconShop_HERO_39",
+      "TB_BaconShop_HERO_52",
+      "TB_BaconShop_HERO_60"
+    ],
+    "excluded_cards": [
+      "EBG_Spell_037"
+    ]
+  },
+  "full_rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "rules_sha256": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+  "page": {
+    "action_count": 245,
+    "action_196": "NextHandPage",
+    "rejected_with_empty_hand": true,
+    "accepted_with_11_hand_cards": true,
+    "observation_changed": true,
+    "played_eleventh_card": true
+  },
+  "simple": {
+    "games": 16,
+    "completed_seats": 128,
+    "build_invariant_state_trace": "912e64efadaa47d6f919b05d1f19ae0dc472a7eee498088e539418038d3f43d7",
+    "native_bot_decisions": 16736,
+    "legal_mask_violations": 0,
+    "engine_rejections": 0,
+    "rejections": [],
+    "accepted_nonterminal_nonzero_rewards": 0,
+    "observed_terminal_reward_by_place": {
+      "8": -1.0,
+      "7": -0.7142857,
+      "6": -0.4285715,
+      "5": -0.1428572,
+      "4": 0.1428571,
+      "3": 0.4285714,
+      "2": 0.7142857,
+      "1": 1.0
+    },
+    "cold_episode_zero_previous_empty_all_snapshots": true,
+    "hero_options_distinct": 16,
+    "minion_universe_counts": [
+      94,
+      94
+    ],
+    "spell_universe_counts": [
+      59,
+      59
+    ],
+    "timewarp_seat_turns": {},
+    "trinket_offer_seat_turns": 0,
+    "dark_gift_offer_or_button_seat_turns": 0
+  },
+  "full": {
+    "games": 16,
+    "completed_seats": 128,
+    "build_invariant_state_trace": "483d76dfa0bf8d07beb1ee631e1be1e942299e941021b82b654f2d4edeed1e58",
+    "native_bot_decisions": 17014,
+    "legal_mask_violations": 0,
+    "engine_rejections": 1,
+    "rejections": [
+      {
+        "lane": 15,
+        "seat": 2,
+        "turn": 10,
+        "action": 22,
+        "name": "Sell(6)",
+        "mask_pre_step": true,
+        "isolated": "accepted",
+        "after_prior_ready_seats": "a choice is pending",
+        "reward": -0.01
+      }
+    ],
+    "accepted_nonterminal_nonzero_rewards": 0,
+    "observed_terminal_reward_by_place": {
+      "8": -1.0,
+      "6": -0.4285715,
+      "7": -0.7142857,
+      "5": -0.1428572,
+      "4": 0.1428571,
+      "3": 0.4285714,
+      "2": 0.7142857,
+      "1": 1.0
+    },
+    "cold_episode_zero_previous_empty_all_snapshots": true,
+    "hero_options_distinct": 104,
+    "minion_universe_counts": [
+      137,
+      140
+    ],
+    "spell_universe_counts": [
+      61,
+      70
+    ],
+    "timewarp_seat_turns": {
+      "5": 1,
+      "6": 128,
+      "8": 11,
+      "9": 117
+    },
+    "trinket_offer_seat_turns": 12,
+    "dark_gift_offer_or_button_seat_turns": 0
+  },
+  "single_control": {
+    "simple": {
+      "games": 16,
+      "seed": 209371000,
+      "controlled": [
+        0
+      ],
+      "bot_decisions": 2137,
+      "rejected": 0,
+      "placements": [
+        4,
+        1,
+        7,
+        7,
+        7,
+        2,
+        1,
+        6,
+        7,
+        5,
+        4,
+        4,
+        3,
+        2,
+        8,
+        4
+      ]
+    },
+    "full": {
+      "games": 16,
+      "seed": 209371000,
+      "controlled": [
+        0
+      ],
+      "bot_decisions": 2256,
+      "rejected": 0,
+      "placements": [
+        1,
+        4,
+        6,
+        2,
+        8,
+        7,
+        4,
+        1,
+        8,
+        3,
+        2,
+        4,
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  }
+}

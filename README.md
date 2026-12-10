@@ -6,7 +6,15 @@ Train a policy to play eight-player solo Battlegrounds. A small Transformer read
 
 ## Which checkpoint should I use?
 
-**Start with A1.** Across 512 held-out seeds, A1 averaged **3.06** against seven scripted opponents. The built-in bot averaged **4.48** in the same seat on the same seeds. A1 finished in the top four in **80.1%** of games. [A1 weights](results/stage-a/policy.pt) · [Stage A report](results/stage-a/RESULTS.md) · [Per-game results](results/stage-a/holdout/pairs.jsonl)
+For the 37.2 cold-start simulator, use the **3M-decision policy trained against native bots**. On 384 held-out simulation seeds it averaged **6.466** against recorded boards and **3.266** against native bots. On the same recorded boards G1 averaged **7.201**. [Selected policy](results/diagnosis-37.2/promoted/policy.pt) · [Experiment record and per-game evidence](results/diagnosis-37.2/README.md) · [<kbd>简体中文</kbd>](results/diagnosis-37.2/README.md#简体中文)
+
+Six frozen checkpoints were compared on both official TavernBench splits and in paired eight-player games. C1 leads local policies on the primary Play score at **88.41%**, against **91.44%** for TavernAgent. The G1 specialist finds **12/23** best minion buys, up from **2/23** for A1, while correct upgrades fall from **17/19** to **5/19**. The report includes all weights, individual decisions and a separate transfer test on 37.2. [Model comparison and weights](results/stage-e/RESULTS.md) · [<kbd>简体中文</kbd>](results/stage-e/RESULTS.zh-CN.md)
+
+A separate Season 15 engine runs client build **37.2.0.258741**. The release report covers the card rotation, Timewarped Tavern, keyword behavior and live-game checks. [Season 15 simulator and validation](simulator/37.2/README.md)
+
+The 37.2 curriculum record includes the 8M-decision focused-recruitment A/B and the paired test of upgrading while retaining enough resources to add the same minion. [37.2 training and experiment index](results/curriculum-37.2/README.md)
+
+**A1 is the original scripted-opponent baseline.** Across 512 held-out seeds, A1 averaged **3.06** against seven scripted opponents. The built-in bot averaged **4.48** in the same seat on the same seeds. A1 finished in the top four in **80.1%** of games. [A1 weights](results/stage-a/policy.pt) · [Stage A report](results/stage-a/RESULTS.md) · [Per-game results](results/stage-a/holdout/pairs.jsonl)
 
 | Checkpoint | Training opponents | Result |
 | --- | --- | --- |
@@ -15,6 +23,10 @@ Train a policy to play eight-player solo Battlegrounds. A small Transformer read
 | [Script-only control](results/stage-b/control.pt) | Continued from A1 with four scripted bots and the same training budget | Averaged 6.01 on the same replay boards |
 
 Lower placement is better. The recorded-board experiment used simulated lobbies and separate source games for training, validation and testing. Its results varied by opponent source, and the paired intervals included zero. [Stage B report](results/stage-b/RESULTS.md)
+
+On the official TavernBench paper split, A1 with combat lookahead scored 88.22% Play against 91.44% for the released TavernAgent answers. The largest difference was in first-action planning, where A1 got 20 of 56 decisions right and TavernAgent got 42. [TavernBench results by scenario](results/tavernbench/README.md)
+
+Stage C fine-tuned A1 on 808,896 simulated continuations. C1 found 3 of 7 correct refreshes and improved on pure Discover prompts. First-action planning fell to 18/56, with buying still the largest gap to the paper model. [Stage C results and model](results/stage-c/RESULTS.md)
 
 ## Run your first game on Windows
 

@@ -1,0 +1,1450 @@
+{
+  "branches": {
+    "19001-A": {
+      "policy_sha256": "1baf80ad271e2553bedc1b863ef02943a83fd7bf18cb01b623b0b5090a4a38f5",
+      "parent_policy_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "rolling_state_sha256": "991c4f2e98cc3c7c6d97e9178363bf8b1a96a66fe72c58581c0306f33976c814",
+      "optimizer_states": 140,
+      "used": 300000,
+      "collected": 648759,
+      "games": 1920,
+      "updates": 120,
+      "injections": 0,
+      "rank_counts": [
+        418,
+        336,
+        320,
+        299,
+        234,
+        159,
+        99,
+        55
+      ],
+      "active_seconds": 695.5141344000058,
+      "ppo_step_means": {
+        "kl": 0.0015823195766079489,
+        "clipfrac": 0.013610000000000002,
+        "ent": 1.1289108416597047
+      },
+      "sampled_rollout_mean": 3.386979166666667,
+      "curve": [
+        {
+          "ppo_decisions": 10000,
+          "sampled_games": 64,
+          "rollout_mean": 3.34375,
+          "kl": 0.007889181200736894,
+          "clipfrac": 0.07900000000000001
+        },
+        {
+          "ppo_decisions": 20000,
+          "sampled_games": 64,
+          "rollout_mean": 3.21875,
+          "kl": 0.004369506118396984,
+          "clipfrac": 0.0441
+        },
+        {
+          "ppo_decisions": 30000,
+          "sampled_games": 64,
+          "rollout_mean": 3.390625,
+          "kl": 0.001967648692230803,
+          "clipfrac": 0.018199999999999994
+        },
+        {
+          "ppo_decisions": 40000,
+          "sampled_games": 64,
+          "rollout_mean": 3.390625,
+          "kl": 0.0013184416973749508,
+          "clipfrac": 0.012899999999999998
+        },
+        {
+          "ppo_decisions": 50000,
+          "sampled_games": 64,
+          "rollout_mean": 2.6875,
+          "kl": 0.0011721041812146069,
+          "clipfrac": 0.0086
+        },
+        {
+          "ppo_decisions": 60000,
+          "sampled_games": 64,
+          "rollout_mean": 3.296875,
+          "kl": 0.0018267691455299405,
+          "clipfrac": 0.014699999999999998
+        },
+        {
+          "ppo_decisions": 70000,
+          "sampled_games": 64,
+          "rollout_mean": 3.34375,
+          "kl": 0.0007801833038772471,
+          "clipfrac": 0.006500000000000001
+        },
+        {
+          "ppo_decisions": 80000,
+          "sampled_games": 64,
+          "rollout_mean": 3.125,
+          "kl": 0.00138196195668592,
+          "clipfrac": 0.009899999999999999
+        },
+        {
+          "ppo_decisions": 90000,
+          "sampled_games": 64,
+          "rollout_mean": 2.8125,
+          "kl": 0.0007280781135612423,
+          "clipfrac": 0.004399999999999999
+        },
+        {
+          "ppo_decisions": 100000,
+          "sampled_games": 64,
+          "rollout_mean": 3.65625,
+          "kl": 0.002250361616328185,
+          "clipfrac": 0.0184
+        },
+        {
+          "ppo_decisions": 110000,
+          "sampled_games": 64,
+          "rollout_mean": 3.65625,
+          "kl": 0.0011616600055777795,
+          "clipfrac": 0.009200000000000002
+        },
+        {
+          "ppo_decisions": 120000,
+          "sampled_games": 64,
+          "rollout_mean": 3.765625,
+          "kl": 0.0012071018494243832,
+          "clipfrac": 0.008700000000000001
+        },
+        {
+          "ppo_decisions": 130000,
+          "sampled_games": 64,
+          "rollout_mean": 3.703125,
+          "kl": 0.0011573162306727828,
+          "clipfrac": 0.009399999999999999
+        },
+        {
+          "ppo_decisions": 140000,
+          "sampled_games": 64,
+          "rollout_mean": 3.71875,
+          "kl": 0.0010928357944380452,
+          "clipfrac": 0.009899999999999999
+        },
+        {
+          "ppo_decisions": 150000,
+          "sampled_games": 64,
+          "rollout_mean": 3.265625,
+          "kl": 0.0005848529322477916,
+          "clipfrac": 0.0037000000000000006
+        },
+        {
+          "ppo_decisions": 160000,
+          "sampled_games": 64,
+          "rollout_mean": 3.625,
+          "kl": 0.0013149384796810706,
+          "clipfrac": 0.008700000000000001
+        },
+        {
+          "ppo_decisions": 170000,
+          "sampled_games": 64,
+          "rollout_mean": 3.34375,
+          "kl": 0.0008840883931635019,
+          "clipfrac": 0.0065
+        },
+        {
+          "ppo_decisions": 180000,
+          "sampled_games": 64,
+          "rollout_mean": 3.5625,
+          "kl": 0.0017479008719289767,
+          "clipfrac": 0.0182
+        },
+        {
+          "ppo_decisions": 190000,
+          "sampled_games": 64,
+          "rollout_mean": 3.09375,
+          "kl": 0.0010427084359362765,
+          "clipfrac": 0.008
+        },
+        {
+          "ppo_decisions": 200000,
+          "sampled_games": 64,
+          "rollout_mean": 3.5,
+          "kl": 0.0014649355549560233,
+          "clipfrac": 0.0136
+        },
+        {
+          "ppo_decisions": 210000,
+          "sampled_games": 64,
+          "rollout_mean": 3.46875,
+          "kl": 0.0011732462382292043,
+          "clipfrac": 0.006900000000000001
+        },
+        {
+          "ppo_decisions": 220000,
+          "sampled_games": 64,
+          "rollout_mean": 3.734375,
+          "kl": 0.0009787215092952552,
+          "clipfrac": 0.0063
+        },
+        {
+          "ppo_decisions": 230000,
+          "sampled_games": 64,
+          "rollout_mean": 3.3125,
+          "kl": 0.002345721883883872,
+          "clipfrac": 0.0238
+        },
+        {
+          "ppo_decisions": 240000,
+          "sampled_games": 64,
+          "rollout_mean": 3.203125,
+          "kl": 0.0010616219442170232,
+          "clipfrac": 0.009600000000000001
+        },
+        {
+          "ppo_decisions": 250000,
+          "sampled_games": 64,
+          "rollout_mean": 3.46875,
+          "kl": 0.0010110237269672665,
+          "clipfrac": 0.0065
+        },
+        {
+          "ppo_decisions": 260000,
+          "sampled_games": 64,
+          "rollout_mean": 3.484375,
+          "kl": 0.001191242139090015,
+          "clipfrac": 0.010499999999999999
+        },
+        {
+          "ppo_decisions": 270000,
+          "sampled_games": 64,
+          "rollout_mean": 3.78125,
+          "kl": 0.001142815677975186,
+          "clipfrac": 0.009
+        },
+        {
+          "ppo_decisions": 280000,
+          "sampled_games": 64,
+          "rollout_mean": 3.34375,
+          "kl": 0.0016704290442486852,
+          "clipfrac": 0.014899999999999997
+        },
+        {
+          "ppo_decisions": 290000,
+          "sampled_games": 64,
+          "rollout_mean": 3.3125,
+          "kl": 0.0009306414504194437,
+          "clipfrac": 0.005399999999999999
+        },
+        {
+          "ppo_decisions": 300000,
+          "sampled_games": 64,
+          "rollout_mean": 3.0,
+          "kl": 0.0006215491099491217,
+          "clipfrac": 0.0027999999999999995
+        }
+      ]
+    },
+    "19001-B": {
+      "policy_sha256": "f59e70e2bdc2de3cc21c47318a95f725753416307d67230ba1eb303ed78ce4d3",
+      "parent_policy_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "rolling_state_sha256": "fd0fdbd2af784762b9bdc3befc5f9c6b898ac2d16cd3effc2044b028c13860ff",
+      "optimizer_states": 140,
+      "used": 300000,
+      "collected": 501766,
+      "games": 1920,
+      "updates": 120,
+      "injections": 144292,
+      "rank_counts": [
+        2,
+        71,
+        254,
+        405,
+        440,
+        360,
+        275,
+        113
+      ],
+      "active_seconds": 776.7492656000068,
+      "ppo_step_means": {
+        "kl": 0.0017869932738718225,
+        "clipfrac": 0.016503333333333335,
+        "ent": 1.1265808997193971
+      },
+      "sampled_rollout_mean": 5.059895833333333,
+      "curve": [
+        {
+          "ppo_decisions": 10000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.013474506813412583,
+          "clipfrac": 0.11400000000000002
+        },
+        {
+          "ppo_decisions": 20000,
+          "sampled_games": 64,
+          "rollout_mean": 5.046875,
+          "kl": 0.005554913704454743,
+          "clipfrac": 0.05450000000000001
+        },
+        {
+          "ppo_decisions": 30000,
+          "sampled_games": 64,
+          "rollout_mean": 5.296875,
+          "kl": 0.001535797788532399,
+          "clipfrac": 0.0138
+        },
+        {
+          "ppo_decisions": 40000,
+          "sampled_games": 64,
+          "rollout_mean": 5.21875,
+          "kl": 0.0007735863183598184,
+          "clipfrac": 0.006699999999999999
+        },
+        {
+          "ppo_decisions": 50000,
+          "sampled_games": 64,
+          "rollout_mean": 5.109375,
+          "kl": 0.0012207975235502214,
+          "clipfrac": 0.01
+        },
+        {
+          "ppo_decisions": 60000,
+          "sampled_games": 64,
+          "rollout_mean": 5.125,
+          "kl": 0.0006360560954871096,
+          "clipfrac": 0.005399999999999999
+        },
+        {
+          "ppo_decisions": 70000,
+          "sampled_games": 64,
+          "rollout_mean": 5.21875,
+          "kl": 0.000855648165493476,
+          "clipfrac": 0.005999999999999999
+        },
+        {
+          "ppo_decisions": 80000,
+          "sampled_games": 64,
+          "rollout_mean": 5.265625,
+          "kl": 0.001062836847547707,
+          "clipfrac": 0.0081
+        },
+        {
+          "ppo_decisions": 90000,
+          "sampled_games": 64,
+          "rollout_mean": 5.140625,
+          "kl": 0.0013075624835975715,
+          "clipfrac": 0.0109
+        },
+        {
+          "ppo_decisions": 100000,
+          "sampled_games": 64,
+          "rollout_mean": 4.890625,
+          "kl": 0.0018573002007823613,
+          "clipfrac": 0.020700000000000003
+        },
+        {
+          "ppo_decisions": 110000,
+          "sampled_games": 64,
+          "rollout_mean": 5.046875,
+          "kl": 0.0015418176438056685,
+          "clipfrac": 0.0138
+        },
+        {
+          "ppo_decisions": 120000,
+          "sampled_games": 64,
+          "rollout_mean": 4.890625,
+          "kl": 0.0007032941584459629,
+          "clipfrac": 0.004299999999999999
+        },
+        {
+          "ppo_decisions": 130000,
+          "sampled_games": 64,
+          "rollout_mean": 5.265625,
+          "kl": 0.0006321191479862485,
+          "clipfrac": 0.0027000000000000006
+        },
+        {
+          "ppo_decisions": 140000,
+          "sampled_games": 64,
+          "rollout_mean": 5.125,
+          "kl": 0.0012177301540842287,
+          "clipfrac": 0.011300000000000001
+        },
+        {
+          "ppo_decisions": 150000,
+          "sampled_games": 64,
+          "rollout_mean": 5.484375,
+          "kl": 0.001368882151686047,
+          "clipfrac": 0.014699999999999998
+        },
+        {
+          "ppo_decisions": 160000,
+          "sampled_games": 64,
+          "rollout_mean": 4.734375,
+          "kl": 0.0028497813062188775,
+          "clipfrac": 0.032299999999999995
+        },
+        {
+          "ppo_decisions": 170000,
+          "sampled_games": 64,
+          "rollout_mean": 4.78125,
+          "kl": 0.0019507837493896352,
+          "clipfrac": 0.022399999999999996
+        },
+        {
+          "ppo_decisions": 180000,
+          "sampled_games": 64,
+          "rollout_mean": 5.4375,
+          "kl": 0.0015578440430370042,
+          "clipfrac": 0.013900000000000003
+        },
+        {
+          "ppo_decisions": 190000,
+          "sampled_games": 64,
+          "rollout_mean": 5.015625,
+          "kl": 0.0030481200817917163,
+          "clipfrac": 0.04
+        },
+        {
+          "ppo_decisions": 200000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.0009891631131756506,
+          "clipfrac": 0.010499999999999997
+        },
+        {
+          "ppo_decisions": 210000,
+          "sampled_games": 64,
+          "rollout_mean": 4.859375,
+          "kl": 0.0006798884898017038,
+          "clipfrac": 0.004
+        },
+        {
+          "ppo_decisions": 220000,
+          "sampled_games": 64,
+          "rollout_mean": 4.5625,
+          "kl": 0.00048424496300310694,
+          "clipfrac": 0.0026000000000000007
+        },
+        {
+          "ppo_decisions": 230000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0007881219306243663,
+          "clipfrac": 0.0036
+        },
+        {
+          "ppo_decisions": 240000,
+          "sampled_games": 64,
+          "rollout_mean": 5.21875,
+          "kl": 0.0015973407915662007,
+          "clipfrac": 0.0211
+        },
+        {
+          "ppo_decisions": 250000,
+          "sampled_games": 64,
+          "rollout_mean": 4.71875,
+          "kl": 0.0008465276113573533,
+          "clipfrac": 0.0035
+        },
+        {
+          "ppo_decisions": 260000,
+          "sampled_games": 64,
+          "rollout_mean": 4.765625,
+          "kl": 0.0004641484493633401,
+          "clipfrac": 0.0020000000000000005
+        },
+        {
+          "ppo_decisions": 270000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.0014020421113832477,
+          "clipfrac": 0.012599999999999997
+        },
+        {
+          "ppo_decisions": 280000,
+          "sampled_games": 64,
+          "rollout_mean": 4.84375,
+          "kl": 0.0009590921267776711,
+          "clipfrac": 0.008300000000000002
+        },
+        {
+          "ppo_decisions": 290000,
+          "sampled_games": 64,
+          "rollout_mean": 4.890625,
+          "kl": 0.001481329865969049,
+          "clipfrac": 0.0169
+        },
+        {
+          "ppo_decisions": 300000,
+          "sampled_games": 64,
+          "rollout_mean": 5.578125,
+          "kl": 0.0007685203854696023,
+          "clipfrac": 0.0045
+        }
+      ]
+    },
+    "19001-C": {
+      "policy_sha256": "6a512a60f06cf118e431a7889c64b68f208664a2196774cdc51c74d39f5313b2",
+      "parent_policy_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "rolling_state_sha256": "9a56fd9c3bf8eb4348775a595e4ca51e8507332bf3c4974fcf6dbb1406395d65",
+      "optimizer_states": 140,
+      "used": 300000,
+      "collected": 522437,
+      "games": 1920,
+      "updates": 120,
+      "injections": 142410,
+      "rank_counts": [
+        4,
+        51,
+        191,
+        384,
+        446,
+        416,
+        285,
+        143
+      ],
+      "active_seconds": 800.0441756,
+      "ppo_step_means": {
+        "kl": 0.0017839930415579324,
+        "clipfrac": 0.01576333333333333,
+        "ent": 1.0953841548681258
+      },
+      "sampled_rollout_mean": 5.25,
+      "curve": [
+        {
+          "ppo_decisions": 10000,
+          "sampled_games": 64,
+          "rollout_mean": 5.34375,
+          "kl": 0.01578354089504822,
+          "clipfrac": 0.11709999999999998
+        },
+        {
+          "ppo_decisions": 20000,
+          "sampled_games": 64,
+          "rollout_mean": 5.3125,
+          "kl": 0.005221067987104632,
+          "clipfrac": 0.0455
+        },
+        {
+          "ppo_decisions": 30000,
+          "sampled_games": 64,
+          "rollout_mean": 5.390625,
+          "kl": 0.002952307958577007,
+          "clipfrac": 0.0349
+        },
+        {
+          "ppo_decisions": 40000,
+          "sampled_games": 64,
+          "rollout_mean": 5.015625,
+          "kl": 0.0013677834210486005,
+          "clipfrac": 0.017300000000000003
+        },
+        {
+          "ppo_decisions": 50000,
+          "sampled_games": 64,
+          "rollout_mean": 4.96875,
+          "kl": 0.0006680876498976544,
+          "clipfrac": 0.0048000000000000004
+        },
+        {
+          "ppo_decisions": 60000,
+          "sampled_games": 64,
+          "rollout_mean": 5.15625,
+          "kl": 0.0009113017291393354,
+          "clipfrac": 0.006999999999999999
+        },
+        {
+          "ppo_decisions": 70000,
+          "sampled_games": 64,
+          "rollout_mean": 5.46875,
+          "kl": 0.00047390089472403474,
+          "clipfrac": 0.0034999999999999996
+        },
+        {
+          "ppo_decisions": 80000,
+          "sampled_games": 64,
+          "rollout_mean": 5.015625,
+          "kl": 0.0014151360139232978,
+          "clipfrac": 0.014300000000000004
+        },
+        {
+          "ppo_decisions": 90000,
+          "sampled_games": 64,
+          "rollout_mean": 5.140625,
+          "kl": 0.0007370259737711979,
+          "clipfrac": 0.0045000000000000005
+        },
+        {
+          "ppo_decisions": 100000,
+          "sampled_games": 64,
+          "rollout_mean": 5.375,
+          "kl": 0.0009948038578287439,
+          "clipfrac": 0.0104
+        },
+        {
+          "ppo_decisions": 110000,
+          "sampled_games": 64,
+          "rollout_mean": 5.546875,
+          "kl": 0.0007437979857873272,
+          "clipfrac": 0.0069
+        },
+        {
+          "ppo_decisions": 120000,
+          "sampled_games": 64,
+          "rollout_mean": 5.359375,
+          "kl": 0.0008149825310760906,
+          "clipfrac": 0.0056
+        },
+        {
+          "ppo_decisions": 130000,
+          "sampled_games": 64,
+          "rollout_mean": 5.421875,
+          "kl": 0.0004749032386601543,
+          "clipfrac": 0.0025000000000000005
+        },
+        {
+          "ppo_decisions": 140000,
+          "sampled_games": 64,
+          "rollout_mean": 5.375,
+          "kl": 0.0013285234618181682,
+          "clipfrac": 0.012799999999999999
+        },
+        {
+          "ppo_decisions": 150000,
+          "sampled_games": 64,
+          "rollout_mean": 5.328125,
+          "kl": 0.0008547192935958368,
+          "clipfrac": 0.0083
+        },
+        {
+          "ppo_decisions": 160000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0006886126112597211,
+          "clipfrac": 0.004600000000000001
+        },
+        {
+          "ppo_decisions": 170000,
+          "sampled_games": 64,
+          "rollout_mean": 5.3125,
+          "kl": 0.0008072169649907884,
+          "clipfrac": 0.0060999999999999995
+        },
+        {
+          "ppo_decisions": 180000,
+          "sampled_games": 64,
+          "rollout_mean": 5.28125,
+          "kl": 0.000691096871547435,
+          "clipfrac": 0.0025000000000000005
+        },
+        {
+          "ppo_decisions": 190000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.0007796402714489099,
+          "clipfrac": 0.006999999999999999
+        },
+        {
+          "ppo_decisions": 200000,
+          "sampled_games": 64,
+          "rollout_mean": 5.34375,
+          "kl": 0.001829049461561434,
+          "clipfrac": 0.020699999999999996
+        },
+        {
+          "ppo_decisions": 210000,
+          "sampled_games": 64,
+          "rollout_mean": 4.9375,
+          "kl": 0.0019312479654535878,
+          "clipfrac": 0.0194
+        },
+        {
+          "ppo_decisions": 220000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0006901502118379845,
+          "clipfrac": 0.0038
+        },
+        {
+          "ppo_decisions": 230000,
+          "sampled_games": 64,
+          "rollout_mean": 4.78125,
+          "kl": 0.0007668387227145943,
+          "clipfrac": 0.0054
+        },
+        {
+          "ppo_decisions": 240000,
+          "sampled_games": 64,
+          "rollout_mean": 5.21875,
+          "kl": 0.0013162493728268668,
+          "clipfrac": 0.011199999999999998
+        },
+        {
+          "ppo_decisions": 250000,
+          "sampled_games": 64,
+          "rollout_mean": 5.375,
+          "kl": 0.0012702369628690936,
+          "clipfrac": 0.015299999999999998
+        },
+        {
+          "ppo_decisions": 260000,
+          "sampled_games": 64,
+          "rollout_mean": 5.296875,
+          "kl": 0.0029422100865646255,
+          "clipfrac": 0.032
+        },
+        {
+          "ppo_decisions": 270000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0011124520213778408,
+          "clipfrac": 0.010599999999999998
+        },
+        {
+          "ppo_decisions": 280000,
+          "sampled_games": 64,
+          "rollout_mean": 5.484375,
+          "kl": 0.0008852733307357996,
+          "clipfrac": 0.0067
+        },
+        {
+          "ppo_decisions": 290000,
+          "sampled_games": 64,
+          "rollout_mean": 5.484375,
+          "kl": 0.0023041102094489346,
+          "clipfrac": 0.0262
+        },
+        {
+          "ppo_decisions": 300000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0007635232901000658,
+          "clipfrac": 0.006
+        }
+      ]
+    },
+    "29003-A": {
+      "policy_sha256": "654d7c5c5a9e7f954d1863a3de351ee7ccc7a548aff78939e5fd213231cb3273",
+      "parent_policy_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+      "rolling_state_sha256": "ab216102a3a826465888f5bcc66bc831957cb8a27298ef13c8eb01ff90d63242",
+      "optimizer_states": 140,
+      "used": 300000,
+      "collected": 549446,
+      "games": 1920,
+      "updates": 120,
+      "injections": 0,
+      "rank_counts": [
+        329,
+        394,
+        325,
+        282,
+        247,
+        165,
+        106,
+        72
+      ],
+      "active_seconds": 599.3933485999987,
+      "ppo_step_means": {
+        "kl": 0.001830208752406879,
+        "clipfrac": 0.01695333333333333,
+        "ent": 1.3814440852165224
+      },
+      "sampled_rollout_mean": 3.5223958333333334,
+      "curve": [
+        {
+          "ppo_decisions": 10000,
+          "sampled_games": 64,
+          "rollout_mean": 3.4375,
+          "kl": 0.006406951157781203,
+          "clipfrac": 0.06709999999999999
+        },
+        {
+          "ppo_decisions": 20000,
+          "sampled_games": 64,
+          "rollout_mean": 3.5625,
+          "kl": 0.002722435176041472,
+          "clipfrac": 0.0264
+        },
+        {
+          "ppo_decisions": 30000,
+          "sampled_games": 64,
+          "rollout_mean": 3.453125,
+          "kl": 0.0009823706459094268,
+          "clipfrac": 0.0063
+        },
+        {
+          "ppo_decisions": 40000,
+          "sampled_games": 64,
+          "rollout_mean": 3.5,
+          "kl": 0.002092193512295396,
+          "clipfrac": 0.019299999999999994
+        },
+        {
+          "ppo_decisions": 50000,
+          "sampled_games": 64,
+          "rollout_mean": 3.65625,
+          "kl": 0.0024325480925512515,
+          "clipfrac": 0.0326
+        },
+        {
+          "ppo_decisions": 60000,
+          "sampled_games": 64,
+          "rollout_mean": 3.578125,
+          "kl": 0.0012407478842503396,
+          "clipfrac": 0.0086
+        },
+        {
+          "ppo_decisions": 70000,
+          "sampled_games": 64,
+          "rollout_mean": 3.5,
+          "kl": 0.0017221735904030984,
+          "clipfrac": 0.012499999999999999
+        },
+        {
+          "ppo_decisions": 80000,
+          "sampled_games": 64,
+          "rollout_mean": 4.109375,
+          "kl": 0.0034701284069718567,
+          "clipfrac": 0.033600000000000005
+        },
+        {
+          "ppo_decisions": 90000,
+          "sampled_games": 64,
+          "rollout_mean": 3.46875,
+          "kl": 0.0009333129312130309,
+          "clipfrac": 0.0038
+        },
+        {
+          "ppo_decisions": 100000,
+          "sampled_games": 64,
+          "rollout_mean": 3.578125,
+          "kl": 0.0023855085995650323,
+          "clipfrac": 0.0166
+        },
+        {
+          "ppo_decisions": 110000,
+          "sampled_games": 64,
+          "rollout_mean": 2.9375,
+          "kl": 0.0005531054466561257,
+          "clipfrac": 0.002500000000000001
+        },
+        {
+          "ppo_decisions": 120000,
+          "sampled_games": 64,
+          "rollout_mean": 3.546875,
+          "kl": 0.0008063035126479577,
+          "clipfrac": 0.0055
+        },
+        {
+          "ppo_decisions": 130000,
+          "sampled_games": 64,
+          "rollout_mean": 3.234375,
+          "kl": 0.0013108142633770506,
+          "clipfrac": 0.005300000000000001
+        },
+        {
+          "ppo_decisions": 140000,
+          "sampled_games": 64,
+          "rollout_mean": 2.984375,
+          "kl": 0.0011097752720293135,
+          "clipfrac": 0.0084
+        },
+        {
+          "ppo_decisions": 150000,
+          "sampled_games": 64,
+          "rollout_mean": 3.25,
+          "kl": 0.0028745352393514294,
+          "clipfrac": 0.030699999999999998
+        },
+        {
+          "ppo_decisions": 160000,
+          "sampled_games": 64,
+          "rollout_mean": 3.515625,
+          "kl": 0.0011809797061734968,
+          "clipfrac": 0.0068000000000000005
+        },
+        {
+          "ppo_decisions": 170000,
+          "sampled_games": 64,
+          "rollout_mean": 3.28125,
+          "kl": 0.0017671266385535878,
+          "clipfrac": 0.016899999999999995
+        },
+        {
+          "ppo_decisions": 180000,
+          "sampled_games": 64,
+          "rollout_mean": 3.578125,
+          "kl": 0.0011851510277298728,
+          "clipfrac": 0.0101
+        },
+        {
+          "ppo_decisions": 190000,
+          "sampled_games": 64,
+          "rollout_mean": 3.328125,
+          "kl": 0.0007892154924284895,
+          "clipfrac": 0.005299999999999999
+        },
+        {
+          "ppo_decisions": 200000,
+          "sampled_games": 64,
+          "rollout_mean": 3.34375,
+          "kl": 0.0009381661896260653,
+          "clipfrac": 0.006199999999999999
+        },
+        {
+          "ppo_decisions": 210000,
+          "sampled_games": 64,
+          "rollout_mean": 3.328125,
+          "kl": 0.0015337499197647304,
+          "clipfrac": 0.013499999999999995
+        },
+        {
+          "ppo_decisions": 220000,
+          "sampled_games": 64,
+          "rollout_mean": 3.5625,
+          "kl": 0.0023392775940451927,
+          "clipfrac": 0.026999999999999993
+        },
+        {
+          "ppo_decisions": 230000,
+          "sampled_games": 64,
+          "rollout_mean": 3.578125,
+          "kl": 0.0006714710602738179,
+          "clipfrac": 0.0043999999999999985
+        },
+        {
+          "ppo_decisions": 240000,
+          "sampled_games": 64,
+          "rollout_mean": 3.796875,
+          "kl": 0.0011134946490344365,
+          "clipfrac": 0.0125
+        },
+        {
+          "ppo_decisions": 250000,
+          "sampled_games": 64,
+          "rollout_mean": 3.625,
+          "kl": 0.002193257694328964,
+          "clipfrac": 0.026899999999999993
+        },
+        {
+          "ppo_decisions": 260000,
+          "sampled_games": 64,
+          "rollout_mean": 3.546875,
+          "kl": 0.0020415367107659123,
+          "clipfrac": 0.021899999999999996
+        },
+        {
+          "ppo_decisions": 270000,
+          "sampled_games": 64,
+          "rollout_mean": 3.78125,
+          "kl": 0.0012878703789476445,
+          "clipfrac": 0.010599999999999998
+        },
+        {
+          "ppo_decisions": 280000,
+          "sampled_games": 64,
+          "rollout_mean": 3.875,
+          "kl": 0.001127125747275244,
+          "clipfrac": 0.008900000000000002
+        },
+        {
+          "ppo_decisions": 290000,
+          "sampled_games": 64,
+          "rollout_mean": 3.65625,
+          "kl": 0.002632439313825543,
+          "clipfrac": 0.0241
+        },
+        {
+          "ppo_decisions": 300000,
+          "sampled_games": 64,
+          "rollout_mean": 4.078125,
+          "kl": 0.0030624967183893797,
+          "clipfrac": 0.0343
+        }
+      ]
+    },
+    "29003-B": {
+      "policy_sha256": "b6e7c9c6227e5501a012b70807a1acc1ec6a494a15a2945945413e3b52938d00",
+      "parent_policy_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+      "rolling_state_sha256": "e672b411ef5a74c2242bf83627c57f15d233f3075073ba5fda893abb2ea3c896",
+      "optimizer_states": 140,
+      "used": 300000,
+      "collected": 424835,
+      "games": 1920,
+      "updates": 120,
+      "injections": 144501,
+      "rank_counts": [
+        5,
+        63,
+        269,
+        444,
+        424,
+        349,
+        243,
+        123
+      ],
+      "active_seconds": 714.1305159999993,
+      "ppo_step_means": {
+        "kl": 0.0015778482764961285,
+        "clipfrac": 0.013749999999999995,
+        "ent": 1.331644541676839
+      },
+      "sampled_rollout_mean": 5.006770833333333,
+      "curve": [
+        {
+          "ppo_decisions": 10000,
+          "sampled_games": 64,
+          "rollout_mean": 4.8125,
+          "kl": 0.013034294690069774,
+          "clipfrac": 0.14479999999999998
+        },
+        {
+          "ppo_decisions": 20000,
+          "sampled_games": 64,
+          "rollout_mean": 4.953125,
+          "kl": 0.0027787154177114073,
+          "clipfrac": 0.0276
+        },
+        {
+          "ppo_decisions": 30000,
+          "sampled_games": 64,
+          "rollout_mean": 5.296875,
+          "kl": 0.001300778375749058,
+          "clipfrac": 0.0094
+        },
+        {
+          "ppo_decisions": 40000,
+          "sampled_games": 64,
+          "rollout_mean": 4.984375,
+          "kl": 0.0012483677182749263,
+          "clipfrac": 0.0114
+        },
+        {
+          "ppo_decisions": 50000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.00112209893611438,
+          "clipfrac": 0.0084
+        },
+        {
+          "ppo_decisions": 60000,
+          "sampled_games": 64,
+          "rollout_mean": 4.9375,
+          "kl": 0.001693977801731222,
+          "clipfrac": 0.015299999999999998
+        },
+        {
+          "ppo_decisions": 70000,
+          "sampled_games": 64,
+          "rollout_mean": 5.109375,
+          "kl": 0.0009745227010991224,
+          "clipfrac": 0.006
+        },
+        {
+          "ppo_decisions": 80000,
+          "sampled_games": 64,
+          "rollout_mean": 5.15625,
+          "kl": 0.0007302835933221479,
+          "clipfrac": 0.0024000000000000002
+        },
+        {
+          "ppo_decisions": 90000,
+          "sampled_games": 64,
+          "rollout_mean": 5.15625,
+          "kl": 0.0009012905311469896,
+          "clipfrac": 0.005799999999999998
+        },
+        {
+          "ppo_decisions": 100000,
+          "sampled_games": 64,
+          "rollout_mean": 5.40625,
+          "kl": 0.0016944480657782822,
+          "clipfrac": 0.013199999999999998
+        },
+        {
+          "ppo_decisions": 110000,
+          "sampled_games": 64,
+          "rollout_mean": 4.6875,
+          "kl": 0.001543891592271702,
+          "clipfrac": 0.0116
+        },
+        {
+          "ppo_decisions": 120000,
+          "sampled_games": 64,
+          "rollout_mean": 5.09375,
+          "kl": 0.0011023794122407473,
+          "clipfrac": 0.0087
+        },
+        {
+          "ppo_decisions": 130000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.000596708668946207,
+          "clipfrac": 0.0034000000000000002
+        },
+        {
+          "ppo_decisions": 140000,
+          "sampled_games": 64,
+          "rollout_mean": 5.3125,
+          "kl": 0.0010816049659918186,
+          "clipfrac": 0.0056
+        },
+        {
+          "ppo_decisions": 150000,
+          "sampled_games": 64,
+          "rollout_mean": 4.75,
+          "kl": 0.0013195511944016224,
+          "clipfrac": 0.0118
+        },
+        {
+          "ppo_decisions": 160000,
+          "sampled_games": 64,
+          "rollout_mean": 4.9375,
+          "kl": 0.0009252232161415473,
+          "clipfrac": 0.005
+        },
+        {
+          "ppo_decisions": 170000,
+          "sampled_games": 64,
+          "rollout_mean": 4.796875,
+          "kl": 0.0010277030677018862,
+          "clipfrac": 0.0078
+        },
+        {
+          "ppo_decisions": 180000,
+          "sampled_games": 64,
+          "rollout_mean": 4.828125,
+          "kl": 0.0016022339677323589,
+          "clipfrac": 0.006999999999999999
+        },
+        {
+          "ppo_decisions": 190000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.0011289784467283875,
+          "clipfrac": 0.0103
+        },
+        {
+          "ppo_decisions": 200000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.0013391135320829962,
+          "clipfrac": 0.014799999999999994
+        },
+        {
+          "ppo_decisions": 210000,
+          "sampled_games": 64,
+          "rollout_mean": 5.203125,
+          "kl": 0.0012104812083367296,
+          "clipfrac": 0.0095
+        },
+        {
+          "ppo_decisions": 220000,
+          "sampled_games": 64,
+          "rollout_mean": 4.765625,
+          "kl": 0.0011818043290596414,
+          "clipfrac": 0.008499999999999999
+        },
+        {
+          "ppo_decisions": 230000,
+          "sampled_games": 64,
+          "rollout_mean": 5.125,
+          "kl": 0.0012328336128149273,
+          "clipfrac": 0.0102
+        },
+        {
+          "ppo_decisions": 240000,
+          "sampled_games": 64,
+          "rollout_mean": 4.96875,
+          "kl": 0.0013479926558402863,
+          "clipfrac": 0.0145
+        },
+        {
+          "ppo_decisions": 250000,
+          "sampled_games": 64,
+          "rollout_mean": 4.890625,
+          "kl": 0.0005836606285204283,
+          "clipfrac": 0.0040999999999999995
+        },
+        {
+          "ppo_decisions": 260000,
+          "sampled_games": 64,
+          "rollout_mean": 4.984375,
+          "kl": 0.0006464749552388511,
+          "clipfrac": 0.004200000000000001
+        },
+        {
+          "ppo_decisions": 270000,
+          "sampled_games": 64,
+          "rollout_mean": 4.875,
+          "kl": 0.001023460456192549,
+          "clipfrac": 0.0072000000000000015
+        },
+        {
+          "ppo_decisions": 280000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.0009855789530393965,
+          "clipfrac": 0.005200000000000001
+        },
+        {
+          "ppo_decisions": 290000,
+          "sampled_games": 64,
+          "rollout_mean": 4.890625,
+          "kl": 0.0010206861260013069,
+          "clipfrac": 0.010199999999999999
+        },
+        {
+          "ppo_decisions": 300000,
+          "sampled_games": 64,
+          "rollout_mean": 5.03125,
+          "kl": 0.0009563094746031587,
+          "clipfrac": 0.0086
+        }
+      ]
+    },
+    "29003-C": {
+      "policy_sha256": "e3d6fb72a70a2036b6d9538d2406ea23e22884ee684e9e157a717de8da0d6e4e",
+      "parent_policy_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+      "rolling_state_sha256": "c5dbc50bc30a3a459a231020ecfdeffab40df06539aa90017874fd9aa704e3cb",
+      "optimizer_states": 140,
+      "used": 300000,
+      "collected": 435391,
+      "games": 1920,
+      "updates": 120,
+      "injections": 142568,
+      "rank_counts": [
+        4,
+        57,
+        228,
+        377,
+        437,
+        396,
+        270,
+        151
+      ],
+      "active_seconds": 741.5027135999935,
+      "ppo_step_means": {
+        "kl": 0.0018288127333894778,
+        "clipfrac": 0.016926666666666663,
+        "ent": 1.3696647905588153
+      },
+      "sampled_rollout_mean": 5.1921875,
+      "curve": [
+        {
+          "ppo_decisions": 10000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.01499599599540703,
+          "clipfrac": 0.1541
+        },
+        {
+          "ppo_decisions": 20000,
+          "sampled_games": 64,
+          "rollout_mean": 5.390625,
+          "kl": 0.005217050138530284,
+          "clipfrac": 0.056900000000000006
+        },
+        {
+          "ppo_decisions": 30000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.001427522884718969,
+          "clipfrac": 0.0156
+        },
+        {
+          "ppo_decisions": 40000,
+          "sampled_games": 64,
+          "rollout_mean": 5.5,
+          "kl": 0.0005877330259361245,
+          "clipfrac": 0.0028000000000000004
+        },
+        {
+          "ppo_decisions": 50000,
+          "sampled_games": 64,
+          "rollout_mean": 5.328125,
+          "kl": 0.0013171393530692016,
+          "clipfrac": 0.011600000000000001
+        },
+        {
+          "ppo_decisions": 60000,
+          "sampled_games": 64,
+          "rollout_mean": 5.453125,
+          "kl": 0.001176641647056499,
+          "clipfrac": 0.008799999999999999
+        },
+        {
+          "ppo_decisions": 70000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.0018157230178247165,
+          "clipfrac": 0.0215
+        },
+        {
+          "ppo_decisions": 80000,
+          "sampled_games": 64,
+          "rollout_mean": 5.34375,
+          "kl": 0.0007385741942295577,
+          "clipfrac": 0.0046
+        },
+        {
+          "ppo_decisions": 90000,
+          "sampled_games": 64,
+          "rollout_mean": 5.125,
+          "kl": 0.0008166154900204745,
+          "clipfrac": 0.0060999999999999995
+        },
+        {
+          "ppo_decisions": 100000,
+          "sampled_games": 64,
+          "rollout_mean": 5.40625,
+          "kl": 0.0009030249868078193,
+          "clipfrac": 0.005299999999999999
+        },
+        {
+          "ppo_decisions": 110000,
+          "sampled_games": 64,
+          "rollout_mean": 5.015625,
+          "kl": 0.0011652168087029119,
+          "clipfrac": 0.015099999999999999
+        },
+        {
+          "ppo_decisions": 120000,
+          "sampled_games": 64,
+          "rollout_mean": 5.265625,
+          "kl": 0.000595787506805604,
+          "clipfrac": 0.0026000000000000007
+        },
+        {
+          "ppo_decisions": 130000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.000901252226672444,
+          "clipfrac": 0.0057
+        },
+        {
+          "ppo_decisions": 140000,
+          "sampled_games": 64,
+          "rollout_mean": 5.4375,
+          "kl": 0.0009509413726907745,
+          "clipfrac": 0.008300000000000002
+        },
+        {
+          "ppo_decisions": 150000,
+          "sampled_games": 64,
+          "rollout_mean": 4.984375,
+          "kl": 0.001101984183081595,
+          "clipfrac": 0.0101
+        },
+        {
+          "ppo_decisions": 160000,
+          "sampled_games": 64,
+          "rollout_mean": 5.09375,
+          "kl": 0.0019369578370572607,
+          "clipfrac": 0.025499999999999995
+        },
+        {
+          "ppo_decisions": 170000,
+          "sampled_games": 64,
+          "rollout_mean": 5.390625,
+          "kl": 0.0019824606235725887,
+          "clipfrac": 0.022099999999999998
+        },
+        {
+          "ppo_decisions": 180000,
+          "sampled_games": 64,
+          "rollout_mean": 5.140625,
+          "kl": 0.0008369445650572868,
+          "clipfrac": 0.0048000000000000004
+        },
+        {
+          "ppo_decisions": 190000,
+          "sampled_games": 64,
+          "rollout_mean": 5.359375,
+          "kl": 0.0011257567451186364,
+          "clipfrac": 0.007300000000000003
+        },
+        {
+          "ppo_decisions": 200000,
+          "sampled_games": 64,
+          "rollout_mean": 4.796875,
+          "kl": 0.0010639160572452474,
+          "clipfrac": 0.0087
+        },
+        {
+          "ppo_decisions": 210000,
+          "sampled_games": 64,
+          "rollout_mean": 5.375,
+          "kl": 0.00157490793062985,
+          "clipfrac": 0.014699999999999998
+        },
+        {
+          "ppo_decisions": 220000,
+          "sampled_games": 64,
+          "rollout_mean": 4.859375,
+          "kl": 0.0018298564976252246,
+          "clipfrac": 0.015499999999999996
+        },
+        {
+          "ppo_decisions": 230000,
+          "sampled_games": 64,
+          "rollout_mean": 5.203125,
+          "kl": 0.0015848057144177189,
+          "clipfrac": 0.010700000000000001
+        },
+        {
+          "ppo_decisions": 240000,
+          "sampled_games": 64,
+          "rollout_mean": 5.28125,
+          "kl": 0.0014658213456901297,
+          "clipfrac": 0.0121
+        },
+        {
+          "ppo_decisions": 250000,
+          "sampled_games": 64,
+          "rollout_mean": 5.109375,
+          "kl": 0.0008099492935960025,
+          "clipfrac": 0.005599999999999999
+        },
+        {
+          "ppo_decisions": 260000,
+          "sampled_games": 64,
+          "rollout_mean": 4.84375,
+          "kl": 0.0011058513157886339,
+          "clipfrac": 0.0092
+        },
+        {
+          "ppo_decisions": 270000,
+          "sampled_games": 64,
+          "rollout_mean": 5.078125,
+          "kl": 0.0010762429023537315,
+          "clipfrac": 0.005
+        },
+        {
+          "ppo_decisions": 280000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0020518295125637564,
+          "clipfrac": 0.014000000000000002
+        },
+        {
+          "ppo_decisions": 290000,
+          "sampled_games": 64,
+          "rollout_mean": 5.171875,
+          "kl": 0.0015017382850654466,
+          "clipfrac": 0.0143
+        },
+        {
+          "ppo_decisions": 300000,
+          "sampled_games": 64,
+          "rollout_mean": 5.234375,
+          "kl": 0.0012061405443488265,
+          "clipfrac": 0.0092
+        }
+      ]
+    }
+  },
+  "training_sha256": "5b3c6288330c588f7566f745fe90c6b8342027e88c24ed6c61dc8e3512c0736e",
+  "ppo_decisions": 1800000,
+  "collected_decisions": 3082634,
+  "completed_training_lobbies": 11520,
+  "evaluation_seed_overlap_per_arm": 0,
+  "interpretation": "Training placement frequencies describe sampled pre-update policies and branch-specific opponents. PPO diagnostics weight completed optimizer minibatches."
+}

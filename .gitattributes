@@ -1,2 +1,14 @@
 *.pt binary
 *.gz binary
+
+# Protocols and receipts pin the bytes used by the experiments.
+scripts/*.py -text
+scripts/*.ps1 -text
+simulator/37.2/*.patch -text
+results/curriculum-37.2/** -text
+results/diagnosis-37.2/** -text
+results/paper-reproduction-36.6.3/** -text
+results/patch-37.2/** -text
+results/stage-[c-g]/** -text
+results/stage1-scale-37.2/** -text
+results/tavernbench/** -text

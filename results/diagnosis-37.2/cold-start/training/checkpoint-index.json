@@ -1,0 +1,68 @@
+{
+  "local_run": "cold-matched-v1",
+  "patch": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "scope": "37.2-cold-start-only",
+  "protocol_sha256": "4d5e66d1c5a8362d373320307da831643846bf133a297bb571c049352c75bbb3",
+  "source_a1_sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+  "initial": {
+    "path": "A1-transferred.pt",
+    "sha256": "0017dceff301a3de0b8b5d1f396b8dc3cf0fd21084f5fc049e7c7756fe705117"
+  },
+  "arms": {
+    "script": {
+      "10000": {
+        "path": "script/policy-10000.pt",
+        "sha256": "2f839d44890d26984e7744be118ea5c4ccef727c1b6e1326bf44870c0b9f1f88",
+        "decisions": 10000
+      },
+      "20000": {
+        "path": "script/policy-20000.pt",
+        "sha256": "7b9b45a74064829da165ca89aa359fff772ed7167140cfd36cb849ec213f6b68",
+        "decisions": 20000
+      },
+      "100000": {
+        "path": "script/policy-100000.pt",
+        "sha256": "58ff3e6f06915ebc1f4a25e7fd2978b5400f0262e1e72867e3a4b2b44506d640",
+        "decisions": 100000
+      },
+      "1000000": {
+        "path": "script/policy-1000000.pt",
+        "sha256": "0c14a166421a6ca294feb6d13e708555f09a66c7fe136c5b31290d9279a2337b",
+        "decisions": 1000000
+      },
+      "3000000": {
+        "path": "script/policy-3000000.pt",
+        "sha256": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958",
+        "decisions": 3000000
+      }
+    },
+    "mixed": {
+      "10000": {
+        "path": "mixed/policy-10000.pt",
+        "sha256": "d5df751af43552b57153210664e07d9961d813b1aefeae63dc676c896d61ed25",
+        "decisions": 10000
+      },
+      "20000": {
+        "path": "mixed/policy-20000.pt",
+        "sha256": "57dd65d7fad5807965f14900bd626ca97de45d0123e4942b99283e6bc3ea8f18",
+        "decisions": 20000
+      },
+      "100000": {
+        "path": "mixed/policy-100000.pt",
+        "sha256": "17443c7e52e8b1d848c71beceb6237294f50aea605d9ce3c8b70ca27409de25a",
+        "decisions": 100000
+      },
+      "1000000": {
+        "path": "mixed/policy-1000000.pt",
+        "sha256": "0a1dbd3227a1ac220a3fa7669bf5bb8a48732faea8cb98fefecbc6a1ca48afaa",
+        "decisions": 1000000
+      },
+      "3000000": {
+        "path": "mixed/policy-3000000.pt",
+        "sha256": "7cb683e1b68ce5af603f1715160974bbab08174fe5b0bf8635a6fa767cba1a9b",
+        "decisions": 3000000
+      }
+    }
+  }
+}

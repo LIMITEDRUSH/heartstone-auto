@@ -1,0 +1,43 @@
+{
+  "seed": 84000000,
+  "games_per_condition_per_policy": 256,
+  "recordings": 11,
+  "recorded_boards": 131,
+  "index_sha256": "7fda664b0d1361a133c492e06203a418373b4e72ccc2038ff9be9f17039e1b73",
+  "conditions": {
+    "script": {
+      "A1": {
+        "mean": 2.96484375,
+        "top4": 0.82421875,
+        "first": 0.24609375
+      },
+      "C1": {
+        "mean": 3.05078125,
+        "top4": 0.8359375,
+        "first": 0.203125
+      },
+      "C1_minus_A1": 0.0859375,
+      "paired_ci95": [
+        -0.171875,
+        0.33984375
+      ]
+    },
+    "recorded": {
+      "A1": {
+        "mean": 6.140625,
+        "top4": 0.14453125,
+        "first": 0.00390625
+      },
+      "C1": {
+        "mean": 6.19921875,
+        "top4": 0.125,
+        "first": 0.0
+      },
+      "C1_minus_A1": 0.05859375,
+      "paired_ci95": [
+        -0.14453125,
+        0.26171875
+      ]
+    }
+  }
+}

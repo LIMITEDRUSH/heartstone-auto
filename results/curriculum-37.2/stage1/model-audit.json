@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "build": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "model_source_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+  "tested_training_budgets": [
+    0,
+    10000
+  ],
+  "training_seeds": {
+    "19001": {
+      "policy_0_sha256": "a0d3be615ceab78016fc18b6f73b5528979b27436f19d4d7b9b6f2abe1de1062",
+      "policy_10000_sha256": "d7e0c409b4f97772215996ddf63a9bd41b59598609683b47f573a54ee40b5e27",
+      "optimizer_steps": 4,
+      "largest_parameter_changes": {
+        "card.projection": 0.0005533769726753235,
+        "printed_numeric": 0.0005276936572045088,
+        "printed_categories": 0.0005533769726753235,
+        "printed_text": 0.0004562067333608866,
+        "card.weight": 0.0004914402961730957,
+        "h_type.weight": 0.0005968436598777771,
+        "h_move.weight": 0.0005554705858230591,
+        "v.2.weight": 0.000531855970621109,
+        "place.2.weight": 0.0005997857078909874
+      }
+    },
+    "29003": {
+      "policy_0_sha256": "0560f37c9e53a3d2744a8bd30c6d7b92934779bb1cbe07b6a548ebf314cf6d34",
+      "policy_10000_sha256": "0fecd8ad1b02d6739c5d63fb878233aa5d8e43e0b5aa65b7dd031a21827abc85",
+      "optimizer_steps": 4,
+      "largest_parameter_changes": {
+        "card.projection": 0.0005527138710021973,
+        "printed_numeric": 0.0005336795002222061,
+        "printed_categories": 0.0005527138710021973,
+        "printed_text": 0.00042868033051490784,
+        "card.weight": 0.0004709959030151367,
+        "h_type.weight": 0.0005995705723762512,
+        "h_move.weight": 0.0005421936511993408,
+        "v.2.weight": 0.0005632117390632629,
+        "place.2.weight": 0.0005999095737934113
+      }
+    }
+  },
+  "parameters": 17129523,
+  "d": 384,
+  "layers": 8,
+  "heads": 8,
+  "token_shape": [
+    4,
+    49,
+    384
+  ],
+  "tokens_by_type": {
+    "global": 1,
+    "board": 7,
+    "hand": 10,
+    "shop": 8,
+    "choice": 16,
+    "opp": 7
+  },
+  "obs_floats": 3497,
+  "obs_cards": 124,
+  "card_id_embeddings": [
+    4289,
+    384
+  ],
+  "printed_table": [
+    4289,
+    356
+  ],
+  "projected_features": {
+    "numeric_stats": 4,
+    "hashed_static": 96,
+    "hashed_rule_text_tfidf": 256
+  },
+  "phase": "random initialization and first complete PPO update compared in both training seeds",
+  "page_action": 196,
+  "move_targets": [
+    197,
+    244
+  ],
+  "masked_pointer_slice_verified": true,
+  "page_does_not_consume_move_cap": true,
+  "page_survives_move_cap": true,
+  "legal_logit_mask_verified": true,
+  "printed_projection_registered_and_updated": true,
+  "outputs": [
+    "245 factored policy logits",
+    "unbounded linear scalar value",
+    "8 placement logits"
+  ],
+  "finite_backward_all_parameter_gradients": true,
+  "no_GPU_work": true
+}

@@ -1,0 +1,83 @@
+{
+  "dataset_sha256": {
+    "eval": {
+      "labels.jsonl": "99447d4fbafd9b3748a0460b02598a4b7244897ab4313a081bfdff0fb579f940",
+      "prompts.jsonl": "0c9b15d239585a9069b6d8c07bb674db0a0d3e7aa876f84e3452866ff160d590",
+      "states.jsonl.gz": "3f8ebeeae90c4a846344dd53672747d30f61b57203f8607d5b6bd55d8a54cdad"
+    },
+    "full": {
+      "labels.jsonl": "cfb321bbf7ed0538999949abf1a7189bc9a17d3522240ecbe219dd02325464c6",
+      "prompts.jsonl": "58caa46d3dd0b186f05688dae40044acd382e5db641790988c4dc4f6a4bfce33",
+      "states.jsonl.gz": "a3ce5adfdaf28b3d4f5864893e5316129bf8f3b31f51552348d7fa2cfdfaf101"
+    }
+  },
+  "fingerprints": {
+    "paper": "f9332394d2d79fbb811e6fc92bf84ca49c9b5a2fbd98fe37eb52f17d33cff3a3",
+    "A1": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+    "G1": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f",
+    "A1-transferred": "0017dceff301a3de0b8b5d1f396b8dc3cf0fd21084f5fc049e7c7756fe705117",
+    "script-3M": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958"
+  },
+  "manifest_sha256": "66bb74dbbc5c608ad5aa91c2f2c6c1fabfbc1966ac2da7cb128a25cbf403fe60",
+  "locked_selection_sha256": "c5d0921b0d74de5586127276e688095e4fe3ffa91e399077e6ceb92f8038289e",
+  "full_paper_play_rounded_percent": 92,
+  "paper_engine_commit": "fb61201a557ddd36a411cf44aac51ce4d9b606ce",
+  "trainer_commit": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "paper_patch": "36.6.3.253932",
+  "paper_native_hash": "c807e9aa1a6746ee",
+  "training_patch": "37.2.0.258741",
+  "training_native_hash": "6c2afe6701810e7c",
+  "cpu_threads": 1,
+  "gradient_updates": 0,
+  "torch": "2.14.1+cu130",
+  "policy_scenarios": [
+    "D1",
+    "D2",
+    "D4",
+    "N1",
+    "N2"
+  ],
+  "shared_scenarios": [
+    "D3",
+    "D5",
+    "E3",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "R2"
+  ],
+  "missing_primary": "frozen 36.6.3 A1 embeddings for printed IDs absent from the 37.2 catalog",
+  "missing_sensitivity": "zero embedding, with card index and all numeric features preserved",
+  "cached_simulator_trials_per_option": 256,
+  "cached_simulator_seed_salt": 20261201,
+  "cache_sha256": {
+    "eval": {
+      "A1": "b449a4cdd4dd479d61cab1a8b8dd560113a257cee729c8f67106fe5fdc3001e7",
+      "G1": "974ea96f218fc9b89438aa659ad2560cf34d3196dc2894dae321cb6c73193fb1",
+      "paper": "f9332394d2d79fbb811e6fc92bf84ca49c9b5a2fbd98fe37eb52f17d33cff3a3"
+    },
+    "full": {
+      "A1": "697fcac90c5e0311af9b191266e2189ee56f790070d41efe520e9db8f3c4eaab",
+      "G1": "1a5c8745891ef0d636b2fb981a4e3e9f99f8e7907d7c231093fe7d9ce57da231"
+    }
+  },
+  "full_paper_item_answers_available": false
+}

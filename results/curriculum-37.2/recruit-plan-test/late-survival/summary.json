@@ -1,0 +1,2686 @@
+{
+  "19001": {
+    "eligible": {
+      "survival": 43
+    },
+    "results": {
+      "halls": 8,
+      "arms": {
+        "model": {
+          "continuations": 24,
+          "mean": 6.291666666666667,
+          "first": 0,
+          "top4": 1,
+          "eighth": 5,
+          "next_recruit": 6,
+          "second_next_recruit": 1,
+          "observed_first_fights": {
+            "loss": 21,
+            "win": 3
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 0,
+          "buys_eligible_growth": 0,
+          "bought_played_and_retained": 0,
+          "first_post_root_override": []
+        },
+        "hold": {
+          "continuations": 24,
+          "mean": 6.166666666666667,
+          "first": 0,
+          "top4": 0,
+          "eighth": 6,
+          "next_recruit": 6,
+          "second_next_recruit": 0,
+          "observed_first_fights": {
+            "loss": 21,
+            "win": 3
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 0,
+          "buys_eligible_growth": 0,
+          "bought_played_and_retained": 0,
+          "first_post_root_override": [
+            {
+              "model": "move",
+              "plan": "play",
+              "count": 24
+            }
+          ]
+        },
+        "upgrade_only": {
+          "continuations": 24,
+          "mean": 6.333333333333333,
+          "first": 0,
+          "top4": 0,
+          "eighth": 6,
+          "next_recruit": 6,
+          "second_next_recruit": 0,
+          "observed_first_fights": {
+            "loss": 21,
+            "win": 3
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 0,
+          "buys_eligible_growth": 0,
+          "bought_played_and_retained": 0,
+          "first_post_root_override": []
+        },
+        "grow": {
+          "continuations": 24,
+          "mean": 6.291666666666667,
+          "first": 0,
+          "top4": 1,
+          "eighth": 6,
+          "next_recruit": 7,
+          "second_next_recruit": 0,
+          "observed_first_fights": {
+            "loss": 20,
+            "win": 3,
+            "tie": 1
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 6,
+          "buys_eligible_growth": 6,
+          "bought_played_and_retained": 3,
+          "first_post_root_override": [
+            {
+              "model": "move",
+              "plan": "refresh",
+              "count": 18
+            },
+            {
+              "model": "move",
+              "plan": "play",
+              "count": 6
+            }
+          ]
+        }
+      },
+      "contrasts": {
+        "grow_minus_hold": {
+          "place": {
+            "mean": 0.125,
+            "ci95": [
+              -0.041666666666666664,
+              0.29166666666666663
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": -0.0625,
+            "ci95": [
+              -0.1875,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": 0.041666666666666664,
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "halls": 8
+          }
+        },
+        "up_minus_model": {
+          "place": {
+            "mean": 0.04166666666666665,
+            "ci95": [
+              -0.375,
+              0.49999999999999994
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": 0.125,
+            "ci95": [
+              -0.375,
+              0.75
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": -0.041666666666666664,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "halls": 8
+          }
+        },
+        "grow_minus_up": {
+          "place": {
+            "mean": -0.04166666666666668,
+            "ci95": [
+              -0.375,
+              0.25
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": -0.125,
+            "ci95": [
+              -0.4375,
+              0.125
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": 0.041666666666666664,
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "halls": 8
+          }
+        },
+        "hold_minus_model": {
+          "place": {
+            "mean": -0.12499999999999999,
+            "ci95": [
+              -0.5,
+              0.3333333333333333
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": 0.0625,
+            "ci95": [
+              -0.375,
+              0.6875
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": -0.041666666666666664,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "halls": 8
+          }
+        }
+      }
+    },
+    "case": {
+      "state": {
+        "state_id": "19001.21.survival",
+        "hall": 21,
+        "stratum": "survival",
+        "action_index": 253,
+        "preferred_action": 218,
+        "hold_action": 8,
+        "tempo_offer": {
+          "action": 8,
+          "id": "BG33_886",
+          "tier": 1,
+          "price": 3,
+          "atk": 2,
+          "hp": 3,
+          "eligible": false,
+          "value": 6.0
+        },
+        "root": {
+          "turn": 11,
+          "tier": 1,
+          "health": 9,
+          "armor": 0,
+          "gold": 10,
+          "upgrade_price": 0,
+          "board_size": 6,
+          "total_atk_hp": 206,
+          "board": [
+            {
+              "card": "BG20_100_G",
+              "tier": 1,
+              "atk": 32,
+              "hp": 18,
+              "golden": true,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG37_Giant_304",
+              "tier": 3,
+              "atk": 27,
+              "hp": 25,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BGS_004",
+              "tier": 1,
+              "atk": 25,
+              "hp": 24,
+              "golden": false,
+              "growth": true,
+              "mission_open": false
+            },
+            {
+              "card": "BG31_330_G",
+              "tier": 1,
+              "atk": 10,
+              "hp": 4,
+              "golden": true,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG37_400",
+              "tier": 1,
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG34_Giant_035",
+              "tier": 5,
+              "atk": 16,
+              "hp": 17,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            }
+          ],
+          "growth_sources": [
+            "BGS_004"
+          ],
+          "hand": [
+            "BG34_Giant_035t"
+          ],
+          "shop": [
+            "BG33_886",
+            "BG37_238",
+            "BG28_300",
+            "BG28_504"
+          ]
+        },
+        "root_shop": [
+          {
+            "action": 8,
+            "id": "BG33_886",
+            "tier": 1,
+            "price": 3,
+            "atk": 2,
+            "hp": 3,
+            "eligible": false,
+            "value": 6.0
+          },
+          {
+            "action": 9,
+            "id": "BG37_238",
+            "tier": 1,
+            "price": 2,
+            "atk": 2,
+            "hp": 2,
+            "eligible": false,
+            "value": 4.0
+          },
+          {
+            "action": 10,
+            "id": "BG28_300",
+            "tier": 1,
+            "price": 3,
+            "atk": 1,
+            "hp": 1,
+            "eligible": false,
+            "value": 2.0
+          }
+        ],
+        "root_effective_health": 9,
+        "state_sha256": "9e292d8ca84835c7b30aba3cf4883f6c03d16bc1b0a71b6f898eb2e0daad09ed",
+        "score_sha256": "c3d11e066f43e896044e82a48d4946360c61bf5a115668624da3bdb2eb4d01fb",
+        "filtered_mask_sha256": "8e4f72fb58efe9d667b61ea902e12acddb48f643ae92cf25b196972ddccd58e7",
+        "native_mask_sha256": "8e4f72fb58efe9d667b61ea902e12acddb48f643ae92cf25b196972ddccd58e7"
+      },
+      "placements": {
+        "model": [
+          6,
+          6,
+          5
+        ],
+        "hold": [
+          5,
+          6,
+          5
+        ],
+        "upgrade_only": [
+          6,
+          6,
+          6
+        ],
+        "grow": [
+          6,
+          5,
+          6
+        ]
+      },
+      "source_turn_combats": {
+        "model": {
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        },
+        "hold": {
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        },
+        "upgrade_only": {
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        },
+        "grow": {
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        }
+      },
+      "original_growth_retained": {
+        "model": [],
+        "hold": [],
+        "upgrade_only": [],
+        "grow": []
+      },
+      "first_original_growth_override": {
+        "turn": 11,
+        "step": 1,
+        "reason": "refresh_for_compatible_growth",
+        "policy": {
+          "kind": "other",
+          "card": null,
+          "index": 218
+        },
+        "plan": {
+          "kind": "refresh",
+          "card": null,
+          "index": 1
+        },
+        "gold": 10
+      },
+      "first_original_hold_override": {
+        "turn": 11,
+        "step": 0,
+        "reason": "buy_or_make_room_for_tempo",
+        "policy": {
+          "kind": "other",
+          "card": null,
+          "index": 218
+        },
+        "plan": {
+          "kind": "buy",
+          "card": "BG33_886",
+          "index": 8
+        },
+        "gold": 10
+      },
+      "first_model_growth_opportunity": null,
+      "original_ordinary_events": {
+        "model": {
+          "11": [
+            {
+              "kind": "play",
+              "card": "BG34_Giant_035t",
+              "tier": 0,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_504",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_504",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "TB_BaconUps_079",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1104,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        },
+        "hold": {
+          "11": [
+            {
+              "kind": "buy",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": true,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1007,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG34_Giant_035t",
+              "tier": 0,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_504",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_504",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "TB_BaconUps_079",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1104,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            }
+          ]
+        },
+        "upgrade_only": {
+          "11": [
+            {
+              "kind": "upgrade",
+              "card": null,
+              "tier": null,
+              "minion": false,
+              "growth": false,
+              "is_fork": true,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG34_Giant_035t",
+              "tier": 0,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_504",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_504",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG28_300",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1009,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1007,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "TB_BaconUps_079",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1104,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG37_238",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1008,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_503",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_503",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        },
+        "grow": {
+          "11": [
+            {
+              "kind": "upgrade",
+              "card": null,
+              "tier": null,
+              "minion": false,
+              "growth": false,
+              "is_fork": true,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BGS_004",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1104,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "TB_BaconUps_079",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1109,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_005",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1105,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG37_005",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1105,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG34_Giant_035t",
+              "tier": 0,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_149",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1103,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "29003": {
+    "eligible": {
+      "survival": 36
+    },
+    "results": {
+      "halls": 8,
+      "arms": {
+        "model": {
+          "continuations": 24,
+          "mean": 6.958333333333333,
+          "first": 0,
+          "top4": 0,
+          "eighth": 9,
+          "next_recruit": 15,
+          "second_next_recruit": 2,
+          "observed_first_fights": {
+            "loss": 21,
+            "tie": 2,
+            "win": 1
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 0,
+          "buys_eligible_growth": 0,
+          "bought_played_and_retained": 0,
+          "first_post_root_override": []
+        },
+        "hold": {
+          "continuations": 24,
+          "mean": 6.958333333333333,
+          "first": 0,
+          "top4": 0,
+          "eighth": 9,
+          "next_recruit": 14,
+          "second_next_recruit": 0,
+          "observed_first_fights": {
+            "loss": 21,
+            "win": 2,
+            "tie": 1
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 0,
+          "buys_eligible_growth": 0,
+          "bought_played_and_retained": 0,
+          "first_post_root_override": [
+            {
+              "model": "play",
+              "plan": "play",
+              "count": 10
+            },
+            {
+              "model": "buy",
+              "plan": "sell",
+              "count": 6
+            },
+            {
+              "model": "refresh",
+              "plan": "sell",
+              "count": 3
+            },
+            {
+              "model": "sell",
+              "plan": "end",
+              "count": 2
+            },
+            {
+              "model": "buy",
+              "plan": "buy",
+              "count": 1
+            }
+          ]
+        },
+        "upgrade_only": {
+          "continuations": 24,
+          "mean": 6.958333333333333,
+          "first": 0,
+          "top4": 0,
+          "eighth": 8,
+          "next_recruit": 12,
+          "second_next_recruit": 3,
+          "observed_first_fights": {
+            "win": 1,
+            "loss": 21,
+            "tie": 2
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 0,
+          "buys_eligible_growth": 0,
+          "bought_played_and_retained": 0,
+          "first_post_root_override": []
+        },
+        "grow": {
+          "continuations": 24,
+          "mean": 6.958333333333333,
+          "first": 0,
+          "top4": 0,
+          "eighth": 9,
+          "next_recruit": 14,
+          "second_next_recruit": 1,
+          "observed_first_fights": {
+            "loss": 21,
+            "tie": 3
+          },
+          "first_fights_observed": 24,
+          "observed_growth_shop": 3,
+          "buys_eligible_growth": 2,
+          "bought_played_and_retained": 1,
+          "first_post_root_override": [
+            {
+              "model": "buy",
+              "plan": "refresh",
+              "count": 9
+            },
+            {
+              "model": "play",
+              "plan": "play",
+              "count": 9
+            },
+            {
+              "model": "sell",
+              "plan": "end",
+              "count": 3
+            },
+            {
+              "model": "move",
+              "plan": "sell",
+              "count": 3
+            }
+          ]
+        }
+      },
+      "contrasts": {
+        "grow_minus_hold": {
+          "place": {
+            "mean": 0.0,
+            "ci95": [
+              -0.125,
+              0.125
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": 0.0,
+            "ci95": [
+              -0.1875,
+              0.1875
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": 0.041666666666666664,
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "halls": 8
+          }
+        },
+        "up_minus_model": {
+          "place": {
+            "mean": 0.0,
+            "ci95": [
+              -0.125,
+              0.125
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": -0.125,
+            "ci95": [
+              -0.3125,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": -0.125,
+            "ci95": [
+              -0.25,
+              -0.041666666666666664
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": 0.041666666666666664,
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "halls": 8
+          }
+        },
+        "grow_minus_up": {
+          "place": {
+            "mean": 0.0,
+            "ci95": [
+              -0.20833333333333331,
+              0.16666666666666666
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": 0.0,
+            "ci95": [
+              -0.1875,
+              0.1875
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": 0.08333333333333333,
+            "ci95": [
+              0.0,
+              0.20833333333333331
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": -0.08333333333333333,
+            "ci95": [
+              -0.29166666666666663,
+              0.08333333333333333
+            ],
+            "halls": 8
+          }
+        },
+        "hold_minus_model": {
+          "place": {
+            "mean": 0.0,
+            "ci95": [
+              -0.16666666666666666,
+              0.20833333333333331
+            ],
+            "halls": 8
+          },
+          "place_reseeded": {
+            "mean": -0.125,
+            "ci95": [
+              -0.3125,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_1": {
+            "mean": -0.041666666666666664,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "halls": 8
+          },
+          "reach_2": {
+            "mean": -0.08333333333333333,
+            "ci95": [
+              -0.25,
+              0.0
+            ],
+            "halls": 8
+          }
+        }
+      }
+    },
+    "case": {
+      "state": {
+        "state_id": "29003.50.survival",
+        "hall": 50,
+        "stratum": "survival",
+        "action_index": 240,
+        "preferred_action": 27,
+        "hold_action": 17,
+        "tempo_offer": {
+          "action": 8,
+          "id": "BG31_815",
+          "tier": 1,
+          "price": 3,
+          "atk": 4,
+          "hp": 4,
+          "eligible": false,
+          "value": 10.0
+        },
+        "root": {
+          "turn": 10,
+          "tier": 1,
+          "health": 6,
+          "armor": 0,
+          "gold": 10,
+          "upgrade_price": 0,
+          "board_size": 7,
+          "total_atk_hp": 268,
+          "board": [
+            {
+              "card": "BG31_815",
+              "tier": 1,
+              "atk": 5,
+              "hp": 4,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG20_100",
+              "tier": 1,
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG26_800",
+              "tier": 1,
+              "atk": 4,
+              "hp": 1,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG26_146",
+              "tier": 1,
+              "atk": 20,
+              "hp": 45,
+              "golden": false,
+              "growth": true,
+              "mission_open": false
+            },
+            {
+              "card": "BG34_Giant_583",
+              "tier": 3,
+              "atk": 84,
+              "hp": 79,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG33_886_G",
+              "tier": 1,
+              "atk": 6,
+              "hp": 10,
+              "golden": true,
+              "growth": false,
+              "mission_open": false
+            },
+            {
+              "card": "BG31_818",
+              "tier": 2,
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "growth": false,
+              "mission_open": false
+            }
+          ],
+          "growth_sources": [
+            "BG26_146"
+          ],
+          "hand": [
+            "BGS_004",
+            "BG_CFM_315",
+            "BG29_611"
+          ],
+          "shop": [
+            "BG31_815",
+            "BG37_400",
+            "BG28_897",
+            "BG33_886"
+          ]
+        },
+        "root_shop": [
+          {
+            "action": 8,
+            "id": "BG31_815",
+            "tier": 1,
+            "price": 3,
+            "atk": 4,
+            "hp": 4,
+            "eligible": false,
+            "value": 10.0
+          },
+          {
+            "action": 9,
+            "id": "BG37_400",
+            "tier": 1,
+            "price": 3,
+            "atk": 2,
+            "hp": 3,
+            "eligible": false,
+            "value": 5.0
+          },
+          {
+            "action": 11,
+            "id": "BG33_886",
+            "tier": 1,
+            "price": 3,
+            "atk": 2,
+            "hp": 3,
+            "eligible": false,
+            "value": 7.0
+          }
+        ],
+        "root_effective_health": 6,
+        "state_sha256": "19d3fd52a93f597232eeb947ca09c45785068b6508bd10b428199b88b7b7f27f",
+        "score_sha256": "963c60a86c6a7042ed03eb4cbee6a1eb195bfb3156496b9a87fcbb6ca962f46b",
+        "filtered_mask_sha256": "9e21d26154a543579789fbc2c483812d1d9bc6539ddd9e1edab0ce81d93353b7",
+        "native_mask_sha256": "9e21d26154a543579789fbc2c483812d1d9bc6539ddd9e1edab0ce81d93353b7"
+      },
+      "placements": {
+        "model": [
+          6,
+          7,
+          7
+        ],
+        "hold": [
+          6,
+          7,
+          6
+        ],
+        "upgrade_only": [
+          7,
+          7,
+          6
+        ],
+        "grow": [
+          6,
+          7,
+          7
+        ]
+      },
+      "source_turn_combats": {
+        "model": {
+          "10": {
+            "outcome": "tie",
+            "damage": 0,
+            "truncated": false
+          },
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        },
+        "hold": {
+          "10": {
+            "outcome": "win",
+            "damage": 4,
+            "truncated": false
+          },
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        },
+        "upgrade_only": {
+          "10": {
+            "outcome": "loss",
+            "damage": 11,
+            "truncated": false
+          }
+        },
+        "grow": {
+          "10": {
+            "outcome": "tie",
+            "damage": 0,
+            "truncated": false
+          },
+          "11": {
+            "outcome": "loss",
+            "damage": 15,
+            "truncated": false
+          }
+        }
+      },
+      "original_growth_retained": {
+        "model": [],
+        "hold": [],
+        "upgrade_only": [],
+        "grow": []
+      },
+      "first_original_growth_override": {
+        "turn": 10,
+        "step": 3,
+        "reason": "ordinary_recruitment",
+        "policy": {
+          "kind": "play",
+          "card": "BG29_611",
+          "index": 66
+        },
+        "plan": {
+          "kind": "play",
+          "card": "BGS_004",
+          "index": 52
+        },
+        "gold": 13
+      },
+      "first_original_hold_override": {
+        "turn": 10,
+        "step": 0,
+        "reason": "buy_or_make_room_for_tempo",
+        "policy": {
+          "kind": "other",
+          "card": null,
+          "index": 27
+        },
+        "plan": {
+          "kind": "sell",
+          "card": "BG20_100",
+          "index": 17
+        },
+        "gold": 10
+      },
+      "first_model_growth_opportunity": null,
+      "original_ordinary_events": {
+        "model": {
+          "10": [
+            {
+              "kind": "play",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 833,
+              "retained_at_end": true,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 832,
+              "retained_at_end": false,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 831,
+              "retained_at_end": false,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 869,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_512",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_512",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ],
+          "11": [
+            {
+              "kind": "play",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 832,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 980,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 979,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG_CFM_315",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 978,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_503",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_503",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG20_100",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 459,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 979,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_966",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_966",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "sell",
+              "card": "BG33_886_G",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 826,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 980,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "sell",
+              "card": "BG26_800",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 460,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 831,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        },
+        "hold": {
+          "10": [
+            {
+              "kind": "sell",
+              "card": "BG20_100",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": true,
+              "helper_changed": false,
+              "eid": 459,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BGS_004",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 689,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "play",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 833,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 831,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "sell",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 833,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 831,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 832,
+              "retained_at_end": false,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 869,
+              "retained_at_end": true,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 958,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "play",
+              "card": "BG31_815_G",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 960,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "play",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 869,
+              "retained_at_end": true,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "play",
+              "card": "TB_BaconShop_Triples_01",
+              "tier": 0,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ],
+          "11": [
+            {
+              "kind": "play",
+              "card": "BG37_001",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 964,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 965,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "sell",
+              "card": "BG26_800",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 460,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 965,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 966,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "sell",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 869,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 966,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 967,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "play",
+              "card": "BG31_815_G",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 1070,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "play",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 832,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "play",
+              "card": "TB_BaconShop_Triples_01",
+              "tier": 0,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_810",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1078,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        },
+        "upgrade_only": {
+          "10": [
+            {
+              "kind": "upgrade",
+              "card": null,
+              "tier": null,
+              "minion": false,
+              "growth": false,
+              "is_fork": true,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 833,
+              "retained_at_end": true,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG37_400",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 832,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG31_815",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 831,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_897",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG33_886",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 869,
+              "retained_at_end": false,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG35_951",
+              "tier": 2,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG35_951",
+              "tier": 2,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        },
+        "grow": {
+          "10": [
+            {
+              "kind": "upgrade",
+              "card": null,
+              "tier": null,
+              "minion": false,
+              "growth": false,
+              "is_fork": true,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BGS_004",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 689,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BGS_115",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 956,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "sell",
+              "card": "BG20_100",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 459,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BGS_115",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 956,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 955,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG35_951",
+              "tier": 2,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG35_951",
+              "tier": 2,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG26_805",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 957,
+              "retained_at_end": false,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "EBG_Spell_014",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ],
+          "11": [
+            {
+              "kind": "play",
+              "card": "BG26_805",
+              "tier": 2,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": true,
+              "eid": 957,
+              "retained_at_end": true,
+              "retained_at_window_end": true
+            },
+            {
+              "kind": "buy",
+              "card": "BG29_611",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1055,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG26_146",
+              "tier": 1,
+              "minion": true,
+              "growth": true,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1056,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_827",
+              "tier": 2,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_827",
+              "tier": 2,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "buy",
+              "card": "BG26_800",
+              "tier": 1,
+              "minion": true,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": 1057,
+              "retained_at_end": false,
+              "retained_at_window_end": false
+            },
+            {
+              "kind": "buy",
+              "card": "BG28_503",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            },
+            {
+              "kind": "play",
+              "card": "BG28_503",
+              "tier": 1,
+              "minion": false,
+              "growth": false,
+              "is_fork": false,
+              "helper_changed": false,
+              "eid": null,
+              "retained_at_end": null,
+              "retained_at_window_end": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

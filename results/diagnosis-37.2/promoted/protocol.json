@@ -1,0 +1,225 @@
+{
+  "scope": "37.2-cold-start-only",
+  "patch": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "a1_sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+  "initial_weights_sha256": "ce19a05bc18052c595284c0f43dc6d689de9696233ea071db66e7f51b2287085",
+  "trainer_commit": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "configs": {
+    "script": {
+      "model": "small",
+      "rules": "full",
+      "opponents": "hybrid",
+      "learner_seats": [
+        0
+      ],
+      "snapshot_seats": [],
+      "library_path": "",
+      "exam_path": "",
+      "exam_difficulties": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "exam_games": 128,
+      "difficulty": 0.0,
+      "difficulty_step": 0.05,
+      "difficulty_up": 4.0,
+      "difficulty_down": 5.0,
+      "difficulty_min": 0.0,
+      "library_sigma": 0.25,
+      "init_from": "frozen-A1",
+      "league_size": 8,
+      "snapshot_every": 25,
+      "eval_every": 0,
+      "eval_games": 256,
+      "bench_dir": "",
+      "move_cost": 0.0,
+      "placement_utility": [],
+      "anchor_coef": 0.0,
+      "anchor_iters": 100,
+      "level_curve": [],
+      "level_force": 1.0,
+      "level_force_decay": [],
+      "torch_threads": 4,
+      "factored": true,
+      "move_cap": 6,
+      "no_refreeze": true,
+      "cancel_cap": 2,
+      "n_games": 32,
+      "threads": 6,
+      "decisions_per_iter": 10000,
+      "iterations": 300,
+      "lr": 0.00042073578595317726,
+      "lr_final": 0.00042073578595317726,
+      "lr_schedule_iters": 300,
+      "gamma": 1.0,
+      "lam": 0.995,
+      "clip": 0.2,
+      "target_kl": 0.05,
+      "epochs": 1,
+      "minibatch": 4096,
+      "micro_batch": 512,
+      "ent_coef": 0.002,
+      "vf_coef": 0.5,
+      "aux_coef": 0.1,
+      "combat_coef": 0.0,
+      "max_grad_norm": 1.0,
+      "seed": 121000000,
+      "checkpoint_every": 5,
+      "max_traj_len": 4000,
+      "device": "cuda",
+      "gpu_mem_fraction": 0.8
+    },
+    "mixed": {
+      "model": "small",
+      "rules": "full",
+      "opponents": "hybrid",
+      "learner_seats": [
+        0
+      ],
+      "snapshot_seats": [
+        2,
+        4,
+        6
+      ],
+      "library_path": "",
+      "exam_path": "",
+      "exam_difficulties": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "exam_games": 128,
+      "difficulty": 0.0,
+      "difficulty_step": 0.05,
+      "difficulty_up": 4.0,
+      "difficulty_down": 5.0,
+      "difficulty_min": 0.0,
+      "library_sigma": 0.25,
+      "init_from": "frozen-A1",
+      "league_size": 8,
+      "snapshot_every": 25,
+      "eval_every": 0,
+      "eval_games": 256,
+      "bench_dir": "",
+      "move_cost": 0.0,
+      "placement_utility": [],
+      "anchor_coef": 0.0,
+      "anchor_iters": 100,
+      "level_curve": [],
+      "level_force": 1.0,
+      "level_force_decay": [],
+      "torch_threads": 4,
+      "factored": true,
+      "move_cap": 6,
+      "no_refreeze": true,
+      "cancel_cap": 2,
+      "n_games": 32,
+      "threads": 6,
+      "decisions_per_iter": 10000,
+      "iterations": 300,
+      "lr": 0.00042073578595317726,
+      "lr_final": 0.00042073578595317726,
+      "lr_schedule_iters": 300,
+      "gamma": 1.0,
+      "lam": 0.995,
+      "clip": 0.2,
+      "target_kl": 0.05,
+      "epochs": 1,
+      "minibatch": 4096,
+      "micro_batch": 512,
+      "ent_coef": 0.002,
+      "vf_coef": 0.5,
+      "aux_coef": 0.1,
+      "combat_coef": 0.0,
+      "max_grad_norm": 1.0,
+      "seed": 121000000,
+      "checkpoint_every": 5,
+      "max_traj_len": 4000,
+      "device": "cuda",
+      "gpu_mem_fraction": 0.8
+    }
+  },
+  "inputs": {
+    "train": "8a290542946c16c9895b2c05fe6ebf88afad112177af8f1162e496352c7ee60d",
+    "validation": "5235823a1774c90eb9508ab7e7974a49195a9da945999f1171c1532eb9e75614",
+    "provenance": "37000e7fac5704fc05614dbb323d8a52581dcf3fc8900629cb8e1f843cde1b02",
+    "cold_parity": "6afd8c674c940be20eedf9cafb82a2996947563795dd14529fa477f56506f7ad"
+  },
+  "turn_rows": {
+    "1": [
+      2,
+      2
+    ],
+    "3": [
+      2,
+      2
+    ],
+    "4": [
+      2,
+      2
+    ],
+    "5": [
+      2,
+      2
+    ],
+    "6": [
+      2,
+      2
+    ],
+    "7": [
+      2,
+      2
+    ],
+    "8": [
+      2,
+      2
+    ],
+    "9": [
+      2,
+      2
+    ],
+    "10": [
+      2,
+      2
+    ],
+    "11": [
+      2,
+      2
+    ],
+    "12": [
+      2,
+      2
+    ],
+    "2": [
+      1,
+      1
+    ],
+    "13": [
+      1,
+      1
+    ],
+    "14": [
+      1,
+      1
+    ]
+  },
+  "quotas": [
+    1000000,
+    3000000
+  ],
+  "validation_seed": 131000000,
+  "final_seed": 132000000,
+  "validation_games": 128,
+  "sealed_games": 384,
+  "inference": "greedy A1 action filter",
+  "sampling": "uniform within central 50% by replay strength within turn, unscaled",
+  "budget": "10,000 distinct decisions after full episode GAE, 1 epoch per update",
+  "native_rule_overrides": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  }
+}

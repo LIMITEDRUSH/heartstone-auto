@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "native_hash": "6c2afe6701810e7c",
+  "source_sha256": "8271a3dc5d2759172e30a7fe7ff3d90c7cab6cb53a90e0da26021cc486773032",
+  "all_file_sha256": {
+    "train": "5a38c34018472e5df643fc100f584b7feafc2e71ac8723b9b2e3e606c187fa2f",
+    "validation": "806aac4b027847312efbb12294b3e32bbd2ad3069ed402b642f604d601f9fe69",
+    "holdout": "59e96912fabecaadd8b1a9b120280e68875a8e30cf0648a294b6258d8cdc4d91",
+    "friendly": "27d223f3bda1659a6b908ba8d8166e6f7865757d589988003b9c3f58cee7c338"
+  },
+  "native_readback_rows": 586,
+  "minions_checked": 2815,
+  "golden_checked": 322,
+  "resilient_checked": 55,
+  "source_hero_absent_from_native_catalog": 102,
+  "full_games": {
+    "smoke_only_train_partition": true,
+    "seed": 204101000,
+    "games": 4,
+    "placements": [
+      4,
+      3,
+      8,
+      7
+    ],
+    "injected_seat_turns": 272,
+    "rules": {
+      "timewarp_enabled": true,
+      "turn_action_caps": [
+        50
+      ]
+    },
+    "threads": 2
+  }
+}

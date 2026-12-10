@@ -1,0 +1,704 @@
+{
+  "results": [
+    {
+      "id": "19001.03.paid.t5",
+      "opponent": "up-model",
+      "screen_lead": 1.0,
+      "first": {
+        "kind": "buy",
+        "card": "BG37_238",
+        "index": 9,
+        "eid": 225,
+        "printed_tier": 1,
+        "fit": 2.5,
+        "reason": "frozen_policy",
+        "turn": 5,
+        "step": 0,
+        "tier": 1,
+        "gold": 3,
+        "model_proposal": 9
+      },
+      "passed": true,
+      "effect": {
+        "mean": 1.1875,
+        "ci95": [
+          0.375,
+          2.0
+        ],
+        "halls": 16
+      },
+      "positions": {
+        "hold-model": [
+          7,
+          4,
+          5,
+          8,
+          7,
+          6,
+          5,
+          7,
+          7,
+          7,
+          6,
+          5,
+          7,
+          8,
+          3,
+          3
+        ],
+        "up-model": [
+          8,
+          5,
+          8,
+          8,
+          8,
+          8,
+          7,
+          6,
+          6,
+          7,
+          8,
+          8,
+          8,
+          6,
+          8,
+          5
+        ]
+      },
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 28,
+        "armor": 0,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 4,
+        "total_atk_hp": 25,
+        "board": [
+          {
+            "card": "BG31_330",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Ominous Seer",
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less."
+          },
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          },
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 8,
+            "hp": 6,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG37_238",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Cut-rate Crewman",
+            "text": "Taunt This costs (2)."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG37_516",
+            "title": "Timewarped Cutlassier",
+            "minion": true,
+            "tier": 3,
+            "text": "Mission: Add 15 cards to your hand for your Tavern spells to give an extra +5/+5 this game. (15 left!)",
+            "atk": 6,
+            "hp": 5
+          },
+          {
+            "slot": 1,
+            "card": "BG37_400",
+            "title": "Patron Gatherer",
+            "minion": true,
+            "tier": 1,
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+            "atk": 6,
+            "hp": 3
+          },
+          {
+            "slot": 2,
+            "card": "BG28_897",
+            "title": "Tavern Dish Banana",
+            "minion": false,
+            "tier": 1,
+            "text": "Give a minion +2/+2."
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG33_886",
+            "title": "Tusked Camper",
+            "minion": true,
+            "tier": 1,
+            "text": "Rally: This plays a Blood Gem on itself.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 3
+          },
+          {
+            "slot": 1,
+            "card": "BG37_238",
+            "title": "Cut-rate Crewman",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt This costs (2).",
+            "cost": 2,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "19001.22.paid.t5",
+      "opponent": "up-model",
+      "screen_lead": 0.5,
+      "first": {
+        "kind": "play",
+        "card": "BG36_098",
+        "index": 49,
+        "eid": 157,
+        "printed_tier": 1,
+        "fit": 0.0,
+        "reason": "frozen_policy",
+        "turn": 5,
+        "step": 0,
+        "tier": 1,
+        "gold": 3,
+        "model_proposal": 49
+      },
+      "passed": false,
+      "effect": {
+        "mean": 0.8125,
+        "ci95": [
+          -0.25,
+          1.8125
+        ],
+        "halls": 16
+      },
+      "positions": {
+        "hold-model": [
+          6,
+          2,
+          3,
+          4,
+          4,
+          6,
+          3,
+          3,
+          4,
+          6,
+          7,
+          4,
+          5,
+          2,
+          4,
+          4
+        ],
+        "up-model": [
+          3,
+          4,
+          7,
+          2,
+          6,
+          8,
+          7,
+          5,
+          4,
+          4,
+          6,
+          4,
+          4,
+          3,
+          7,
+          6
+        ]
+      },
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 30,
+        "armor": 15,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 5,
+        "total_atk_hp": 39,
+        "board": [
+          {
+            "card": "BG35_814",
+            "tier": 1,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Scarlet Survivor",
+            "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+          },
+          {
+            "card": "BG28_590",
+            "tier": 1,
+            "atk": 3,
+            "hp": 9,
+            "golden": false,
+            "growth": true,
+            "mission_open": false,
+            "title": "Emerald Proto-Whelp",
+            "text": "At the end of your turn, gain +1/+1."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 3,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG31_149",
+            "tier": 1,
+            "atk": 4,
+            "hp": 4,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Bubble Gunner",
+            "text": "Battlecry: Gain a random Bonus Keyword."
+          },
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          }
+        ],
+        "growth_sources": [
+          "BG28_590"
+        ],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG36_098",
+            "title": "Zoatroid",
+            "minion": true,
+            "tier": 1,
+            "text": "When you sell this, get a 1/1 Tentacle.",
+            "atk": 6,
+            "hp": 6
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG37_238",
+            "title": "Cut-rate Crewman",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt This costs (2).",
+            "cost": 2,
+            "can_buy": true,
+            "atk": 5,
+            "hp": 6
+          },
+          {
+            "slot": 1,
+            "card": "BG32_330",
+            "title": "Flighty Scout",
+            "minion": true,
+            "tier": 1,
+            "text": "Start of Combat: If this minion is in your hand, summon a copy of it.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 6,
+            "hp": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "29003.30.paid.t5",
+      "opponent": "up-balanced",
+      "screen_lead": 1.5,
+      "first": {
+        "kind": "play",
+        "card": "BG28_300",
+        "index": 49,
+        "eid": 228,
+        "printed_tier": 1,
+        "fit": 0.0,
+        "reason": "frozen_policy",
+        "turn": 5,
+        "step": 0,
+        "tier": 1,
+        "gold": 3,
+        "model_proposal": 49
+      },
+      "passed": true,
+      "effect": {
+        "mean": 0.8125,
+        "ci95": [
+          0.0625,
+          1.5
+        ],
+        "halls": 16
+      },
+      "positions": {
+        "hold-model": [
+          4,
+          8,
+          5,
+          5,
+          7,
+          6,
+          7,
+          7,
+          6,
+          2,
+          6,
+          5,
+          5,
+          6,
+          5,
+          5
+        ],
+        "up-balanced": [
+          6,
+          5,
+          8,
+          5,
+          7,
+          6,
+          6,
+          8,
+          6,
+          4,
+          7,
+          7,
+          6,
+          8,
+          7,
+          6
+        ]
+      },
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 30,
+        "armor": 18,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 4,
+        "total_atk_hp": 30,
+        "board": [
+          {
+            "card": "BG36_098",
+            "tier": 1,
+            "atk": 3,
+            "hp": 2,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Zoatroid",
+            "text": "When you sell this, get a 1/1 Tentacle."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 10,
+            "hp": 9,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          },
+          {
+            "card": "BGS_119",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Crackling Cyclone",
+            "text": "Divine Shield Windfury"
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG28_300",
+            "title": "Harmless Bonehead",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 1/1 Skeletons.",
+            "atk": 1,
+            "hp": 1
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG25_001",
+            "title": "Risen Rider",
+            "minion": true,
+            "tier": 1,
+            "text": "Taunt Reborn",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 2,
+            "card": "BG28_300",
+            "title": "Harmless Bonehead",
+            "minion": true,
+            "tier": 1,
+            "text": "Deathrattle: Summon two 1/1 Skeletons.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 1,
+            "hp": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "29003.17.paid.t5",
+      "opponent": "up-growth",
+      "screen_lead": 0.5,
+      "first": {
+        "kind": "play",
+        "card": "BG31_330",
+        "index": 51,
+        "eid": 219,
+        "printed_tier": 1,
+        "fit": 2.5,
+        "reason": "frozen_policy",
+        "turn": 5,
+        "step": 0,
+        "tier": 1,
+        "gold": 3,
+        "model_proposal": 51
+      },
+      "passed": true,
+      "effect": {
+        "mean": 1.375,
+        "ci95": [
+          0.375,
+          2.3125
+        ],
+        "halls": 16
+      },
+      "positions": {
+        "hold-model": [
+          4,
+          5,
+          6,
+          6,
+          5,
+          6,
+          6,
+          5,
+          6,
+          6,
+          5,
+          4,
+          3,
+          8,
+          6,
+          6
+        ],
+        "up-growth": [
+          6,
+          7,
+          8,
+          5,
+          8,
+          8,
+          5,
+          8,
+          8,
+          8,
+          6,
+          7,
+          8,
+          6,
+          7,
+          4
+        ]
+      },
+      "root": {
+        "turn": 5,
+        "tier": 1,
+        "health": 30,
+        "armor": 3,
+        "gold": 3,
+        "upgrade_price": 1,
+        "board_size": 5,
+        "total_atk_hp": 34,
+        "board": [
+          {
+            "card": "BG28_300",
+            "tier": 1,
+            "atk": 1,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Harmless Bonehead",
+            "text": "Deathrattle: Summon two 1/1 Skeletons."
+          },
+          {
+            "card": "BG20_100",
+            "tier": 1,
+            "atk": 2,
+            "hp": 1,
+            "golden": false,
+            "growth": false,
+            "mission_open": false,
+            "title": "Razorfen Geomancer",
+            "text": "Battlecry: Get 2 Blood Gems."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 2,
+            "hp": 3,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG37_400",
+            "tier": 1,
+            "atk": 10,
+            "hp": 10,
+            "golden": false,
+            "growth": false,
+            "mission_open": true,
+            "title": "Patron Gatherer",
+            "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+          },
+          {
+            "card": "BG32_236_G",
+            "tier": 1,
+            "atk": 2,
+            "hp": 2,
+            "golden": true,
+            "growth": false,
+            "mission_open": false,
+            "title": "Aureate Laureate",
+            "text": "Divine Shield This minion is always Golden, but doesn't give a Triple Reward."
+          }
+        ],
+        "growth_sources": [],
+        "hand": [
+          {
+            "slot": 0,
+            "card": "BG31_330",
+            "title": "Ominous Seer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: The next Tavern spell you buy costs (1) less.",
+            "atk": 2,
+            "hp": 1
+          }
+        ],
+        "shop": [
+          {
+            "slot": 0,
+            "card": "BG20_100",
+            "title": "Razorfen Geomancer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Get 2 Blood Gems.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          },
+          {
+            "slot": 1,
+            "card": "BG20_100",
+            "title": "Razorfen Geomancer",
+            "minion": true,
+            "tier": 1,
+            "text": "Battlecry: Get 2 Blood Gems.",
+            "cost": 3,
+            "can_buy": true,
+            "atk": 2,
+            "hp": 1
+          }
+        ]
+      }
+    }
+  ],
+  "validated": 3,
+  "count": 128
+}

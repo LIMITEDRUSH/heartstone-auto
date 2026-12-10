@@ -1,0 +1,22 @@
+{
+  "stage": "5 exploratory pilot, first and only 300000-effective-PPO-decision endpoint per branch",
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "rules": "Full rules, normal Timewarp, turn action cap 50. Each of the eight seats starts with an empty previous warband. Score only episode zero and seat zero.",
+  "seeds": [19001, 29003],
+  "labels": ["script", "19001-parent", "19001-A", "19001-B", "19001-C", "29003-parent", "29003-A", "29003-B", "29003-C"],
+  "fields": {
+    "validation": {"first_seed": 1701000000, "ordinary_source_games": 40, "recorder_groups": 40, "boards": 336, "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b", "source_set_sha256": "88a61bb2db6e7f0568a01333c31fdba3f8abe9a9620521d150c64e2a9d654548"},
+    "script": {"first_seed": 1702000000}
+  },
+  "games_per_field_per_policy": 128,
+  "lobbies_per_block": 32,
+  "control": "Native script and both frozen Stage 2 three-million-decision parents share all initial states with the six pilot policies, within each field. A trained against scripts, B against the old Firestone bank, C against the expanded bank.",
+  "draws": "Seven seats in the recorded field draw independently from the December 5 Firestone validation split, using the production seat/turn/seed keyed draws with unit strength. A seed and lane match across evaluated policies. Script field uses seven native scripts.",
+  "policy_inference": "Greedy CUDA BF16 with the page-aware checkpoint action filter and native mask; script uses bot_action(0).",
+  "primary": "Separately for each training seed, paired mean rank C minus A and C minus B on the Firestone validation field. Negative mean-rank deltas favor C.",
+  "secondary": "Repeat on the script field. Each A/B/C minus its own frozen parent, and each policy versus the same-field script. Report mean, first/top-four/eighth counts and rates, reached recruitment T7, T8 and T9, end-of-recruitment median total attack plus health, tier and board size and snapshot denominator.",
+  "intervals": "Resample matched complete lobby pairs with replacement, 10000 draws, NumPy PCG64 seed 179, percentile 95% interval. Include paired first/top-four/eighth differences and survival. No correction for testing multiple exploratory contrasts; retain both seeds. These intervals condition on the fixed opponent bank, sampler and checkpoints. Repeated source turns and shared lobbies across policies do not establish population-level confidence intervals.",
+  "selection": "No promotion, seed selection, retuning, optional stopping, or automatic budget expansion on these results. The 39 new held-out Firestone sources, both native reserves, and the earlier frozen recorded regression exam are unused.",
+  "scope": "All exam episodes come from new seed ranges disjoint from the pilot sampler and Stage 2 parents. CPU pipeline smoke uses its own unused synthetic lobby seed and script only, with training-split boards."
+}

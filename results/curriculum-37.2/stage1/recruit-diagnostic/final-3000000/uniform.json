@@ -1,0 +1,447 @@
+{
+  "identity": {
+    "diagnostic_seed": 944371000,
+    "n_games": 16,
+    "horizon": 8,
+    "weights_sha256": null,
+    "driver_sha256": "6fb92ab63d7ad89d7a8ac3810fffa6b09e702335af27aa058f21ec9165b1e5c8",
+    "rules_sha256": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "model_source_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "build": "6c2afe6701810e7c",
+    "inference": "uniform"
+  },
+  "raw_sha256": "f27d457fa5f996146d566ab30a7a5ef770fb9307800fb44f5dbbe07526d049f2",
+  "summary": {
+    "initial_games": 16,
+    "ended_before_turn9": 15,
+    "survived_to_recruit9": 1,
+    "games_never_bought_minion": 0,
+    "games_never_used_play_or_magnetize_on_minion": 0,
+    "by_turn": {
+      "1": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 0,
+        "first_action_end": 0,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 11,
+        "action_counts": {
+          "buy_minion": 9,
+          "buy_spell": 6,
+          "play_minion": 8,
+          "play_spell": 9,
+          "magnetize": 0,
+          "refresh": 0,
+          "upgrade": 0,
+          "sell": 3
+        },
+        "seats_that_acted": {
+          "buy_minion": 9,
+          "buy_spell": 6,
+          "play_minion": 8,
+          "play_spell": 7,
+          "magnetize": 0,
+          "refresh": 0,
+          "upgrade": 0,
+          "sell": 3
+        },
+        "per_end": {
+          "board_size": {
+            "median": 0.0,
+            "mean": 0.375
+          },
+          "attack_health": {
+            "median": 0.0,
+            "mean": 1.1875
+          },
+          "tier": {
+            "median": 1.0,
+            "mean": 1
+          },
+          "gold": {
+            "median": 0.5,
+            "mean": 0.75
+          },
+          "hand_size": {
+            "median": 1.0,
+            "mean": 0.9375
+          }
+        }
+      },
+      "2": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 0,
+        "first_action_end": 2,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 11,
+        "action_counts": {
+          "buy_minion": 6,
+          "buy_spell": 5,
+          "play_minion": 7,
+          "play_spell": 14,
+          "magnetize": 0,
+          "refresh": 9,
+          "upgrade": 5,
+          "sell": 8
+        },
+        "seats_that_acted": {
+          "buy_minion": 6,
+          "buy_spell": 4,
+          "play_minion": 7,
+          "play_spell": 10,
+          "magnetize": 0,
+          "refresh": 6,
+          "upgrade": 5,
+          "sell": 7
+        },
+        "per_end": {
+          "board_size": {
+            "median": 0.0,
+            "mean": 0.3125
+          },
+          "attack_health": {
+            "median": 0.0,
+            "mean": 1.5
+          },
+          "tier": {
+            "median": 1.0,
+            "mean": 1.3125
+          },
+          "gold": {
+            "median": 0.0,
+            "mean": 1.0625
+          },
+          "hand_size": {
+            "median": 1.0,
+            "mean": 1.3125
+          }
+        }
+      },
+      "3": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 0,
+        "first_action_end": 1,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 8,
+        "action_counts": {
+          "buy_minion": 14,
+          "buy_spell": 5,
+          "play_minion": 13,
+          "play_spell": 29,
+          "magnetize": 0,
+          "refresh": 10,
+          "upgrade": 1,
+          "sell": 10
+        },
+        "seats_that_acted": {
+          "buy_minion": 11,
+          "buy_spell": 5,
+          "play_minion": 8,
+          "play_spell": 8,
+          "magnetize": 0,
+          "refresh": 6,
+          "upgrade": 1,
+          "sell": 5
+        },
+        "per_end": {
+          "board_size": {
+            "median": 0.5,
+            "mean": 0.5625
+          },
+          "attack_health": {
+            "median": 1.0,
+            "mean": 3
+          },
+          "tier": {
+            "median": 1.0,
+            "mean": 1.375
+          },
+          "gold": {
+            "median": 1.0,
+            "mean": 1.5625
+          },
+          "hand_size": {
+            "median": 1.0,
+            "mean": 1.6875
+          }
+        }
+      },
+      "4": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 0,
+        "first_action_end": 0,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 6,
+        "action_counts": {
+          "buy_minion": 14,
+          "buy_spell": 7,
+          "play_minion": 19,
+          "play_spell": 22,
+          "magnetize": 0,
+          "refresh": 8,
+          "upgrade": 6,
+          "sell": 13
+        },
+        "seats_that_acted": {
+          "buy_minion": 10,
+          "buy_spell": 7,
+          "play_minion": 9,
+          "play_spell": 11,
+          "magnetize": 0,
+          "refresh": 5,
+          "upgrade": 6,
+          "sell": 8
+        },
+        "per_end": {
+          "board_size": {
+            "median": 1.0,
+            "mean": 1.0625
+          },
+          "attack_health": {
+            "median": 7.0,
+            "mean": 6.875
+          },
+          "tier": {
+            "median": 2.0,
+            "mean": 1.75
+          },
+          "gold": {
+            "median": 1.5,
+            "mean": 1.8125
+          },
+          "hand_size": {
+            "median": 1.5,
+            "mean": 1.625
+          }
+        }
+      },
+      "5": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 0,
+        "first_action_end": 1,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 4,
+        "action_counts": {
+          "buy_minion": 19,
+          "buy_spell": 7,
+          "play_minion": 19,
+          "play_spell": 15,
+          "magnetize": 0,
+          "refresh": 7,
+          "upgrade": 4,
+          "sell": 10
+        },
+        "seats_that_acted": {
+          "buy_minion": 12,
+          "buy_spell": 7,
+          "play_minion": 11,
+          "play_spell": 9,
+          "magnetize": 0,
+          "refresh": 5,
+          "upgrade": 4,
+          "sell": 5
+        },
+        "per_end": {
+          "board_size": {
+            "median": 1.0,
+            "mean": 1.5625
+          },
+          "attack_health": {
+            "median": 10.0,
+            "mean": 12.5
+          },
+          "tier": {
+            "median": 2.0,
+            "mean": 2
+          },
+          "gold": {
+            "median": 2.0,
+            "mean": 2.4375
+          },
+          "hand_size": {
+            "median": 2.0,
+            "mean": 2.25
+          }
+        }
+      },
+      "6": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 0,
+        "first_action_end": 1,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 3,
+        "action_counts": {
+          "buy_minion": 17,
+          "buy_spell": 7,
+          "play_minion": 21,
+          "play_spell": 23,
+          "magnetize": 0,
+          "refresh": 10,
+          "upgrade": 5,
+          "sell": 14
+        },
+        "seats_that_acted": {
+          "buy_minion": 11,
+          "buy_spell": 7,
+          "play_minion": 10,
+          "play_spell": 9,
+          "magnetize": 0,
+          "refresh": 6,
+          "upgrade": 5,
+          "sell": 7
+        },
+        "per_end": {
+          "board_size": {
+            "median": 2.0,
+            "mean": 2.1875
+          },
+          "attack_health": {
+            "median": 16.0,
+            "mean": 16.125
+          },
+          "tier": {
+            "median": 2.0,
+            "mean": 2.3125
+          },
+          "gold": {
+            "median": 3.5,
+            "mean": 3.375
+          },
+          "hand_size": {
+            "median": 2.0,
+            "mean": 2.3125
+          }
+        }
+      },
+      "7": {
+        "initial_games": 16,
+        "reached_recruit": 16,
+        "recorded_end_recruit": 16,
+        "reached_without_end": 0,
+        "not_reached": 0,
+        "terminal_after_this_recruit": 5,
+        "first_action_end": 0,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 3,
+        "action_counts": {
+          "buy_minion": 19,
+          "buy_spell": 8,
+          "play_minion": 17,
+          "play_spell": 25,
+          "magnetize": 1,
+          "refresh": 12,
+          "upgrade": 6,
+          "sell": 20
+        },
+        "seats_that_acted": {
+          "buy_minion": 11,
+          "buy_spell": 7,
+          "play_minion": 9,
+          "play_spell": 11,
+          "magnetize": 1,
+          "refresh": 6,
+          "upgrade": 6,
+          "sell": 11
+        },
+        "per_end": {
+          "board_size": {
+            "median": 2.0,
+            "mean": 2
+          },
+          "attack_health": {
+            "median": 14.0,
+            "mean": 15.9375
+          },
+          "tier": {
+            "median": 3.0,
+            "mean": 2.6875
+          },
+          "gold": {
+            "median": 3.0,
+            "mean": 3.8125
+          },
+          "hand_size": {
+            "median": 2.5,
+            "mean": 2.5625
+          }
+        }
+      },
+      "8": {
+        "initial_games": 16,
+        "reached_recruit": 11,
+        "recorded_end_recruit": 11,
+        "reached_without_end": 0,
+        "not_reached": 5,
+        "terminal_after_this_recruit": 10,
+        "first_action_end": 0,
+        "forced_end_by_native_action_cap": 0,
+        "empty_end_boards": 0,
+        "action_counts": {
+          "buy_minion": 15,
+          "buy_spell": 8,
+          "play_minion": 18,
+          "play_spell": 10,
+          "magnetize": 0,
+          "refresh": 4,
+          "upgrade": 3,
+          "sell": 20
+        },
+        "seats_that_acted": {
+          "buy_minion": 6,
+          "buy_spell": 6,
+          "play_minion": 8,
+          "play_spell": 5,
+          "magnetize": 0,
+          "refresh": 3,
+          "upgrade": 3,
+          "sell": 9
+        },
+        "per_end": {
+          "board_size": {
+            "median": 2,
+            "mean": 1.9090909090909092
+          },
+          "attack_health": {
+            "median": 14,
+            "mean": 15.909090909090908
+          },
+          "tier": {
+            "median": 3,
+            "mean": 3
+          },
+          "gold": {
+            "median": 2,
+            "mean": 4.090909090909091
+          },
+          "hand_size": {
+            "median": 3,
+            "mean": 3.3636363636363638
+          }
+        }
+      }
+    }
+  }
+}

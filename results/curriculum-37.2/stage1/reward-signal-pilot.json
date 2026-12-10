@@ -1,0 +1,3478 @@
+{
+  "build": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "sample": 64,
+  "initial_state_pair_sha256": "63a04753586a56923ef6bcff1407d64eb40a511206b44971e9ae87763c28b3ee",
+  "effective_rules": {
+    "num_players": 8,
+    "content": "Implemented",
+    "start_gold": 3,
+    "gold_increment": 1,
+    "gold_refill_cap": 10,
+    "buy_cost": 3,
+    "sell_value": 1,
+    "refresh_cost": 1,
+    "upgrade_costs": [
+      5,
+      7,
+      8,
+      11,
+      11,
+      10
+    ],
+    "upgrade_discount_per_turn": 1,
+    "max_regular_tier": 6,
+    "shop_minion_slots": [
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6
+    ],
+    "shop_spell_slots": 1,
+    "shop_max_cards": 7,
+    "board_size": 7,
+    "hand_size": 10,
+    "pool_copies_by_tier": [
+      15,
+      15,
+      13,
+      11,
+      9,
+      7,
+      5
+    ],
+    "spell_copies_by_tier": [
+      5,
+      7,
+      9,
+      11,
+      9,
+      7
+    ],
+    "strict_pool_tag": true,
+    "excluded_cards": [
+      "EBG_Spell_037"
+    ],
+    "hero_power_discover_excluded": [
+      "TB_BaconShop_HP_001",
+      "BG21_HERO_000p",
+      "TB_BaconShop_HP_056"
+    ],
+    "silas_ticket_pct": 30,
+    "lobby_races": 3,
+    "aberration_forced": false,
+    "lobby_types": [
+      "BEAST",
+      "MECHANICAL",
+      "MURLOC"
+    ],
+    "hero_choices": 2,
+    "hero_type_filter": true,
+    "guaranteed_heroes": [
+      "BG36_HERO_000",
+      "BG36_HERO_002"
+    ],
+    "hero_pool": [
+      "BG20_HERO_301",
+      "BG21_HERO_000",
+      "BG22_HERO_000",
+      "BG22_HERO_305",
+      "TB_BaconShop_HERO_01",
+      "TB_BaconShop_HERO_11",
+      "TB_BaconShop_HERO_12",
+      "TB_BaconShop_HERO_14",
+      "TB_BaconShop_HERO_22",
+      "TB_BaconShop_HERO_34",
+      "TB_BaconShop_HERO_35",
+      "TB_BaconShop_HERO_36",
+      "TB_BaconShop_HERO_38",
+      "TB_BaconShop_HERO_39",
+      "TB_BaconShop_HERO_52",
+      "TB_BaconShop_HERO_60"
+    ],
+    "damage_caps": [
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        8,
+        15
+      ]
+    ],
+    "damage_cap_until_alive": 4,
+    "max_combat_attacks": 400,
+    "max_effect_depth": 64,
+    "lesser_trinket_turn": 4294967295,
+    "greater_trinket_turn": 4294967295,
+    "trinket_choices": 4,
+    "trinket_type_min": [
+      2,
+      3
+    ],
+    "trinket_pivot_discount": 2,
+    "trinket_likely_pct": 200,
+    "effect_casts_count": false,
+    "dark_gift_unlock_turn": 4294967295,
+    "dark_gift_rare_pct": 50,
+    "harpy_rally_mult": 2,
+    "dark_gift_cost": 3,
+    "dark_gift_uses": 3,
+    "dark_gift_choices": 3,
+    "dark_gift_t9_first_t5_pct": 50,
+    "dark_gift_late_t6_pct": 50,
+    "volumizer_attached_grow": false,
+    "timewarp_enabled": false,
+    "timewarp_turns": [
+      6,
+      9
+    ],
+    "timewarp_chronum": 2,
+    "timewarp_type_min": [
+      2,
+      3
+    ],
+    "triple_copies": 3,
+    "deity_threshold": 4,
+    "max_turns": 100,
+    "max_actions_per_turn": 200,
+    "turn_action_caps": [
+      50
+    ],
+    "record_log": false,
+    "experimental_mode": false
+  },
+  "game_seed": 881230000,
+  "action_rng_seed": 881240000,
+  "batch_size": 16,
+  "controlled_slots": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "fixed_native_script_seats": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "controlled_action_order": "ascending native slots; one observe then one batch step in both conditions",
+  "policies": {
+    "learner": "uniform legal, matched decision RNG seed per lobby and seat",
+    "pure": "native bot_action on controlled seats 2/4/6",
+    "mixed": "uniform legal on controlled seats 2/4/6"
+  },
+  "reward": "native terminal placement reward 1 - 2*(placement-1)/7; rejection fees are audited separately",
+  "summaries": {
+    "pure": {
+      "learner_mean_placement": 8.0,
+      "rank_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 64
+      },
+      "learner_reward_mean": -1.0,
+      "learner_reward_sample_sd": 0.0,
+      "attempted_by_controlled_seat": [
+        4726,
+        3472,
+        3439,
+        3429
+      ],
+      "rejected_by_controlled_seat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outside_observed_mask_by_controlled_seat": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "mixed": {
+      "learner_mean_placement": 6.5,
+      "rank_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 14,
+        "6": 18,
+        "7": 14,
+        "8": 17
+      },
+      "learner_reward_mean": -0.5714285714285714,
+      "learner_reward_sample_sd": 0.329914439536929,
+      "attempted_by_controlled_seat": [
+        6569,
+        5615,
+        5678,
+        5420
+      ],
+      "rejected_by_controlled_seat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outside_observed_mask_by_controlled_seat": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pairs_with_any_rejection": 0,
+  "paired_bootstrap": {
+    "seed": 881250000,
+    "replicates": 10000,
+    "mean_placement_improvement": {
+      "estimate": 1.5,
+      "ci95": [
+        1.21875,
+        1.78125
+      ]
+    },
+    "mean_reward_increase": {
+      "estimate": 0.4285714285714285,
+      "ci95": [
+        0.3482142857142857,
+        0.5089285714285714
+      ]
+    },
+    "reward_sample_sd_increase": {
+      "estimate": 0.329914439536929,
+      "ci95": [
+        0.28962040771267145,
+        0.36329731189739844
+      ]
+    },
+    "learner_games_improved": 47,
+    "learner_games_tied": 17,
+    "learner_games_worsened": 0
+  },
+  "interpretation": "Pre-training diagnostic at one fixed legal-action policy. A different terminal-reward distribution can motivate an opponent-only ablation. It does not establish PPO learnability, convergence, or final policy strength. Seven scripts here retain three controlled script seats to hold the driver order fixed.",
+  "records": {
+    "pure": [
+      {
+        "game": 0,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          96,
+          66,
+          54,
+          49
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 1,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          89,
+          63,
+          71,
+          82
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 2,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          92,
+          31,
+          34,
+          35
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 3,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          88,
+          49,
+          54,
+          62
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 4,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          38,
+          42,
+          37,
+          43
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 5,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          64,
+          72,
+          64,
+          75
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 6,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          49,
+          38,
+          41,
+          39
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 7,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          100,
+          42,
+          81,
+          79
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 8,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          60,
+          50,
+          56,
+          59
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 9,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          54,
+          42,
+          57,
+          48
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 10,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          76,
+          45,
+          36,
+          41
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 11,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          51,
+          53,
+          66,
+          57
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 12,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          119,
+          35,
+          37,
+          38
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 13,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          118,
+          66,
+          55,
+          53
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 14,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          72,
+          57,
+          53,
+          46
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 15,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          113,
+          65,
+          55,
+          52
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 16,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          44,
+          46,
+          64,
+          39
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 17,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          69,
+          42,
+          37,
+          34
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 18,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          112,
+          79,
+          68,
+          72
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 19,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          81,
+          50,
+          60,
+          66
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 20,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          32,
+          48,
+          36,
+          49
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 21,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          46,
+          64,
+          49,
+          60
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 22,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          80,
+          54,
+          52,
+          50
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 23,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          93,
+          69,
+          78,
+          83
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 24,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          39,
+          42,
+          35,
+          46
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 25,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          89,
+          40,
+          31,
+          45
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 26,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          79,
+          68,
+          60,
+          85
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 27,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          61,
+          38,
+          31,
+          39
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 28,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          113,
+          50,
+          57,
+          50
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 29,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          27,
+          39,
+          36,
+          40
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 30,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          103,
+          69,
+          79,
+          76
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 31,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          44,
+          45,
+          42,
+          42
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 32,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          74,
+          63,
+          52,
+          65
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 33,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          96,
+          61,
+          60,
+          51
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 34,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          92,
+          68,
+          54,
+          55
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 35,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          54,
+          63,
+          59,
+          51
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 36,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          65,
+          47,
+          55,
+          60
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 37,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          27,
+          34,
+          42,
+          48
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 38,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          126,
+          71,
+          82,
+          69
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 39,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          64,
+          59,
+          58,
+          48
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 40,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          87,
+          66,
+          54,
+          49
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 41,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          67,
+          71,
+          63,
+          53
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 42,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          68,
+          33,
+          43,
+          42
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 43,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          61,
+          42,
+          39,
+          39
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 44,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          73,
+          54,
+          51,
+          53
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 45,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          34,
+          53,
+          43,
+          34
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 46,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          69,
+          72,
+          87,
+          73
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 47,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          132,
+          97,
+          71,
+          86
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 48,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          42,
+          61,
+          51,
+          51
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 49,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          70,
+          35,
+          48,
+          37
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 50,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          69,
+          56,
+          50,
+          59
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 51,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          139,
+          82,
+          80,
+          73
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 52,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          61,
+          33,
+          45,
+          32
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 53,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          41,
+          64,
+          55,
+          51
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 54,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          56,
+          57,
+          66,
+          56
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 55,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          104,
+          41,
+          38,
+          38
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 56,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          49,
+          57,
+          59,
+          47
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 57,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          130,
+          51,
+          52,
+          48
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 58,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          61,
+          47,
+          53,
+          76
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 59,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          47,
+          35,
+          33,
+          32
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 60,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          41,
+          50,
+          42,
+          41
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 61,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          76,
+          53,
+          41,
+          35
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 62,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          66,
+          59,
+          54,
+          61
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 63,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          94,
+          78,
+          93,
+          82
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      }
+    ],
+    "mixed": [
+      {
+        "game": 0,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          138,
+          108,
+          73,
+          79
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 1,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          104,
+          67,
+          112,
+          37
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 2,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          101,
+          62,
+          80,
+          82
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 3,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          139,
+          58,
+          61,
+          52
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 4,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          84,
+          107,
+          72,
+          70
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 5,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          138,
+          68,
+          122,
+          103
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 6,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          103,
+          65,
+          71,
+          92
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 7,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          100,
+          58,
+          75,
+          91
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 8,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          66,
+          95,
+          133,
+          86
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 9,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          85,
+          55,
+          59,
+          67
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 10,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          58,
+          87,
+          57,
+          83
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 11,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          84,
+          103,
+          63,
+          73
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 12,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          136,
+          76,
+          57,
+          75
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 13,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          77,
+          37,
+          137,
+          98
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 14,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          95,
+          75,
+          56,
+          115
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 15,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          88,
+          119,
+          86,
+          75
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 16,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          61,
+          26,
+          87,
+          81
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 17,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          71,
+          42,
+          70,
+          68
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 18,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          152,
+          213,
+          72,
+          84
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 19,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          117,
+          102,
+          171,
+          98
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 20,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          41,
+          85,
+          58,
+          45
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 21,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          46,
+          106,
+          89,
+          88
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 22,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          90,
+          134,
+          141,
+          68
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 23,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          90,
+          70,
+          109,
+          107
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 24,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          89,
+          62,
+          97,
+          96
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 25,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          132,
+          60,
+          107,
+          53
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 26,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          76,
+          95,
+          113,
+          93
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 27,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          132,
+          102,
+          112,
+          72
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 28,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          102,
+          75,
+          114,
+          83
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 29,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          64,
+          115,
+          49,
+          72
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 30,
+        "placement": 4,
+        "terminal_placement_reward": 0.1428571428571429,
+        "raw_native_return": 0.1428571343421936,
+        "attempted": [
+          150,
+          137,
+          113,
+          86
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 31,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          203,
+          79,
+          95,
+          91
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 32,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          94,
+          53,
+          52,
+          135
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 33,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          102,
+          116,
+          74,
+          102
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 34,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          166,
+          121,
+          90,
+          31
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 35,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          103,
+          115,
+          52,
+          87
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 36,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          116,
+          42,
+          140,
+          129
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 37,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          67,
+          61,
+          65,
+          96
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 38,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          157,
+          148,
+          104,
+          74
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 39,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          64,
+          51,
+          77,
+          72
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 40,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          71,
+          115,
+          46,
+          101
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 41,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          105,
+          103,
+          83,
+          112
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 42,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          89,
+          101,
+          120,
+          65
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 43,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          109,
+          93,
+          91,
+          80
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 44,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          84,
+          84,
+          104,
+          73
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 45,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          128,
+          58,
+          63,
+          48
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 46,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          98,
+          102,
+          108,
+          70
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 47,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          100,
+          125,
+          96,
+          127
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 48,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          120,
+          109,
+          91,
+          114
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 49,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          81,
+          98,
+          77,
+          109
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 50,
+        "placement": 5,
+        "terminal_placement_reward": -0.1428571428571428,
+        "raw_native_return": -0.14285719394683838,
+        "attempted": [
+          228,
+          58,
+          79,
+          93
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 51,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          38,
+          72,
+          88,
+          49
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 52,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          68,
+          56,
+          96,
+          75
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 53,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          126,
+          108,
+          39,
+          132
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 54,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          73,
+          94,
+          54,
+          77
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 55,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          126,
+          83,
+          67,
+          60
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 56,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          77,
+          105,
+          90,
+          80
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 57,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          186,
+          98,
+          111,
+          129
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 58,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          71,
+          84,
+          82,
+          96
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 59,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          47,
+          73,
+          106,
+          85
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 60,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          125,
+          81,
+          74,
+          71
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 61,
+        "placement": 8,
+        "terminal_placement_reward": -1.0,
+        "raw_native_return": -1.0,
+        "attempted": [
+          58,
+          61,
+          81,
+          45
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 62,
+        "placement": 6,
+        "terminal_placement_reward": -0.4285714285714286,
+        "raw_native_return": -0.4285714626312256,
+        "attempted": [
+          152,
+          52,
+          143,
+          132
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      },
+      {
+        "game": 63,
+        "placement": 7,
+        "terminal_placement_reward": -0.7142857142857142,
+        "raw_native_return": -0.7142857313156128,
+        "attempted": [
+          128,
+          152,
+          124,
+          108
+        ],
+        "rejected": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outside_observed_mask": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejection_witnesses": []
+      }
+    ]
+  }
+}

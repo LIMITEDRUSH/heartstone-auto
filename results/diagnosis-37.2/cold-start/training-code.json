@@ -1,0 +1,50 @@
+{
+  "scope": "37.2 cold-only, before candidate evaluation",
+  "files": {
+    "scripts/train_mixed_opponents.py": "717e85a6ccd401797545af9499a252a3f2d7daab7984cf0777258fd423c139e1",
+    "scripts/cold_start_rollouts.py": "420b944647c3ef07a2e4ff194dbd57001ab7e249d7048a565d62a1cce191338b",
+    "scripts/train_stage_a.py": "3afcc11fcd6791535e13e516e928a5e0dac5b5d827be3d2c39bce9d231689804",
+    "scripts/evaluate_season15_transfer.py": "3c35ac4cc932d501a4856e0a05d5d9bb07d6331b59866b3fbdcad7a8b2fc3361",
+    "scripts/optimize_recorded_boards.py": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd",
+    "scripts/check_season15.py": "4dcd52e5317b026d50ae85a7b0bd3f3af3808f79038925e5436b1a07b9e5751f",
+    "results/stage-a/training/stage_a.json": "f6364178eed8ed2a802f01d0be0082fb245fc815b6c45cd6897248db304dc3da",
+    "results/stage-a/training/metrics.jsonl": "64aa7211c53b4ec092e8091942c39f53c1709aa6450716cf30b78700d7494b9d",
+    "results/stage-a/policy.pt": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+    "results/diagnosis-37.2/opponents/train.json": "8a290542946c16c9895b2c05fe6ebf88afad112177af8f1162e496352c7ee60d",
+    "results/diagnosis-37.2/opponents/validation.json": "5235823a1774c90eb9508ab7e7974a49195a9da945999f1171c1532eb9e75614",
+    "results/diagnosis-37.2/opponents/provenance.json": "37000e7fac5704fc05614dbb323d8a52581dcf3fc8900629cb8e1f843cde1b02",
+    "results/diagnosis-37.2/cold-start/parity.json": "6afd8c674c940be20eedf9cafb82a2996947563795dd14529fa477f56506f7ad"
+  },
+  "upstream_trainer": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "native": "6c2afe6701810e7c",
+  "quota_per_update": 10000,
+  "validation_seed": 131000000,
+  "sealed_seed": 132000000,
+  "selection_checkpoints": [
+    1000000,
+    3000000
+  ],
+  "diagnostic_checkpoint": 100000,
+  "training_seeds": "121000000 + 10000 * previous_update, plus the cohort index",
+  "cold_rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "preflight_checks": {
+    "uniform_release_exit_code": 2,
+    "cold_gate_exit_code": 0,
+    "cold_cpu_inference_only": {
+      "games_per_arm": 4,
+      "complete_terminal_trajectories_per_arm": 4,
+      "learner_minor_games_per_arm": 4,
+      "learner_major_games_per_arm": 3,
+      "empty_players_verified_per_arm": 32,
+      "replay_injections": {
+        "script": 0,
+        "mixed": 114
+      }
+    }
+  }
+}

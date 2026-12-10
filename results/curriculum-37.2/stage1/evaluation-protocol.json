@@ -1,0 +1,39 @@
+{
+  "training_seeds": [
+    19001,
+    29003
+  ],
+  "budgets": [
+    0,
+    300000,
+    1000000,
+    3000000
+  ],
+  "games": {
+    "validation": 128,
+    "confirmation": 256
+  },
+  "validation": {
+    "initial": 872000000,
+    "extension": 873000000
+  },
+  "confirmation": {
+    "1000000": {
+      "19001": 874000000,
+      "29003": 875000000
+    },
+    "3000000": {
+      "19001": 876000000,
+      "29003": 877000000
+    }
+  },
+  "references": [
+    "script",
+    "uniform"
+  ],
+  "opponent_assignment": "native scripts on seats 1\u20137 for every evaluated policy",
+  "primary": "paired mean placement, candidate minus reference, percentile bootstrap of whole games",
+  "selection": "1M is nominated if both training seeds beat both references in validation; otherwise 3M allowed only if both means improve from 300k; no re-selection after confirmation",
+  "pass_rule": "each seed's 95% interval upper bound for candidate minus each reference must be below zero",
+  "action_gate": "zero rejected or outside-mask actions, including both references"
+}

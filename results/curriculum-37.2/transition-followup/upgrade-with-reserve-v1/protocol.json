@@ -1,0 +1,48 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "scope": "185 train-only Firestone sources; sealed holdout untouched",
+  "starts": {
+    "19001": 2082000000,
+    "29003": 2083000000
+  },
+  "arena": 2084000000,
+  "lobbies_per_model": 144,
+  "max_per_price_and_model": 12,
+  "futures": [
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407,
+    2408
+  ],
+  "arms": [
+    "upgrade-now",
+    "stabilize-wait"
+  ],
+  "source_sha256": {
+    "evaluate_upgrade_with_reserve37.py": "f46e42b5d109025ad209f6f79dbf339bf1a878d12a249c392f026bfed936325a",
+    "evaluate_upgrade_stabilizer37.py": "0f457016eab43b6041253c9a951de909f93a4317449f11bc970f56059010084c",
+    "test_upgrade_routes37.py": "1c736e5a34b6db3d02b83d1061aff0b0484f000a97c1f4a94ac6e6cf2d770f15",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "build_operations_foundation37.py": "b622a06ae514ce43b8289e3ea55f7683a6dc6e189ed1a46e3db0c3ada2edb0ce",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f"
+  },
+  "eligibility": "Same original ordinary T4\u20138 Tier 1 state, life at least 18, open berth, at most 24 past actions. The same legal non-golden held minion or non-triple visible affordable purchase must be deployable with positive native board stat gain whether leveling first or not. Rank by visible fixed strength then lower cost then slot. Select by fixed seeded order without terminal data, one root per lobby.",
+  "design": "Force live Upgrade once then the exact matched stabilizer versus the stabilizer without Upgrade. After both prefixes the same frozen greedy model controls all legal actions, except further Upgrade is unavailable in the fork turn for either arm. The next turn and later are fully unrestricted. Pair exact original state, RNG and seven train-only recorded opponent draws. Any delivery failure stays in assigned group and is counted.",
+  "inference": "Difference in terminal rank, positive favors immediate upgrade. Equal mean of futures per independent lobby, then equal represented seed and fee cells. Paired 95% bootstrap over original lobby roots. Report both seeds, pooled, and actual next-turn autonomous Upgrade."
+}

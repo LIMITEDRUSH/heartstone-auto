@@ -1,0 +1,146 @@
+{
+  "build": 258741,
+  "native_hash": "6c2afe6701810e7c",
+  "plan_sha256": "47dad12fdf01feb046562de6c6821add5ea8ccb0876f2dea38b54e9b7878e310",
+  "local_raw_receipt_sha256": "b6ca4451d4c730ed9278ef7aaf84843a097100742d41981902010fe3191f94d5",
+  "raw_sessions": 6,
+  "segment_inventory": {
+    "all_segments": 175,
+    "solo_segments": 171,
+    "spectator_segments": 11,
+    "other_mode_build_scenario_segments": 4,
+    "distinct_original_keys": 37
+  },
+  "new_source_accounting": {
+    "admitted": 10,
+    "other": {
+      "ambiguous_source_link": 9,
+      "no_non_spectator_fresh_mulligan_and_turn_one": 3,
+      "rule_development_session": 15
+    }
+  },
+  "source_exclusions": {
+    "native-09a0728a17bba357f26afccd": "rule_development_session",
+    "native-0e42c419ea5b5eff5062478d": "ambiguous_source_link",
+    "native-14fb31f08ee482edfa975b0d": "ambiguous_source_link",
+    "native-16b3490a7f648b0fcb293787": "rule_development_session",
+    "native-1dabf636a74087d5c8927335": "rule_development_session",
+    "native-35ec20fefa6761083d338fe5": "rule_development_session",
+    "native-4aaab626b32eece1e430c6ba": "rule_development_session",
+    "native-5204498db43cc692d50bffde": "no_non_spectator_fresh_mulligan_and_turn_one",
+    "native-61d3c72772b1864c6a91fb9b": "ambiguous_source_link",
+    "native-64d5773cc0cb2b646268b59a": "ambiguous_source_link",
+    "native-71ee63040d77d61fea54075b": "ambiguous_source_link",
+    "native-8abe7cc61aced7a88cee18cf": "no_non_spectator_fresh_mulligan_and_turn_one",
+    "native-8c62c139e8d89eae248f818e": "rule_development_session",
+    "native-923e93c9857ab1902b769271": "rule_development_session",
+    "native-9873b3e73f2d42811244c0d4": "rule_development_session",
+    "native-ade138474f49e3ebf2ad32c2": "ambiguous_source_link",
+    "native-b25b7a2c1debb394f2471803": "ambiguous_source_link",
+    "native-bdafc9125b9ccbc56a8ccaa6": "ambiguous_source_link",
+    "native-bf024eb859bfb08c573e25cf": "rule_development_session",
+    "native-c52d0b122412dcbbf02a4400": "rule_development_session",
+    "native-ca99aeefbb66da2e4ffb4abd": "ambiguous_source_link",
+    "native-e55a3b5692b5afbf25deac77": "rule_development_session",
+    "native-ebadf3562b1fedc97cb20935": "rule_development_session",
+    "native-ef1ff3f00f5eff0026905db6": "rule_development_session",
+    "native-f5df00c24d2376258a5dc99d": "no_non_spectator_fresh_mulligan_and_turn_one",
+    "native-f973c0c09b3a4dd1f5da5441": "rule_development_session",
+    "native-fcbc91a7f69ef075ab736cb3": "rule_development_session"
+  },
+  "native_origin": "Exact-build mode and scenario, timestamped connection and opening GAME_SEED; same lobby across joins collapsed. Admitted sources have a non-spectator hero-selection and observed raw TURN=1 two or more days after prior native cutoff.",
+  "prior_native": "Old native inputs have rotated out of client Logs. Admission uses a new dated fresh start plus disjoint whole-board signatures of all prior published roles. The existing earlier native ledger did not publish raw seed/server pairs.",
+  "other_inputs": {
+    "install_replays": {
+      "HSAR": 30,
+      "version_solo": 11
+    },
+    "box_replays": {
+      "HSAR": 66
+    },
+    "archived_local_hsar": {
+      "HSAR": 84
+    },
+    "authorized_xml": {
+      "files": 68,
+      "registered": 68
+    }
+  },
+  "distinct_incoming_hsar_keys_without_native_match": 0,
+  "cross_tool": {
+    "previous_xml_keys_matched": 0,
+    "previous_hsar_keys_matched": 0,
+    "distinct_earlier_board_signatures": 739
+  },
+  "timing_rejections": {
+    "empty_or_unverified_board_positions": 4,
+    "missing_or_ambiguous_pretrigger_tier": 5,
+    "no_complete_opposing_setup": 21,
+    "no_unique_pretrigger_setaside_match": 8
+  },
+  "native_rejections": {},
+  "roles": {
+    "promotion_reserve": {
+      "source_games": 7,
+      "boards": 59,
+      "source_ids": [
+        "native-2bc5bc0bc080d34ad6687893",
+        "native-3d96f4b29e33137888302733",
+        "native-631e9bc0b60e4c22a42bbf81",
+        "native-bbfd31274cec8741671575b1",
+        "native-e855921eb810f8fd7fae23c1",
+        "native-f6182fa6b27ad0c17823ec44",
+        "native-fcfb17341a25ca510db0898a"
+      ],
+      "counts_by_turn": {
+        "1": 5,
+        "2": 7,
+        "3": 4,
+        "4": 7,
+        "5": 5,
+        "6": 6,
+        "7": 4,
+        "8": 6,
+        "9": 2,
+        "10": 2,
+        "11": 4,
+        "12": 3,
+        "13": 3,
+        "14": 1
+      },
+      "bank_sha256": "3aeb837edec9cd4325492398b8a8028d82ea661a84d33659fd66730b099c1fbc"
+    },
+    "later_reserve": {
+      "source_games": 3,
+      "boards": 28,
+      "source_ids": [
+        "native-72ffeffb206977c62368254b",
+        "native-96e1ca4cfcf5372b7af51984",
+        "native-f2742cbc7fdf1051a7325b3e"
+      ],
+      "counts_by_turn": {
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 2,
+        "7": 1,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 2,
+        "12": 1,
+        "13": 2,
+        "14": 1
+      },
+      "bank_sha256": "b7f7ce39914b01f07f7d78ba35af0e540aa76f4e901bd00a3866063bafea7cb2"
+    }
+  },
+  "candidate_models_evaluated": 0,
+  "limitations": [
+    "Single local capture installation. No measured opponent MMR, target percentile, independent server hotfix ID or bound on source sampling error.",
+    "Only non-spectator verified opponent setups are emitted. No opposing hand, hidden counters or exact client reconstruction of all private effects.",
+    "Both reserves are separate source games and time slices from the two rule-development sessions. Metadata and rule occurrence counts across all sessions may have been reviewed; no model outcome was opened."
+  ]
+}

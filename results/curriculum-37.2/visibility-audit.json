@@ -1,0 +1,1174 @@
+{
+  "status": "PASS_FOR_TESTED_NATIVE_FIELDS",
+  "native_hash": "6c2afe6701810e7c",
+  "client_build": "37.2.0.258741",
+  "observer_seat": 0,
+  "layout": {
+    "features": 3497,
+    "card_ids": 124,
+    "actions": 245,
+    "tokens": 49,
+    "slices": {
+      "global": [
+        0,
+        1
+      ],
+      "board": [
+        1,
+        8
+      ],
+      "hand": [
+        8,
+        18
+      ],
+      "shop": [
+        18,
+        26
+      ],
+      "choice": [
+        26,
+        42
+      ],
+      "opp": [
+        42,
+        49
+      ]
+    },
+    "width": 34,
+    "item_width": 43
+  },
+  "threads": 1,
+  "fresh_random_policy": true,
+  "fixture_counts": {
+    "simple/hero_selection": 3,
+    "simple/recruitment": 3,
+    "full/hero_selection": 3,
+    "full/recruitment": 3,
+    "full/timewarp_6": 3,
+    "full/timewarp_9": 2
+  },
+  "seeds": [
+    209371700,
+    209371701,
+    209371702
+  ],
+  "test_counts": {
+    "identical": 59,
+    "changes_detected": 59
+  },
+  "source_sha256": {
+    "native/obs.rs": "99f165a027668ebbeee2f57d953fc694e9d5308f46d5dd6380dbe863bbee8dbd",
+    "native/flow.rs": "7c6a5208a36142af83a9c981d4bf09e5897d357dcab2b4d3f219d5c4e93c1d66",
+    "native/state.rs": "88b209b8bb41c47b2720371ca7ac9d6f26c720b7d813ae5dca5d26b57a106425",
+    "native/batch.rs": "4d61f9785526f523387fc34e9e432a793b743fe8c51b4f61da7e3177b5834ef8",
+    "native/actions.rs": "09779dca123df0bbf4dbb636939f7e67db7c9118d2080e5c1eba9f4f28172425",
+    "bgagent/model.py": "ad4cc8d4149782c49996b3813bbaedb964d34ca4f2fa1027af142a313b788936",
+    "bgagent/layout.py": "fcf8bf6d45643365a1278bf3d21c7c0b253686c2d449e8c11ccd8647496d4a91",
+    "bgagent/filters.py": "6af4f510713f99f89372cb7cba3d7bb8dfa1a3a80a9f276b7e709a4e241b461d",
+    "bgagent/ppo.py": "8e1fee46b8e9225d943f2cb916955f59c777396a53f7a978adc869b80a96d980",
+    "scripts/curriculum37_model.py": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "scripts/curriculum37_rules.py": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "scripts/train_curriculum37.py": "1840d8021387b7c5d694112ed71029de3f48fdc8f3dda3b8f55369ef4d6ea2bf",
+    "scripts/audit_curriculum37_visibility.py": "3dfd209b3d1a44e571c119d1c822106868c0cbf0830eab52da45793ef6afc55f"
+  },
+  "tests": [
+    {
+      "fixture": "simple/209371700/hero_selection",
+      "case": "other_unselected_hero_and_private_offer_order",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/hero_selection",
+      "case": "own_visible_hero_offer_order",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "other_hand_and_waiting_cards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "other_current_shops",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "other_current_and_ended_recruitment_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "other_global_last_round_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "other_gold_effects_counters_and_own_scouting_memory",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "rng_pool_and_next_entity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "explicit_omniscient_diagnostic_flag",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_remembered_opponent_board_attack",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_remembered_turn_stamp_not_in_tokens",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "public_opponent_health",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_visible_shop_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_visible_hand_stats",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_engine_action_cap_changes_mask",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "filtered_mask",
+        "logits"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "stored_scouted_mission_counter_is_encoded",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_inactive_hand_page_identity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371700/recruitment",
+      "case": "own_active_hand_page_identity",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/hero_selection",
+      "case": "other_unselected_hero_and_private_offer_order",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/hero_selection",
+      "case": "own_visible_hero_offer_order",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "other_hand_and_waiting_cards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "other_current_shops",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "other_current_and_ended_recruitment_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "other_global_last_round_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "other_gold_effects_counters_and_own_scouting_memory",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "rng_pool_and_next_entity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "explicit_omniscient_diagnostic_flag",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_remembered_opponent_board_attack",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_remembered_turn_stamp_not_in_tokens",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "public_opponent_health",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_visible_shop_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_visible_hand_stats",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_engine_action_cap_changes_mask",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "filtered_mask",
+        "logits"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "stored_scouted_mission_counter_is_encoded",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_inactive_hand_page_identity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371701/recruitment",
+      "case": "own_active_hand_page_identity",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/hero_selection",
+      "case": "other_unselected_hero_and_private_offer_order",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/hero_selection",
+      "case": "own_visible_hero_offer_order",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "other_hand_and_waiting_cards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "other_current_shops",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "other_current_and_ended_recruitment_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "other_global_last_round_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "other_gold_effects_counters_and_own_scouting_memory",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "rng_pool_and_next_entity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "explicit_omniscient_diagnostic_flag",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_remembered_opponent_board_attack",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_remembered_turn_stamp_not_in_tokens",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "public_opponent_health",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_visible_shop_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_visible_hand_stats",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_engine_action_cap_changes_mask",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "filtered_mask",
+        "logits"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "stored_scouted_mission_counter_is_encoded",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_inactive_hand_page_identity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "simple/209371702/recruitment",
+      "case": "own_active_hand_page_identity",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/hero_selection",
+      "case": "other_unselected_hero_and_private_offer_order",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/hero_selection",
+      "case": "own_visible_hero_offer_order",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "other_hand_and_waiting_cards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "other_current_shops",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "other_current_and_ended_recruitment_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "other_global_last_round_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "other_gold_effects_counters_and_own_scouting_memory",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "rng_pool_and_next_entity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "explicit_omniscient_diagnostic_flag",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_remembered_opponent_board_attack",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_remembered_turn_stamp_not_in_tokens",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "public_opponent_health",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_visible_shop_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_visible_hand_stats",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_engine_action_cap_changes_mask",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "filtered_mask",
+        "logits"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "stored_scouted_mission_counter_is_encoded",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_inactive_hand_page_identity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/recruitment",
+      "case": "own_active_hand_page_identity",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/timewarp_6",
+      "case": "other_private_timewarp_selection",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/timewarp_6",
+      "case": "own_visible_timewarp_offer_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371700/timewarp_9",
+      "case": "other_private_timewarp_selection",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371700/timewarp_9",
+      "case": "own_visible_timewarp_offer_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/hero_selection",
+      "case": "other_unselected_hero_and_private_offer_order",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/hero_selection",
+      "case": "own_visible_hero_offer_order",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "other_hand_and_waiting_cards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "other_current_shops",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "other_current_and_ended_recruitment_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "other_global_last_round_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "other_gold_effects_counters_and_own_scouting_memory",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "rng_pool_and_next_entity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "explicit_omniscient_diagnostic_flag",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_remembered_opponent_board_attack",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_remembered_turn_stamp_not_in_tokens",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "public_opponent_health",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_visible_shop_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_visible_hand_stats",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_engine_action_cap_changes_mask",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "filtered_mask",
+        "logits"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "stored_scouted_mission_counter_is_encoded",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_inactive_hand_page_identity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/recruitment",
+      "case": "own_active_hand_page_identity",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/timewarp_6",
+      "case": "other_private_timewarp_selection",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/timewarp_6",
+      "case": "own_visible_timewarp_offer_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371701/timewarp_9",
+      "case": "other_private_timewarp_selection",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371701/timewarp_9",
+      "case": "own_visible_timewarp_offer_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/hero_selection",
+      "case": "other_unselected_hero_and_private_offer_order",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/hero_selection",
+      "case": "own_visible_hero_offer_order",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "other_hand_and_waiting_cards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "other_current_shops",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "other_current_and_ended_recruitment_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "other_global_last_round_boards",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "other_gold_effects_counters_and_own_scouting_memory",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "rng_pool_and_next_entity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "explicit_omniscient_diagnostic_flag",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_remembered_opponent_board_attack",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_remembered_turn_stamp_not_in_tokens",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "public_opponent_health",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_visible_shop_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_visible_hand_stats",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_engine_action_cap_changes_mask",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "filtered_mask",
+        "logits"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "stored_scouted_mission_counter_is_encoded",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_inactive_hand_page_identity",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/recruitment",
+      "case": "own_active_hand_page_identity",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "cards",
+        "features",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    },
+    {
+      "fixture": "full/209371702/timewarp_6",
+      "case": "other_private_timewarp_selection",
+      "expectation": "identical",
+      "changed_arrays": []
+    },
+    {
+      "fixture": "full/209371702/timewarp_6",
+      "case": "own_visible_timewarp_offer_price",
+      "expectation": "changes_detected",
+      "changed_arrays": [
+        "action_mask",
+        "features",
+        "filtered_mask",
+        "logits",
+        "placement",
+        "tokens",
+        "value"
+      ]
+    }
+  ],
+  "traced_inputs": {
+    "native": "BatchEnv observe returns per-controlled-seat floats, static card indices, ready, and the engine's legal action mask. The curriculum collector uses only seat 0; other seats are native bots.",
+    "self": "Global public and self-mechanics floats; own board, active hand page, shop, pending choices; own hero, powers, deity, pending source, quests/rewards, secrets and trinkets contribute global context. Native globals include effects count and derived pricing, Counters and ability flags. No other seat hand/shop fields are encoded.",
+    "other": "Player-relative other seats: presence, alive, public health/armor/tier/placement, last/next pairing flags, hero. Hero selection hides the other heroes by default. Board feature and card slots derive from the learner's last fought snapshot for each other seat, or zero if unseen; ghosts populate the snapshot after combat. Current board, the ended-turn board and global seen_board are excluded when sees_all_boards is false.",
+    "network": "The policy inherits TavernNet.tokens from bgagent: feature clipping, static printed-card + learned ID embeddings, context-card pooling, 7 board, 10 active hand, 8 shop, 16 choice, 7 opponent slots. Each opponent board is mean-pooled across present minions. The masked head also receives the curriculum action filter's own action-history limits."
+  },
+  "limits": [
+    "Native simulator cohort fixtures plus named synthetic interventions. No live client, policy updates, evaluation libraries or GPU used.",
+    "The native diagnostic override sees_all_boards=true supplied otherwise unscouted board features. The production fixtures retained false; future wrappers must keep it false unless intentionally comparing views.",
+    "Each remembered board retains encoded Mission progress, stats, keyword bits, shield hit count and attachment count from its historical copy. The Mission control proves that progress is readable from that historical input; whether all exact stored fields can be observed or reconstructed from the target live client remains unverified.",
+    "Engine own fields include derived effects/counts, pending ability usability and exact action validity; the action-cap control changes the legal mask without changing underlying board state. The trained model also depends on a client-compatible action mask if deployed.",
+    "The native record has the last-seen turn but the model receives no direct age scalar. Opponent minions are pooled without a position embedding. The hand-page controls change only card identity and verify that alternate page card IDs reach the model after the page is selected.",
+    "The experiment does not exhaust every card, side-effect path, rare hidden-information edge, alternate site or additional seat. It tests one decision state at a time, not future draws, rewards, or combat invariance under hidden-state changes."
+  ]
+}

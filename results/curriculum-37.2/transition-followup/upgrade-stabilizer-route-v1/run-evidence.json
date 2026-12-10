@@ -1,0 +1,523 @@
+{
+  "protocol_sha256": "0056a2288de78b1ab7b1d69498d963b836218aa343297dad25a833a9b0870981",
+  "raw_receipts": {
+    "pilot/raw/19001-00.json.receipt.json": "cdabf4a3a04304cbd474c2b2e94c2f979e6c7e2ae25807475134adcc4db4e7b8",
+    "pilot/raw/19001-02.json.receipt.json": "ff4bc4b63ed8a6c447b7744867cb2790d420be222d0e35f375015c9aaa605971",
+    "pilot/raw/29003-00.json.receipt.json": "adcd1d705a68b3974814de0fcaf596ae0846a3f75c05b5747a3f5681842d950b",
+    "pilot/raw/29003-02.json.receipt.json": "e5c8fba403d80f1c65a5a977e140dc7fdc65f298adf92627464e72ab937e92a0",
+    "confirm/raw/19001-00.json.receipt.json": "193bc3c36166dba63c5afcb013bd2ecd5bbe73582f63350f388103011403a815",
+    "confirm/raw/19001-02.json.receipt.json": "706bbcd47333c2043afd935a0f7c8d0a69bc02e92860a6d7cb3347a2155a9390",
+    "confirm/raw/19001-04.json.receipt.json": "fec65b4ca9016fce68faf23ac6896f2377ac5cb7b3c9d5872b38349972ce2fbe",
+    "confirm/raw/19001-06.json.receipt.json": "a025424be849a82d063567d00e91f04a88b159ea295ac114c2bbd4c9ae0edcf8",
+    "confirm/raw/19001-08.json.receipt.json": "f53eb1615bd0d913b484ca2a375b1157db281bc0f67884efb05ede1fec5952c6",
+    "confirm/raw/19001-10.json.receipt.json": "7ecaee1a76dbed351697d1fc25ad494925a5d5bae4a386211523153e423c5c3d",
+    "confirm/raw/19001-12.json.receipt.json": "13a5deec0f50d063fa024af273d0228b1b6d37f5e1c21dc1ef2086456051c437",
+    "confirm/raw/19001-14.json.receipt.json": "ec9ca278b5d842a8737c875ff323e06dc39f2bf4e3404c440287f1033e6287d0",
+    "confirm/raw/29003-00.json.receipt.json": "4e8aa74fde4066dba081e6dea0ce08c1d996b584fb8e174f5e48e6cf79fb437b",
+    "confirm/raw/29003-02.json.receipt.json": "e9f05a8be5ec8e3395fbfa601bac21bc4770d07e5775b0f9dce9ae9dab717eea",
+    "confirm/raw/29003-04.json.receipt.json": "76b487878bb0de8482dd1cbfd5a5a9948b3129ac6ef3ed6f574ba9289df6fac3",
+    "confirm/raw/29003-06.json.receipt.json": "5bc936b64ca3c0097f061edf44f22a7e728fc191dcf7c2b79e97e4f79dc5ab9e",
+    "confirm/raw/29003-08.json.receipt.json": "0f806734b0018c3c3ac5321f6abf1359f651c339adc77763f16feeb1427cd484",
+    "confirm/raw/29003-10.json.receipt.json": "34e8db4017a1d3f66c182989830ae98355eab2ccafd14bba806dba3957498703",
+    "confirm/raw/29003-12.json.receipt.json": "a8c7a40c57c4caa1870690310c0b65a75adcd1ae7b8aa8961ddcb56350e6d0af",
+    "confirm/raw/29003-14.json.receipt.json": "86df87806b7eb80e8de6f08fabd201477f6c7013d061edcf0f470c5833a34d8a"
+  },
+  "outcomes": {
+    "pilot": {
+      "rates": {
+        "placement": {
+          "model": 5.21875,
+          "upgrade": 5.46875,
+          "buy-deploy": 5.5,
+          "upgrade-buy-deploy": 5.75
+        },
+        "top4": {
+          "model": 0.40625,
+          "upgrade": 0.34375,
+          "buy-deploy": 0.3125,
+          "upgrade-buy-deploy": 0.25
+        },
+        "first": {
+          "model": 0.0,
+          "upgrade": 0.0,
+          "buy-deploy": 0.0,
+          "upgrade-buy-deploy": 0.0
+        },
+        "avoid_eighth": {
+          "model": 0.8125,
+          "upgrade": 0.875,
+          "buy-deploy": 0.75,
+          "upgrade-buy-deploy": 0.78125
+        }
+      },
+      "effects": {
+        "placement": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": -0.53125,
+            "ci95": [
+              -0.90625,
+              -0.15625
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": -0.25,
+            "ci95": [
+              -0.46875,
+              -0.03125
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": -0.28125,
+            "ci95": [
+              -0.6875,
+              0.125
+            ],
+            "independent_roots": 8
+          },
+          "upgrade_vs_model": {
+            "mean": -0.25,
+            "ci95": [
+              -0.6875,
+              0.21875
+            ],
+            "independent_roots": 8
+          },
+          "buy-deploy_vs_model": {
+            "mean": -0.28125,
+            "ci95": [
+              -0.46875,
+              -0.09375
+            ],
+            "independent_roots": 8
+          }
+        },
+        "top4": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": -0.15625,
+            "ci95": [
+              -0.28125,
+              -0.03125
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": -0.0625,
+            "ci95": [
+              -0.15625,
+              0.03125
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": -0.09375,
+            "ci95": [
+              -0.21875,
+              0.03125
+            ],
+            "independent_roots": 8
+          },
+          "upgrade_vs_model": {
+            "mean": -0.0625,
+            "ci95": [
+              -0.25,
+              0.125
+            ],
+            "independent_roots": 8
+          },
+          "buy-deploy_vs_model": {
+            "mean": -0.09375,
+            "ci95": [
+              -0.21875,
+              0.03125
+            ],
+            "independent_roots": 8
+          }
+        },
+        "first": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 8
+          },
+          "upgrade_vs_model": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 8
+          },
+          "buy-deploy_vs_model": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 8
+          }
+        },
+        "avoid_eighth": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": -0.03125,
+            "ci95": [
+              -0.125,
+              0.0625
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": 0.03125,
+            "ci95": [
+              -0.03125,
+              0.09375
+            ],
+            "independent_roots": 8
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": -0.09375,
+            "ci95": [
+              -0.15625,
+              -0.03125
+            ],
+            "independent_roots": 8
+          },
+          "upgrade_vs_model": {
+            "mean": 0.0625,
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "independent_roots": 8
+          },
+          "buy-deploy_vs_model": {
+            "mean": -0.0625,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "independent_roots": 8
+          }
+        }
+      },
+      "delivery": {
+        "model": {
+          "terminal_rows": 32,
+          "failures": {},
+          "purchased_tiers": {
+            "1": 19
+          },
+          "deployed_tiers": {
+            "1": 19
+          }
+        },
+        "upgrade": {
+          "terminal_rows": 32,
+          "failures": {},
+          "purchased_tiers": {
+            "2": 19
+          },
+          "deployed_tiers": {
+            "2": 19
+          }
+        },
+        "buy-deploy": {
+          "terminal_rows": 32,
+          "failures": {},
+          "purchased_tiers": {
+            "1": 32
+          },
+          "deployed_tiers": {
+            "1": 32
+          }
+        },
+        "upgrade-buy-deploy": {
+          "terminal_rows": 32,
+          "failures": {},
+          "purchased_tiers": {
+            "2": 32
+          },
+          "deployed_tiers": {
+            "2": 32
+          }
+        }
+      },
+      "roots": 8,
+      "terminal_rows": 128,
+      "by_cell": {
+        "19001.paid": 2,
+        "19001.free": 2,
+        "29003.paid": 2,
+        "29003.free": 2
+      }
+    },
+    "confirm": {
+      "rates": {
+        "placement": {
+          "model": 5.013020833333333,
+          "upgrade": 5.299479166666666,
+          "buy-deploy": 5.0546875,
+          "upgrade-buy-deploy": 5.416666666666668
+        },
+        "top4": {
+          "model": 0.38020833333333337,
+          "upgrade": 0.3125,
+          "buy-deploy": 0.36197916666666663,
+          "upgrade-buy-deploy": 0.2786458333333333
+        },
+        "first": {
+          "model": 0.0,
+          "upgrade": 0.0,
+          "buy-deploy": 0.0026041666666666665,
+          "upgrade-buy-deploy": 0.0026041666666666665
+        },
+        "avoid_eighth": {
+          "model": 0.9505208333333334,
+          "upgrade": 0.9192708333333333,
+          "buy-deploy": 0.9583333333333333,
+          "upgrade-buy-deploy": 0.9166666666666665
+        }
+      },
+      "effects": {
+        "placement": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": -0.4036458333333333,
+            "ci95": [
+              -0.515625,
+              -0.29166666666666663
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": -0.36197916666666674,
+            "ci95": [
+              -0.5234375,
+              -0.2056640625000009
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": -0.11718750000000011,
+            "ci95": [
+              -0.22395833333333343,
+              -0.013020833333333509
+            ],
+            "independent_roots": 32
+          },
+          "upgrade_vs_model": {
+            "mean": -0.28645833333333326,
+            "ci95": [
+              -0.4140624999999998,
+              -0.1432291666666666
+            ],
+            "independent_roots": 32
+          },
+          "buy-deploy_vs_model": {
+            "mean": -0.041666666666666616,
+            "ci95": [
+              -0.18489583333333326,
+              0.10677083333333329
+            ],
+            "independent_roots": 32
+          }
+        },
+        "top4": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": -0.1015625,
+            "ci95": [
+              -0.14583333333333331,
+              -0.05729166666666667
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": -0.08333333333333334,
+            "ci95": [
+              -0.13802083333333331,
+              -0.028645833333333336
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": -0.03385416666666667,
+            "ci95": [
+              -0.09375,
+              0.023437499999999993
+            ],
+            "independent_roots": 32
+          },
+          "upgrade_vs_model": {
+            "mean": -0.06770833333333331,
+            "ci95": [
+              -0.12760416666666666,
+              -0.005208333333333329
+            ],
+            "independent_roots": 32
+          },
+          "buy-deploy_vs_model": {
+            "mean": -0.018229166666666675,
+            "ci95": [
+              -0.07291666666666667,
+              0.033854166666666664
+            ],
+            "independent_roots": 32
+          }
+        },
+        "first": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": 0.0026041666666666665,
+            "ci95": [
+              0.0,
+              0.0078125
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": 0.0,
+            "ci95": [
+              -0.0078125,
+              0.0078125
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": 0.0026041666666666665,
+            "ci95": [
+              0.0,
+              0.0078125
+            ],
+            "independent_roots": 32
+          },
+          "upgrade_vs_model": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 32
+          },
+          "buy-deploy_vs_model": {
+            "mean": 0.0026041666666666665,
+            "ci95": [
+              0.0,
+              0.0078125
+            ],
+            "independent_roots": 32
+          }
+        },
+        "avoid_eighth": {
+          "upgrade-buy-deploy_vs_model": {
+            "mean": -0.03385416666666666,
+            "ci95": [
+              -0.05996093749999995,
+              -0.00781249999999999
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_buy-deploy": {
+            "mean": -0.041666666666666664,
+            "ci95": [
+              -0.06510416666666666,
+              -0.018229166666666664
+            ],
+            "independent_roots": 32
+          },
+          "upgrade-buy-deploy_vs_upgrade": {
+            "mean": -0.002604166666666668,
+            "ci95": [
+              -0.023437500000000007,
+              0.020833333333333336
+            ],
+            "independent_roots": 32
+          },
+          "upgrade_vs_model": {
+            "mean": -0.031249999999999993,
+            "ci95": [
+              -0.06249999999999999,
+              3.469446951953614e-18
+            ],
+            "independent_roots": 32
+          },
+          "buy-deploy_vs_model": {
+            "mean": 0.007812500000000003,
+            "ci95": [
+              -0.01822916666666666,
+              0.033854166666666664
+            ],
+            "independent_roots": 32
+          }
+        }
+      },
+      "delivery": {
+        "model": {
+          "terminal_rows": 384,
+          "failures": {},
+          "purchased_tiers": {
+            "1": 221
+          },
+          "deployed_tiers": {
+            "1": 174
+          }
+        },
+        "upgrade": {
+          "terminal_rows": 384,
+          "failures": {},
+          "purchased_tiers": {
+            "2": 205
+          },
+          "deployed_tiers": {
+            "2": 170
+          }
+        },
+        "buy-deploy": {
+          "terminal_rows": 384,
+          "failures": {},
+          "purchased_tiers": {
+            "1": 384
+          },
+          "deployed_tiers": {
+            "1": 384
+          }
+        },
+        "upgrade-buy-deploy": {
+          "terminal_rows": 384,
+          "failures": {},
+          "purchased_tiers": {
+            "2": 384
+          },
+          "deployed_tiers": {
+            "2": 384
+          }
+        }
+      },
+      "roots": 32,
+      "terminal_rows": 1536,
+      "by_cell": {
+        "19001.paid": 8,
+        "19001.free": 8,
+        "29003.paid": 8,
+        "29003.free": 8
+      }
+    }
+  }
+}

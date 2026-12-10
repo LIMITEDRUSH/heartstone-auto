@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-05",
+  "scope": "Local Firestone XML batch, new 37.2 source intake. This allocation precedes the use of board content, placements, candidate policies or suspected rule events for selection.",
+  "eligibility": "Game and opening GameEntity agree on a non-sentinel uint32 game seed, build 258741, ordinary solo type 23, scenario 3459. Match the explicit main recorder in the Player header. Isolate other modes, unreadable identities and missing recorders.",
+  "deduplication": "Previously registered Firestone XML files or game keys and historically registered native/HSAR game keys are excluded across all roles. Within the new batch, exact byte duplicates collapse to one file. Distinct payloads with one canonical game key are quarantined to avoid choosing a perspective or reconnect using its contents.",
+  "allocation_unit": "All new games with the same explicit nonzero recorder account tuple stay together. Pin a previously registered recorder to its former role when all historical train/validation/holdout uses agree. Exclude previously conflicting recorder roles. A repeat recorder in holdout is labeled as such. Friendly is not an experimental role.",
+  "allocation": "Target 70% train, 15% validation, 15% holdout by eligible new solo game count. Assign pinned groups first. Assign remaining groups in descending game count and SHA-256 order using salt firestone-dec05-identity-v1. Choose the largest remaining target deficit, using train/validation/holdout order for ties.",
+  "secondary_check": "The bank builder subsequently checks visible board signatures against existing and new splits. Unresolved contamination or ambiguous timing can remove records. No outcome-driven reassignment of reserved games.",
+  "holdout_use": "Fresh source-game holdout from the same Firestone collection. It is not evidence of an independent provider, installed tracker population, regional strength percentile or hidden-state recovery.",
+  "privacy": "Keep XML, the checksum-to-file mapping and recorder grouping on the local machine. Publish only pseudonymous source identity audit counts, integrity digests and role summaries."
+}

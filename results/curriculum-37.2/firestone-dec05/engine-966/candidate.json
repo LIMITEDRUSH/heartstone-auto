@@ -1,0 +1,45 @@
+{
+  "build": 258741,
+  "frozen": {
+    "version": "37.2.0.258741",
+    "source_hash": "6c2afe6701810e7c",
+    "profile": "release",
+    "extension_sha256": "c496b06aa0cad3958c85641323c98abd87f4d618fe4530e2056a4908e5348b09"
+  },
+  "candidate": {
+    "version": "37.2.0.258741",
+    "source_hash": "9c922eea7412b96a",
+    "profile": "release",
+    "extension_sha256": "5d13d364c531422d8ea82ce158eb6cc646ef9b21c322ae53bbaef5e62b4f940f"
+  },
+  "changed_production_files": [
+    "crates/taverngym/src/content/release372.rs"
+  ],
+  "cargo_regressions": {
+    "passed": 916,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered out": 0
+  },
+  "focused_passing_tests": [
+    "ordinary_thief_samples_three_distinct_instances_even_when_all_cards_match",
+    "ordinary_thief_keeps_the_golden_or_timewarped_form_and_respects_slot_multiplicity",
+    "master_thief_still_deduplicates_by_card_id",
+    "previous_warband_spells_offer_prior_minions_with_the_printed_stats",
+    "ordinary_timewarped_thief_needs_six_previous_minions"
+  ],
+  "patch_sha256": "f6202a76cbe726dd7a8f1bdd489a5e352aa2d9738138ac0f74b450421aab3690",
+  "python_tests_passed": 61,
+  "python_log_sha256": "7249a175ecee07e6239b9bddd8639b2896a37599f7a0a69d517493cb1e3aef4b",
+  "frozen_gameplay_patch_sha256": "b6a7c19a2f2e0b62fbe6e581af3c337e887d8df1ddf6403a1903366be7043328",
+  "release_training_data_sha256": "79ee5ef1a569400fded5c6d912d39766030499a42bf61107516388229018ca4b",
+  "live_evidence_sha256": "208dec67f7585bc0538e64ec77b9d624f3d5a260838cd037826b23f11f7a50e1",
+  "cargo_log_sha256": "16f54b514e08f1837747eca277e5de3ba054770acf4eba9131f8122a344ede96",
+  "candidate_wheel": {
+    "name": "taverngym-1.1.0-cp310-abi3-win_amd64.whl",
+    "sha256": "99050b26367048c72706071159f66a208c027c1fcfc73b4e957e4fd2083c4ae3"
+  },
+  "scope": "For ordinary BG34_Treasure_966, shuffle previous-warband slots and take up to three; duplicate card IDs remain separate choices. Positional choice passes the chosen entity, including normal/golden form, into hand at 20/20. BG34_Treasure_902 retains its prior distinct-ID behavior.",
+  "evidence_limits": "Two independent training replays show duplicate-form menus; a Timewarped minion and a golden minion were chosen. Uniform sampling over prior instances remains a simulator assumption. Server pool eligibility, hidden previous-board state, conditional weights and 902 behavior need separate evidence."
+}

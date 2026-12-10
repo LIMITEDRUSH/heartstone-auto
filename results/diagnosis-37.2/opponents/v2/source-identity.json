@@ -1,0 +1,158 @@
+{
+  "build": 258741,
+  "mode": "GT_BATTLEGROUNDS",
+  "scenario_id": 3459,
+  "spectator_format": "FT_WILD",
+  "cutoff_session": "Hearthstone_2026_12_02_00_19_17",
+  "all_builds_server_games": 19,
+  "distinct_release_solo_server_games": 16,
+  "join": "latest timestamped GotoGameServe endpoint and game number before each CREATE_GAME",
+  "privacy": "endpoint, game number, player IDs and spectator keys omitted",
+  "server_side_hotfix": "not independently identified by these native logs",
+  "observer_limit": "partial local observations; recorder participation, opponent MMR, hidden effects, hand and counters unavailable",
+  "games": {
+    "38c384a09a332d944e98-1": {
+      "role": "validation",
+      "capture": "original release",
+      "native_segments": 5,
+      "observed_spectator_setups": []
+    },
+    "606be26b014fe92d12ec-1": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 2,
+      "observed_spectator_setups": []
+    },
+    "759c6ad3a0d75746a4ff-1": {
+      "role": "train",
+      "capture": "local_spectator_partial",
+      "native_segments": 2,
+      "observed_spectator_setups": [
+        {
+          "turn": 8,
+          "tier": 4,
+          "minions": 7,
+          "segment": 1,
+          "join_delay_ms": 1100,
+          "template_confirmed_at_pre_trigger_block_end_line": 42920,
+          "main_start_triggers_line": 42921,
+          "opposing_play_setup_end_line": 44165,
+          "first_attack_line": 44277,
+          "before_MAIN_START": true,
+          "ordered_pre_trigger_card_stats_golden_keywords_unique_match": true,
+          "pre_trigger_hero_and_tier_match": true,
+          "positions_verified_in_play": true
+        },
+        {
+          "turn": 9,
+          "tier": 5,
+          "minions": 7,
+          "segment": 2,
+          "join_delay_ms": 823,
+          "template_confirmed_at_pre_trigger_block_end_line": 103607,
+          "main_start_triggers_line": 103608,
+          "opposing_play_setup_end_line": 104887,
+          "first_attack_line": 106711,
+          "before_MAIN_START": true,
+          "ordered_pre_trigger_card_stats_golden_keywords_unique_match": true,
+          "pre_trigger_hero_and_tier_match": true,
+          "positions_verified_in_play": true
+        }
+      ]
+    },
+    "be36eab6dcd1d0f9f6c1-1": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 4,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-1": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 2,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-10": {
+      "role": "train",
+      "capture": "original release",
+      "native_segments": 4,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-11": {
+      "role": "train",
+      "capture": "original release",
+      "native_segments": 3,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-12": {
+      "role": "train",
+      "capture": "local_spectator_partial",
+      "native_segments": 1,
+      "observed_spectator_setups": [
+        {
+          "turn": 5,
+          "tier": 3,
+          "minions": 5,
+          "segment": 33,
+          "join_delay_ms": 1108,
+          "template_confirmed_at_pre_trigger_block_end_line": 3940112,
+          "main_start_triggers_line": 3940113,
+          "opposing_play_setup_end_line": 3940665,
+          "first_attack_line": 3940691,
+          "before_MAIN_START": true,
+          "ordered_pre_trigger_card_stats_golden_keywords_unique_match": true,
+          "pre_trigger_hero_and_tier_match": true,
+          "positions_verified_in_play": true
+        }
+      ]
+    },
+    "db0da433e7224b73c760-2": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 2,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-3": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 2,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-4": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 4,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-5": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 2,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-6": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 5,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-7": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 5,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-8": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 2,
+      "observed_spectator_setups": []
+    },
+    "db0da433e7224b73c760-9": {
+      "role": "frozen",
+      "capture": "original release",
+      "native_segments": 1,
+      "observed_spectator_setups": []
+    }
+  }
+}

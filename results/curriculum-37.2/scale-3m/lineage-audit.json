@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-05T23:55:02.727124+00:00",
+  "run": "stage2-cold-budget-3m-v1",
+  "observed_phase": {
+    "state": "evaluating",
+    "pid": 424,
+    "utc": "2026-12-05T23:54:53.977560+00:00"
+  },
+  "build": "37.2.0.258741",
+  "native_source_hash": "6c2afe6701810e7c",
+  "scope": "fresh_batch_episode_zero_all_eight_empty",
+  "stage2_acceptance_sha256": "6c8c37559ac46fb3f8ca27f10e4d4eb062522da363ae2533910745d6d65d7894",
+  "exam_library_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+  "archived_log": "logs/20261205-234545-5724912.out",
+  "restored_receipts_caveat": "The 2.86M receipt hashes were observed during training. Its rolling archives were not independently re-hashed before normal retention removed them. The trainer checked the receipt hash and the sampler/optimizer on restore.",
+  "timing_caveat": "Active throughput divides committed effective decisions by the accumulated collection-and-update duration, excluding checkpoint I/O, intervening downtime and evaluation.",
+  "verification": "The 600 committed JSON updates were totaled against snapshots. Portable and full-state model tensors were compared exactly on CPU. Final optimizer steps, moment finiteness, archives and frozen source hashes were checked.",
+  "seeds": {
+    "19001": {
+      "protocol_sha256": "0982cfabe6340cc12985dc2cf375215ecb949b283e0e3e0eb43964d991bbeced",
+      "stage1_parent_budget": 3000000,
+      "stage1_parent_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+      "initial": {
+        "state_sha256": "e4db4bb91b6dc306497a0bb24d06b593f38bf7e973a74ba1bcf7d70a3e854502",
+        "policy_sha256": "87a611323fc504a15cacbaff5f4767de694d0369439919a5227b4a1262b6b806",
+        "optimizer": {
+          "parameter_states": 140,
+          "step": 400,
+          "learning_rate": 0.00015
+        },
+        "next_rollout_seed": 601000000,
+        "updates": 100,
+        "effective_decisions": 1000000,
+        "raw_collected": 1219803,
+        "games": 6784,
+        "adamw_steps": 400,
+        "active_seconds": 919.7856233999773,
+        "effective_decisions_per_active_second": 1087.2098612538769,
+        "mean_kl": 0.0011204461007116126,
+        "mean_clip_fraction": 0.008793
+      },
+      "restored": {
+        "state_receipt_sha256": "8b2ede681dc4cbb7f08659d153cd1c400f769d0a2a36630b1a6683cbc08d7880",
+        "effective_decisions": 2860000,
+        "adamw_steps": 1144,
+        "next_rollout_seed": 602860000
+      },
+      "final": {
+        "state_sha256": "ec8f69e97775cb91732eedf82e2bbf48d78b24f98523398b3a61aab54a84322b",
+        "policy_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+        "optimizer": {
+          "parameter_states": 140,
+          "step": 1200,
+          "learning_rate": 0.00015
+        },
+        "next_rollout_seed": 603000000,
+        "updates": 300,
+        "effective_decisions": 3000000,
+        "raw_collected": 4610660,
+        "games": 19584,
+        "adamw_steps": 1200,
+        "active_seconds": 3232.9423279000293,
+        "effective_decisions_per_active_second": 927.9472677598496,
+        "mean_kl": 0.001288582048865612,
+        "mean_clip_fraction": 0.010876
+      },
+      "extension_1m_to_3m": {
+        "updates": 200,
+        "effective_decisions": 2000000,
+        "raw_collected": 3390857,
+        "games": 12800,
+        "adamw_steps": 800,
+        "active_seconds": 2313.156704500052,
+        "effective_decisions_per_active_second": 864.6193299870986,
+        "mean_kl": 0.0013726500229426114,
+        "mean_clip_fraction": 0.0119175
+      },
+      "resumed_2860000_to_3000000": {
+        "updates": 14,
+        "effective_decisions": 140000,
+        "raw_collected": 308520,
+        "games": 896,
+        "adamw_steps": 56,
+        "active_seconds": 273.7377113000075,
+        "effective_decisions_per_active_second": 511.4384837044415,
+        "mean_kl": 0.0010864268063706145,
+        "mean_clip_fraction": 0.009057142857142857
+      }
+    },
+    "29003": {
+      "protocol_sha256": "46a7533544ee5edfa23a7d0803dc3f03580a3d08cd69f878473a0781f7ad41d3",
+      "stage1_parent_budget": 3000000,
+      "stage1_parent_sha256": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e",
+      "initial": {
+        "state_sha256": "269a5fdfac10718598504e5b2b0db09fde86f71a64693a407b14759a23d8b06b",
+        "policy_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a",
+        "optimizer": {
+          "parameter_states": 140,
+          "step": 400,
+          "learning_rate": 0.00015
+        },
+        "next_rollout_seed": 701000000,
+        "updates": 100,
+        "effective_decisions": 1000000,
+        "raw_collected": 1537104,
+        "games": 10432,
+        "adamw_steps": 400,
+        "active_seconds": 1025.3958081999735,
+        "effective_decisions_per_active_second": 975.2331655767596,
+        "mean_kl": 0.0013008917809277988,
+        "mean_clip_fraction": 0.010609
+      },
+      "restored": {
+        "state_receipt_sha256": "0cc93cd75f7c9f4435435702c5eaf6da433b75704847b13d8df132d05e9e522d",
+        "effective_decisions": 2860000,
+        "adamw_steps": 1144,
+        "next_rollout_seed": 702860000
+      },
+      "final": {
+        "state_sha256": "46a485336ab299bf736ac7d853d351fa0a957800d1f7365131685dde88d0215b",
+        "policy_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+        "optimizer": {
+          "parameter_states": 140,
+          "step": 1200,
+          "learning_rate": 0.00015
+        },
+        "next_rollout_seed": 703000000,
+        "updates": 300,
+        "effective_decisions": 3000000,
+        "raw_collected": 4380537,
+        "games": 23232,
+        "adamw_steps": 1200,
+        "active_seconds": 3075.5802177999685,
+        "effective_decisions_per_active_second": 975.4257042744173,
+        "mean_kl": 0.001447753973282509,
+        "mean_clip_fraction": 0.012388
+      },
+      "extension_1m_to_3m": {
+        "updates": 200,
+        "effective_decisions": 2000000,
+        "raw_collected": 2843433,
+        "games": 12800,
+        "adamw_steps": 800,
+        "active_seconds": 2050.184409599995,
+        "effective_decisions_per_active_second": 975.5220021355121,
+        "mean_kl": 0.001521185069459864,
+        "mean_clip_fraction": 0.0132775
+      },
+      "resumed_2860000_to_3000000": {
+        "updates": 14,
+        "effective_decisions": 140000,
+        "raw_collected": 245246,
+        "games": 896,
+        "adamw_steps": 56,
+        "active_seconds": 232.35664650000035,
+        "effective_decisions_per_active_second": 602.5220371735732,
+        "mean_kl": 0.0012190825946460497,
+        "mean_clip_fraction": 0.010407142857142856
+      }
+    }
+  },
+  "latest_resume_wall": {
+    "seconds_to_evaluator_launch": 548.405069,
+    "total_effective_decisions_across_two_seeds": 280000,
+    "effective_decisions_per_wall_second": 510.5715023943369
+  }
+}

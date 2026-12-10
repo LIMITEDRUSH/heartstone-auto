@@ -1,0 +1,224 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "branches": [
+    "A",
+    "B"
+  ],
+  "parent_budget": 6000000,
+  "new_budget_per_branch": 40000,
+  "parent_sha256": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "seeds": {
+    "19001": 1980000000,
+    "29003": 1986000000
+  },
+  "configs": {
+    "19001": {
+      "model": "full",
+      "rules": "full",
+      "opponents": "hybrid",
+      "learner_seats": [
+        0
+      ],
+      "snapshot_seats": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "library_path": "",
+      "exam_path": "",
+      "exam_difficulties": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "exam_games": 128,
+      "difficulty": 0.0,
+      "difficulty_step": 0.05,
+      "difficulty_up": 4.0,
+      "difficulty_down": 5.0,
+      "difficulty_min": 0.0,
+      "library_sigma": 0.25,
+      "init_from": "",
+      "league_size": 8,
+      "snapshot_every": 25,
+      "eval_every": 10,
+      "eval_games": 256,
+      "bench_dir": "",
+      "move_cost": 0.0,
+      "placement_utility": [],
+      "anchor_coef": 0.0,
+      "anchor_iters": 100,
+      "level_curve": [],
+      "level_force": 1.0,
+      "level_force_decay": [],
+      "torch_threads": 3,
+      "factored": true,
+      "move_cap": 6,
+      "no_refreeze": true,
+      "cancel_cap": 2,
+      "n_games": 60,
+      "threads": 6,
+      "decisions_per_iter": 10000,
+      "iterations": 4,
+      "lr": 0.00015,
+      "lr_final": 0.00015,
+      "lr_schedule_iters": 0,
+      "gamma": 1.0,
+      "lam": 0.995,
+      "clip": 0.2,
+      "target_kl": 0.05,
+      "epochs": 1,
+      "minibatch": 2500,
+      "micro_batch": 80,
+      "ent_coef": 0.002,
+      "vf_coef": 0.5,
+      "aux_coef": 0.1,
+      "combat_coef": 0.0,
+      "max_grad_norm": 1.0,
+      "seed": 19001,
+      "checkpoint_every": 5,
+      "max_traj_len": 4000,
+      "device": "auto",
+      "gpu_mem_fraction": 0.78
+    },
+    "29003": {
+      "model": "full",
+      "rules": "full",
+      "opponents": "hybrid",
+      "learner_seats": [
+        0
+      ],
+      "snapshot_seats": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "library_path": "",
+      "exam_path": "",
+      "exam_difficulties": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "exam_games": 128,
+      "difficulty": 0.0,
+      "difficulty_step": 0.05,
+      "difficulty_up": 4.0,
+      "difficulty_down": 5.0,
+      "difficulty_min": 0.0,
+      "library_sigma": 0.25,
+      "init_from": "",
+      "league_size": 8,
+      "snapshot_every": 25,
+      "eval_every": 10,
+      "eval_games": 256,
+      "bench_dir": "",
+      "move_cost": 0.0,
+      "placement_utility": [],
+      "anchor_coef": 0.0,
+      "anchor_iters": 100,
+      "level_curve": [],
+      "level_force": 1.0,
+      "level_force_decay": [],
+      "torch_threads": 3,
+      "factored": true,
+      "move_cap": 6,
+      "no_refreeze": true,
+      "cancel_cap": 2,
+      "n_games": 60,
+      "threads": 6,
+      "decisions_per_iter": 10000,
+      "iterations": 4,
+      "lr": 0.00015,
+      "lr_final": 0.00015,
+      "lr_schedule_iters": 0,
+      "gamma": 1.0,
+      "lam": 0.995,
+      "clip": 0.2,
+      "target_kl": 0.05,
+      "epochs": 1,
+      "minibatch": 2500,
+      "micro_batch": 80,
+      "ent_coef": 0.002,
+      "vf_coef": 0.5,
+      "aux_coef": 0.1,
+      "combat_coef": 0.0,
+      "max_grad_norm": 1.0,
+      "seed": 29003,
+      "checkpoint_every": 5,
+      "max_traj_len": 4000,
+      "device": "auto",
+      "gpu_mem_fraction": 0.78
+    }
+  },
+  "replay_banks": {
+    "exam": {
+      "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+      "source_games": 40,
+      "recorders": 40,
+      "boards": 336
+    },
+    "warmstart": {
+      "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+      "source_games": 185,
+      "recorders": 158,
+      "boards": 1623
+    }
+  },
+  "rollout_cohort": 60,
+  "rollout_cohort_stride": 64,
+  "rollout_update_stride": 10000,
+  "source_sha256": {
+    "ppo.py": "8e1fee46b8e9225d943f2cb916955f59c777396a53f7a978adc869b80a96d980",
+    "cold_start_rollouts.py": "420b944647c3ef07a2e4ff194dbd57001ab7e249d7048a565d62a1cce191338b",
+    "curriculum37_model.py": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "optimize_recorded_boards.py": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd",
+    "scale_stage2_cold.py": "06f9534222e2a95de3acc6ee82d430bc3459c52e873153c6817efab5d4da05c3",
+    "train_midgame_ab37.py": "f82553d696e168497cb6e6030fc796de190767ea5722a5e19c6096f2bf068c2d",
+    "train_stage5_pilot.py": "a372538341e12e0b37f628d466eaf24bd6eec5946db8cb0b6e4d997a2b7aa0f3",
+    "train_triple_action_exploration37.py": "5f487a931a6731d25d6207e9bc66df840be21bb69486e7441145cf95eed388f2",
+    "train_triple_action_preference37.py": "412080e06111727e814909c75aa46015850dde408e336dca2dac98c9bcec0c0a"
+  },
+  "exploration": {
+    "branch_A_target_probability": 0,
+    "branch_B_target_probability_by_boundary": [
+      [
+        10000,
+        0.05
+      ],
+      [
+        20000,
+        0.025
+      ],
+      [
+        40000,
+        0.0
+      ]
+    ],
+    "max_logit_offset": 18.0,
+    "purchase_reserve_gold": 3,
+    "exported_policy_bias": 0,
+    "context": "pre-buy",
+    "common_context": "Legal ordinary tier-one recruit decision in turns 5\u20138, with a legal non-upgrade alternative.",
+    "context_rules": {
+      "post-buy": "A visible golden minion on the current hand page and at least three gold remaining after upgrade. Uses no history of how the golden was acquired.",
+      "pre-buy": "A legal shop purchase of a visible normal minion for which the learner has exactly two visible normal copies on board or current hand page. Enough gold to pay for both upgrade and the shop purchase at its shown price."
+    }
+  },
+  "method": "Use the frozen parent log odds to calibrate B's bounded action logit offset. Save the exact detached offset with each sampled decision and reuse it in the current masked distribution for PPO likelihoods, entropy and KL. Same seven turn-keyed training recorded seats, fresh normal starts, original PPO losses and rewards for both arms. Neither branch trains on replay state preferences or holdout material. The last 20k effective decisions in both arms have zero offset. Export ordinary policy weights with no sampling wrapper.",
+  "interpretation": "Coverage pilot for almost-never-sampled upgrades. Decision opportunities, sampled and accepted actions, unassisted log odds and probabilities are reported. Outcome gains require an independent normal-start evaluation."
+}

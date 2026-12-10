@@ -1,0 +1,53 @@
+{
+  "iteration": 300,
+  "ppo_decisions": 3000000,
+  "collected_decisions": 4380537,
+  "games": 23232,
+  "active_seconds": 3075.5802177999685,
+  "next_rollout_seed": 703000000,
+  "optimizer_steps": 1200,
+  "last_update": {
+    "seed": 702990000,
+    "games": 64,
+    "collected": 17457,
+    "used": 10000,
+    "rank_counts": [
+      14,
+      10,
+      12,
+      8,
+      8,
+      7,
+      2,
+      3
+    ],
+    "ppo": {
+      "pg": 0.0013117965515702973,
+      "vf": 0.040619876936078075,
+      "ent": 1.3834427998065948,
+      "aux": 1.5302356054782869,
+      "combat": 0.0,
+      "kl": 0.0021698916551561817,
+      "clipfrac": 0.024,
+      "anchor_kl": 0.0,
+      "updates": 4,
+      "early_stop": 0.0,
+      "skipped": 0
+    },
+    "sample_seconds": 6.677277499999036,
+    "total_seconds": 12.879376600001706,
+    "projection_max_change": 0.0007198154926300049,
+    "rejected": 0,
+    "forced": 0,
+    "cold_cohorts": 1,
+    "verified_empty_players": 512,
+    "learner_timewarp_games": {
+      "6": 64,
+      "9": 62
+    }
+  },
+  "seed": 29003,
+  "added": 2000000,
+  "target": 3000000,
+  "configuration_sha256": "46a7533544ee5edfa23a7d0803dc3f03580a3d08cd69f878473a0781f7ad41d3"
+}

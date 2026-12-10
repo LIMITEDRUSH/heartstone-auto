@@ -1,0 +1,33 @@
+{
+  "games": 320,
+  "decisions": {
+    "discover": 317,
+    "early": 320,
+    "late": 320
+  },
+  "repeats_per_action": 48,
+  "terminal_branches": 168384,
+  "sha256_concatenated_shard_digests": "4ca01fb220d92a0707636038713d7246404b32fd51f1f5085bec9deb2c3ff9ab",
+  "turn_range_by_kind": {
+    "early": [
+      4,
+      7
+    ],
+    "late": [
+      8,
+      11
+    ],
+    "discover": [
+      4,
+      15
+    ]
+  },
+  "G1": {
+    "mean_regret": 0.24746770660082498,
+    "by_kind": {
+      "early": 0.3004557192325592,
+      "late": 0.2522786259651184,
+      "discover": 0.18966877460479736
+    }
+  }
+}

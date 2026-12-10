@@ -1,0 +1,324 @@
+{
+  "state": "accepted_cold_first_episode",
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "games_per_arm_per_seed": 256,
+  "confirmation_scenarios": "Same lobbies across arms within each seed. Separate between seeds.",
+  "bootstrap": "10,000 paired whole lobbies; percentile 95% interval; PCG64(179)",
+  "seed_check": "Actual native first-episode seeds are disjoint across both Stage 2 training, discovery and confirmation cohorts and the two Stage 1 confirmation cohorts.",
+  "parent_comparison": "Same Stage 1 weights are re-evaluated under Stage 2 rules and are the within-lobby reference. Original Stage 1 scores use simplified rules and different lobbies.",
+  "qualification": "Both seeds require the paired candidate-minus-parent 95% upper bound < 0, with no rejected or outside-mask actions.",
+  "acceptance_sha256": "6c8c37559ac46fb3f8ca27f10e4d4eb062522da363ae2533910745d6d65d7894",
+  "per_seed": [
+    {
+      "seed": 19001,
+      "exam_seed": 910600000,
+      "confirmation_sha256": "e9b612c1bf79faa792801045209487a0312614b5b8199912f766d9d910581178",
+      "raw_sha256": {
+        "script": "4c6f1a0f0eb60979d0469e6b0372bb8ade9730a268f293f8ff305f13d07a000c",
+        "parent": "ca866615198d562bcc0fe486604c0fc53690515ed83d456b796a9bf384252c81",
+        "candidate": "6ea503851f0f472984c95650b7247f25018cd02e721aa3957166a9e48aa46923"
+      },
+      "summary": {
+        "script": {
+          "games": 256,
+          "mean": 4.76171875,
+          "mean_ci95": [
+            4.49609375,
+            5.02734375
+          ],
+          "top4": 110,
+          "eighth": 29,
+          "rank_counts": {
+            "1": 20,
+            "2": 31,
+            "3": 35,
+            "4": 24,
+            "5": 42,
+            "6": 31,
+            "7": 44,
+            "8": 29
+          },
+          "actions": 33510,
+          "outside_mask": 0,
+          "rejected": 0
+        },
+        "parent": {
+          "games": 256,
+          "mean": 5.5078125,
+          "mean_ci95": [
+            5.30859375,
+            5.703125
+          ],
+          "top4": 64,
+          "eighth": 24,
+          "rank_counts": {
+            "1": 4,
+            "2": 5,
+            "3": 22,
+            "4": 33,
+            "5": 57,
+            "6": 56,
+            "7": 55,
+            "8": 24
+          },
+          "actions": 47760,
+          "outside_mask": 0,
+          "rejected": 0
+        },
+        "candidate": {
+          "games": 256,
+          "mean": 4.94921875,
+          "mean_ci95": [
+            4.71875,
+            5.1796875
+          ],
+          "top4": 97,
+          "eighth": 20,
+          "rank_counts": {
+            "1": 16,
+            "2": 14,
+            "3": 27,
+            "4": 40,
+            "5": 56,
+            "6": 39,
+            "7": 44,
+            "8": 20
+          },
+          "actions": 55856,
+          "outside_mask": 0,
+          "rejected": 0
+        }
+      },
+      "vs": {
+        "parent": {
+          "mean_placement_difference": -0.55859375,
+          "ci95": [
+            -0.83203125,
+            -0.28125
+          ],
+          "top4_rate_difference": 0.12890625,
+          "eighth_rate_difference": -0.015625,
+          "better_equal_worse": [
+            126,
+            53,
+            77
+          ]
+        },
+        "script": {
+          "mean_placement_difference": 0.1875,
+          "ci95": [
+            -0.15234375,
+            0.53515625
+          ],
+          "top4_rate_difference": -0.05078125,
+          "eighth_rate_difference": -0.03515625,
+          "better_equal_worse": [
+            107,
+            31,
+            118
+          ]
+        }
+      },
+      "qualifies": true,
+      "lineage": {
+        "parent_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+        "stage2_start_sha256": "8a19d784c577fda471cfa84f2f7192a41389527a22213b2a79246e5ec1766be0",
+        "final_sha256": "87a611323fc504a15cacbaff5f4767de694d0369439919a5227b4a1262b6b806",
+        "final_state_sha256": "e4db4bb91b6dc306497a0bb24d06b593f38bf7e973a74ba1bcf7d70a3e854502",
+        "equal_start_state_tensor_count": 141,
+        "parent_training_decisions": 3000000,
+        "added_ppo_decisions": 1000000,
+        "cumulative_ppo_decisions": 4000000,
+        "collected_decisions": 1219803,
+        "first_episodes": 6784,
+        "verified_empty_player_histories": 54272
+      },
+      "same_parent_original_stage1_simplified_confirmation": {
+        "rules": "stage 1 simplified",
+        "exam_seed": 876000000,
+        "policy": {
+          "games": 256,
+          "mean": 3.26171875,
+          "mean_ci95": [
+            3.07421875,
+            3.44921875
+          ],
+          "top4": 213,
+          "eighth": 7,
+          "rank_counts": {
+            "1": 16,
+            "2": 75,
+            "3": 74,
+            "4": 48,
+            "5": 23,
+            "6": 7,
+            "7": 6,
+            "8": 7
+          },
+          "actions": 63123,
+          "outside_mask": 0,
+          "rejected": 0
+        },
+        "report_sha256": "63a7045281f4dcba1b530d79e5df28efde8d54fc5ba9de091afa3b35682c3cf7"
+      }
+    },
+    {
+      "seed": 29003,
+      "exam_seed": 910700000,
+      "confirmation_sha256": "f4efb01041a298795df9c4271fbe9c7a9dbafedb32d5a18ae6cf6125353afd83",
+      "raw_sha256": {
+        "script": "17741e159cec14908bf992646e798516b0d35ff1b8de5d96fcfa6ef922101184",
+        "parent": "fdf9f9ebd943020fbfa4f4215e6ab6f266205e3d4d76aafea3940e3e7bc4fbe8",
+        "candidate": "ac2fcf70355be1f29921ba7fdd3555f7e428f824f43fa714266a41b9ddee0420"
+      },
+      "summary": {
+        "script": {
+          "games": 256,
+          "mean": 4.6640625,
+          "mean_ci95": [
+            4.37109375,
+            4.95703125
+          ],
+          "top4": 123,
+          "eighth": 43,
+          "rank_counts": {
+            "1": 35,
+            "2": 26,
+            "3": 33,
+            "4": 29,
+            "5": 26,
+            "6": 30,
+            "7": 34,
+            "8": 43
+          },
+          "actions": 33979,
+          "outside_mask": 0,
+          "rejected": 0
+        },
+        "parent": {
+          "games": 256,
+          "mean": 5.375,
+          "mean_ci95": [
+            5.18359375,
+            5.5625
+          ],
+          "top4": 78,
+          "eighth": 27,
+          "rank_counts": {
+            "1": 2,
+            "2": 6,
+            "3": 15,
+            "4": 55,
+            "5": 62,
+            "6": 52,
+            "7": 37,
+            "8": 27
+          },
+          "actions": 39305,
+          "outside_mask": 0,
+          "rejected": 0
+        },
+        "candidate": {
+          "games": 256,
+          "mean": 4.8515625,
+          "mean_ci95": [
+            4.6328125,
+            5.05859375
+          ],
+          "top4": 108,
+          "eighth": 20,
+          "rank_counts": {
+            "1": 8,
+            "2": 13,
+            "3": 43,
+            "4": 44,
+            "5": 59,
+            "6": 35,
+            "7": 34,
+            "8": 20
+          },
+          "actions": 54464,
+          "outside_mask": 0,
+          "rejected": 0
+        }
+      },
+      "vs": {
+        "parent": {
+          "mean_placement_difference": -0.5234375,
+          "ci95": [
+            -0.78125,
+            -0.27734375
+          ],
+          "top4_rate_difference": 0.1171875,
+          "eighth_rate_difference": -0.02734375,
+          "better_equal_worse": [
+            123,
+            48,
+            85
+          ]
+        },
+        "script": {
+          "mean_placement_difference": 0.1875,
+          "ci95": [
+            -0.1796875,
+            0.546875
+          ],
+          "top4_rate_difference": -0.05859375,
+          "eighth_rate_difference": -0.08984375,
+          "better_equal_worse": [
+            107,
+            31,
+            118
+          ]
+        }
+      },
+      "qualifies": true,
+      "lineage": {
+        "parent_sha256": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e",
+        "stage2_start_sha256": "d307ef7077a941995c38ef032d63117961bdfcc3427fa50978537329ff291f34",
+        "final_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a",
+        "final_state_sha256": "269a5fdfac10718598504e5b2b0db09fde86f71a64693a407b14759a23d8b06b",
+        "equal_start_state_tensor_count": 141,
+        "parent_training_decisions": 3000000,
+        "added_ppo_decisions": 1000000,
+        "cumulative_ppo_decisions": 4000000,
+        "collected_decisions": 1537104,
+        "first_episodes": 10432,
+        "verified_empty_player_histories": 83456
+      },
+      "same_parent_original_stage1_simplified_confirmation": {
+        "rules": "stage 1 simplified",
+        "exam_seed": 877000000,
+        "policy": {
+          "games": 256,
+          "mean": 3.0859375,
+          "mean_ci95": [
+            2.91796875,
+            3.2578125
+          ],
+          "top4": 213,
+          "eighth": 0,
+          "rank_counts": {
+            "1": 18,
+            "2": 90,
+            "3": 63,
+            "4": 42,
+            "5": 29,
+            "6": 8,
+            "7": 6,
+            "8": 0
+          },
+          "actions": 53546,
+          "outside_mask": 0,
+          "rejected": 0
+        },
+        "report_sha256": "6a96482f8eab0ce0aa369635e613c40442a1aa561822ba579db185ff9902e45d"
+      }
+    }
+  ],
+  "scope": "full current 37.2 rules; explicit Timewarp, all eight seats start with empty previous warbands",
+  "unrestricted_cross_lobby_status": "HOLD",
+  "cross_lobby_gate": "No proven ordinary Major menu containing BG34_Treasure_902 and no complete proven predecessor state for the requested cross-lobby boundary. The positive enchantment is a different entity; absence in these menus does not settle live availability, eligibility, or the hotfix policy. The frozen engine stays unchanged.",
+  "real_recorded_holdout_accessed": false
+}

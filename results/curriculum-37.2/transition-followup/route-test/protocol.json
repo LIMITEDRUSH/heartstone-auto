@@ -1,0 +1,60 @@
+{
+  "version": "37.2.0.258741",
+  "engine": "6c2afe6701810e7c",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "source_sha256": "48987d50dafe82d7fe3f12319664d49a101c6a3483b688e60a71cf2666550869",
+  "original_protocol": "417df2055c9adebf99099bad2d2a6ef176bd84d5b5f80fd29fb19520a0b914cc",
+  "training_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "source_seeds": {
+    "19001": 1907000000,
+    "29003": 1908000000
+  },
+  "halls_per_seed": 64,
+  "roots_per_seed": {
+    "paid": 8,
+    "ready": 8
+  },
+  "arms": [
+    "free-model",
+    "free-assisted",
+    "wait-model",
+    "wait-assisted",
+    "up-model",
+    "up-assisted"
+  ],
+  "screen": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "confirmation": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+  ],
+  "controller": "Existing visible growth controller for five rounds, with at least five bodies. Further paid levels preserve four gold at tier one and six gold at tier two or above. Free starts naturally. Wait takes the visible alternative and blocks leveling on root round only. Up levels immediately. Model or assisted continuation is matched by arm.",
+  "selection": "Screen all roots, keep each best immediate-up arm with >=0.25 lead and >=2 wins against best non-forced-up arm. Confirm each screened candidate on all fresh streams against that comparator and unrestricted frozen model. On both require >=0.5 lead, 95% lower bound >0 and both halves positive. At least one dual-win path fields and keeps a matched card.",
+  "scope": "Training-side replay opponents only. No operations exam or reserved Firestone data used."
+}

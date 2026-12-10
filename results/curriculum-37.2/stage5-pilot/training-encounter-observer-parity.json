@@ -1,0 +1,53 @@
+{
+  "seed": 1225100000,
+  "lanes_per_arm": 8,
+  "source_hash": "6c2afe6701810e7c",
+  "test": "Independent fresh instrumented and plain native FirstEpisode trajectories with same CPU script learner and real RecordedSeats. Digest includes ready, live masks/features/cards, actions, reward, done, rank, rejected for every step including active replay seats.",
+  "arms": {
+    "A": {
+      "trajectory_sha256": "633bd88e4d7a333535813884c87ed1f7a6dc616b378bc13c5a8d56fa2b90d98b",
+      "placement": [
+        8,
+        5,
+        3,
+        7,
+        2,
+        6,
+        4,
+        4
+      ],
+      "learner_decisions": 1102,
+      "env_steps": 289
+    },
+    "B": {
+      "trajectory_sha256": "613e07da9a700574eb7525db20d52f698f912cde74dfea0aed7d84b43ade836a",
+      "placement": [
+        8,
+        5,
+        8,
+        7,
+        5,
+        4,
+        4,
+        5
+      ],
+      "learner_decisions": 929,
+      "env_steps": 153
+    },
+    "C": {
+      "trajectory_sha256": "5889bd21bbcc22c7b7751bfdd0337f6512272536d6a4b0a7b8f69ea42040340a",
+      "placement": [
+        4,
+        5,
+        6,
+        4,
+        5,
+        7,
+        6,
+        5
+      ],
+      "learner_decisions": 832,
+      "env_steps": 146
+    }
+  }
+}

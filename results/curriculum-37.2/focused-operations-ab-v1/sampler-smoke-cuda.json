@@ -1,0 +1,152 @@
+{
+  "protocol_sha256": "b8b0b268abea9f6eea9453e95ba2ab2d564f4d6c1fdbeb193c8927da585fe7cb",
+  "device": "cuda",
+  "episodes": 40,
+  "verified": {
+    "A-19001": {
+      "start": 2127980000,
+      "counts": {
+        "cold": {
+          "starts": 10,
+          "collected": 2486,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_7": 5,
+          "rank_5": 3,
+          "rank_6": 2
+        },
+        "post_upgrade": {},
+        "post_triple": {},
+        "protected_transition": {}
+      },
+      "warm_items": {},
+      "injections": 705,
+      "trace": "e322d6a3a76e7fd90e01b5a5e2be5a25ea76a059e68e61ee29d58015e662816a",
+      "episodes": 10,
+      "learner_actions": 2486,
+      "seconds": 5.641170700022485
+    },
+    "B-19001": {
+      "start": 2127980000,
+      "counts": {
+        "cold": {
+          "starts": 7,
+          "collected": 1772,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_7": 2,
+          "rank_6": 2,
+          "rank_5": 1,
+          "rank_4": 2
+        },
+        "post_upgrade": {
+          "starts": 1,
+          "collected": 272,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_6": 1
+        },
+        "post_triple": {
+          "starts": 1,
+          "collected": 140,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_5": 1
+        },
+        "protected_transition": {
+          "starts": 1,
+          "collected": 225,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_5": 1
+        }
+      },
+      "warm_items": {
+        "focused.19001.166.triple.t7": 1,
+        "focused.29003.343.transition.t4": 1,
+        "focused.19001.028.upgrade_early.t3": 1
+      },
+      "injections": 619,
+      "trace": "8bf111b6f89c4053035ce8e72f384542e6a5fdb377552a3840894c0f9afb8fa0",
+      "episodes": 10,
+      "learner_actions": 2409,
+      "seconds": 4.282313300005626
+    },
+    "A-29003": {
+      "start": 2137980000,
+      "counts": {
+        "cold": {
+          "starts": 10,
+          "collected": 2236,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_7": 1,
+          "rank_4": 2,
+          "rank_3": 4,
+          "rank_6": 1,
+          "rank_5": 2
+        },
+        "post_upgrade": {},
+        "post_triple": {},
+        "protected_transition": {}
+      },
+      "warm_items": {},
+      "injections": 754,
+      "trace": "4a1bb4df110882834226fea2639ffc8253dfa0ed9927ea6a1a5ae08dca03518e",
+      "episodes": 10,
+      "learner_actions": 2236,
+      "seconds": 3.782878099998925
+    },
+    "B-29003": {
+      "start": 2137980000,
+      "counts": {
+        "cold": {
+          "starts": 7,
+          "collected": 1495,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_5": 2,
+          "rank_7": 1,
+          "rank_4": 2,
+          "rank_3": 1,
+          "rank_2": 1
+        },
+        "post_upgrade": {
+          "starts": 1,
+          "collected": 152,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_6": 1
+        },
+        "post_triple": {
+          "starts": 1,
+          "collected": 155,
+          "voluntary_upgrade": 1,
+          "tier3_reached": 0,
+          "rank_5": 1
+        },
+        "protected_transition": {
+          "starts": 1,
+          "collected": 166,
+          "voluntary_upgrade": 0,
+          "tier3_reached": 0,
+          "rank_6": 1
+        }
+      },
+      "warm_items": {
+        "focused.19001.069.upgrade_early.t3": 1,
+        "focused.29003.272.triple.t4": 1,
+        "focused.19001.372.transition.t5": 1
+      },
+      "injections": 667,
+      "trace": "f62a71ce2d50a17b7f1ac90705561ca30eb511149a430979592e0df7aaf2be1f",
+      "episodes": 10,
+      "learner_actions": 1968,
+      "seconds": 3.301061900012428
+    }
+  },
+  "terminal_reward_verified": true,
+  "illegal": 0,
+  "rejected": 0,
+  "forced": 0
+}

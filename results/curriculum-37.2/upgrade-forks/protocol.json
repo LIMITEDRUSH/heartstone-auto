@@ -1,0 +1,60 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "diagnostic_seed": 1791000000,
+  "halls_per_policy": 48,
+  "fixed_policy_decisions": 6000000,
+  "seeds": [
+    19001,
+    29003
+  ],
+  "initial_hall_seed_rule": "one native batch of 48 lanes, same base seed and logical lanes for both policies",
+  "policy_sha256": {
+    "19001": "ddfae202ebc4849df14a2d048d4d9da546e18406877304c54e0f343fe92dbdc4",
+    "29003": "0d97305d75b9442a013f3a0e81d8f9db0291412c6fe4be497bc469d86011fea3"
+  },
+  "engine_rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "opponent_validation": {
+    "first_seed": 1772000000,
+    "ordinary_source_games": 40,
+    "recorder_groups": 40,
+    "boards": 336,
+    "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+    "source_set_sha256": "88a61bb2db6e7f0568a01333c31fdba3f8abe9a9620521d150c64e2a9d654548"
+  },
+  "windows": [
+    "early_paid_or_free",
+    "middle_paid",
+    "late_paid",
+    "free"
+  ],
+  "decision_selection": "one state per window in each on-policy hall, first priority to any native-policy preferred upgrade, then nearest turn to the hall-rotated target within that window, nearest decision to 0/3/7 rotated by hall group, earliest index as final tie break. T1-3 any price; T4-5 paid; T6-8 paid; T4-8 free. Empty cells omitted.",
+  "arms": [
+    "up/unassisted",
+    "stay/unassisted",
+    "up/assisted",
+    "stay/assisted"
+  ],
+  "first_action": "single press on the native upgrade button vs top non-upgrade action of the same unmodified forward pass; either arm can upgrade freely at every subsequent decision",
+  "continuation": "three paired futures per state; 0 retains every original byte and opponent stream. 1 and 2 change only the native xoshiro state and future keyed opponent draws, identically in all four arms. Current shop, offers, previous draws, native lobby identity and all filter counters held.",
+  "recruitment_assist": "fixed visible-only heuristic for remaining decisions on fork turn and next turn, then original frozen policy. Preserves later voluntary Upgrade. No assistance on forced first action.",
+  "payoff": "native terminal placement, reward 1-2*(placement-1)/7; zero intermediate reward; no gradients",
+  "inference": "greedy CUDA BF16 in zero-dropout eval mode, 32-row padded forward for fixed shape",
+  "primary_contrasts": "by policy, state-averaged paired up-minus-stay under native and assisted continuation; difference of those contrasts. Cluster resampling by original simulation hall; fixed replay bank.",
+  "source_sha256": {
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "fork_upgrade37_recruit.py": "b7b0eea75578c49757ae1f836f99a671c47ffd079f7f9c0b0874b80ff8b47dfc",
+    "evaluate_direct_full37.py": "225c6453e2e160e946885851fc6b00f10a251c4418bfc50d93b71d781fde8c87",
+    "evaluate_stage5_pilot.py": "d41eb4d45d25be50c95c5ab027f23b6def40000c5987bcbd4170ab99d7cb7d59",
+    "scale_stage2_exam.py": "0cd74f9e08e0574e72417d38f82a3c94ec98e87de0113d340cce87a2f4568c65",
+    "optimize_recorded_boards.py": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd",
+    "curriculum37_model.py": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "filters.py": "6af4f510713f99f89372cb7cba3d7bb8dfa1a3a80a9f276b7e709a4e241b461d"
+  }
+}

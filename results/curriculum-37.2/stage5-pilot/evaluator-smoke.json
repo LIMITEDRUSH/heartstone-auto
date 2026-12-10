@@ -1,0 +1,38 @@
+{
+  "native": "6c2afe6701810e7c",
+  "protocol": "5b924cfc23bfedbe328c1a60b07037639fe758eda36de0c612a62bc0ce2d5255",
+  "device": "CPU; script repeats in both fields and an FP32 parent inference smoke on training boards",
+  "fields": {
+    "script": {
+      "action_count": 278,
+      "paired_lobbies": 2,
+      "init_sha256": [
+        "edd7ab35970ee2f1de71a4b24779ca9c779f464f86a5dd47c237e26fee8d1393",
+        "23bd3a664bfc9cf82c780c70242cf5789d4965fa1f281d4bd10df953533be7d6"
+      ],
+      "zero_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "training": {
+      "action_count": 262,
+      "paired_lobbies": 2,
+      "init_sha256": [
+        "2ca251a86370a8cd4e85fd145113366d80a89dab08faadb7ba7d9d4a00eb8e33",
+        "1f3e6358cdd74db8634e86a98a2a62e5c692962d4bb57323bd3c52891a9b7b9e"
+      ],
+      "zero_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "parent_policy_cpu": {
+      "policy_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "games": 2,
+      "actions": 593,
+      "outside_mask": 0,
+      "rejected": 0
+    }
+  }
+}

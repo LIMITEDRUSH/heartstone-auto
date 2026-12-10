@@ -1,0 +1,1553 @@
+{
+  "native": "6c2afe6701810e7c",
+  "scope": "37.2-cold-start-only",
+  "runs": {
+    "script": {
+      "20000": {
+        "ppo_decisions": 20000,
+        "seconds": 17.0408688000025,
+        "completed_games": 192,
+        "minibatch_steps": 6,
+        "mean_kl": 0.01150750232996983,
+        "mean_clip_fraction": 0.13974350110619468,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 192,
+        "major_shops": 150
+      },
+      "100000": {
+        "ppo_decisions": 100000,
+        "seconds": 77.54209460002312,
+        "completed_games": 864,
+        "minibatch_steps": 30,
+        "mean_kl": 0.0026295879845649774,
+        "mean_clip_fraction": 0.028499637029867256,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 864,
+        "major_shops": 712
+      },
+      "1000000": {
+        "ppo_decisions": 1000000,
+        "seconds": 769.9208719000308,
+        "completed_games": 6624,
+        "minibatch_steps": 300,
+        "mean_kl": 0.0011578686588349927,
+        "mean_clip_fraction": 0.009919231943676254,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 6624,
+        "major_shops": 6106
+      },
+      "3000000": {
+        "ppo_decisions": 3000000,
+        "seconds": 2224.8569612000065,
+        "completed_games": 14976,
+        "minibatch_steps": 900,
+        "mean_kl": 0.0011861637560436021,
+        "mean_clip_fraction": 0.010445752289208457,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 14976,
+        "major_shops": 14222
+      }
+    },
+    "mixed": {
+      "20000": {
+        "ppo_decisions": 20000,
+        "seconds": 20.032882399995287,
+        "completed_games": 192,
+        "minibatch_steps": 6,
+        "mean_kl": 0.008103828504975139,
+        "mean_clip_fraction": 0.0881963409153761,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 192,
+        "major_shops": 130
+      },
+      "100000": {
+        "ppo_decisions": 100000,
+        "seconds": 99.32496249998076,
+        "completed_games": 960,
+        "minibatch_steps": 30,
+        "mean_kl": 0.0020807947821293157,
+        "mean_clip_fraction": 0.01824767526272124,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 960,
+        "major_shops": 714
+      },
+      "1000000": {
+        "ppo_decisions": 1000000,
+        "seconds": 1040.5518236000353,
+        "completed_games": 8704,
+        "minibatch_steps": 300,
+        "mean_kl": 0.0009270293632771138,
+        "mean_clip_fraction": 0.0061823319966814155,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 8704,
+        "major_shops": 7822
+      },
+      "3000000": {
+        "ppo_decisions": 3000000,
+        "seconds": 2926.3671136999546,
+        "completed_games": 22784,
+        "minibatch_steps": 900,
+        "mean_kl": 0.0010800280208328708,
+        "mean_clip_fraction": 0.00841292269696411,
+        "rejected": 0,
+        "dropped": 0,
+        "minor_shops": 22784,
+        "major_shops": 21360
+      }
+    }
+  },
+  "exams": {
+    "validation": {
+      "native-A1": {
+        "mean": 5.7734375,
+        "first": 0.046875,
+        "top4": 0.2421875,
+        "seventh": 26,
+        "eighth": 27,
+        "n": 128,
+        "mean_ci95": [
+          5.4375,
+          6.09375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 3.5,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 77.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 119,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 85.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 119,
+          "alive_next": 99,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 101.0
+          },
+          "n_end_actions": 119
+        }
+      },
+      "native-D1": {
+        "mean": 6.140625,
+        "first": 0.0078125,
+        "top4": 0.1484375,
+        "seventh": 29,
+        "eighth": 30,
+        "n": 128,
+        "mean_ci95": [
+          5.8671875,
+          6.3984375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 73.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 119,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 83.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 119,
+          "alive_next": 93,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 100.0
+          },
+          "n_end_actions": 119
+        }
+      },
+      "native-G1": {
+        "mean": 5.8046875,
+        "first": 0.0,
+        "top4": 0.234375,
+        "seventh": 24,
+        "eighth": 26,
+        "n": 128,
+        "mean_ci95": [
+          5.5234375,
+          6.09375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 75.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 115,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 89.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 115,
+          "alive_next": 100,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 104.0
+          },
+          "n_end_actions": 115
+        }
+      },
+      "native-mixed-100000": {
+        "mean": 5.9296875,
+        "first": 0.015625,
+        "top4": 0.203125,
+        "seventh": 34,
+        "eighth": 21,
+        "n": 128,
+        "mean_ci95": [
+          5.6484375,
+          6.2109375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 79.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 124,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 87.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 124,
+          "alive_next": 105,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 100.0
+          },
+          "n_end_actions": 124
+        }
+      },
+      "native-mixed-1000000": {
+        "mean": 5.0546875,
+        "first": 0.0234375,
+        "top4": 0.3984375,
+        "seventh": 21,
+        "eighth": 11,
+        "n": 128,
+        "mean_ci95": [
+          4.7421875,
+          5.3671875
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 87.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 126,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 103.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 126,
+          "alive_next": 118,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 124.5
+          },
+          "n_end_actions": 126
+        }
+      },
+      "native-mixed-3000000": {
+        "mean": 4.09375,
+        "first": 0.09375,
+        "top4": 0.5859375,
+        "seventh": 8,
+        "eighth": 5,
+        "n": 128,
+        "mean_ci95": [
+          3.7734375,
+          4.4140625
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 105.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 124.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 128,
+          "alive_next": 122,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 161.5
+          },
+          "n_end_actions": 128
+        }
+      },
+      "native-script-100000": {
+        "mean": 5.7578125,
+        "first": 0.0078125,
+        "top4": 0.265625,
+        "seventh": 23,
+        "eighth": 26,
+        "n": 128,
+        "mean_ci95": [
+          5.453125,
+          6.0625
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 83.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 122,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 91.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 122,
+          "alive_next": 105,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 105.5
+          },
+          "n_end_actions": 122
+        }
+      },
+      "native-script-1000000": {
+        "mean": 4.28125,
+        "first": 0.0859375,
+        "top4": 0.546875,
+        "seventh": 13,
+        "eighth": 5,
+        "n": 128,
+        "mean_ci95": [
+          3.953125,
+          4.609375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 91.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 116.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 128,
+          "alive_next": 122,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 167.0
+          },
+          "n_end_actions": 127
+        }
+      },
+      "native-script-3000000": {
+        "mean": 3.2421875,
+        "first": 0.2109375,
+        "top4": 0.71875,
+        "seventh": 4,
+        "eighth": 2,
+        "n": 128,
+        "mean_ci95": [
+          2.921875,
+          3.5625
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 97.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 127,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 124.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 127,
+          "alive_next": 126,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 184.0
+          },
+          "n_end_actions": 127
+        }
+      },
+      "native-script": {
+        "mean": 4.703125,
+        "first": 0.1015625,
+        "top4": 0.46875,
+        "seventh": 21,
+        "eighth": 15,
+        "n": 128,
+        "mean_ci95": [
+          4.3125,
+          5.0859375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 125,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 74.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 125,
+          "alive_next": 123,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 111.0
+          },
+          "n_end_actions": 125
+        },
+        "turn_9": {
+          "reached": 123,
+          "alive_next": 103,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 132.0
+          },
+          "n_end_actions": 123
+        }
+      },
+      "one-recorded-A1": {
+        "mean": 5.7578125,
+        "first": 0.0,
+        "top4": 0.2265625,
+        "seventh": 33,
+        "eighth": 16,
+        "n": 128,
+        "mean_ci95": [
+          5.484375,
+          6.0234375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 127,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 85.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 127,
+          "alive_next": 121,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 90.0
+          },
+          "n_end_actions": 127
+        },
+        "turn_9": {
+          "reached": 121,
+          "alive_next": 95,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 101.0
+          },
+          "n_end_actions": 121
+        }
+      },
+      "one-recorded-D1": {
+        "mean": 5.8671875,
+        "first": 0.0078125,
+        "top4": 0.1875,
+        "seventh": 33,
+        "eighth": 22,
+        "n": 128,
+        "mean_ci95": [
+          5.578125,
+          6.1484375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 127,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 80.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 127,
+          "alive_next": 120,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 84.0
+          },
+          "n_end_actions": 127
+        },
+        "turn_9": {
+          "reached": 120,
+          "alive_next": 91,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 95.0
+          },
+          "n_end_actions": 120
+        }
+      },
+      "one-recorded-G1": {
+        "mean": 5.765625,
+        "first": 0.0,
+        "top4": 0.21875,
+        "seventh": 29,
+        "eighth": 21,
+        "n": 128,
+        "mean_ci95": [
+          5.4765625,
+          6.0546875
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 79.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 119,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 84.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 119,
+          "alive_next": 94,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 99.0
+          },
+          "n_end_actions": 119
+        }
+      },
+      "one-recorded-mixed-100000": {
+        "mean": 5.6953125,
+        "first": 0.0,
+        "top4": 0.25,
+        "seventh": 26,
+        "eighth": 21,
+        "n": 128,
+        "mean_ci95": [
+          5.390625,
+          5.984375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 81.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 123,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 87.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 123,
+          "alive_next": 99,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 103.0
+          },
+          "n_end_actions": 123
+        }
+      },
+      "one-recorded-mixed-1000000": {
+        "mean": 4.8984375,
+        "first": 0.0,
+        "top4": 0.40625,
+        "seventh": 16,
+        "eighth": 9,
+        "n": 128,
+        "mean_ci95": [
+          4.59375,
+          5.1953125
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 93.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 127,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 108.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 127,
+          "alive_next": 116,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 129.0
+          },
+          "n_end_actions": 127
+        }
+      },
+      "one-recorded-mixed-3000000": {
+        "mean": 4.109375,
+        "first": 0.015625,
+        "top4": 0.6015625,
+        "seventh": 6,
+        "eighth": 5,
+        "n": 128,
+        "mean_ci95": [
+          3.8203125,
+          4.40625
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 104.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 126.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 128,
+          "alive_next": 122,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 154.0
+          },
+          "n_end_actions": 127
+        }
+      },
+      "one-recorded-script-100000": {
+        "mean": 5.6484375,
+        "first": 0.0,
+        "top4": 0.25,
+        "seventh": 21,
+        "eighth": 20,
+        "n": 128,
+        "mean_ci95": [
+          5.359375,
+          5.9375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 82.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 124,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 91.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 124,
+          "alive_next": 101,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 107.5
+          },
+          "n_end_actions": 124
+        }
+      },
+      "one-recorded-script-1000000": {
+        "mean": 4.375,
+        "first": 0.0234375,
+        "top4": 0.5625,
+        "seventh": 6,
+        "eighth": 10,
+        "n": 128,
+        "mean_ci95": [
+          4.0703125,
+          4.6875
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 91.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 120,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 119.0
+          },
+          "n_end_actions": 127
+        },
+        "turn_9": {
+          "reached": 120,
+          "alive_next": 112,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 175.0
+          },
+          "n_end_actions": 120
+        }
+      },
+      "one-recorded-script-3000000": {
+        "mean": 3.671875,
+        "first": 0.015625,
+        "top4": 0.734375,
+        "seventh": 8,
+        "eighth": 6,
+        "n": 128,
+        "mean_ci95": [
+          3.375,
+          3.984375
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 128,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 99.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 128,
+          "alive_next": 126,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 130.5
+          },
+          "n_end_actions": 128
+        },
+        "turn_9": {
+          "reached": 126,
+          "alive_next": 119,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 193.0
+          },
+          "n_end_actions": 126
+        }
+      },
+      "one-recorded-script": {
+        "mean": 4.828125,
+        "first": 0.0,
+        "top4": 0.4609375,
+        "seventh": 20,
+        "eighth": 16,
+        "n": 128,
+        "mean_ci95": [
+          4.4765625,
+          5.1796875
+        ],
+        "turn_7": {
+          "reached": 128,
+          "alive_next": 126,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 80.0
+          },
+          "n_end_actions": 128
+        },
+        "turn_8": {
+          "reached": 126,
+          "alive_next": 118,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 117.5
+          },
+          "n_end_actions": 126
+        },
+        "turn_9": {
+          "reached": 118,
+          "alive_next": 96,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 140.5
+          },
+          "n_end_actions": 118
+        }
+      }
+    },
+    "sealed": {
+      "native-A1": {
+        "mean": 5.661458333333333,
+        "first": 0.018229166666666668,
+        "top4": 0.24739583333333334,
+        "seventh": 89,
+        "eighth": 59,
+        "n": 384,
+        "mean_ci95": [
+          5.481770833333333,
+          5.841145833333333
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 383,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 81.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 383,
+          "alive_next": 363,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 91.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_9": {
+          "reached": 363,
+          "alive_next": 296,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 107.0
+          },
+          "n_end_actions": 363
+        }
+      },
+      "native-D1": {
+        "mean": 5.888020833333333,
+        "first": 0.0078125,
+        "top4": 0.20052083333333334,
+        "seventh": 96,
+        "eighth": 73,
+        "n": 384,
+        "mean_ci95": [
+          5.71875,
+          6.065104166666667
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 384,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 76.5
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 384,
+          "alive_next": 361,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 84.5
+          },
+          "n_end_actions": 384
+        },
+        "turn_9": {
+          "reached": 361,
+          "alive_next": 285,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 97.0
+          },
+          "n_end_actions": 361
+        }
+      },
+      "native-G1": {
+        "mean": 5.932291666666667,
+        "first": 0.0078125,
+        "top4": 0.18229166666666666,
+        "seventh": 86,
+        "eighth": 73,
+        "n": 384,
+        "mean_ci95": [
+          5.770768229166666,
+          6.09375
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 381,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 80.5
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 381,
+          "alive_next": 365,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 89.0
+          },
+          "n_end_actions": 381
+        },
+        "turn_9": {
+          "reached": 365,
+          "alive_next": 296,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 100.0
+          },
+          "n_end_actions": 365
+        }
+      },
+      "native-mixed-3000000": {
+        "mean": 4.190104166666667,
+        "first": 0.059895833333333336,
+        "top4": 0.5833333333333334,
+        "seventh": 33,
+        "eighth": 13,
+        "n": 384,
+        "mean_ci95": [
+          4.013020833333333,
+          4.369791666666667
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 384,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 99.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 384,
+          "alive_next": 383,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 121.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_9": {
+          "reached": 383,
+          "alive_next": 375,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 155.0
+          },
+          "n_end_actions": 383
+        }
+      },
+      "native-script-3000000": {
+        "mean": 3.265625,
+        "first": 0.2265625,
+        "top4": 0.7369791666666666,
+        "seventh": 17,
+        "eighth": 13,
+        "n": 384,
+        "mean_ci95": [
+          3.0703125,
+          3.4609375
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 384,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 95.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 384,
+          "alive_next": 380,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 126.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_9": {
+          "reached": 380,
+          "alive_next": 373,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 181.0
+          },
+          "n_end_actions": 379
+        }
+      },
+      "native-script": {
+        "mean": 4.390625,
+        "first": 0.140625,
+        "top4": 0.5026041666666666,
+        "seventh": 61,
+        "eighth": 35,
+        "n": 384,
+        "mean_ci95": [
+          4.1640625,
+          4.6171875
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 380,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 77.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 380,
+          "alive_next": 367,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 115.0
+          },
+          "n_end_actions": 380
+        },
+        "turn_9": {
+          "reached": 367,
+          "alive_next": 328,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 138.0
+          },
+          "n_end_actions": 367
+        }
+      },
+      "recorded-A1": {
+        "mean": 7.205729166666667,
+        "first": 0.0,
+        "top4": 0.015625,
+        "seventh": 106,
+        "eighth": 195,
+        "n": 384,
+        "mean_ci95": [
+          7.104166666666667,
+          7.299479166666667
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 383,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 80.5
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 383,
+          "alive_next": 327,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 89.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_9": {
+          "reached": 327,
+          "alive_next": 169,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 104.0
+          },
+          "n_end_actions": 327
+        }
+      },
+      "recorded-D1": {
+        "mean": 7.111979166666667,
+        "first": 0.0,
+        "top4": 0.0078125,
+        "seventh": 138,
+        "eighth": 158,
+        "n": 384,
+        "mean_ci95": [
+          7.018229166666667,
+          7.205729166666667
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 383,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 76.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 383,
+          "alive_next": 333,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 82.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_9": {
+          "reached": 333,
+          "alive_next": 190,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 99.0
+          },
+          "n_end_actions": 333
+        }
+      },
+      "recorded-G1": {
+        "mean": 7.200520833333333,
+        "first": 0.0,
+        "top4": 0.013020833333333334,
+        "seventh": 105,
+        "eighth": 195,
+        "n": 384,
+        "mean_ci95": [
+          7.098958333333333,
+          7.296875
+        ],
+        "turn_7": {
+          "reached": 383,
+          "alive_next": 383,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 81.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_8": {
+          "reached": 383,
+          "alive_next": 350,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 88.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_9": {
+          "reached": 350,
+          "alive_next": 192,
+          "medians_among_end_actions": {
+            "tier": 3.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 98.0
+          },
+          "n_end_actions": 350
+        }
+      },
+      "recorded-mixed-3000000": {
+        "mean": 6.502604166666667,
+        "first": 0.0,
+        "top4": 0.052083333333333336,
+        "seventh": 91,
+        "eighth": 104,
+        "n": 384,
+        "mean_ci95": [
+          6.380208333333333,
+          6.625
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 383,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 101.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 383,
+          "alive_next": 372,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 124.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_9": {
+          "reached": 372,
+          "alive_next": 291,
+          "medians_among_end_actions": {
+            "tier": 1.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 158.0
+          },
+          "n_end_actions": 372
+        }
+      },
+      "recorded-script-3000000": {
+        "mean": 6.466145833333333,
+        "first": 0.0,
+        "top4": 0.078125,
+        "seventh": 107,
+        "eighth": 100,
+        "n": 384,
+        "mean_ci95": [
+          6.3359375,
+          6.59375
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 384,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 97.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 384,
+          "alive_next": 370,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 125.0
+          },
+          "n_end_actions": 383
+        },
+        "turn_9": {
+          "reached": 370,
+          "alive_next": 296,
+          "medians_among_end_actions": {
+            "tier": 2.0,
+            "gold": 0.0,
+            "board_size": 6.0,
+            "total_atk_hp": 187.0
+          },
+          "n_end_actions": 367
+        }
+      },
+      "recorded-script": {
+        "mean": 7.138020833333333,
+        "first": 0.0,
+        "top4": 0.013020833333333334,
+        "seventh": 105,
+        "eighth": 186,
+        "n": 384,
+        "mean_ci95": [
+          7.033854166666667,
+          7.239583333333333
+        ],
+        "turn_7": {
+          "reached": 384,
+          "alive_next": 382,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 76.0
+          },
+          "n_end_actions": 384
+        },
+        "turn_8": {
+          "reached": 382,
+          "alive_next": 306,
+          "medians_among_end_actions": {
+            "tier": 4.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 112.0
+          },
+          "n_end_actions": 382
+        },
+        "turn_9": {
+          "reached": 306,
+          "alive_next": 166,
+          "medians_among_end_actions": {
+            "tier": 5.0,
+            "gold": 0.0,
+            "board_size": 7.0,
+            "total_atk_hp": 137.0
+          },
+          "n_end_actions": 305
+        }
+      }
+    }
+  },
+  "units": "one paired training seed schedule; intervals conditional on opponent bank"
+}

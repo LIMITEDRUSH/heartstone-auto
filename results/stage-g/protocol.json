@@ -1,0 +1,75 @@
+{
+  "parent_sha256": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b",
+  "seed": 104000000,
+  "train": {
+    "games": 3072,
+    "decisions": {
+      "discover": 3049,
+      "early": 3072,
+      "late": 3072
+    },
+    "repeats_per_action": 24,
+    "terminal_branches": 808896,
+    "sha256_concatenated_shard_digests": "3e6ec8a437d633def691e04dbd406142b0e9c97621b83aec19809159eef71d81",
+    "turn_range_by_kind": {
+      "early": [
+        4,
+        7
+      ],
+      "late": [
+        8,
+        11
+      ],
+      "discover": [
+        4,
+        15
+      ]
+    }
+  },
+  "validation": {
+    "games": 320,
+    "decisions": {
+      "discover": 319,
+      "early": 320,
+      "late": 320
+    },
+    "repeats_per_action": 48,
+    "terminal_branches": 168768,
+    "sha256_concatenated_shard_digests": "cdb1e8a984f849abf08462e1a634fb7d7a6295c6d3542e3f684556d6d4e2279b",
+    "turn_range_by_kind": {
+      "early": [
+        4,
+        7
+      ],
+      "late": [
+        8,
+        11
+      ],
+      "discover": [
+        4,
+        14
+      ]
+    }
+  },
+  "decision_filter": "mean placement margin >=0.25 and >=2 paired standard errors against every other option",
+  "retained": 615,
+  "targets": {
+    "refresh": 69,
+    "discover": 282,
+    "upgrade": 85,
+    "buy": 175,
+    "end": 4
+  },
+  "validation_epochs": [
+    4,
+    8,
+    16
+  ],
+  "batch": 64,
+  "heads_lr": 0.0004,
+  "last_layer_lr": 6e-05,
+  "full_state_kl": 0.1,
+  "anchor_kl": 0.3,
+  "selection": "minimum equal-kind validation regret among candidates within +0.20 mean places of D1 on both 96-seed exams; report failure if none pass",
+  "evaluation": "freeze before official scores, paired 384-seed games and 37.2 transfer; continuation labels use a scripted completion"
+}

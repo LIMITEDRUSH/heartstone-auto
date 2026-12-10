@@ -1,0 +1,56 @@
+{
+  "stage": 2,
+  "build": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "rules_scope": "full current 37.2 rules; explicit Timewarp, all eight seats start with empty previous warbands",
+  "training_seeds": [
+    19001,
+    29003
+  ],
+  "budgets": [
+    300000,
+    1000000,
+    3000000
+  ],
+  "discovery_seeds": {
+    "initial": {
+      "19001": 910000000,
+      "29003": 910100000
+    },
+    "extension": {
+      "19001": 910200000,
+      "29003": 910300000
+    }
+  },
+  "confirmation_seeds": {
+    "1000000": {
+      "19001": 910600000,
+      "29003": 910700000
+    },
+    "3000000": {
+      "19001": 910800000,
+      "29003": 910900000
+    }
+  },
+  "games": {
+    "validation": 128,
+    "confirmation": 256
+  },
+  "seats": "seat 0 evaluated, native scripts on seats 1\u20137",
+  "primary": "candidate minus own direct-transfer parent mean rank; lower is better",
+  "secondary": [
+    "candidate versus native script",
+    "top four and eighth",
+    "T7\u20139 recruit survival and board development",
+    "learner rejected and outside-mask actions"
+  ],
+  "qualification": "Each training seed's paired percentile 95% upper bound versus its own parent is below zero. All evaluated policies have zero rejected and outside-mask actions.",
+  "selection": "Observe 300k and evaluate the 1M gate. Nominate 1M only if both seeds pass. Extend to 3M only if 1M does not qualify and both 1M point estimates improve from 300k on the same discovery seeds with zero rejected and outside-mask actions. 3M uses a reserved discovery set. One nominated budget receives its independent 256-game-per-training-seed confirmation. Do not reselect after confirmation.",
+  "parent": "Only a Stage 1 budget with a nominated selection and both independent confirmations accepted. Each Stage 2 seed must carry the hash of its own Stage 1 policy."
+}

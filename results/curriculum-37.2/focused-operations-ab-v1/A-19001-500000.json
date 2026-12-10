@@ -1,0 +1,34 @@
+{
+  "arm": "A",
+  "seed": 19001,
+  "added_ppo": 500000,
+  "cumulative_ppo": 6500000,
+  "identity": "13a8ab23a12fa00bf5ae7102fd59950553af2ffd811fae976e503a3228436016",
+  "parent_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+  "policy_sha256": "55f4af877ff67a99283629ff495797fd51b5f497f6b8ee3369a6aebe731189a5",
+  "optimizer_steps": 200,
+  "starts": {
+    "cold": {
+      "starts": 3000,
+      "collected": 840798,
+      "voluntary_upgrade": 55,
+      "rank_6": 693,
+      "rank_7": 510,
+      "rank_8": 234,
+      "rank_5": 712,
+      "rank_4": 499,
+      "rank_3": 275,
+      "rank_2": 76,
+      "ppo_used": 500000,
+      "rank_1": 1
+    },
+    "post_upgrade": {},
+    "post_triple": {},
+    "protected_transition": {}
+  },
+  "exported_policy_bias": 0,
+  "collected_decisions": 840798,
+  "games": 3000,
+  "updates": 50,
+  "active_seconds": 782.2135571001854
+}

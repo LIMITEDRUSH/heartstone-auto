@@ -1,0 +1,157 @@
+{
+  "build": 258741,
+  "corpus_fingerprint_sha256": "635f883c2c04d2506cb3dbf0567126412bb1199df976be82a957934d2cf55ea7",
+  "decoder_snapshot_crosscheck": {
+    "accepted_tier_histogram": {
+      "1": 33,
+      "2": 154,
+      "3": 87,
+      "4": 104,
+      "5": 87,
+      "6": 122
+    },
+    "diagnostic_rows_differing_by_field": {
+      "atk": 123,
+      "hp": 75
+    },
+    "modes": {
+      "23": 67,
+      "24": 1
+    },
+    "phase_proof_methods": {
+      "unique_ordered_pretrigger_setaside_match_to_opposing_play": 587
+    },
+    "totals": {
+      "accepted_combat_snapshots": 587,
+      "accepted_minions": 2822,
+      "accepted_with_first_attack_witness": 587,
+      "diagnostic_same_ordered_id_golden_different_visible_fields": 123,
+      "mission_card_instances": 245,
+      "observed_combat_turns": 892,
+      "resilient_minion_instances": 55,
+      "timewarp_card_instances": 361
+    }
+  },
+  "interpretation": {
+    "mission": "Tag 4607 identifies Mission. Generic script-number fields on Mission cards are candidate state, not a universal mapping to Mission progress. Accepted boards carry no Mission progress.",
+    "privacy": "Only numerical aggregate counts are exported from whitelisted events and public card metadata. DTD and external entity callbacks reject input; parser has no network resolver.",
+    "resilient": "Raw tag 4983 is confirmed by the release card table; snapshots retain the observed keyword.",
+    "snapshot": "Strict decoder accepts either a closed opposing setup preceding the triggers or a unique ordered earlier match of ID, Golden, attack, health and visible keywords, with opponent tier from pre-trigger hero evidence. Identity-only early matches with changed visible fields remain diagnostic.",
+    "timewarp": "Choice classification uses public 4408 card tags and resolved entity references. Choice sets may be Discover rather than the scheduled shop. Raw counts do not prove per-player offer and purchase completeness.",
+    "unknown": [
+      "opponent hands and private counters",
+      "full Mission transition semantics across cards",
+      "complete Timewarp offering distribution",
+      "exact server hotfix state",
+      "population sampling weights"
+    ]
+  },
+  "raw_xml": {
+    "choice_elements": {
+      "choice_slots": 4575,
+      "choices_all_slots_timewarp_tagged": 231,
+      "choices_any_slot_timewarp_tagged": 239,
+      "choices_elements": 1431,
+      "game_entity_sections": 179,
+      "timewarp_tagged_choice_slots": 953,
+      "unresolved_choice_slots": 0
+    },
+    "distinct_public_mission_card_forms": 27,
+    "distinct_public_timewarp_card_forms": 189,
+    "fields": {
+      "4701_unmapped": {
+        "Tag": 3249,
+        "TagChange": 4248,
+        "mission_card_Tag": 2677,
+        "mission_card_TagChange": 3372,
+        "positive": 5371,
+        "xml_files": 68
+      },
+      "bacon_mission": {
+        "Tag": 4383,
+        "TagChange": 5748,
+        "mission_card_Tag": 4381,
+        "mission_card_TagChange": 5748,
+        "positive": 7255,
+        "xml_files": 58
+      },
+      "bacon_timewarped": {
+        "Tag": 4358,
+        "TagChange": 6516,
+        "mission_card_Tag": 61,
+        "mission_card_TagChange": 100,
+        "positive": 7605,
+        "xml_files": 68
+      },
+      "is_a_shop_choice_card": {
+        "Tag": 374,
+        "TagChange": 2494,
+        "mission_card_Tag": 1,
+        "mission_card_TagChange": 44,
+        "positive": 2103,
+        "xml_files": 68
+      },
+      "is_shop_choice": {
+        "Tag": 513,
+        "TagChange": 188,
+        "positive": 607,
+        "xml_files": 68
+      },
+      "player_tech_level": {
+        "Tag": 3078,
+        "TagChange": 6768,
+        "positive": 8073,
+        "xml_files": 68
+      },
+      "quest_progress": {
+        "Tag": 347,
+        "TagChange": 979,
+        "positive": 702,
+        "xml_files": 45
+      },
+      "quest_progress_total": {
+        "Tag": 1241,
+        "TagChange": 693,
+        "positive": 1376,
+        "xml_files": 62
+      },
+      "resilient": {
+        "Tag": 453,
+        "TagChange": 1069,
+        "mission_card_Tag": 205,
+        "mission_card_TagChange": 282,
+        "positive": 997,
+        "positive_other_known_card": 262,
+        "positive_statically_tagged": 735,
+        "xml_files": 40
+      },
+      "script_num_1": {
+        "Tag": 65873,
+        "TagChange": 328581,
+        "mission_card_Tag": 4986,
+        "mission_card_TagChange": 7636,
+        "positive": 361958,
+        "xml_files": 68
+      },
+      "script_num_2": {
+        "Tag": 49339,
+        "TagChange": 292717,
+        "mission_card_Tag": 3942,
+        "mission_card_TagChange": 5315,
+        "positive": 319535,
+        "xml_files": 68
+      },
+      "total_timewarps_for_game": {
+        "Tag": 111,
+        "TagChange": 68,
+        "positive": 179,
+        "xml_files": 68
+      }
+    },
+    "modes": {
+      "23": 67,
+      "24": 1
+    }
+  },
+  "scenario": 3459
+}

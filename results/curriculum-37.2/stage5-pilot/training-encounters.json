@@ -1,0 +1,4417 @@
+{
+  "scope": "First eight lanes of the first sampled cohort in each training update. Native scout record for actual post-pairing strength, with terminal replay only on a cloned native game step. A ghost's current draw is never assigned as its provenance. Some sources repeat between lobbies and updates. These are changing stochastic training policies, not endpoint validation scores.",
+  "positions": "Seat zero always learns. A uses native opponents. B/C use all seven recorded seats. The number available to receive injections falls after deaths.",
+  "training_bank_sha256": {
+    "B": "5a38c34018472e5df643fc100f584b7feafc2e71ac8723b9b2e3e606c187fa2f",
+    "C": "926c4445928b3a47d166edb01e0d10ebf24af70955007a0eccd1ebbc038504c1"
+  },
+  "arms": {
+    "A": {
+      "19001": {
+        "sampled_updates": 30,
+        "games": 240,
+        "terminal_evidence": {
+          "terminal_replay": 238,
+          "unretained_reset": 2
+        },
+        "placement_histogram": {
+          "1": 44,
+          "2": 45,
+          "3": 38,
+          "4": 39,
+          "5": 23,
+          "6": 29,
+          "7": 15,
+          "8": 7
+        },
+        "terminal_guard_unobserved": 2,
+        "observed_lobbies_with_combat_truncation": 0,
+        "observed_turn_cap": 0,
+        "observed_engine_stops": 0,
+        "by_turn": {
+          "6": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 63.0,
+            "attributions": {
+              "script": 240
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "script": {
+                "measured": 240,
+                "median": 63.0
+              }
+            }
+          },
+          "7": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 80.0,
+            "attributions": {
+              "script": 240
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "script": {
+                "measured": 240,
+                "median": 80.0
+              }
+            }
+          },
+          "8": {
+            "reached": 240,
+            "actual_combats": 239,
+            "actual_measurable": 239,
+            "median_opponent_attack_health": 115,
+            "attributions": {
+              "script": 239
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 1,
+            "opponent_strength_by_attribution": {
+              "script": {
+                "measured": 239,
+                "median": 115
+              }
+            }
+          },
+          "9": {
+            "reached": 239,
+            "actual_combats": 233,
+            "actual_measurable": 233,
+            "median_opponent_attack_health": 144,
+            "attributions": {
+              "script": 222,
+              "ghost": 11
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 239
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 6,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 11,
+                "median": 83
+              },
+              "script": {
+                "measured": 222,
+                "median": 148.5
+              }
+            }
+          },
+          "10": {
+            "reached": 233,
+            "actual_combats": 215,
+            "actual_measurable": 215,
+            "median_opponent_attack_health": 199,
+            "attributions": {
+              "script": 202,
+              "ghost": 13
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 233
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 18,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 13,
+                "median": 89
+              },
+              "script": {
+                "measured": 202,
+                "median": 204.0
+              }
+            }
+          },
+          "11": {
+            "reached": 215,
+            "actual_combats": 196,
+            "actual_measurable": 196,
+            "median_opponent_attack_health": 243.0,
+            "attributions": {
+              "script": 169,
+              "ghost": 27
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 215
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 19,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 27,
+                "median": 174
+              },
+              "script": {
+                "measured": 169,
+                "median": 255
+              }
+            }
+          },
+          "12": {
+            "reached": 196,
+            "actual_combats": 170,
+            "actual_measurable": 170,
+            "median_opponent_attack_health": 339.5,
+            "attributions": {
+              "script": 143,
+              "ghost": 27
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 196
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 26,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 27,
+                "median": 208
+              },
+              "script": {
+                "measured": 143,
+                "median": 368
+              }
+            }
+          }
+        },
+        "total_rollout_games": 1920,
+        "all_injected_seat_turns": 0,
+        "all_learner_actions_collected": 648759,
+        "all_effective_decisions": 300000,
+        "training_windows": {
+          "updates_01_to_10": {
+            "games": 80,
+            "placement_histogram": {
+              "1": 19,
+              "2": 12,
+              "3": 14,
+              "4": 12,
+              "5": 7,
+              "6": 12,
+              "7": 4
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 66.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 81.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 114.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 148.5,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 80,
+                "actual_combats": 73,
+                "median_opponent_attack_health": 194,
+                "actual_recording_sources": 0,
+                "missing_fights": 7
+              },
+              "11": {
+                "reached": 73,
+                "actual_combats": 68,
+                "median_opponent_attack_health": 235.5,
+                "actual_recording_sources": 0,
+                "missing_fights": 5
+              },
+              "12": {
+                "reached": 68,
+                "actual_combats": 57,
+                "median_opponent_attack_health": 363,
+                "actual_recording_sources": 0,
+                "missing_fights": 11
+              }
+            }
+          },
+          "updates_21_to_30": {
+            "games": 80,
+            "placement_histogram": {
+              "1": 13,
+              "2": 19,
+              "3": 13,
+              "4": 11,
+              "5": 7,
+              "6": 8,
+              "7": 5,
+              "8": 4
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 63.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 80.5,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 79,
+                "median_opponent_attack_health": 112,
+                "actual_recording_sources": 0,
+                "missing_fights": 1
+              },
+              "9": {
+                "reached": 79,
+                "actual_combats": 75,
+                "median_opponent_attack_health": 132,
+                "actual_recording_sources": 0,
+                "missing_fights": 4
+              },
+              "10": {
+                "reached": 75,
+                "actual_combats": 71,
+                "median_opponent_attack_health": 217,
+                "actual_recording_sources": 0,
+                "missing_fights": 4
+              },
+              "11": {
+                "reached": 71,
+                "actual_combats": 65,
+                "median_opponent_attack_health": 250,
+                "actual_recording_sources": 0,
+                "missing_fights": 6
+              },
+              "12": {
+                "reached": 65,
+                "actual_combats": 55,
+                "median_opponent_attack_health": 304,
+                "actual_recording_sources": 0,
+                "missing_fights": 10
+              }
+            }
+          }
+        }
+      },
+      "29003": {
+        "sampled_updates": 30,
+        "games": 240,
+        "terminal_evidence": {
+          "terminal_replay": 239,
+          "unretained_reset": 1
+        },
+        "placement_histogram": {
+          "1": 40,
+          "2": 53,
+          "3": 49,
+          "4": 26,
+          "5": 31,
+          "6": 20,
+          "7": 15,
+          "8": 6
+        },
+        "terminal_guard_unobserved": 1,
+        "observed_lobbies_with_combat_truncation": 0,
+        "observed_turn_cap": 0,
+        "observed_engine_stops": 0,
+        "by_turn": {
+          "6": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 65.0,
+            "attributions": {
+              "script": 240
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "script": {
+                "measured": 240,
+                "median": 65.0
+              }
+            }
+          },
+          "7": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 78.5,
+            "attributions": {
+              "script": 240
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "script": {
+                "measured": 240,
+                "median": 78.5
+              }
+            }
+          },
+          "8": {
+            "reached": 240,
+            "actual_combats": 236,
+            "actual_measurable": 236,
+            "median_opponent_attack_health": 113.5,
+            "attributions": {
+              "script": 235,
+              "ghost": 1
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 4,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 1,
+                "median": 76
+              },
+              "script": {
+                "measured": 235,
+                "median": 114
+              }
+            }
+          },
+          "9": {
+            "reached": 236,
+            "actual_combats": 227,
+            "actual_measurable": 227,
+            "median_opponent_attack_health": 133,
+            "attributions": {
+              "script": 218,
+              "ghost": 9
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 236
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 9,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 9,
+                "median": 93
+              },
+              "script": {
+                "measured": 218,
+                "median": 136.5
+              }
+            }
+          },
+          "10": {
+            "reached": 227,
+            "actual_combats": 214,
+            "actual_measurable": 214,
+            "median_opponent_attack_health": 208.0,
+            "attributions": {
+              "script": 198,
+              "ghost": 16
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 227
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 13,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 16,
+                "median": 89.0
+              },
+              "script": {
+                "measured": 198,
+                "median": 211.0
+              }
+            }
+          },
+          "11": {
+            "reached": 214,
+            "actual_combats": 198,
+            "actual_measurable": 198,
+            "median_opponent_attack_health": 248.0,
+            "attributions": {
+              "script": 183,
+              "ghost": 15
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 214
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 16,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 15,
+                "median": 129
+              },
+              "script": {
+                "measured": 183,
+                "median": 254
+              }
+            }
+          },
+          "12": {
+            "reached": 198,
+            "actual_combats": 170,
+            "actual_measurable": 170,
+            "median_opponent_attack_health": 305.5,
+            "attributions": {
+              "script": 148,
+              "ghost": 22
+            },
+            "actual_recording_sources": 0,
+            "source_uses": {},
+            "distinct_sources_injected": 0,
+            "injected_seat_turns": 0,
+            "number_injected_per_lane": {
+              "0": 198
+            },
+            "mean_distinct_sources_per_injected_lobby": null,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 28,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 22,
+                "median": 161.5
+              },
+              "script": {
+                "measured": 148,
+                "median": 329.5
+              }
+            }
+          }
+        },
+        "total_rollout_games": 1920,
+        "all_injected_seat_turns": 0,
+        "all_learner_actions_collected": 549446,
+        "all_effective_decisions": 300000,
+        "training_windows": {
+          "updates_01_to_10": {
+            "games": 80,
+            "placement_histogram": {
+              "1": 13,
+              "2": 15,
+              "3": 15,
+              "4": 10,
+              "5": 11,
+              "6": 10,
+              "7": 4,
+              "8": 2
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 68.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 77.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 77,
+                "median_opponent_attack_health": 110,
+                "actual_recording_sources": 0,
+                "missing_fights": 3
+              },
+              "9": {
+                "reached": 77,
+                "actual_combats": 75,
+                "median_opponent_attack_health": 129,
+                "actual_recording_sources": 0,
+                "missing_fights": 2
+              },
+              "10": {
+                "reached": 75,
+                "actual_combats": 71,
+                "median_opponent_attack_health": 185,
+                "actual_recording_sources": 0,
+                "missing_fights": 4
+              },
+              "11": {
+                "reached": 71,
+                "actual_combats": 65,
+                "median_opponent_attack_health": 246,
+                "actual_recording_sources": 0,
+                "missing_fights": 6
+              },
+              "12": {
+                "reached": 65,
+                "actual_combats": 52,
+                "median_opponent_attack_health": 279.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 13
+              }
+            }
+          },
+          "updates_21_to_30": {
+            "games": 80,
+            "placement_histogram": {
+              "1": 15,
+              "2": 23,
+              "3": 16,
+              "4": 4,
+              "5": 9,
+              "6": 7,
+              "7": 4,
+              "8": 2
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 64.5,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 82.0,
+                "actual_recording_sources": 0,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 79,
+                "median_opponent_attack_health": 117,
+                "actual_recording_sources": 0,
+                "missing_fights": 1
+              },
+              "9": {
+                "reached": 79,
+                "actual_combats": 77,
+                "median_opponent_attack_health": 132,
+                "actual_recording_sources": 0,
+                "missing_fights": 2
+              },
+              "10": {
+                "reached": 77,
+                "actual_combats": 71,
+                "median_opponent_attack_health": 208,
+                "actual_recording_sources": 0,
+                "missing_fights": 6
+              },
+              "11": {
+                "reached": 71,
+                "actual_combats": 65,
+                "median_opponent_attack_health": 248,
+                "actual_recording_sources": 0,
+                "missing_fights": 6
+              },
+              "12": {
+                "reached": 65,
+                "actual_combats": 56,
+                "median_opponent_attack_health": 285.5,
+                "actual_recording_sources": 0,
+                "missing_fights": 9
+              }
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "19001": {
+        "sampled_updates": 30,
+        "games": 240,
+        "terminal_evidence": {
+          "native": 231,
+          "terminal_replay": 9
+        },
+        "placement_histogram": {
+          "2": 7,
+          "3": 27,
+          "4": 56,
+          "5": 62,
+          "6": 47,
+          "7": 30,
+          "8": 11
+        },
+        "terminal_guard_unobserved": 0,
+        "observed_lobbies_with_combat_truncation": 0,
+        "observed_turn_cap": 0,
+        "observed_engine_stops": 0,
+        "by_turn": {
+          "6": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 56.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 30,
+            "source_uses": {
+              "fs-0cac1de550aea61b4dffcb3e": 10,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 7,
+              "fs-1cb551f5016c2b07df236226": 9,
+              "fs-2778ac918fa265924295c8ea": 5,
+              "fs-29521ccd392793acbfeb0631": 5,
+              "fs-375c5016efb4633bab520817": 9,
+              "fs-38f9b8803466109d04b2bdda": 14,
+              "fs-3a21971c3901f714671dd0d5": 8,
+              "fs-443296e3345fabc1c6a7f58b": 8,
+              "fs-48d5b2808024f8556d0de562": 12,
+              "fs-49894631c7faf88077b75468": 6,
+              "fs-4b840ae404a62a6941919757": 5,
+              "fs-61d3a7c24a83284fb327e6a8": 8,
+              "fs-6418a58fb89f41c6b252c9cc": 7,
+              "fs-7741652ffb2a8e70383d7288": 12,
+              "fs-77995a23a453710bda72545e": 6,
+              "fs-7a62be7a06f0c84be797030e": 9,
+              "fs-8ce1468b14200ee7305c6b36": 9,
+              "fs-92393654fce6ae4287bf9aeb": 7,
+              "fs-99b2f95a3999a20b2e014b69": 3,
+              "fs-9d2cafda3c75f752dc4c8173": 6,
+              "fs-a1f7504b20246e7645713326": 4,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 6,
+              "fs-a9a63a0f94fd800e6bff33f0": 5,
+              "fs-afe9e026699f57464eb4f242": 9,
+              "fs-d09a9db7f29ed4d90c912013": 16,
+              "fs-df876c3909bcb4feedff81bd": 12,
+              "fs-e34b6d4d7fc546e556f247fd": 8,
+              "fs-e9b72ab6edaa9797d198ace2": 8,
+              "fs-f31482514f4c462218bfef8a": 7
+            },
+            "distinct_sources_injected": 30,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.320833333333334,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.320833333333334,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 56.0
+              }
+            },
+            "library_rows": 30,
+            "library_source_games": 30,
+            "library_median_attack_health": 55.5,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 56.0,
+              "actual_median": 56.0,
+              "equal": 203,
+              "actual_larger": 35,
+              "actual_smaller": 2
+            }
+          },
+          "7": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 88.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 35,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 9,
+              "fs-0894ecb9a36141590e00a8d7": 4,
+              "fs-09a4f1db6bf1f4ce102568e7": 4,
+              "fs-0cac1de550aea61b4dffcb3e": 7,
+              "fs-1691fb95eb3a2415ca015cad": 6,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 6,
+              "fs-29521ccd392793acbfeb0631": 4,
+              "fs-2d18f7f213d3fb0ff92ad274": 5,
+              "fs-375c5016efb4633bab520817": 10,
+              "fs-48d5b2808024f8556d0de562": 6,
+              "fs-49894631c7faf88077b75468": 6,
+              "fs-4b840ae404a62a6941919757": 4,
+              "fs-57f9c1543d40c519c92c0816": 6,
+              "fs-5d131fb82add9e663d863c0d": 6,
+              "fs-61d3a7c24a83284fb327e6a8": 9,
+              "fs-6418a58fb89f41c6b252c9cc": 12,
+              "fs-7741652ffb2a8e70383d7288": 6,
+              "fs-77995a23a453710bda72545e": 6,
+              "fs-7a62be7a06f0c84be797030e": 5,
+              "fs-8ce1468b14200ee7305c6b36": 13,
+              "fs-99b2f95a3999a20b2e014b69": 8,
+              "fs-9d2cafda3c75f752dc4c8173": 3,
+              "fs-a081c11ca8a9895595a5bc77": 8,
+              "fs-a1f7504b20246e7645713326": 5,
+              "fs-a6f553a7cc5bcf599cf52a43": 6,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 8,
+              "fs-afe9e026699f57464eb4f242": 5,
+              "fs-b43d211b937f8d9cb85d0eaa": 10,
+              "fs-b82647692f94933615122718": 10,
+              "fs-b994d4aac158f8e01a407c49": 7,
+              "fs-d09a9db7f29ed4d90c912013": 8,
+              "fs-df876c3909bcb4feedff81bd": 8,
+              "fs-e34b6d4d7fc546e556f247fd": 7,
+              "fs-e7a2f8b7791e5d573c40013f": 8,
+              "fs-e9b72ab6edaa9797d198ace2": 5
+            },
+            "distinct_sources_injected": 35,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.454166666666667,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.454166666666667,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 88.0
+              }
+            },
+            "library_rows": 35,
+            "library_source_games": 35,
+            "library_median_attack_health": 86,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 86.0,
+              "actual_median": 88.0,
+              "equal": 203,
+              "actual_larger": 37,
+              "actual_smaller": 0
+            }
+          },
+          "8": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 165.0,
+            "attributions": {
+              "injection": 239,
+              "ghost": 1
+            },
+            "actual_recording_sources": 26,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 9,
+              "fs-0894ecb9a36141590e00a8d7": 6,
+              "fs-0cac1de550aea61b4dffcb3e": 10,
+              "fs-1691fb95eb3a2415ca015cad": 9,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 6,
+              "fs-1cb551f5016c2b07df236226": 13,
+              "fs-2778ac918fa265924295c8ea": 10,
+              "fs-27803e1c3db41516a5021967": 6,
+              "fs-2d18f7f213d3fb0ff92ad274": 10,
+              "fs-375c5016efb4633bab520817": 13,
+              "fs-443296e3345fabc1c6a7f58b": 7,
+              "fs-48d5b2808024f8556d0de562": 15,
+              "fs-5d131fb82add9e663d863c0d": 10,
+              "fs-61d3a7c24a83284fb327e6a8": 10,
+              "fs-6418a58fb89f41c6b252c9cc": 9,
+              "fs-77995a23a453710bda72545e": 10,
+              "fs-7a62be7a06f0c84be797030e": 12,
+              "fs-8ce1468b14200ee7305c6b36": 7,
+              "fs-92393654fce6ae4287bf9aeb": 9,
+              "fs-9d2cafda3c75f752dc4c8173": 7,
+              "fs-a081c11ca8a9895595a5bc77": 7,
+              "fs-b43d211b937f8d9cb85d0eaa": 13,
+              "fs-b82647692f94933615122718": 1,
+              "fs-b994d4aac158f8e01a407c49": 9,
+              "fs-d09a9db7f29ed4d90c912013": 7,
+              "fs-e9b72ab6edaa9797d198ace2": 14
+            },
+            "distinct_sources_injected": 26,
+            "injected_seat_turns": 1674,
+            "number_injected_per_lane": {
+              "7": 234,
+              "6": 6
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.183333333333334,
+            "seven_seat_lobbies": 234,
+            "mean_distinct_in_complete_seven_draws": 6.200854700854701,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 1,
+                "median": 35
+              },
+              "injection": {
+                "measured": 239,
+                "median": 166
+              }
+            },
+            "library_rows": 26,
+            "library_source_games": 26,
+            "library_median_attack_health": 146.5,
+            "paired_draw_and_actual_strength": {
+              "n": 239,
+              "drawn_median": 164,
+              "actual_median": 166,
+              "equal": 197,
+              "actual_larger": 42,
+              "actual_smaller": 0
+            }
+          },
+          "9": {
+            "reached": 238,
+            "actual_combats": 238,
+            "actual_measurable": 238,
+            "median_opponent_attack_health": 284.0,
+            "attributions": {
+              "injection": 228,
+              "ghost": 10
+            },
+            "actual_recording_sources": 20,
+            "source_uses": {
+              "fs-1691fb95eb3a2415ca015cad": 14,
+              "fs-1cb551f5016c2b07df236226": 10,
+              "fs-27803e1c3db41516a5021967": 16,
+              "fs-29521ccd392793acbfeb0631": 12,
+              "fs-3a21971c3901f714671dd0d5": 17,
+              "fs-49894631c7faf88077b75468": 13,
+              "fs-4b840ae404a62a6941919757": 8,
+              "fs-7741652ffb2a8e70383d7288": 12,
+              "fs-77995a23a453710bda72545e": 9,
+              "fs-7a62be7a06f0c84be797030e": 4,
+              "fs-8ce1468b14200ee7305c6b36": 8,
+              "fs-a081c11ca8a9895595a5bc77": 11,
+              "fs-a1f7504b20246e7645713326": 11,
+              "fs-a6f553a7cc5bcf599cf52a43": 7,
+              "fs-b43d211b937f8d9cb85d0eaa": 13,
+              "fs-b82647692f94933615122718": 16,
+              "fs-df876c3909bcb4feedff81bd": 19,
+              "fs-e7a2f8b7791e5d573c40013f": 7,
+              "fs-ed30438ca38b42a030d48a35": 9,
+              "fs-f31482514f4c462218bfef8a": 12
+            },
+            "distinct_sources_injected": 20,
+            "injected_seat_turns": 1589,
+            "number_injected_per_lane": {
+              "7": 164,
+              "6": 71,
+              "5": 3
+            },
+            "mean_distinct_sources_per_injected_lobby": 5.73109243697479,
+            "seven_seat_lobbies": 164,
+            "mean_distinct_in_complete_seven_draws": 5.890243902439025,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 10,
+                "median": 75.0
+              },
+              "injection": {
+                "measured": 228,
+                "median": 288.0
+              }
+            },
+            "library_rows": 20,
+            "library_source_games": 20,
+            "library_median_attack_health": 299.0,
+            "paired_draw_and_actual_strength": {
+              "n": 228,
+              "drawn_median": 288.0,
+              "actual_median": 288.0,
+              "equal": 142,
+              "actual_larger": 78,
+              "actual_smaller": 8
+            }
+          },
+          "10": {
+            "reached": 226,
+            "actual_combats": 226,
+            "actual_measurable": 226,
+            "median_opponent_attack_health": 477.5,
+            "attributions": {
+              "injection": 206,
+              "ghost": 20
+            },
+            "actual_recording_sources": 22,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 3,
+              "fs-09a4f1db6bf1f4ce102568e7": 13,
+              "fs-0cac1de550aea61b4dffcb3e": 6,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 11,
+              "fs-1cb551f5016c2b07df236226": 8,
+              "fs-2778ac918fa265924295c8ea": 6,
+              "fs-29521ccd392793acbfeb0631": 11,
+              "fs-38f9b8803466109d04b2bdda": 8,
+              "fs-48d5b2808024f8556d0de562": 13,
+              "fs-4b840ae404a62a6941919757": 13,
+              "fs-57f9c1543d40c519c92c0816": 10,
+              "fs-5d131fb82add9e663d863c0d": 17,
+              "fs-77995a23a453710bda72545e": 7,
+              "fs-99b2f95a3999a20b2e014b69": 9,
+              "fs-a081c11ca8a9895595a5bc77": 11,
+              "fs-a1f7504b20246e7645713326": 6,
+              "fs-a9a63a0f94fd800e6bff33f0": 10,
+              "fs-b43d211b937f8d9cb85d0eaa": 10,
+              "fs-b994d4aac158f8e01a407c49": 12,
+              "fs-d09a9db7f29ed4d90c912013": 4,
+              "fs-ed30438ca38b42a030d48a35": 8,
+              "fs-f31482514f4c462218bfef8a": 10
+            },
+            "distinct_sources_injected": 22,
+            "injected_seat_turns": 1343,
+            "number_injected_per_lane": {
+              "6": 114,
+              "5": 55,
+              "7": 52,
+              "4": 5
+            },
+            "mean_distinct_sources_per_injected_lobby": 5.3628318584070795,
+            "seven_seat_lobbies": 52,
+            "mean_distinct_in_complete_seven_draws": 6.096153846153846,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 20,
+                "median": 189.5
+              },
+              "injection": {
+                "measured": 206,
+                "median": 539.0
+              }
+            },
+            "library_rows": 22,
+            "library_source_games": 22,
+            "library_median_attack_health": 526.5,
+            "paired_draw_and_actual_strength": {
+              "n": 206,
+              "drawn_median": 441.0,
+              "actual_median": 539.0,
+              "equal": 133,
+              "actual_larger": 73,
+              "actual_smaller": 0
+            }
+          },
+          "11": {
+            "reached": 191,
+            "actual_combats": 190,
+            "actual_measurable": 190,
+            "median_opponent_attack_health": 722.0,
+            "attributions": {
+              "injection": 176,
+              "ghost": 14
+            },
+            "actual_recording_sources": 24,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 3,
+              "fs-0894ecb9a36141590e00a8d7": 10,
+              "fs-09a4f1db6bf1f4ce102568e7": 9,
+              "fs-0cac1de550aea61b4dffcb3e": 14,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 5,
+              "fs-1cb551f5016c2b07df236226": 10,
+              "fs-29521ccd392793acbfeb0631": 4,
+              "fs-2d18f7f213d3fb0ff92ad274": 8,
+              "fs-48d5b2808024f8556d0de562": 11,
+              "fs-4b840ae404a62a6941919757": 5,
+              "fs-5d131fb82add9e663d863c0d": 15,
+              "fs-61d3a7c24a83284fb327e6a8": 10,
+              "fs-7741652ffb2a8e70383d7288": 5,
+              "fs-77995a23a453710bda72545e": 6,
+              "fs-7a62be7a06f0c84be797030e": 6,
+              "fs-8ce1468b14200ee7305c6b36": 6,
+              "fs-99b2f95a3999a20b2e014b69": 7,
+              "fs-9d2cafda3c75f752dc4c8173": 5,
+              "fs-a081c11ca8a9895595a5bc77": 7,
+              "fs-a6f553a7cc5bcf599cf52a43": 5,
+              "fs-b43d211b937f8d9cb85d0eaa": 3,
+              "fs-b82647692f94933615122718": 7,
+              "fs-b994d4aac158f8e01a407c49": 6,
+              "fs-e9b72ab6edaa9797d198ace2": 9
+            },
+            "distinct_sources_injected": 24,
+            "injected_seat_turns": 943,
+            "number_injected_per_lane": {
+              "5": 89,
+              "4": 49,
+              "6": 45,
+              "3": 6,
+              "7": 2
+            },
+            "mean_distinct_sources_per_injected_lobby": 4.455497382198953,
+            "seven_seat_lobbies": 2,
+            "mean_distinct_in_complete_seven_draws": 5.5,
+            "fallback_draws": 0,
+            "missing_fights": 1,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 14,
+                "median": 176.5
+              },
+              "injection": {
+                "measured": 176,
+                "median": 858.0
+              }
+            },
+            "library_rows": 24,
+            "library_source_games": 24,
+            "library_median_attack_health": 858.0,
+            "paired_draw_and_actual_strength": {
+              "n": 176,
+              "drawn_median": 858.0,
+              "actual_median": 858.0,
+              "equal": 108,
+              "actual_larger": 68,
+              "actual_smaller": 0
+            }
+          },
+          "12": {
+            "reached": 124,
+            "actual_combats": 124,
+            "actual_measurable": 124,
+            "median_opponent_attack_health": 1643.0,
+            "attributions": {
+              "injection": 109,
+              "ghost": 15
+            },
+            "actual_recording_sources": 15,
+            "source_uses": {
+              "fs-09a4f1db6bf1f4ce102568e7": 7,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 11,
+              "fs-2778ac918fa265924295c8ea": 9,
+              "fs-29521ccd392793acbfeb0631": 3,
+              "fs-38f9b8803466109d04b2bdda": 2,
+              "fs-5d131fb82add9e663d863c0d": 12,
+              "fs-6b046251e1679fbd1ba96689": 6,
+              "fs-77995a23a453710bda72545e": 8,
+              "fs-92393654fce6ae4287bf9aeb": 14,
+              "fs-9d2cafda3c75f752dc4c8173": 5,
+              "fs-a081c11ca8a9895595a5bc77": 3,
+              "fs-a9a63a0f94fd800e6bff33f0": 7,
+              "fs-b43d211b937f8d9cb85d0eaa": 4,
+              "fs-d09a9db7f29ed4d90c912013": 8,
+              "fs-e9b72ab6edaa9797d198ace2": 10
+            },
+            "distinct_sources_injected": 15,
+            "injected_seat_turns": 498,
+            "number_injected_per_lane": {
+              "3": 22,
+              "4": 72,
+              "5": 24,
+              "2": 3,
+              "6": 3
+            },
+            "mean_distinct_sources_per_injected_lobby": 3.629032258064516,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 15,
+                "median": 226
+              },
+              "injection": {
+                "measured": 109,
+                "median": 1643
+              }
+            },
+            "library_rows": 15,
+            "library_source_games": 15,
+            "library_median_attack_health": 1810,
+            "paired_draw_and_actual_strength": {
+              "n": 109,
+              "drawn_median": 1643,
+              "actual_median": 1643,
+              "equal": 58,
+              "actual_larger": 51,
+              "actual_smaller": 0
+            }
+          }
+        },
+        "total_rollout_games": 1920,
+        "all_injected_seat_turns": 144292,
+        "all_learner_actions_collected": 501766,
+        "all_effective_decisions": 300000,
+        "training_windows": {
+          "updates_01_to_10": {
+            "games": 80,
+            "placement_histogram": {
+              "3": 8,
+              "4": 22,
+              "5": 21,
+              "6": 12,
+              "7": 14,
+              "8": 3
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 52.0,
+                "actual_recording_sources": 30,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 93.0,
+                "actual_recording_sources": 33,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 117.0,
+                "actual_recording_sources": 25,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 288.0,
+                "actual_recording_sources": 20,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 76,
+                "actual_combats": 76,
+                "median_opponent_attack_health": 540.5,
+                "actual_recording_sources": 22,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 62,
+                "actual_combats": 61,
+                "median_opponent_attack_health": 572,
+                "actual_recording_sources": 23,
+                "missing_fights": 1
+              },
+              "12": {
+                "reached": 38,
+                "actual_combats": 38,
+                "median_opponent_attack_health": 1643.0,
+                "actual_recording_sources": 11,
+                "missing_fights": 0
+              }
+            }
+          },
+          "updates_21_to_30": {
+            "games": 80,
+            "placement_histogram": {
+              "2": 5,
+              "3": 9,
+              "4": 21,
+              "5": 21,
+              "6": 15,
+              "7": 6,
+              "8": 3
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 57.0,
+                "actual_recording_sources": 28,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 80.0,
+                "actual_recording_sources": 31,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 168.0,
+                "actual_recording_sources": 25,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 281.5,
+                "actual_recording_sources": 19,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 76,
+                "actual_combats": 76,
+                "median_opponent_attack_health": 472.5,
+                "actual_recording_sources": 21,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 69,
+                "actual_combats": 69,
+                "median_opponent_attack_health": 994,
+                "actual_recording_sources": 22,
+                "missing_fights": 0
+              },
+              "12": {
+                "reached": 49,
+                "actual_combats": 49,
+                "median_opponent_attack_health": 1055,
+                "actual_recording_sources": 13,
+                "missing_fights": 0
+              }
+            }
+          }
+        }
+      },
+      "29003": {
+        "sampled_updates": 30,
+        "games": 240,
+        "terminal_evidence": {
+          "native": 233,
+          "terminal_replay": 7
+        },
+        "placement_histogram": {
+          "1": 1,
+          "2": 5,
+          "3": 30,
+          "4": 55,
+          "5": 53,
+          "6": 39,
+          "7": 43,
+          "8": 14
+        },
+        "terminal_guard_unobserved": 0,
+        "observed_lobbies_with_combat_truncation": 0,
+        "observed_turn_cap": 0,
+        "observed_engine_stops": 0,
+        "by_turn": {
+          "6": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 55.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 30,
+            "source_uses": {
+              "fs-0cac1de550aea61b4dffcb3e": 7,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 10,
+              "fs-1cb551f5016c2b07df236226": 9,
+              "fs-2778ac918fa265924295c8ea": 4,
+              "fs-29521ccd392793acbfeb0631": 8,
+              "fs-375c5016efb4633bab520817": 9,
+              "fs-38f9b8803466109d04b2bdda": 6,
+              "fs-3a21971c3901f714671dd0d5": 6,
+              "fs-443296e3345fabc1c6a7f58b": 8,
+              "fs-48d5b2808024f8556d0de562": 7,
+              "fs-49894631c7faf88077b75468": 7,
+              "fs-4b840ae404a62a6941919757": 6,
+              "fs-61d3a7c24a83284fb327e6a8": 8,
+              "fs-6418a58fb89f41c6b252c9cc": 4,
+              "fs-7741652ffb2a8e70383d7288": 7,
+              "fs-77995a23a453710bda72545e": 9,
+              "fs-7a62be7a06f0c84be797030e": 12,
+              "fs-8ce1468b14200ee7305c6b36": 15,
+              "fs-92393654fce6ae4287bf9aeb": 8,
+              "fs-99b2f95a3999a20b2e014b69": 9,
+              "fs-9d2cafda3c75f752dc4c8173": 10,
+              "fs-a1f7504b20246e7645713326": 8,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 5,
+              "fs-a9a63a0f94fd800e6bff33f0": 4,
+              "fs-afe9e026699f57464eb4f242": 7,
+              "fs-d09a9db7f29ed4d90c912013": 9,
+              "fs-df876c3909bcb4feedff81bd": 7,
+              "fs-e34b6d4d7fc546e556f247fd": 11,
+              "fs-e9b72ab6edaa9797d198ace2": 9,
+              "fs-f31482514f4c462218bfef8a": 11
+            },
+            "distinct_sources_injected": 30,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.345833333333333,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.345833333333333,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 55.0
+              }
+            },
+            "library_rows": 30,
+            "library_source_games": 30,
+            "library_median_attack_health": 55.5,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 56.0,
+              "actual_median": 55.0,
+              "equal": 201,
+              "actual_larger": 32,
+              "actual_smaller": 7
+            }
+          },
+          "7": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 88.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 35,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 5,
+              "fs-0894ecb9a36141590e00a8d7": 9,
+              "fs-09a4f1db6bf1f4ce102568e7": 4,
+              "fs-0cac1de550aea61b4dffcb3e": 7,
+              "fs-1691fb95eb3a2415ca015cad": 7,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 4,
+              "fs-29521ccd392793acbfeb0631": 4,
+              "fs-2d18f7f213d3fb0ff92ad274": 10,
+              "fs-375c5016efb4633bab520817": 7,
+              "fs-48d5b2808024f8556d0de562": 7,
+              "fs-49894631c7faf88077b75468": 2,
+              "fs-4b840ae404a62a6941919757": 9,
+              "fs-57f9c1543d40c519c92c0816": 9,
+              "fs-5d131fb82add9e663d863c0d": 6,
+              "fs-61d3a7c24a83284fb327e6a8": 9,
+              "fs-6418a58fb89f41c6b252c9cc": 4,
+              "fs-7741652ffb2a8e70383d7288": 9,
+              "fs-77995a23a453710bda72545e": 6,
+              "fs-7a62be7a06f0c84be797030e": 11,
+              "fs-8ce1468b14200ee7305c6b36": 7,
+              "fs-99b2f95a3999a20b2e014b69": 8,
+              "fs-9d2cafda3c75f752dc4c8173": 10,
+              "fs-a081c11ca8a9895595a5bc77": 6,
+              "fs-a1f7504b20246e7645713326": 11,
+              "fs-a6f553a7cc5bcf599cf52a43": 5,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 8,
+              "fs-afe9e026699f57464eb4f242": 4,
+              "fs-b43d211b937f8d9cb85d0eaa": 5,
+              "fs-b82647692f94933615122718": 7,
+              "fs-b994d4aac158f8e01a407c49": 6,
+              "fs-d09a9db7f29ed4d90c912013": 3,
+              "fs-df876c3909bcb4feedff81bd": 6,
+              "fs-e34b6d4d7fc546e556f247fd": 11,
+              "fs-e7a2f8b7791e5d573c40013f": 5,
+              "fs-e9b72ab6edaa9797d198ace2": 9
+            },
+            "distinct_sources_injected": 35,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.458333333333333,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.458333333333333,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 88.0
+              }
+            },
+            "library_rows": 35,
+            "library_source_games": 35,
+            "library_median_attack_health": 86,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 85.5,
+              "actual_median": 88.0,
+              "equal": 210,
+              "actual_larger": 30,
+              "actual_smaller": 0
+            }
+          },
+          "8": {
+            "reached": 239,
+            "actual_combats": 239,
+            "actual_measurable": 239,
+            "median_opponent_attack_health": 164,
+            "attributions": {
+              "injection": 238,
+              "ghost": 1
+            },
+            "actual_recording_sources": 26,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 11,
+              "fs-0894ecb9a36141590e00a8d7": 7,
+              "fs-0cac1de550aea61b4dffcb3e": 7,
+              "fs-1691fb95eb3a2415ca015cad": 11,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 6,
+              "fs-1cb551f5016c2b07df236226": 6,
+              "fs-2778ac918fa265924295c8ea": 9,
+              "fs-27803e1c3db41516a5021967": 6,
+              "fs-2d18f7f213d3fb0ff92ad274": 9,
+              "fs-375c5016efb4633bab520817": 6,
+              "fs-443296e3345fabc1c6a7f58b": 6,
+              "fs-48d5b2808024f8556d0de562": 6,
+              "fs-5d131fb82add9e663d863c0d": 8,
+              "fs-61d3a7c24a83284fb327e6a8": 7,
+              "fs-6418a58fb89f41c6b252c9cc": 17,
+              "fs-77995a23a453710bda72545e": 13,
+              "fs-7a62be7a06f0c84be797030e": 8,
+              "fs-8ce1468b14200ee7305c6b36": 9,
+              "fs-92393654fce6ae4287bf9aeb": 12,
+              "fs-9d2cafda3c75f752dc4c8173": 10,
+              "fs-a081c11ca8a9895595a5bc77": 9,
+              "fs-b43d211b937f8d9cb85d0eaa": 10,
+              "fs-b82647692f94933615122718": 14,
+              "fs-b994d4aac158f8e01a407c49": 9,
+              "fs-d09a9db7f29ed4d90c912013": 10,
+              "fs-e9b72ab6edaa9797d198ace2": 12
+            },
+            "distinct_sources_injected": 26,
+            "injected_seat_turns": 1665,
+            "number_injected_per_lane": {
+              "7": 231,
+              "6": 8
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.171548117154812,
+            "seven_seat_lobbies": 231,
+            "mean_distinct_in_complete_seven_draws": 6.190476190476191,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 1,
+                "median": 53
+              },
+              "injection": {
+                "measured": 238,
+                "median": 165.0
+              }
+            },
+            "library_rows": 26,
+            "library_source_games": 26,
+            "library_median_attack_health": 146.5,
+            "paired_draw_and_actual_strength": {
+              "n": 238,
+              "drawn_median": 165.0,
+              "actual_median": 165.0,
+              "equal": 197,
+              "actual_larger": 41,
+              "actual_smaller": 0
+            }
+          },
+          "9": {
+            "reached": 239,
+            "actual_combats": 239,
+            "actual_measurable": 239,
+            "median_opponent_attack_health": 310,
+            "attributions": {
+              "injection": 233,
+              "ghost": 6
+            },
+            "actual_recording_sources": 20,
+            "source_uses": {
+              "fs-1691fb95eb3a2415ca015cad": 12,
+              "fs-1cb551f5016c2b07df236226": 15,
+              "fs-27803e1c3db41516a5021967": 14,
+              "fs-29521ccd392793acbfeb0631": 11,
+              "fs-3a21971c3901f714671dd0d5": 9,
+              "fs-49894631c7faf88077b75468": 8,
+              "fs-4b840ae404a62a6941919757": 23,
+              "fs-7741652ffb2a8e70383d7288": 10,
+              "fs-77995a23a453710bda72545e": 13,
+              "fs-7a62be7a06f0c84be797030e": 17,
+              "fs-8ce1468b14200ee7305c6b36": 11,
+              "fs-a081c11ca8a9895595a5bc77": 11,
+              "fs-a1f7504b20246e7645713326": 13,
+              "fs-a6f553a7cc5bcf599cf52a43": 8,
+              "fs-b43d211b937f8d9cb85d0eaa": 13,
+              "fs-b82647692f94933615122718": 8,
+              "fs-df876c3909bcb4feedff81bd": 8,
+              "fs-e7a2f8b7791e5d573c40013f": 12,
+              "fs-ed30438ca38b42a030d48a35": 8,
+              "fs-f31482514f4c462218bfef8a": 9
+            },
+            "distinct_sources_injected": 20,
+            "injected_seat_turns": 1596,
+            "number_injected_per_lane": {
+              "7": 166,
+              "6": 69,
+              "5": 4
+            },
+            "mean_distinct_sources_per_injected_lobby": 5.7405857740585775,
+            "seven_seat_lobbies": 166,
+            "mean_distinct_in_complete_seven_draws": 5.9397590361445785,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 6,
+                "median": 111.0
+              },
+              "injection": {
+                "measured": 233,
+                "median": 310
+              }
+            },
+            "library_rows": 20,
+            "library_source_games": 20,
+            "library_median_attack_health": 299.0,
+            "paired_draw_and_actual_strength": {
+              "n": 233,
+              "drawn_median": 310,
+              "actual_median": 310,
+              "equal": 142,
+              "actual_larger": 84,
+              "actual_smaller": 7
+            }
+          },
+          "10": {
+            "reached": 229,
+            "actual_combats": 229,
+            "actual_measurable": 229,
+            "median_opponent_attack_health": 539,
+            "attributions": {
+              "injection": 215,
+              "ghost": 14
+            },
+            "actual_recording_sources": 22,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 8,
+              "fs-09a4f1db6bf1f4ce102568e7": 19,
+              "fs-0cac1de550aea61b4dffcb3e": 12,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 9,
+              "fs-1cb551f5016c2b07df236226": 12,
+              "fs-2778ac918fa265924295c8ea": 12,
+              "fs-29521ccd392793acbfeb0631": 10,
+              "fs-38f9b8803466109d04b2bdda": 6,
+              "fs-48d5b2808024f8556d0de562": 9,
+              "fs-4b840ae404a62a6941919757": 7,
+              "fs-57f9c1543d40c519c92c0816": 12,
+              "fs-5d131fb82add9e663d863c0d": 11,
+              "fs-77995a23a453710bda72545e": 6,
+              "fs-99b2f95a3999a20b2e014b69": 5,
+              "fs-a081c11ca8a9895595a5bc77": 7,
+              "fs-a1f7504b20246e7645713326": 9,
+              "fs-a9a63a0f94fd800e6bff33f0": 11,
+              "fs-b43d211b937f8d9cb85d0eaa": 11,
+              "fs-b994d4aac158f8e01a407c49": 12,
+              "fs-d09a9db7f29ed4d90c912013": 7,
+              "fs-ed30438ca38b42a030d48a35": 12,
+              "fs-f31482514f4c462218bfef8a": 8
+            },
+            "distinct_sources_injected": 22,
+            "injected_seat_turns": 1370,
+            "number_injected_per_lane": {
+              "6": 111,
+              "5": 49,
+              "7": 61,
+              "4": 8
+            },
+            "mean_distinct_sources_per_injected_lobby": 5.253275109170306,
+            "seven_seat_lobbies": 61,
+            "mean_distinct_in_complete_seven_draws": 5.885245901639344,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 14,
+                "median": 130.0
+              },
+              "injection": {
+                "measured": 215,
+                "median": 542
+              }
+            },
+            "library_rows": 22,
+            "library_source_games": 22,
+            "library_median_attack_health": 526.5,
+            "paired_draw_and_actual_strength": {
+              "n": 215,
+              "drawn_median": 542,
+              "actual_median": 542,
+              "equal": 143,
+              "actual_larger": 72,
+              "actual_smaller": 0
+            }
+          },
+          "11": {
+            "reached": 183,
+            "actual_combats": 182,
+            "actual_measurable": 182,
+            "median_opponent_attack_health": 722.0,
+            "attributions": {
+              "injection": 166,
+              "ghost": 16
+            },
+            "actual_recording_sources": 24,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 9,
+              "fs-0894ecb9a36141590e00a8d7": 5,
+              "fs-09a4f1db6bf1f4ce102568e7": 9,
+              "fs-0cac1de550aea61b4dffcb3e": 7,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 13,
+              "fs-1cb551f5016c2b07df236226": 8,
+              "fs-29521ccd392793acbfeb0631": 11,
+              "fs-2d18f7f213d3fb0ff92ad274": 6,
+              "fs-48d5b2808024f8556d0de562": 6,
+              "fs-4b840ae404a62a6941919757": 4,
+              "fs-5d131fb82add9e663d863c0d": 8,
+              "fs-61d3a7c24a83284fb327e6a8": 9,
+              "fs-7741652ffb2a8e70383d7288": 2,
+              "fs-77995a23a453710bda72545e": 7,
+              "fs-7a62be7a06f0c84be797030e": 5,
+              "fs-8ce1468b14200ee7305c6b36": 5,
+              "fs-99b2f95a3999a20b2e014b69": 3,
+              "fs-9d2cafda3c75f752dc4c8173": 5,
+              "fs-a081c11ca8a9895595a5bc77": 10,
+              "fs-a6f553a7cc5bcf599cf52a43": 8,
+              "fs-b43d211b937f8d9cb85d0eaa": 9,
+              "fs-b82647692f94933615122718": 8,
+              "fs-b994d4aac158f8e01a407c49": 2,
+              "fs-e9b72ab6edaa9797d198ace2": 7
+            },
+            "distinct_sources_injected": 24,
+            "injected_seat_turns": 929,
+            "number_injected_per_lane": {
+              "6": 47,
+              "4": 47,
+              "5": 74,
+              "7": 11,
+              "3": 4
+            },
+            "mean_distinct_sources_per_injected_lobby": 4.584699453551913,
+            "seven_seat_lobbies": 11,
+            "mean_distinct_in_complete_seven_draws": 6.090909090909091,
+            "fallback_draws": 0,
+            "missing_fights": 1,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 16,
+                "median": 256.0
+              },
+              "injection": {
+                "measured": 166,
+                "median": 994.0
+              }
+            },
+            "library_rows": 24,
+            "library_source_games": 24,
+            "library_median_attack_health": 858.0,
+            "paired_draw_and_actual_strength": {
+              "n": 166,
+              "drawn_median": 994.0,
+              "actual_median": 994.0,
+              "equal": 105,
+              "actual_larger": 61,
+              "actual_smaller": 0
+            }
+          },
+          "12": {
+            "reached": 117,
+            "actual_combats": 117,
+            "actual_measurable": 117,
+            "median_opponent_attack_health": 1296,
+            "attributions": {
+              "injection": 104,
+              "ghost": 13
+            },
+            "actual_recording_sources": 15,
+            "source_uses": {
+              "fs-09a4f1db6bf1f4ce102568e7": 11,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 9,
+              "fs-2778ac918fa265924295c8ea": 4,
+              "fs-29521ccd392793acbfeb0631": 2,
+              "fs-38f9b8803466109d04b2bdda": 9,
+              "fs-5d131fb82add9e663d863c0d": 4,
+              "fs-6b046251e1679fbd1ba96689": 7,
+              "fs-77995a23a453710bda72545e": 4,
+              "fs-92393654fce6ae4287bf9aeb": 5,
+              "fs-9d2cafda3c75f752dc4c8173": 7,
+              "fs-a081c11ca8a9895595a5bc77": 8,
+              "fs-a9a63a0f94fd800e6bff33f0": 9,
+              "fs-b43d211b937f8d9cb85d0eaa": 8,
+              "fs-d09a9db7f29ed4d90c912013": 7,
+              "fs-e9b72ab6edaa9797d198ace2": 10
+            },
+            "distinct_sources_injected": 15,
+            "injected_seat_turns": 453,
+            "number_injected_per_lane": {
+              "4": 61,
+              "5": 19,
+              "3": 28,
+              "6": 3,
+              "2": 6
+            },
+            "mean_distinct_sources_per_injected_lobby": 3.4957264957264957,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 13,
+                "median": 284
+              },
+              "injection": {
+                "measured": 104,
+                "median": 1818.0
+              }
+            },
+            "library_rows": 15,
+            "library_source_games": 15,
+            "library_median_attack_health": 1810,
+            "paired_draw_and_actual_strength": {
+              "n": 104,
+              "drawn_median": 1810.0,
+              "actual_median": 1818.0,
+              "equal": 55,
+              "actual_larger": 49,
+              "actual_smaller": 0
+            }
+          }
+        },
+        "total_rollout_games": 1920,
+        "all_injected_seat_turns": 144501,
+        "all_learner_actions_collected": 424835,
+        "all_effective_decisions": 300000,
+        "training_windows": {
+          "updates_01_to_10": {
+            "games": 80,
+            "placement_histogram": {
+              "3": 7,
+              "4": 13,
+              "5": 24,
+              "6": 11,
+              "7": 18,
+              "8": 7
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 56.5,
+                "actual_recording_sources": 30,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 85.5,
+                "actual_recording_sources": 35,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 79,
+                "actual_combats": 79,
+                "median_opponent_attack_health": 166,
+                "actual_recording_sources": 25,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 79,
+                "actual_combats": 79,
+                "median_opponent_attack_health": 327,
+                "actual_recording_sources": 19,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 74,
+                "actual_combats": 74,
+                "median_opponent_attack_health": 497.0,
+                "actual_recording_sources": 20,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 56,
+                "actual_combats": 56,
+                "median_opponent_attack_health": 858.0,
+                "actual_recording_sources": 23,
+                "missing_fights": 0
+              },
+              "12": {
+                "reached": 36,
+                "actual_combats": 36,
+                "median_opponent_attack_health": 1730.5,
+                "actual_recording_sources": 13,
+                "missing_fights": 0
+              }
+            }
+          },
+          "updates_21_to_30": {
+            "games": 80,
+            "placement_histogram": {
+              "2": 3,
+              "3": 10,
+              "4": 21,
+              "5": 14,
+              "6": 14,
+              "7": 15,
+              "8": 3
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 52.5,
+                "actual_recording_sources": 28,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 92.0,
+                "actual_recording_sources": 32,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 165.0,
+                "actual_recording_sources": 26,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 299.0,
+                "actual_recording_sources": 20,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 78,
+                "actual_combats": 78,
+                "median_opponent_attack_health": 539.0,
+                "actual_recording_sources": 22,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 62,
+                "actual_combats": 61,
+                "median_opponent_attack_health": 696,
+                "actual_recording_sources": 19,
+                "missing_fights": 1
+              },
+              "12": {
+                "reached": 41,
+                "actual_combats": 41,
+                "median_opponent_attack_health": 1296,
+                "actual_recording_sources": 14,
+                "missing_fights": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "C": {
+      "19001": {
+        "sampled_updates": 30,
+        "games": 240,
+        "terminal_evidence": {
+          "native": 229,
+          "terminal_replay": 11
+        },
+        "placement_histogram": {
+          "1": 2,
+          "2": 8,
+          "3": 23,
+          "4": 52,
+          "5": 53,
+          "6": 54,
+          "7": 36,
+          "8": 12
+        },
+        "terminal_guard_unobserved": 0,
+        "observed_lobbies_with_combat_truncation": 0,
+        "observed_turn_cap": 0,
+        "observed_engine_stops": 0,
+        "by_turn": {
+          "6": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 58.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 130,
+            "source_uses": {
+              "fs-012493b2aef42583deadeb9a": 1,
+              "fs-016e7cf43285ae480aae4ef4": 2,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-06c40e0593b124be72f465f5": 3,
+              "fs-083b5a4cd4357e3861b32d4a": 3,
+              "fs-087161d146208fb37c2d40f0": 3,
+              "fs-0943b654d66d1a460e12693a": 1,
+              "fs-0cac1de550aea61b4dffcb3e": 2,
+              "fs-0d1b4bfdccb14f47053e2cab": 3,
+              "fs-106ceec5f01de778aebaf8db": 3,
+              "fs-1164762015843215dcc64aca": 3,
+              "fs-1208631b304b170f1d970d31": 2,
+              "fs-1771b2b1156051547e9e9569": 1,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 1,
+              "fs-1945d989c1c19486d9f51f13": 1,
+              "fs-1c271ef988af48643e69aeb7": 3,
+              "fs-1df44dbbcc6dcc25fe466917": 2,
+              "fs-21efb3baeedb8e21c3b477bb": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 2,
+              "fs-262cd2eb33e52e31e90abb1c": 1,
+              "fs-26502d80b4b4888b1643f273": 1,
+              "fs-26ba58b45f7b5fc6832074a2": 2,
+              "fs-2778ac918fa265924295c8ea": 3,
+              "fs-2b124ea99c9cced5ed63031b": 2,
+              "fs-2cdeb6633820725789810346": 1,
+              "fs-2ef3c0e688236492ca76d908": 2,
+              "fs-2f23847f4b8892c801708244": 2,
+              "fs-2f3dcf271bf682a6683d5e46": 2,
+              "fs-30cd833a74648984c145df61": 3,
+              "fs-316d65bfe5afb3386a2693f1": 1,
+              "fs-32f2f6990eda0369e7bce9f6": 4,
+              "fs-35657526aed2fad066d7690d": 3,
+              "fs-375c5016efb4633bab520817": 2,
+              "fs-37bb641c9bcacc62e23dddad": 1,
+              "fs-37fca3a8e24c7760059eae18": 1,
+              "fs-3a21971c3901f714671dd0d5": 1,
+              "fs-3bfe03b969a01c42e56fe7a1": 1,
+              "fs-402bf0e37e67c06126fd3fc5": 4,
+              "fs-443296e3345fabc1c6a7f58b": 2,
+              "fs-4480adbcf96457ad130d5257": 1,
+              "fs-44b00a13c1e1d02b44c64073": 1,
+              "fs-48d5b2808024f8556d0de562": 1,
+              "fs-49894631c7faf88077b75468": 1,
+              "fs-49a22e17ec011fb999167709": 3,
+              "fs-4a7f9dc1d8956ba5865e7e76": 2,
+              "fs-4add244df34558f558ab614d": 2,
+              "fs-4b840ae404a62a6941919757": 2,
+              "fs-4bb907450e2057cb0200d8d3": 4,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4e6a7e553bd60cc9f54bc125": 2,
+              "fs-4f0df67be3b7522607d5f51a": 2,
+              "fs-50e49576e62afa71c8e15623": 2,
+              "fs-53d04cb551f8947780cf3e51": 3,
+              "fs-5412334e511a882bff9d8ad8": 1,
+              "fs-54990bce8a51017e4631fa1c": 1,
+              "fs-54b6c75207de58bf5a1ba96e": 1,
+              "fs-54d8e7491970030a136732dc": 1,
+              "fs-56608b14a85e797f57bf0224": 1,
+              "fs-57f882bc6ec0cd6968579293": 1,
+              "fs-59feb40a410870a5c3699c61": 2,
+              "fs-5ae068889c99fcc0bbbb0dca": 4,
+              "fs-5f795e8430e94647bc15614e": 1,
+              "fs-61d3a7c24a83284fb327e6a8": 3,
+              "fs-622785c2cb1dd81dcaaacb85": 2,
+              "fs-658a1909851fef984ffe152b": 2,
+              "fs-6c4d7e448a06c45c0119b91f": 2,
+              "fs-6d68b4ca3047fd35fc2fa230": 3,
+              "fs-73bf155be01c42648b23041d": 1,
+              "fs-77995a23a453710bda72545e": 1,
+              "fs-79133292f254947c97d91699": 1,
+              "fs-7a62be7a06f0c84be797030e": 2,
+              "fs-7ab8187ecb2a0aab4607917e": 2,
+              "fs-80f6507435705c633db83815": 4,
+              "fs-84312275cfa3fbcdf8c7b2f5": 4,
+              "fs-86b5ff9b4d55f5b446d19265": 2,
+              "fs-8865cc59c246265097d3677a": 1,
+              "fs-88dfa525953e0ee7c2271127": 2,
+              "fs-893fca6b7006ce282425179a": 1,
+              "fs-8c9cd0175d788762684f3a6e": 1,
+              "fs-947e0756f17c81a1f29eebe5": 1,
+              "fs-948de9f64eaa06e297dce422": 1,
+              "fs-981720877afed712d32fa36b": 1,
+              "fs-983dd4754d6adad32a305804": 1,
+              "fs-99b2f95a3999a20b2e014b69": 2,
+              "fs-9c0dea697fa1fd36ee8397d6": 1,
+              "fs-9d2cafda3c75f752dc4c8173": 1,
+              "fs-9d39295a6b34508ec6a5fdaa": 1,
+              "fs-9e121417f1f43544be5edcb6": 2,
+              "fs-9f7025763eb6edad0d109395": 2,
+              "fs-a07667f3fb2273e93508473b": 3,
+              "fs-a1f7504b20246e7645713326": 2,
+              "fs-a327706a71c311218bf6ae4b": 1,
+              "fs-a427d9e9315cb08ab84ae507": 3,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 1,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 2,
+              "fs-a9a63a0f94fd800e6bff33f0": 2,
+              "fs-afe9e026699f57464eb4f242": 1,
+              "fs-b6d13909528f3f79cc1f1fa6": 3,
+              "fs-bae7e5ecd28afcc0bf342fc2": 3,
+              "fs-bc3bd2544293dbb8ffd539d1": 2,
+              "fs-bc7dbfa394430c6b028ac509": 2,
+              "fs-bcb6b663f75fbeac693f51b9": 1,
+              "fs-bd399dbc0701e6ebae7858de": 1,
+              "fs-c595fc2fc2fee70adaec155d": 3,
+              "fs-cca2bd924a1c1eda3a9db1a0": 2,
+              "fs-cee50a15d7f201764d21a04a": 1,
+              "fs-d09a9db7f29ed4d90c912013": 1,
+              "fs-d33066e2c2d084b9b34d0080": 3,
+              "fs-d365c1066138ee3128213e61": 2,
+              "fs-d93ebe08e99234551237752f": 2,
+              "fs-dc89eabc54d5ede33516900a": 1,
+              "fs-df876c3909bcb4feedff81bd": 2,
+              "fs-dfa2a58c4dae4fda3999edf5": 3,
+              "fs-e0835faa5935d95136fcbfb1": 1,
+              "fs-e34b6d4d7fc546e556f247fd": 2,
+              "fs-e7d620ad0c98d800b66908a9": 2,
+              "fs-e9b72ab6edaa9797d198ace2": 1,
+              "fs-ea988702fc78ace2f1e43b43": 1,
+              "fs-eb3f7e961903105ada6e4eef": 2,
+              "fs-ed2c7b56357d92b4c23749de": 1,
+              "fs-ed49768a25ec1171961c18e0": 5,
+              "fs-f0f19c603b4b52ddf3aeebe3": 2,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f31482514f4c462218bfef8a": 1,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 1,
+              "fs-f75fa393d2d686590c1a4713": 1,
+              "fs-f7a1c37bf6b5b96a760cd939": 1,
+              "fs-f9b419a201e8cc11afaf6e07": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 3,
+              "fs-feac4b9d17bb2679ce471da0": 2
+            },
+            "distinct_sources_injected": 165,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.870833333333334,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.870833333333334,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 58.0
+              }
+            },
+            "library_rows": 165,
+            "library_source_games": 165,
+            "library_median_attack_health": 59,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 58.0,
+              "actual_median": 58.0,
+              "equal": 188,
+              "actual_larger": 44,
+              "actual_smaller": 8
+            }
+          },
+          "7": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 89.5,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 122,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 3,
+              "fs-012493b2aef42583deadeb9a": 1,
+              "fs-016e7cf43285ae480aae4ef4": 1,
+              "fs-03640339fe99fb3c7545f959": 2,
+              "fs-06c40e0593b124be72f465f5": 1,
+              "fs-087161d146208fb37c2d40f0": 1,
+              "fs-0894ecb9a36141590e00a8d7": 4,
+              "fs-09a4f1db6bf1f4ce102568e7": 1,
+              "fs-0cac1de550aea61b4dffcb3e": 3,
+              "fs-0d1b4bfdccb14f47053e2cab": 2,
+              "fs-1208631b304b170f1d970d31": 3,
+              "fs-13e6d2afa897c4ec38913278": 1,
+              "fs-1691fb95eb3a2415ca015cad": 1,
+              "fs-1771b2b1156051547e9e9569": 3,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 2,
+              "fs-1c271ef988af48643e69aeb7": 1,
+              "fs-1df44dbbcc6dcc25fe466917": 3,
+              "fs-1f3ae4e6911e4ca56b441cd4": 4,
+              "fs-228a3a8e2d0a335bbcf18bb9": 4,
+              "fs-262cd2eb33e52e31e90abb1c": 2,
+              "fs-29521ccd392793acbfeb0631": 2,
+              "fs-2da1a7414965791542e6ee28": 1,
+              "fs-2ef3c0e688236492ca76d908": 3,
+              "fs-2f23847f4b8892c801708244": 5,
+              "fs-2f3dcf271bf682a6683d5e46": 3,
+              "fs-30cd833a74648984c145df61": 2,
+              "fs-316d65bfe5afb3386a2693f1": 1,
+              "fs-32f2f6990eda0369e7bce9f6": 2,
+              "fs-3591318375c4d12ed934c92d": 3,
+              "fs-375c5016efb4633bab520817": 1,
+              "fs-37bb641c9bcacc62e23dddad": 1,
+              "fs-37eeae1e5984fbdbfe98db34": 2,
+              "fs-3b06ac7ed192425b9b0d2059": 2,
+              "fs-3fa9551505ff8d84c9e5799e": 2,
+              "fs-402bf0e37e67c06126fd3fc5": 1,
+              "fs-44b00a13c1e1d02b44c64073": 1,
+              "fs-477988c162da67b3d7925ba7": 2,
+              "fs-48d5b2808024f8556d0de562": 2,
+              "fs-49894631c7faf88077b75468": 3,
+              "fs-4add244df34558f558ab614d": 3,
+              "fs-4bb907450e2057cb0200d8d3": 2,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4c98eaafe11d0ee011c053fe": 2,
+              "fs-4ca4e0f09e37f0c88f2c747c": 1,
+              "fs-4d05dfbc2e07b39052a55a72": 3,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-4e6a7e553bd60cc9f54bc125": 1,
+              "fs-4f0df67be3b7522607d5f51a": 3,
+              "fs-50e49576e62afa71c8e15623": 1,
+              "fs-535e8dc3dabd9b66929b614e": 3,
+              "fs-54990bce8a51017e4631fa1c": 1,
+              "fs-54d8e7491970030a136732dc": 2,
+              "fs-57f882bc6ec0cd6968579293": 2,
+              "fs-57f9c1543d40c519c92c0816": 1,
+              "fs-5ad8fb0e08b2f13595555503": 1,
+              "fs-5ae068889c99fcc0bbbb0dca": 1,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-622785c2cb1dd81dcaaacb85": 1,
+              "fs-6418a58fb89f41c6b252c9cc": 2,
+              "fs-69a39c567ed228b9b33696df": 3,
+              "fs-6ad4526a9708fea9a326e7bf": 3,
+              "fs-6d68b4ca3047fd35fc2fa230": 1,
+              "fs-6d6a51cade7109122f948436": 2,
+              "fs-72eb6726764eb57274cb5e84": 2,
+              "fs-73c870db3f959860adfa03b8": 1,
+              "fs-760c2a0a50fb19030e50663a": 2,
+              "fs-7741652ffb2a8e70383d7288": 3,
+              "fs-7a62be7a06f0c84be797030e": 1,
+              "fs-7e8682480b6be0d42a26934b": 3,
+              "fs-80f6507435705c633db83815": 1,
+              "fs-84312275cfa3fbcdf8c7b2f5": 3,
+              "fs-86b5ff9b4d55f5b446d19265": 3,
+              "fs-893fca6b7006ce282425179a": 2,
+              "fs-8cdc5a185ac94a3dd85ed4bc": 2,
+              "fs-8ce1468b14200ee7305c6b36": 1,
+              "fs-942c324e758f8844534831ca": 1,
+              "fs-948de9f64eaa06e297dce422": 2,
+              "fs-983dd4754d6adad32a305804": 3,
+              "fs-99b2f95a3999a20b2e014b69": 3,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9d2cafda3c75f752dc4c8173": 1,
+              "fs-9d39295a6b34508ec6a5fdaa": 1,
+              "fs-a07667f3fb2273e93508473b": 4,
+              "fs-a081c11ca8a9895595a5bc77": 2,
+              "fs-a1f7504b20246e7645713326": 4,
+              "fs-a5eada14b0876bc41e209a89": 3,
+              "fs-a6cfaa3397d63e24d4032809": 3,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 1,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 1,
+              "fs-afe9e026699f57464eb4f242": 1,
+              "fs-b43d211b937f8d9cb85d0eaa": 2,
+              "fs-b82647692f94933615122718": 1,
+              "fs-b994d4aac158f8e01a407c49": 1,
+              "fs-bb5172390d0c0f36201a3421": 2,
+              "fs-bc3bd2544293dbb8ffd539d1": 2,
+              "fs-bc7dbfa394430c6b028ac509": 2,
+              "fs-c179f0b176097b05877f59a5": 2,
+              "fs-c2d56014f8b3f563d15a4496": 1,
+              "fs-c64d084e00330fe57a44a98d": 1,
+              "fs-c7797307eaf65cc36bfcf165": 4,
+              "fs-cca2bd924a1c1eda3a9db1a0": 2,
+              "fs-d09a9db7f29ed4d90c912013": 1,
+              "fs-d33066e2c2d084b9b34d0080": 1,
+              "fs-d365c1066138ee3128213e61": 1,
+              "fs-d53467bfc77723dd9b3ad6e6": 1,
+              "fs-dc89eabc54d5ede33516900a": 2,
+              "fs-dfa2a58c4dae4fda3999edf5": 2,
+              "fs-e0c5f0f77c06e7e533ec21ee": 2,
+              "fs-e214bf8482b0d6a1d6032b18": 2,
+              "fs-e2dbbbc5c368742e7ba1807f": 3,
+              "fs-e34b6d4d7fc546e556f247fd": 1,
+              "fs-e7a2f8b7791e5d573c40013f": 5,
+              "fs-e7d620ad0c98d800b66908a9": 2,
+              "fs-e9b72ab6edaa9797d198ace2": 1,
+              "fs-ea988702fc78ace2f1e43b43": 2,
+              "fs-ed2c7b56357d92b4c23749de": 1,
+              "fs-ed49768a25ec1171961c18e0": 3,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 3,
+              "fs-f9b419a201e8cc11afaf6e07": 3,
+              "fs-fa39927ca5e62ca9e149f3aa": 1,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 162,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.841666666666667,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.841666666666667,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 89.5
+              }
+            },
+            "library_rows": 162,
+            "library_source_games": 162,
+            "library_median_attack_health": 90.0,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 89.5,
+              "actual_median": 89.5,
+              "equal": 201,
+              "actual_larger": 39,
+              "actual_smaller": 0
+            }
+          },
+          "8": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 157.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 114,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 5,
+              "fs-012493b2aef42583deadeb9a": 3,
+              "fs-016e7cf43285ae480aae4ef4": 2,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-06c40e0593b124be72f465f5": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 2,
+              "fs-0894ecb9a36141590e00a8d7": 1,
+              "fs-0943b654d66d1a460e12693a": 2,
+              "fs-0d1b4bfdccb14f47053e2cab": 2,
+              "fs-1164762015843215dcc64aca": 1,
+              "fs-1208631b304b170f1d970d31": 1,
+              "fs-13e6d2afa897c4ec38913278": 1,
+              "fs-1691fb95eb3a2415ca015cad": 2,
+              "fs-1c271ef988af48643e69aeb7": 1,
+              "fs-1cb551f5016c2b07df236226": 1,
+              "fs-1f3ae4e6911e4ca56b441cd4": 2,
+              "fs-22179144bba8799060c5ea60": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 3,
+              "fs-228a3a8e2d0a335bbcf18bb9": 3,
+              "fs-231aeb2d4fa387b6b699fcea": 1,
+              "fs-262cd2eb33e52e31e90abb1c": 2,
+              "fs-26502d80b4b4888b1643f273": 3,
+              "fs-26ba58b45f7b5fc6832074a2": 2,
+              "fs-2778ac918fa265924295c8ea": 3,
+              "fs-27803e1c3db41516a5021967": 2,
+              "fs-299e2eec78f810badf2dc861": 1,
+              "fs-2cdeb6633820725789810346": 2,
+              "fs-2da1a7414965791542e6ee28": 4,
+              "fs-2ef3c0e688236492ca76d908": 1,
+              "fs-2f1ee275b64f39b26ee791b9": 1,
+              "fs-2f23847f4b8892c801708244": 2,
+              "fs-316d65bfe5afb3386a2693f1": 4,
+              "fs-35657526aed2fad066d7690d": 1,
+              "fs-3591318375c4d12ed934c92d": 2,
+              "fs-3715bbbcfb19777d9bb5d7fa": 1,
+              "fs-375c5016efb4633bab520817": 3,
+              "fs-37bb641c9bcacc62e23dddad": 8,
+              "fs-3a42eb817d2a8a1808f6ae99": 4,
+              "fs-3b06ac7ed192425b9b0d2059": 1,
+              "fs-3bfe03b969a01c42e56fe7a1": 2,
+              "fs-402bf0e37e67c06126fd3fc5": 1,
+              "fs-44b00a13c1e1d02b44c64073": 2,
+              "fs-477988c162da67b3d7925ba7": 2,
+              "fs-48d5b2808024f8556d0de562": 2,
+              "fs-4a7f9dc1d8956ba5865e7e76": 1,
+              "fs-4bb907450e2057cb0200d8d3": 1,
+              "fs-4c63505193d4806ec1ba53bd": 1,
+              "fs-4ca4e0f09e37f0c88f2c747c": 3,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-52d5a0bf3534d940a9631b7d": 1,
+              "fs-53d04cb551f8947780cf3e51": 4,
+              "fs-5412334e511a882bff9d8ad8": 2,
+              "fs-54b6c75207de58bf5a1ba96e": 4,
+              "fs-57f882bc6ec0cd6968579293": 2,
+              "fs-59feb40a410870a5c3699c61": 3,
+              "fs-5ad8fb0e08b2f13595555503": 2,
+              "fs-5ae068889c99fcc0bbbb0dca": 1,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-5f795e8430e94647bc15614e": 2,
+              "fs-61d3a7c24a83284fb327e6a8": 2,
+              "fs-622785c2cb1dd81dcaaacb85": 3,
+              "fs-659fd4e21927fe02960e3012": 1,
+              "fs-698bb50545d495466b0ed668": 2,
+              "fs-6d6a51cade7109122f948436": 1,
+              "fs-73bf155be01c42648b23041d": 1,
+              "fs-79133292f254947c97d91699": 3,
+              "fs-7a62be7a06f0c84be797030e": 1,
+              "fs-80f6507435705c633db83815": 1,
+              "fs-814c155165d51161f494e15d": 1,
+              "fs-84312275cfa3fbcdf8c7b2f5": 1,
+              "fs-8865cc59c246265097d3677a": 3,
+              "fs-893fca6b7006ce282425179a": 3,
+              "fs-8bc8b886d5e53f26e14778f2": 2,
+              "fs-8ce1468b14200ee7305c6b36": 3,
+              "fs-92393654fce6ae4287bf9aeb": 1,
+              "fs-947e0756f17c81a1f29eebe5": 2,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9d2cafda3c75f752dc4c8173": 4,
+              "fs-9d39295a6b34508ec6a5fdaa": 5,
+              "fs-9e121417f1f43544be5edcb6": 2,
+              "fs-a081c11ca8a9895595a5bc77": 1,
+              "fs-a6cfaa3397d63e24d4032809": 4,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 1,
+              "fs-b43d211b937f8d9cb85d0eaa": 1,
+              "fs-b82647692f94933615122718": 1,
+              "fs-b994d4aac158f8e01a407c49": 1,
+              "fs-b9a38c6a5142b62287a1af7b": 2,
+              "fs-bb5172390d0c0f36201a3421": 4,
+              "fs-bc7dbfa394430c6b028ac509": 2,
+              "fs-bcb6b663f75fbeac693f51b9": 2,
+              "fs-bcc043d740019f89ee7fab4d": 1,
+              "fs-c08b1ddcc7d644040ee10170": 2,
+              "fs-c2d56014f8b3f563d15a4496": 1,
+              "fs-c64d084e00330fe57a44a98d": 2,
+              "fs-cca2bd924a1c1eda3a9db1a0": 5,
+              "fs-d09a9db7f29ed4d90c912013": 3,
+              "fs-d365c1066138ee3128213e61": 2,
+              "fs-d93ebe08e99234551237752f": 1,
+              "fs-dc26d67c1938e3aaa95a3023": 1,
+              "fs-dc89eabc54d5ede33516900a": 5,
+              "fs-dfa2a58c4dae4fda3999edf5": 4,
+              "fs-e2dbbbc5c368742e7ba1807f": 2,
+              "fs-e7d620ad0c98d800b66908a9": 1,
+              "fs-e9b72ab6edaa9797d198ace2": 3,
+              "fs-ea988702fc78ace2f1e43b43": 1,
+              "fs-eb3f7e961903105ada6e4eef": 1,
+              "fs-ed2c7b56357d92b4c23749de": 1,
+              "fs-ed49768a25ec1171961c18e0": 2,
+              "fs-f0f19c603b4b52ddf3aeebe3": 3,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 1,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f7a1c37bf6b5b96a760cd939": 2,
+              "fs-f9b419a201e8cc11afaf6e07": 7,
+              "fs-fa39927ca5e62ca9e149f3aa": 4
+            },
+            "distinct_sources_injected": 146,
+            "injected_seat_turns": 1676,
+            "number_injected_per_lane": {
+              "7": 236,
+              "6": 4
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.875,
+            "seven_seat_lobbies": 236,
+            "mean_distinct_in_complete_seven_draws": 6.889830508474576,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 157.0
+              }
+            },
+            "library_rows": 146,
+            "library_source_games": 146,
+            "library_median_attack_health": 153.0,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 156.0,
+              "actual_median": 157.0,
+              "equal": 182,
+              "actual_larger": 58,
+              "actual_smaller": 0
+            }
+          },
+          "9": {
+            "reached": 239,
+            "actual_combats": 239,
+            "actual_measurable": 239,
+            "median_opponent_attack_health": 362,
+            "attributions": {
+              "injection": 223,
+              "ghost": 16
+            },
+            "actual_recording_sources": 98,
+            "source_uses": {
+              "fs-00d9ca94d71bed2802c07a16": 3,
+              "fs-016e7cf43285ae480aae4ef4": 3,
+              "fs-03640339fe99fb3c7545f959": 2,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 3,
+              "fs-087161d146208fb37c2d40f0": 1,
+              "fs-106ceec5f01de778aebaf8db": 1,
+              "fs-1164762015843215dcc64aca": 1,
+              "fs-1208631b304b170f1d970d31": 6,
+              "fs-1691fb95eb3a2415ca015cad": 1,
+              "fs-1cb551f5016c2b07df236226": 2,
+              "fs-1cd25d547cabe9301c21e27f": 4,
+              "fs-21efb3baeedb8e21c3b477bb": 3,
+              "fs-22179144bba8799060c5ea60": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 2,
+              "fs-262cd2eb33e52e31e90abb1c": 2,
+              "fs-27803e1c3db41516a5021967": 4,
+              "fs-29521ccd392793acbfeb0631": 2,
+              "fs-2b124ea99c9cced5ed63031b": 1,
+              "fs-2da1a7414965791542e6ee28": 3,
+              "fs-2ef3c0e688236492ca76d908": 2,
+              "fs-2f23847f4b8892c801708244": 2,
+              "fs-2f3dcf271bf682a6683d5e46": 2,
+              "fs-3591318375c4d12ed934c92d": 4,
+              "fs-3715bbbcfb19777d9bb5d7fa": 1,
+              "fs-3a21971c3901f714671dd0d5": 2,
+              "fs-3b06ac7ed192425b9b0d2059": 4,
+              "fs-3fa9551505ff8d84c9e5799e": 4,
+              "fs-402bf0e37e67c06126fd3fc5": 2,
+              "fs-477988c162da67b3d7925ba7": 1,
+              "fs-49894631c7faf88077b75468": 6,
+              "fs-4a7f9dc1d8956ba5865e7e76": 4,
+              "fs-4add244df34558f558ab614d": 1,
+              "fs-4b840ae404a62a6941919757": 2,
+              "fs-4c63505193d4806ec1ba53bd": 5,
+              "fs-4ca4e0f09e37f0c88f2c747c": 3,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-4e6a7e553bd60cc9f54bc125": 3,
+              "fs-4f0df67be3b7522607d5f51a": 2,
+              "fs-52d5a0bf3534d940a9631b7d": 3,
+              "fs-5412334e511a882bff9d8ad8": 1,
+              "fs-54d8e7491970030a136732dc": 3,
+              "fs-56608b14a85e797f57bf0224": 3,
+              "fs-57f882bc6ec0cd6968579293": 2,
+              "fs-5f795e8430e94647bc15614e": 2,
+              "fs-698bb50545d495466b0ed668": 3,
+              "fs-69a39c567ed228b9b33696df": 2,
+              "fs-6ad4526a9708fea9a326e7bf": 3,
+              "fs-6f56ff2dcbe63f8dc28b75ae": 1,
+              "fs-73bf155be01c42648b23041d": 1,
+              "fs-7741652ffb2a8e70383d7288": 6,
+              "fs-77995a23a453710bda72545e": 1,
+              "fs-79133292f254947c97d91699": 1,
+              "fs-7a65fe2d567288524d1722a4": 4,
+              "fs-814c155165d51161f494e15d": 1,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-8865cc59c246265097d3677a": 1,
+              "fs-893fca6b7006ce282425179a": 2,
+              "fs-8cdc5a185ac94a3dd85ed4bc": 1,
+              "fs-90f1c2ece50f02a502062ed0": 1,
+              "fs-981720877afed712d32fa36b": 2,
+              "fs-983dd4754d6adad32a305804": 1,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9e121417f1f43544be5edcb6": 2,
+              "fs-a081c11ca8a9895595a5bc77": 2,
+              "fs-a1f7504b20246e7645713326": 1,
+              "fs-a427d9e9315cb08ab84ae507": 2,
+              "fs-a5eada14b0876bc41e209a89": 1,
+              "fs-a6cfaa3397d63e24d4032809": 5,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 3,
+              "fs-b43d211b937f8d9cb85d0eaa": 2,
+              "fs-b6d13909528f3f79cc1f1fa6": 4,
+              "fs-b9a38c6a5142b62287a1af7b": 1,
+              "fs-bc7dbfa394430c6b028ac509": 3,
+              "fs-bcb6b663f75fbeac693f51b9": 1,
+              "fs-bd399dbc0701e6ebae7858de": 3,
+              "fs-c08b1ddcc7d644040ee10170": 5,
+              "fs-c2d56014f8b3f563d15a4496": 3,
+              "fs-c64d084e00330fe57a44a98d": 3,
+              "fs-c7797307eaf65cc36bfcf165": 1,
+              "fs-cca2bd924a1c1eda3a9db1a0": 1,
+              "fs-d365c1066138ee3128213e61": 1,
+              "fs-d57ce12a10fd298698b14121": 1,
+              "fs-d93ebe08e99234551237752f": 1,
+              "fs-dc89eabc54d5ede33516900a": 4,
+              "fs-df876c3909bcb4feedff81bd": 3,
+              "fs-e2dbbbc5c368742e7ba1807f": 3,
+              "fs-e7a2f8b7791e5d573c40013f": 2,
+              "fs-eb3f7e961903105ada6e4eef": 1,
+              "fs-ed30438ca38b42a030d48a35": 3,
+              "fs-ed49768a25ec1171961c18e0": 1,
+              "fs-f0f19c603b4b52ddf3aeebe3": 3,
+              "fs-f27742a02fe44c2a734dd3c1": 2,
+              "fs-f31482514f4c462218bfef8a": 1,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 4,
+              "fs-fb2eb6f70deff54f66644a07": 3,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 116,
+            "injected_seat_turns": 1590,
+            "number_injected_per_lane": {
+              "6": 71,
+              "7": 162,
+              "5": 6
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.493723849372385,
+            "seven_seat_lobbies": 162,
+            "mean_distinct_in_complete_seven_draws": 6.802469135802469,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 16,
+                "median": 103.0
+              },
+              "injection": {
+                "measured": 223,
+                "median": 376
+              }
+            },
+            "library_rows": 116,
+            "library_source_games": 116,
+            "library_median_attack_health": 323.0,
+            "paired_draw_and_actual_strength": {
+              "n": 223,
+              "drawn_median": 362,
+              "actual_median": 376,
+              "equal": 152,
+              "actual_larger": 69,
+              "actual_smaller": 2
+            }
+          },
+          "10": {
+            "reached": 228,
+            "actual_combats": 228,
+            "actual_measurable": 228,
+            "median_opponent_attack_health": 542.5,
+            "attributions": {
+              "injection": 209,
+              "ghost": 19
+            },
+            "actual_recording_sources": 98,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 1,
+              "fs-03640339fe99fb3c7545f959": 1,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-06c40e0593b124be72f465f5": 2,
+              "fs-083b5a4cd4357e3861b32d4a": 1,
+              "fs-0943b654d66d1a460e12693a": 2,
+              "fs-09a4f1db6bf1f4ce102568e7": 1,
+              "fs-0cac1de550aea61b4dffcb3e": 1,
+              "fs-0d1b4bfdccb14f47053e2cab": 1,
+              "fs-1208631b304b170f1d970d31": 3,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 2,
+              "fs-1cb551f5016c2b07df236226": 3,
+              "fs-225e00e2c57fe1e9bd7160a4": 3,
+              "fs-231aeb2d4fa387b6b699fcea": 2,
+              "fs-26502d80b4b4888b1643f273": 1,
+              "fs-2778ac918fa265924295c8ea": 1,
+              "fs-29521ccd392793acbfeb0631": 2,
+              "fs-2cdeb6633820725789810346": 5,
+              "fs-30cd833a74648984c145df61": 2,
+              "fs-3155a9d26915a0e439ef94a5": 3,
+              "fs-35657526aed2fad066d7690d": 4,
+              "fs-3591318375c4d12ed934c92d": 4,
+              "fs-37fca3a8e24c7760059eae18": 3,
+              "fs-3bfe03b969a01c42e56fe7a1": 1,
+              "fs-402bf0e37e67c06126fd3fc5": 3,
+              "fs-4480adbcf96457ad130d5257": 1,
+              "fs-44b00a13c1e1d02b44c64073": 1,
+              "fs-48d5b2808024f8556d0de562": 6,
+              "fs-49a22e17ec011fb999167709": 3,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4d5bab5d568b3329222ca939": 2,
+              "fs-50e49576e62afa71c8e15623": 3,
+              "fs-53d04cb551f8947780cf3e51": 3,
+              "fs-54990bce8a51017e4631fa1c": 1,
+              "fs-57f882bc6ec0cd6968579293": 2,
+              "fs-57f9c1543d40c519c92c0816": 5,
+              "fs-59feb40a410870a5c3699c61": 2,
+              "fs-5b03cd6eed44e782dc3709d8": 3,
+              "fs-5cef85fb1459e76fa93c8102": 2,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-5f795e8430e94647bc15614e": 3,
+              "fs-622785c2cb1dd81dcaaacb85": 2,
+              "fs-659fd4e21927fe02960e3012": 4,
+              "fs-69a39c567ed228b9b33696df": 1,
+              "fs-6ad4526a9708fea9a326e7bf": 3,
+              "fs-6f56ff2dcbe63f8dc28b75ae": 2,
+              "fs-73668a6f224fb8db2cdbbc7d": 1,
+              "fs-760c2a0a50fb19030e50663a": 1,
+              "fs-77995a23a453710bda72545e": 5,
+              "fs-79133292f254947c97d91699": 2,
+              "fs-7ab8187ecb2a0aab4607917e": 3,
+              "fs-80f6507435705c633db83815": 2,
+              "fs-814c155165d51161f494e15d": 3,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-88dfa525953e0ee7c2271127": 5,
+              "fs-893fca6b7006ce282425179a": 3,
+              "fs-8bc8b886d5e53f26e14778f2": 2,
+              "fs-8c9cd0175d788762684f3a6e": 2,
+              "fs-981720877afed712d32fa36b": 2,
+              "fs-983dd4754d6adad32a305804": 2,
+              "fs-99b2f95a3999a20b2e014b69": 1,
+              "fs-9d39295a6b34508ec6a5fdaa": 2,
+              "fs-a081c11ca8a9895595a5bc77": 1,
+              "fs-a427d9e9315cb08ab84ae507": 1,
+              "fs-a6cfaa3397d63e24d4032809": 2,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 3,
+              "fs-aec03eed61e4af02fe1b0bb4": 3,
+              "fs-b09f02e34ea7e84b3f9dd52a": 1,
+              "fs-b43d211b937f8d9cb85d0eaa": 1,
+              "fs-b994d4aac158f8e01a407c49": 2,
+              "fs-b9a38c6a5142b62287a1af7b": 3,
+              "fs-bb5172390d0c0f36201a3421": 2,
+              "fs-bc3bd2544293dbb8ffd539d1": 2,
+              "fs-bc7dbfa394430c6b028ac509": 1,
+              "fs-bcb6b663f75fbeac693f51b9": 2,
+              "fs-c2d56014f8b3f563d15a4496": 1,
+              "fs-c64d084e00330fe57a44a98d": 1,
+              "fs-c7797307eaf65cc36bfcf165": 2,
+              "fs-d09a9db7f29ed4d90c912013": 1,
+              "fs-d53467bfc77723dd9b3ad6e6": 1,
+              "fs-dc89eabc54d5ede33516900a": 3,
+              "fs-dfa2a58c4dae4fda3999edf5": 3,
+              "fs-e0c5f0f77c06e7e533ec21ee": 1,
+              "fs-e214bf8482b0d6a1d6032b18": 1,
+              "fs-e2dbbbc5c368742e7ba1807f": 1,
+              "fs-e6d608e3d20c736c13b43da3": 2,
+              "fs-eb3f7e961903105ada6e4eef": 4,
+              "fs-ed30438ca38b42a030d48a35": 2,
+              "fs-ed49768a25ec1171961c18e0": 1,
+              "fs-efbcf11e0f500b50a9a02284": 1,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f31482514f4c462218bfef8a": 1,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 4,
+              "fs-f75fa393d2d686590c1a4713": 3,
+              "fs-f7a1c37bf6b5b96a760cd939": 3,
+              "fs-fb2eb6f70deff54f66644a07": 2,
+              "fs-feac4b9d17bb2679ce471da0": 3
+            },
+            "distinct_sources_injected": 121,
+            "injected_seat_turns": 1352,
+            "number_injected_per_lane": {
+              "6": 102,
+              "5": 56,
+              "7": 60,
+              "4": 10
+            },
+            "mean_distinct_sources_per_injected_lobby": 5.824561403508772,
+            "seven_seat_lobbies": 60,
+            "mean_distinct_in_complete_seven_draws": 6.85,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 19,
+                "median": 140
+              },
+              "injection": {
+                "measured": 209,
+                "median": 697
+              }
+            },
+            "library_rows": 121,
+            "library_source_games": 121,
+            "library_median_attack_health": 644,
+            "paired_draw_and_actual_strength": {
+              "n": 209,
+              "drawn_median": 634,
+              "actual_median": 697,
+              "equal": 151,
+              "actual_larger": 58,
+              "actual_smaller": 0
+            }
+          },
+          "11": {
+            "reached": 180,
+            "actual_combats": 180,
+            "actual_measurable": 180,
+            "median_opponent_attack_health": 992.0,
+            "attributions": {
+              "injection": 171,
+              "ghost": 9
+            },
+            "actual_recording_sources": 90,
+            "source_uses": {
+              "fs-00d9ca94d71bed2802c07a16": 2,
+              "fs-01028408936e1fc6539f3f38": 1,
+              "fs-04ae3d6d7951f73ec39c5cb1": 3,
+              "fs-0894ecb9a36141590e00a8d7": 3,
+              "fs-09a4f1db6bf1f4ce102568e7": 1,
+              "fs-0cd0ee03a974ddf06e893c2a": 2,
+              "fs-0d1b4bfdccb14f47053e2cab": 2,
+              "fs-106ceec5f01de778aebaf8db": 4,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 1,
+              "fs-1c271ef988af48643e69aeb7": 2,
+              "fs-1cb551f5016c2b07df236226": 2,
+              "fs-1f3ae4e6911e4ca56b441cd4": 3,
+              "fs-21efb3baeedb8e21c3b477bb": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 2,
+              "fs-231aeb2d4fa387b6b699fcea": 3,
+              "fs-262cd2eb33e52e31e90abb1c": 1,
+              "fs-29521ccd392793acbfeb0631": 1,
+              "fs-2b124ea99c9cced5ed63031b": 4,
+              "fs-2cdeb6633820725789810346": 1,
+              "fs-2d18f7f213d3fb0ff92ad274": 1,
+              "fs-2ef3c0e688236492ca76d908": 2,
+              "fs-2f1ee275b64f39b26ee791b9": 2,
+              "fs-32f2f6990eda0369e7bce9f6": 1,
+              "fs-3591318375c4d12ed934c92d": 3,
+              "fs-3715bbbcfb19777d9bb5d7fa": 1,
+              "fs-3a42eb817d2a8a1808f6ae99": 1,
+              "fs-3bfe03b969a01c42e56fe7a1": 1,
+              "fs-402bf0e37e67c06126fd3fc5": 1,
+              "fs-4480adbcf96457ad130d5257": 2,
+              "fs-44b00a13c1e1d02b44c64073": 2,
+              "fs-477988c162da67b3d7925ba7": 2,
+              "fs-4b840ae404a62a6941919757": 3,
+              "fs-4bb907450e2057cb0200d8d3": 2,
+              "fs-4c63505193d4806ec1ba53bd": 1,
+              "fs-4c98eaafe11d0ee011c053fe": 1,
+              "fs-4ca4e0f09e37f0c88f2c747c": 1,
+              "fs-4d05dfbc2e07b39052a55a72": 3,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-4f0df67be3b7522607d5f51a": 2,
+              "fs-50e49576e62afa71c8e15623": 1,
+              "fs-53d04cb551f8947780cf3e51": 3,
+              "fs-5412334e511a882bff9d8ad8": 2,
+              "fs-56608b14a85e797f57bf0224": 1,
+              "fs-59feb40a410870a5c3699c61": 2,
+              "fs-5ae068889c99fcc0bbbb0dca": 2,
+              "fs-5b03cd6eed44e782dc3709d8": 1,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-61d3a7c24a83284fb327e6a8": 1,
+              "fs-659fd4e21927fe02960e3012": 1,
+              "fs-698bb50545d495466b0ed668": 2,
+              "fs-7741652ffb2a8e70383d7288": 1,
+              "fs-77995a23a453710bda72545e": 2,
+              "fs-79133292f254947c97d91699": 5,
+              "fs-7a62be7a06f0c84be797030e": 1,
+              "fs-814c155165d51161f494e15d": 1,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-893fca6b7006ce282425179a": 1,
+              "fs-8ce1468b14200ee7305c6b36": 1,
+              "fs-942c324e758f8844534831ca": 1,
+              "fs-983dd4754d6adad32a305804": 4,
+              "fs-99b2f95a3999a20b2e014b69": 3,
+              "fs-9d2cafda3c75f752dc4c8173": 2,
+              "fs-9d39295a6b34508ec6a5fdaa": 2,
+              "fs-a07667f3fb2273e93508473b": 2,
+              "fs-a081c11ca8a9895595a5bc77": 5,
+              "fs-a5eada14b0876bc41e209a89": 2,
+              "fs-a6f553a7cc5bcf599cf52a43": 3,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 1,
+              "fs-b43d211b937f8d9cb85d0eaa": 2,
+              "fs-b82647692f94933615122718": 1,
+              "fs-b994d4aac158f8e01a407c49": 1,
+              "fs-bae7e5ecd28afcc0bf342fc2": 2,
+              "fs-bcc043d740019f89ee7fab4d": 2,
+              "fs-c08b1ddcc7d644040ee10170": 4,
+              "fs-c7797307eaf65cc36bfcf165": 4,
+              "fs-cca2bd924a1c1eda3a9db1a0": 2,
+              "fs-d365c1066138ee3128213e61": 2,
+              "fs-dc89eabc54d5ede33516900a": 3,
+              "fs-dfa2a58c4dae4fda3999edf5": 3,
+              "fs-e6d608e3d20c736c13b43da3": 1,
+              "fs-e9b72ab6edaa9797d198ace2": 2,
+              "fs-ed49768a25ec1171961c18e0": 1,
+              "fs-efbcf11e0f500b50a9a02284": 1,
+              "fs-f27742a02fe44c2a734dd3c1": 5,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 2,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 2,
+              "fs-f75fa393d2d686590c1a4713": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 1,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 117,
+            "injected_seat_turns": 884,
+            "number_injected_per_lane": {
+              "4": 42,
+              "5": 95,
+              "3": 7,
+              "6": 32,
+              "7": 4
+            },
+            "mean_distinct_sources_per_injected_lobby": 4.8,
+            "seven_seat_lobbies": 4,
+            "mean_distinct_in_complete_seven_draws": 7,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 9,
+                "median": 205
+              },
+              "injection": {
+                "measured": 171,
+                "median": 1127
+              }
+            },
+            "library_rows": 117,
+            "library_source_games": 117,
+            "library_median_attack_health": 1278,
+            "paired_draw_and_actual_strength": {
+              "n": 171,
+              "drawn_median": 1075,
+              "actual_median": 1127,
+              "equal": 136,
+              "actual_larger": 35,
+              "actual_smaller": 0
+            }
+          },
+          "12": {
+            "reached": 115,
+            "actual_combats": 114,
+            "actual_measurable": 114,
+            "median_opponent_attack_health": 1836.0,
+            "attributions": {
+              "injection": 106,
+              "ghost": 8
+            },
+            "actual_recording_sources": 70,
+            "source_uses": {
+              "fs-00d9ca94d71bed2802c07a16": 2,
+              "fs-016e7cf43285ae480aae4ef4": 2,
+              "fs-083b5a4cd4357e3861b32d4a": 3,
+              "fs-106ceec5f01de778aebaf8db": 1,
+              "fs-1208631b304b170f1d970d31": 2,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 1,
+              "fs-1c271ef988af48643e69aeb7": 1,
+              "fs-1cd25d547cabe9301c21e27f": 1,
+              "fs-26502d80b4b4888b1643f273": 1,
+              "fs-2778ac918fa265924295c8ea": 1,
+              "fs-29521ccd392793acbfeb0631": 1,
+              "fs-2cdeb6633820725789810346": 1,
+              "fs-2da1a7414965791542e6ee28": 1,
+              "fs-2ef3c0e688236492ca76d908": 2,
+              "fs-30cd833a74648984c145df61": 2,
+              "fs-38f9b8803466109d04b2bdda": 2,
+              "fs-3b06ac7ed192425b9b0d2059": 1,
+              "fs-3bfe03b969a01c42e56fe7a1": 1,
+              "fs-3fa9551505ff8d84c9e5799e": 2,
+              "fs-477988c162da67b3d7925ba7": 1,
+              "fs-4add244df34558f558ab614d": 2,
+              "fs-4bb907450e2057cb0200d8d3": 2,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4d05dfbc2e07b39052a55a72": 1,
+              "fs-535e8dc3dabd9b66929b614e": 1,
+              "fs-54990bce8a51017e4631fa1c": 1,
+              "fs-56608b14a85e797f57bf0224": 2,
+              "fs-59feb40a410870a5c3699c61": 1,
+              "fs-5ae068889c99fcc0bbbb0dca": 1,
+              "fs-5b03cd6eed44e782dc3709d8": 2,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-622785c2cb1dd81dcaaacb85": 5,
+              "fs-659fd4e21927fe02960e3012": 1,
+              "fs-6ad4526a9708fea9a326e7bf": 1,
+              "fs-6b046251e1679fbd1ba96689": 1,
+              "fs-72eb6726764eb57274cb5e84": 1,
+              "fs-73bf155be01c42648b23041d": 1,
+              "fs-77995a23a453710bda72545e": 4,
+              "fs-80f6507435705c633db83815": 3,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-8865cc59c246265097d3677a": 3,
+              "fs-92393654fce6ae4287bf9aeb": 1,
+              "fs-947e0756f17c81a1f29eebe5": 1,
+              "fs-9c0dea697fa1fd36ee8397d6": 1,
+              "fs-9d39295a6b34508ec6a5fdaa": 1,
+              "fs-9e121417f1f43544be5edcb6": 1,
+              "fs-a07667f3fb2273e93508473b": 1,
+              "fs-a081c11ca8a9895595a5bc77": 1,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 1,
+              "fs-aec03eed61e4af02fe1b0bb4": 3,
+              "fs-b09f02e34ea7e84b3f9dd52a": 1,
+              "fs-bb5172390d0c0f36201a3421": 1,
+              "fs-bc3bd2544293dbb8ffd539d1": 2,
+              "fs-bcb6b663f75fbeac693f51b9": 1,
+              "fs-c2d56014f8b3f563d15a4496": 2,
+              "fs-c64d084e00330fe57a44a98d": 2,
+              "fs-c7797307eaf65cc36bfcf165": 1,
+              "fs-cca2bd924a1c1eda3a9db1a0": 2,
+              "fs-d09a9db7f29ed4d90c912013": 1,
+              "fs-d53467bfc77723dd9b3ad6e6": 1,
+              "fs-d93ebe08e99234551237752f": 1,
+              "fs-dfa2a58c4dae4fda3999edf5": 1,
+              "fs-e0c5f0f77c06e7e533ec21ee": 3,
+              "fs-e9b72ab6edaa9797d198ace2": 3,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 2,
+              "fs-f7a1c37bf6b5b96a760cd939": 1,
+              "fs-f9b419a201e8cc11afaf6e07": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 1
+            },
+            "distinct_sources_injected": 106,
+            "injected_seat_turns": 458,
+            "number_injected_per_lane": {
+              "4": 55,
+              "3": 30,
+              "5": 24,
+              "2": 2,
+              "6": 4
+            },
+            "mean_distinct_sources_per_injected_lobby": 3.9043478260869566,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 1,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 8,
+                "median": 940.5
+              },
+              "injection": {
+                "measured": 106,
+                "median": 1935.0
+              }
+            },
+            "library_rows": 108,
+            "library_source_games": 108,
+            "library_median_attack_health": 2249.0,
+            "paired_draw_and_actual_strength": {
+              "n": 106,
+              "drawn_median": 1850.5,
+              "actual_median": 1935.0,
+              "equal": 78,
+              "actual_larger": 28,
+              "actual_smaller": 0
+            }
+          }
+        },
+        "total_rollout_games": 1920,
+        "all_injected_seat_turns": 142410,
+        "all_learner_actions_collected": 522437,
+        "all_effective_decisions": 300000,
+        "training_windows": {
+          "updates_01_to_10": {
+            "games": 80,
+            "placement_histogram": {
+              "2": 2,
+              "3": 7,
+              "4": 16,
+              "5": 20,
+              "6": 18,
+              "7": 14,
+              "8": 3
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 55.0,
+                "actual_recording_sources": 63,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 89.5,
+                "actual_recording_sources": 67,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 170.0,
+                "actual_recording_sources": 64,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 392.5,
+                "actual_recording_sources": 56,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 76,
+                "actual_combats": 76,
+                "median_opponent_attack_health": 537.0,
+                "actual_recording_sources": 53,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 58,
+                "actual_combats": 58,
+                "median_opponent_attack_health": 1144.5,
+                "actual_recording_sources": 42,
+                "missing_fights": 0
+              },
+              "12": {
+                "reached": 35,
+                "actual_combats": 34,
+                "median_opponent_attack_health": 2173.5,
+                "actual_recording_sources": 30,
+                "missing_fights": 1
+              }
+            }
+          },
+          "updates_21_to_30": {
+            "games": 80,
+            "placement_histogram": {
+              "2": 6,
+              "3": 9,
+              "4": 18,
+              "5": 15,
+              "6": 13,
+              "7": 11,
+              "8": 8
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 62.0,
+                "actual_recording_sources": 67,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 90.0,
+                "actual_recording_sources": 61,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 160.0,
+                "actual_recording_sources": 56,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 79,
+                "actual_combats": 79,
+                "median_opponent_attack_health": 280,
+                "actual_recording_sources": 53,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 77,
+                "actual_combats": 77,
+                "median_opponent_attack_health": 570,
+                "actual_recording_sources": 54,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 63,
+                "actual_combats": 63,
+                "median_opponent_attack_health": 1041,
+                "actual_recording_sources": 47,
+                "missing_fights": 0
+              },
+              "12": {
+                "reached": 46,
+                "actual_combats": 46,
+                "median_opponent_attack_health": 1032.5,
+                "actual_recording_sources": 31,
+                "missing_fights": 0
+              }
+            }
+          }
+        }
+      },
+      "29003": {
+        "sampled_updates": 30,
+        "games": 240,
+        "terminal_evidence": {
+          "native": 233,
+          "terminal_replay": 7
+        },
+        "placement_histogram": {
+          "2": 4,
+          "3": 27,
+          "4": 34,
+          "5": 61,
+          "6": 57,
+          "7": 38,
+          "8": 19
+        },
+        "terminal_guard_unobserved": 0,
+        "observed_lobbies_with_combat_truncation": 0,
+        "observed_turn_cap": 0,
+        "observed_engine_stops": 0,
+        "by_turn": {
+          "6": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 60.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 130,
+            "source_uses": {
+              "fs-012493b2aef42583deadeb9a": 2,
+              "fs-016e7cf43285ae480aae4ef4": 1,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-06c40e0593b124be72f465f5": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 1,
+              "fs-087161d146208fb37c2d40f0": 2,
+              "fs-0cac1de550aea61b4dffcb3e": 1,
+              "fs-106ceec5f01de778aebaf8db": 2,
+              "fs-1164762015843215dcc64aca": 1,
+              "fs-1771b2b1156051547e9e9569": 3,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 4,
+              "fs-1945d989c1c19486d9f51f13": 1,
+              "fs-1cb551f5016c2b07df236226": 1,
+              "fs-1df44dbbcc6dcc25fe466917": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 3,
+              "fs-231aeb2d4fa387b6b699fcea": 1,
+              "fs-26502d80b4b4888b1643f273": 2,
+              "fs-26ba58b45f7b5fc6832074a2": 1,
+              "fs-2778ac918fa265924295c8ea": 2,
+              "fs-29521ccd392793acbfeb0631": 3,
+              "fs-299e2eec78f810badf2dc861": 1,
+              "fs-2b124ea99c9cced5ed63031b": 1,
+              "fs-2cdeb6633820725789810346": 1,
+              "fs-2da1a7414965791542e6ee28": 2,
+              "fs-2ef3c0e688236492ca76d908": 2,
+              "fs-2f0cafe26944d2c22a056853": 2,
+              "fs-2f23847f4b8892c801708244": 2,
+              "fs-30cd833a74648984c145df61": 2,
+              "fs-316d65bfe5afb3386a2693f1": 5,
+              "fs-35657526aed2fad066d7690d": 1,
+              "fs-3715bbbcfb19777d9bb5d7fa": 3,
+              "fs-37bb641c9bcacc62e23dddad": 4,
+              "fs-37fca3a8e24c7760059eae18": 4,
+              "fs-38f9b8803466109d04b2bdda": 2,
+              "fs-399cb96f245381496fd2db4b": 4,
+              "fs-3a21971c3901f714671dd0d5": 2,
+              "fs-3b06ac7ed192425b9b0d2059": 1,
+              "fs-402bf0e37e67c06126fd3fc5": 2,
+              "fs-443296e3345fabc1c6a7f58b": 4,
+              "fs-4480adbcf96457ad130d5257": 1,
+              "fs-44b00a13c1e1d02b44c64073": 2,
+              "fs-477988c162da67b3d7925ba7": 1,
+              "fs-48d5b2808024f8556d0de562": 1,
+              "fs-49a22e17ec011fb999167709": 2,
+              "fs-4add244df34558f558ab614d": 1,
+              "fs-4b840ae404a62a6941919757": 1,
+              "fs-4bb907450e2057cb0200d8d3": 4,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4ca4e0f09e37f0c88f2c747c": 1,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-4e6a7e553bd60cc9f54bc125": 4,
+              "fs-4f0df67be3b7522607d5f51a": 1,
+              "fs-53d04cb551f8947780cf3e51": 1,
+              "fs-5412334e511a882bff9d8ad8": 2,
+              "fs-54990bce8a51017e4631fa1c": 2,
+              "fs-54b6c75207de58bf5a1ba96e": 3,
+              "fs-54d8e7491970030a136732dc": 1,
+              "fs-57f882bc6ec0cd6968579293": 4,
+              "fs-5ae068889c99fcc0bbbb0dca": 1,
+              "fs-5b03cd6eed44e782dc3709d8": 1,
+              "fs-5cef85fb1459e76fa93c8102": 1,
+              "fs-5f795e8430e94647bc15614e": 1,
+              "fs-61d3a7c24a83284fb327e6a8": 1,
+              "fs-622785c2cb1dd81dcaaacb85": 2,
+              "fs-658a1909851fef984ffe152b": 3,
+              "fs-659fd4e21927fe02960e3012": 1,
+              "fs-698bb50545d495466b0ed668": 2,
+              "fs-6d68b4ca3047fd35fc2fa230": 2,
+              "fs-6d6a51cade7109122f948436": 2,
+              "fs-73bf155be01c42648b23041d": 1,
+              "fs-760c2a0a50fb19030e50663a": 1,
+              "fs-7741652ffb2a8e70383d7288": 1,
+              "fs-77995a23a453710bda72545e": 5,
+              "fs-79133292f254947c97d91699": 1,
+              "fs-7ab8187ecb2a0aab4607917e": 4,
+              "fs-7e8682480b6be0d42a26934b": 5,
+              "fs-80f6507435705c633db83815": 2,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-8865cc59c246265097d3677a": 3,
+              "fs-88dfa525953e0ee7c2271127": 1,
+              "fs-893fca6b7006ce282425179a": 2,
+              "fs-8ce1468b14200ee7305c6b36": 1,
+              "fs-90f1c2ece50f02a502062ed0": 1,
+              "fs-92393654fce6ae4287bf9aeb": 1,
+              "fs-948de9f64eaa06e297dce422": 1,
+              "fs-983dd4754d6adad32a305804": 2,
+              "fs-99b2f95a3999a20b2e014b69": 1,
+              "fs-9c0dea697fa1fd36ee8397d6": 1,
+              "fs-9e121417f1f43544be5edcb6": 1,
+              "fs-9f7025763eb6edad0d109395": 3,
+              "fs-a07667f3fb2273e93508473b": 2,
+              "fs-a1f7504b20246e7645713326": 1,
+              "fs-a327706a71c311218bf6ae4b": 1,
+              "fs-a427d9e9315cb08ab84ae507": 1,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 1,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 3,
+              "fs-afe9e026699f57464eb4f242": 1,
+              "fs-b09f02e34ea7e84b3f9dd52a": 1,
+              "fs-bae7e5ecd28afcc0bf342fc2": 1,
+              "fs-bc3bd2544293dbb8ffd539d1": 1,
+              "fs-bc7dbfa394430c6b028ac509": 3,
+              "fs-bcb6b663f75fbeac693f51b9": 1,
+              "fs-bd399dbc0701e6ebae7858de": 5,
+              "fs-c08b1ddcc7d644040ee10170": 1,
+              "fs-c179f0b176097b05877f59a5": 1,
+              "fs-c595fc2fc2fee70adaec155d": 1,
+              "fs-c64d084e00330fe57a44a98d": 2,
+              "fs-c7797307eaf65cc36bfcf165": 1,
+              "fs-cc2a8bb1961afe3826b4e8ee": 2,
+              "fs-cca2bd924a1c1eda3a9db1a0": 2,
+              "fs-cee50a15d7f201764d21a04a": 3,
+              "fs-d09a9db7f29ed4d90c912013": 3,
+              "fs-dc26d67c1938e3aaa95a3023": 4,
+              "fs-dc89eabc54d5ede33516900a": 2,
+              "fs-df876c3909bcb4feedff81bd": 1,
+              "fs-dfa2a58c4dae4fda3999edf5": 1,
+              "fs-e0835faa5935d95136fcbfb1": 4,
+              "fs-e34b6d4d7fc546e556f247fd": 2,
+              "fs-e7d620ad0c98d800b66908a9": 1,
+              "fs-ea988702fc78ace2f1e43b43": 1,
+              "fs-eb3f7e961903105ada6e4eef": 1,
+              "fs-ed2c7b56357d92b4c23749de": 2,
+              "fs-ed49768a25ec1171961c18e0": 1,
+              "fs-f0f19c603b4b52ddf3aeebe3": 3,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f31482514f4c462218bfef8a": 2,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 2,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f9b419a201e8cc11afaf6e07": 2,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 165,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.883333333333334,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.883333333333334,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 60.0
+              }
+            },
+            "library_rows": 165,
+            "library_source_games": 165,
+            "library_median_attack_health": 59,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 59.0,
+              "actual_median": 60.0,
+              "equal": 190,
+              "actual_larger": 46,
+              "actual_smaller": 4
+            }
+          },
+          "7": {
+            "reached": 240,
+            "actual_combats": 240,
+            "actual_measurable": 240,
+            "median_opponent_attack_health": 92.0,
+            "attributions": {
+              "injection": 240
+            },
+            "actual_recording_sources": 129,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 1,
+              "fs-016e7cf43285ae480aae4ef4": 2,
+              "fs-03640339fe99fb3c7545f959": 1,
+              "fs-04ae3d6d7951f73ec39c5cb1": 2,
+              "fs-06c40e0593b124be72f465f5": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 1,
+              "fs-087161d146208fb37c2d40f0": 2,
+              "fs-0894ecb9a36141590e00a8d7": 1,
+              "fs-09a4f1db6bf1f4ce102568e7": 1,
+              "fs-0cac1de550aea61b4dffcb3e": 2,
+              "fs-0cd0ee03a974ddf06e893c2a": 2,
+              "fs-0d1b4bfdccb14f47053e2cab": 1,
+              "fs-106ceec5f01de778aebaf8db": 3,
+              "fs-1208631b304b170f1d970d31": 2,
+              "fs-13e6d2afa897c4ec38913278": 1,
+              "fs-1691fb95eb3a2415ca015cad": 2,
+              "fs-1771b2b1156051547e9e9569": 2,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 2,
+              "fs-1c271ef988af48643e69aeb7": 2,
+              "fs-228a3a8e2d0a335bbcf18bb9": 1,
+              "fs-299e2eec78f810badf2dc861": 1,
+              "fs-2d18f7f213d3fb0ff92ad274": 2,
+              "fs-2da1a7414965791542e6ee28": 3,
+              "fs-2ef3c0e688236492ca76d908": 2,
+              "fs-2f1ee275b64f39b26ee791b9": 2,
+              "fs-2f3dcf271bf682a6683d5e46": 1,
+              "fs-30cd833a74648984c145df61": 1,
+              "fs-316d65bfe5afb3386a2693f1": 1,
+              "fs-32f2f6990eda0369e7bce9f6": 1,
+              "fs-35657526aed2fad066d7690d": 1,
+              "fs-3591318375c4d12ed934c92d": 2,
+              "fs-3715bbbcfb19777d9bb5d7fa": 2,
+              "fs-375c5016efb4633bab520817": 1,
+              "fs-37bb641c9bcacc62e23dddad": 1,
+              "fs-37eeae1e5984fbdbfe98db34": 2,
+              "fs-3a42eb817d2a8a1808f6ae99": 1,
+              "fs-402bf0e37e67c06126fd3fc5": 3,
+              "fs-44b00a13c1e1d02b44c64073": 2,
+              "fs-477988c162da67b3d7925ba7": 3,
+              "fs-48d5b2808024f8556d0de562": 1,
+              "fs-49894631c7faf88077b75468": 1,
+              "fs-4a7f9dc1d8956ba5865e7e76": 6,
+              "fs-4b840ae404a62a6941919757": 3,
+              "fs-4bb907450e2057cb0200d8d3": 2,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4c98eaafe11d0ee011c053fe": 2,
+              "fs-4ca4e0f09e37f0c88f2c747c": 4,
+              "fs-4e6a7e553bd60cc9f54bc125": 3,
+              "fs-4f0df67be3b7522607d5f51a": 3,
+              "fs-50e49576e62afa71c8e15623": 1,
+              "fs-535e8dc3dabd9b66929b614e": 1,
+              "fs-53d04cb551f8947780cf3e51": 3,
+              "fs-54990bce8a51017e4631fa1c": 2,
+              "fs-54b6c75207de58bf5a1ba96e": 2,
+              "fs-54d8e7491970030a136732dc": 1,
+              "fs-56608b14a85e797f57bf0224": 1,
+              "fs-57f9c1543d40c519c92c0816": 3,
+              "fs-5ad8fb0e08b2f13595555503": 1,
+              "fs-5ae068889c99fcc0bbbb0dca": 2,
+              "fs-5b03cd6eed44e782dc3709d8": 1,
+              "fs-5d131fb82add9e663d863c0d": 4,
+              "fs-61d3a7c24a83284fb327e6a8": 3,
+              "fs-6418a58fb89f41c6b252c9cc": 1,
+              "fs-69a39c567ed228b9b33696df": 2,
+              "fs-6ad4526a9708fea9a326e7bf": 1,
+              "fs-6d68b4ca3047fd35fc2fa230": 1,
+              "fs-6d6a51cade7109122f948436": 1,
+              "fs-72eb6726764eb57274cb5e84": 1,
+              "fs-73bf155be01c42648b23041d": 2,
+              "fs-760c2a0a50fb19030e50663a": 2,
+              "fs-7741652ffb2a8e70383d7288": 1,
+              "fs-7a62be7a06f0c84be797030e": 1,
+              "fs-7ab8187ecb2a0aab4607917e": 1,
+              "fs-7e8682480b6be0d42a26934b": 3,
+              "fs-814c155165d51161f494e15d": 2,
+              "fs-84312275cfa3fbcdf8c7b2f5": 2,
+              "fs-86b5ff9b4d55f5b446d19265": 2,
+              "fs-8865cc59c246265097d3677a": 1,
+              "fs-893fca6b7006ce282425179a": 4,
+              "fs-8cdc5a185ac94a3dd85ed4bc": 2,
+              "fs-8ce1468b14200ee7305c6b36": 5,
+              "fs-942c324e758f8844534831ca": 1,
+              "fs-948de9f64eaa06e297dce422": 1,
+              "fs-983dd4754d6adad32a305804": 2,
+              "fs-99b2f95a3999a20b2e014b69": 1,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9d39295a6b34508ec6a5fdaa": 1,
+              "fs-9e121417f1f43544be5edcb6": 2,
+              "fs-a07667f3fb2273e93508473b": 3,
+              "fs-a1f7504b20246e7645713326": 2,
+              "fs-a427d9e9315cb08ab84ae507": 1,
+              "fs-a5eada14b0876bc41e209a89": 1,
+              "fs-a6cfaa3397d63e24d4032809": 1,
+              "fs-a6f553a7cc5bcf599cf52a43": 3,
+              "fs-a76e564bbfe4ca8e22f3aeb1": 1,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 1,
+              "fs-aec03eed61e4af02fe1b0bb4": 1,
+              "fs-b09f02e34ea7e84b3f9dd52a": 1,
+              "fs-b43d211b937f8d9cb85d0eaa": 1,
+              "fs-b82647692f94933615122718": 1,
+              "fs-bae7e5ecd28afcc0bf342fc2": 1,
+              "fs-bb5172390d0c0f36201a3421": 2,
+              "fs-bc3bd2544293dbb8ffd539d1": 4,
+              "fs-bc7dbfa394430c6b028ac509": 2,
+              "fs-bcb6b663f75fbeac693f51b9": 2,
+              "fs-c2d56014f8b3f563d15a4496": 4,
+              "fs-c7797307eaf65cc36bfcf165": 2,
+              "fs-d09a9db7f29ed4d90c912013": 1,
+              "fs-d33066e2c2d084b9b34d0080": 2,
+              "fs-d365c1066138ee3128213e61": 2,
+              "fs-d57ce12a10fd298698b14121": 2,
+              "fs-d93ebe08e99234551237752f": 1,
+              "fs-df876c3909bcb4feedff81bd": 1,
+              "fs-dfa2a58c4dae4fda3999edf5": 2,
+              "fs-e0c5f0f77c06e7e533ec21ee": 2,
+              "fs-e214bf8482b0d6a1d6032b18": 1,
+              "fs-e2dbbbc5c368742e7ba1807f": 2,
+              "fs-e34b6d4d7fc546e556f247fd": 4,
+              "fs-e6d608e3d20c736c13b43da3": 1,
+              "fs-e7a2f8b7791e5d573c40013f": 2,
+              "fs-e7d620ad0c98d800b66908a9": 1,
+              "fs-e9b72ab6edaa9797d198ace2": 2,
+              "fs-eb3f7e961903105ada6e4eef": 2,
+              "fs-ed2c7b56357d92b4c23749de": 6,
+              "fs-efbcf11e0f500b50a9a02284": 3,
+              "fs-f75fa393d2d686590c1a4713": 3,
+              "fs-f9b419a201e8cc11afaf6e07": 1,
+              "fs-fb2eb6f70deff54f66644a07": 3,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 162,
+            "injected_seat_turns": 1680,
+            "number_injected_per_lane": {
+              "7": 240
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.845833333333333,
+            "seven_seat_lobbies": 240,
+            "mean_distinct_in_complete_seven_draws": 6.845833333333333,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "injection": {
+                "measured": 240,
+                "median": 92.0
+              }
+            },
+            "library_rows": 162,
+            "library_source_games": 162,
+            "library_median_attack_health": 90.0,
+            "paired_draw_and_actual_strength": {
+              "n": 240,
+              "drawn_median": 89.0,
+              "actual_median": 92.0,
+              "equal": 195,
+              "actual_larger": 45,
+              "actual_smaller": 0
+            }
+          },
+          "8": {
+            "reached": 238,
+            "actual_combats": 238,
+            "actual_measurable": 238,
+            "median_opponent_attack_health": 152.0,
+            "attributions": {
+              "injection": 236,
+              "ghost": 2
+            },
+            "actual_recording_sources": 120,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 2,
+              "fs-012493b2aef42583deadeb9a": 1,
+              "fs-016e7cf43285ae480aae4ef4": 2,
+              "fs-03640339fe99fb3c7545f959": 3,
+              "fs-06c40e0593b124be72f465f5": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 1,
+              "fs-0894ecb9a36141590e00a8d7": 4,
+              "fs-0943b654d66d1a460e12693a": 1,
+              "fs-0cac1de550aea61b4dffcb3e": 1,
+              "fs-0d1b4bfdccb14f47053e2cab": 1,
+              "fs-106ceec5f01de778aebaf8db": 4,
+              "fs-1164762015843215dcc64aca": 1,
+              "fs-1208631b304b170f1d970d31": 3,
+              "fs-13e6d2afa897c4ec38913278": 2,
+              "fs-1691fb95eb3a2415ca015cad": 3,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 2,
+              "fs-1c271ef988af48643e69aeb7": 3,
+              "fs-1cb551f5016c2b07df236226": 1,
+              "fs-1f3ae4e6911e4ca56b441cd4": 1,
+              "fs-21efb3baeedb8e21c3b477bb": 1,
+              "fs-22179144bba8799060c5ea60": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 2,
+              "fs-228a3a8e2d0a335bbcf18bb9": 3,
+              "fs-231aeb2d4fa387b6b699fcea": 2,
+              "fs-262cd2eb33e52e31e90abb1c": 1,
+              "fs-26502d80b4b4888b1643f273": 1,
+              "fs-26ba58b45f7b5fc6832074a2": 1,
+              "fs-27803e1c3db41516a5021967": 2,
+              "fs-299e2eec78f810badf2dc861": 2,
+              "fs-2b124ea99c9cced5ed63031b": 1,
+              "fs-2cdeb6633820725789810346": 4,
+              "fs-2da1a7414965791542e6ee28": 5,
+              "fs-2ef3c0e688236492ca76d908": 1,
+              "fs-2f0cafe26944d2c22a056853": 1,
+              "fs-2f1ee275b64f39b26ee791b9": 2,
+              "fs-2f23847f4b8892c801708244": 1,
+              "fs-2f3dcf271bf682a6683d5e46": 2,
+              "fs-30cd833a74648984c145df61": 1,
+              "fs-316d65bfe5afb3386a2693f1": 1,
+              "fs-32f2f6990eda0369e7bce9f6": 2,
+              "fs-35657526aed2fad066d7690d": 2,
+              "fs-3591318375c4d12ed934c92d": 1,
+              "fs-375c5016efb4633bab520817": 3,
+              "fs-3a42eb817d2a8a1808f6ae99": 1,
+              "fs-3b06ac7ed192425b9b0d2059": 5,
+              "fs-3bfe03b969a01c42e56fe7a1": 2,
+              "fs-402bf0e37e67c06126fd3fc5": 2,
+              "fs-443296e3345fabc1c6a7f58b": 3,
+              "fs-44b00a13c1e1d02b44c64073": 3,
+              "fs-477988c162da67b3d7925ba7": 2,
+              "fs-48d5b2808024f8556d0de562": 2,
+              "fs-4bb907450e2057cb0200d8d3": 3,
+              "fs-4c63505193d4806ec1ba53bd": 2,
+              "fs-4c98eaafe11d0ee011c053fe": 3,
+              "fs-4ca4e0f09e37f0c88f2c747c": 1,
+              "fs-4d05dfbc2e07b39052a55a72": 2,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-50e49576e62afa71c8e15623": 1,
+              "fs-52d5a0bf3534d940a9631b7d": 4,
+              "fs-53d04cb551f8947780cf3e51": 1,
+              "fs-54b6c75207de58bf5a1ba96e": 2,
+              "fs-5ad8fb0e08b2f13595555503": 2,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-5f795e8430e94647bc15614e": 4,
+              "fs-61d3a7c24a83284fb327e6a8": 2,
+              "fs-622785c2cb1dd81dcaaacb85": 2,
+              "fs-6418a58fb89f41c6b252c9cc": 1,
+              "fs-659fd4e21927fe02960e3012": 5,
+              "fs-698bb50545d495466b0ed668": 1,
+              "fs-6d68b4ca3047fd35fc2fa230": 1,
+              "fs-6d6a51cade7109122f948436": 1,
+              "fs-73668a6f224fb8db2cdbbc7d": 1,
+              "fs-73bf155be01c42648b23041d": 2,
+              "fs-77995a23a453710bda72545e": 2,
+              "fs-79133292f254947c97d91699": 3,
+              "fs-814c155165d51161f494e15d": 2,
+              "fs-8865cc59c246265097d3677a": 3,
+              "fs-893fca6b7006ce282425179a": 4,
+              "fs-8bc8b886d5e53f26e14778f2": 1,
+              "fs-8cdc5a185ac94a3dd85ed4bc": 1,
+              "fs-8ce1468b14200ee7305c6b36": 4,
+              "fs-947e0756f17c81a1f29eebe5": 2,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9d2cafda3c75f752dc4c8173": 1,
+              "fs-9e121417f1f43544be5edcb6": 2,
+              "fs-a081c11ca8a9895595a5bc77": 1,
+              "fs-a6cfaa3397d63e24d4032809": 2,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 2,
+              "fs-aec03eed61e4af02fe1b0bb4": 2,
+              "fs-b82647692f94933615122718": 2,
+              "fs-b87b0281a9d401691d9b0f5f": 1,
+              "fs-b994d4aac158f8e01a407c49": 2,
+              "fs-bae7e5ecd28afcc0bf342fc2": 1,
+              "fs-bc7dbfa394430c6b028ac509": 1,
+              "fs-bcb6b663f75fbeac693f51b9": 2,
+              "fs-bcc043d740019f89ee7fab4d": 3,
+              "fs-c08b1ddcc7d644040ee10170": 1,
+              "fs-c2d56014f8b3f563d15a4496": 2,
+              "fs-c64d084e00330fe57a44a98d": 1,
+              "fs-d09a9db7f29ed4d90c912013": 5,
+              "fs-d33066e2c2d084b9b34d0080": 3,
+              "fs-d365c1066138ee3128213e61": 1,
+              "fs-d93ebe08e99234551237752f": 4,
+              "fs-dc26d67c1938e3aaa95a3023": 1,
+              "fs-dc89eabc54d5ede33516900a": 2,
+              "fs-dfa2a58c4dae4fda3999edf5": 1,
+              "fs-e2dbbbc5c368742e7ba1807f": 1,
+              "fs-e9b72ab6edaa9797d198ace2": 1,
+              "fs-ea988702fc78ace2f1e43b43": 3,
+              "fs-eb3f7e961903105ada6e4eef": 4,
+              "fs-ed2c7b56357d92b4c23749de": 2,
+              "fs-ed49768a25ec1171961c18e0": 1,
+              "fs-efbcf11e0f500b50a9a02284": 2,
+              "fs-f0f19c603b4b52ddf3aeebe3": 3,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 2,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 2,
+              "fs-f7a1c37bf6b5b96a760cd939": 1,
+              "fs-f9b419a201e8cc11afaf6e07": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 2
+            },
+            "distinct_sources_injected": 146,
+            "injected_seat_turns": 1663,
+            "number_injected_per_lane": {
+              "7": 235,
+              "6": 3
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.836134453781512,
+            "seven_seat_lobbies": 235,
+            "mean_distinct_in_complete_seven_draws": 6.85531914893617,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 2,
+                "median": 76.0
+              },
+              "injection": {
+                "measured": 236,
+                "median": 152.0
+              }
+            },
+            "library_rows": 146,
+            "library_source_games": 146,
+            "library_median_attack_health": 153.0,
+            "paired_draw_and_actual_strength": {
+              "n": 236,
+              "drawn_median": 144.0,
+              "actual_median": 152.0,
+              "equal": 179,
+              "actual_larger": 57,
+              "actual_smaller": 0
+            }
+          },
+          "9": {
+            "reached": 235,
+            "actual_combats": 235,
+            "actual_measurable": 235,
+            "median_opponent_attack_health": 303,
+            "attributions": {
+              "injection": 232,
+              "ghost": 3
+            },
+            "actual_recording_sources": 104,
+            "source_uses": {
+              "fs-00d9ca94d71bed2802c07a16": 2,
+              "fs-016e7cf43285ae480aae4ef4": 2,
+              "fs-03640339fe99fb3c7545f959": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 2,
+              "fs-087161d146208fb37c2d40f0": 2,
+              "fs-0d1b4bfdccb14f47053e2cab": 2,
+              "fs-106ceec5f01de778aebaf8db": 4,
+              "fs-1164762015843215dcc64aca": 1,
+              "fs-1208631b304b170f1d970d31": 2,
+              "fs-1691fb95eb3a2415ca015cad": 3,
+              "fs-1cb551f5016c2b07df236226": 2,
+              "fs-1cd25d547cabe9301c21e27f": 2,
+              "fs-21efb3baeedb8e21c3b477bb": 2,
+              "fs-22179144bba8799060c5ea60": 4,
+              "fs-225e00e2c57fe1e9bd7160a4": 1,
+              "fs-262cd2eb33e52e31e90abb1c": 1,
+              "fs-27803e1c3db41516a5021967": 1,
+              "fs-29521ccd392793acbfeb0631": 1,
+              "fs-2b124ea99c9cced5ed63031b": 2,
+              "fs-2ef3c0e688236492ca76d908": 4,
+              "fs-2f23847f4b8892c801708244": 2,
+              "fs-2f3dcf271bf682a6683d5e46": 1,
+              "fs-30cd833a74648984c145df61": 4,
+              "fs-316d65bfe5afb3386a2693f1": 4,
+              "fs-3591318375c4d12ed934c92d": 2,
+              "fs-3715bbbcfb19777d9bb5d7fa": 4,
+              "fs-3a21971c3901f714671dd0d5": 2,
+              "fs-3b06ac7ed192425b9b0d2059": 2,
+              "fs-402bf0e37e67c06126fd3fc5": 3,
+              "fs-44b00a13c1e1d02b44c64073": 1,
+              "fs-477988c162da67b3d7925ba7": 1,
+              "fs-49894631c7faf88077b75468": 1,
+              "fs-4a7f9dc1d8956ba5865e7e76": 1,
+              "fs-4add244df34558f558ab614d": 2,
+              "fs-4b840ae404a62a6941919757": 1,
+              "fs-4c63505193d4806ec1ba53bd": 3,
+              "fs-4ca4e0f09e37f0c88f2c747c": 1,
+              "fs-4d5bab5d568b3329222ca939": 2,
+              "fs-4e6a7e553bd60cc9f54bc125": 2,
+              "fs-4f0df67be3b7522607d5f51a": 4,
+              "fs-52d5a0bf3534d940a9631b7d": 1,
+              "fs-5412334e511a882bff9d8ad8": 1,
+              "fs-54d8e7491970030a136732dc": 1,
+              "fs-56608b14a85e797f57bf0224": 2,
+              "fs-57f882bc6ec0cd6968579293": 2,
+              "fs-59feb40a410870a5c3699c61": 2,
+              "fs-5f795e8430e94647bc15614e": 2,
+              "fs-622785c2cb1dd81dcaaacb85": 2,
+              "fs-698bb50545d495466b0ed668": 1,
+              "fs-69a39c567ed228b9b33696df": 3,
+              "fs-6ad4526a9708fea9a326e7bf": 5,
+              "fs-6f56ff2dcbe63f8dc28b75ae": 1,
+              "fs-7741652ffb2a8e70383d7288": 2,
+              "fs-77995a23a453710bda72545e": 1,
+              "fs-79133292f254947c97d91699": 1,
+              "fs-7a62be7a06f0c84be797030e": 1,
+              "fs-7a65fe2d567288524d1722a4": 3,
+              "fs-814c155165d51161f494e15d": 3,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-8865cc59c246265097d3677a": 4,
+              "fs-893fca6b7006ce282425179a": 3,
+              "fs-8cdc5a185ac94a3dd85ed4bc": 1,
+              "fs-8ce1468b14200ee7305c6b36": 3,
+              "fs-90f1c2ece50f02a502062ed0": 3,
+              "fs-981720877afed712d32fa36b": 1,
+              "fs-983dd4754d6adad32a305804": 2,
+              "fs-9e121417f1f43544be5edcb6": 1,
+              "fs-a07667f3fb2273e93508473b": 3,
+              "fs-a081c11ca8a9895595a5bc77": 2,
+              "fs-a1f7504b20246e7645713326": 2,
+              "fs-a427d9e9315cb08ab84ae507": 2,
+              "fs-a5eada14b0876bc41e209a89": 1,
+              "fs-a6cfaa3397d63e24d4032809": 1,
+              "fs-a6f553a7cc5bcf599cf52a43": 2,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 6,
+              "fs-aec03eed61e4af02fe1b0bb4": 4,
+              "fs-b82647692f94933615122718": 2,
+              "fs-b87b0281a9d401691d9b0f5f": 5,
+              "fs-b9a38c6a5142b62287a1af7b": 4,
+              "fs-bae7e5ecd28afcc0bf342fc2": 3,
+              "fs-bc3bd2544293dbb8ffd539d1": 4,
+              "fs-bcb6b663f75fbeac693f51b9": 5,
+              "fs-bd399dbc0701e6ebae7858de": 2,
+              "fs-c08b1ddcc7d644040ee10170": 5,
+              "fs-c2d56014f8b3f563d15a4496": 1,
+              "fs-c7797307eaf65cc36bfcf165": 2,
+              "fs-cca2bd924a1c1eda3a9db1a0": 5,
+              "fs-d33066e2c2d084b9b34d0080": 3,
+              "fs-d365c1066138ee3128213e61": 1,
+              "fs-d93ebe08e99234551237752f": 1,
+              "fs-dc89eabc54d5ede33516900a": 1,
+              "fs-df876c3909bcb4feedff81bd": 2,
+              "fs-e2dbbbc5c368742e7ba1807f": 5,
+              "fs-e7a2f8b7791e5d573c40013f": 1,
+              "fs-eb3f7e961903105ada6e4eef": 4,
+              "fs-ed30438ca38b42a030d48a35": 4,
+              "fs-ed49768a25ec1171961c18e0": 2,
+              "fs-f0f19c603b4b52ddf3aeebe3": 1,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f31482514f4c462218bfef8a": 1,
+              "fs-f5683d5b4a78ab84f854b950": 1,
+              "fs-f7561d0fe7b360ea76bd3e7f": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 4,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 116,
+            "injected_seat_turns": 1587,
+            "number_injected_per_lane": {
+              "7": 181,
+              "6": 50,
+              "5": 4
+            },
+            "mean_distinct_sources_per_injected_lobby": 6.574468085106383,
+            "seven_seat_lobbies": 181,
+            "mean_distinct_in_complete_seven_draws": 6.823204419889502,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 3,
+                "median": 67
+              },
+              "injection": {
+                "measured": 232,
+                "median": 309.0
+              }
+            },
+            "library_rows": 116,
+            "library_source_games": 116,
+            "library_median_attack_health": 323.0,
+            "paired_draw_and_actual_strength": {
+              "n": 232,
+              "drawn_median": 310.0,
+              "actual_median": 309.0,
+              "equal": 172,
+              "actual_larger": 53,
+              "actual_smaller": 7
+            }
+          },
+          "10": {
+            "reached": 223,
+            "actual_combats": 223,
+            "actual_measurable": 223,
+            "median_opponent_attack_health": 570,
+            "attributions": {
+              "injection": 204,
+              "ghost": 19
+            },
+            "actual_recording_sources": 100,
+            "source_uses": {
+              "fs-01028408936e1fc6539f3f38": 2,
+              "fs-03640339fe99fb3c7545f959": 3,
+              "fs-09a4f1db6bf1f4ce102568e7": 1,
+              "fs-0cac1de550aea61b4dffcb3e": 2,
+              "fs-0d1b4bfdccb14f47053e2cab": 3,
+              "fs-106ceec5f01de778aebaf8db": 1,
+              "fs-1208631b304b170f1d970d31": 2,
+              "fs-13e6d2afa897c4ec38913278": 2,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 3,
+              "fs-1cb551f5016c2b07df236226": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 2,
+              "fs-231aeb2d4fa387b6b699fcea": 1,
+              "fs-26502d80b4b4888b1643f273": 1,
+              "fs-2778ac918fa265924295c8ea": 2,
+              "fs-29521ccd392793acbfeb0631": 1,
+              "fs-299e2eec78f810badf2dc861": 3,
+              "fs-2cdeb6633820725789810346": 2,
+              "fs-30cd833a74648984c145df61": 3,
+              "fs-316d65bfe5afb3386a2693f1": 4,
+              "fs-35657526aed2fad066d7690d": 1,
+              "fs-3591318375c4d12ed934c92d": 4,
+              "fs-37fca3a8e24c7760059eae18": 2,
+              "fs-38f9b8803466109d04b2bdda": 1,
+              "fs-3bfe03b969a01c42e56fe7a1": 2,
+              "fs-4480adbcf96457ad130d5257": 2,
+              "fs-44b00a13c1e1d02b44c64073": 1,
+              "fs-477988c162da67b3d7925ba7": 1,
+              "fs-48d5b2808024f8556d0de562": 2,
+              "fs-4c63505193d4806ec1ba53bd": 1,
+              "fs-4d05dfbc2e07b39052a55a72": 3,
+              "fs-4d5bab5d568b3329222ca939": 2,
+              "fs-50e49576e62afa71c8e15623": 2,
+              "fs-53d04cb551f8947780cf3e51": 1,
+              "fs-54990bce8a51017e4631fa1c": 1,
+              "fs-57f882bc6ec0cd6968579293": 1,
+              "fs-59feb40a410870a5c3699c61": 3,
+              "fs-5b03cd6eed44e782dc3709d8": 5,
+              "fs-5cef85fb1459e76fa93c8102": 1,
+              "fs-5d131fb82add9e663d863c0d": 3,
+              "fs-5f795e8430e94647bc15614e": 1,
+              "fs-622785c2cb1dd81dcaaacb85": 4,
+              "fs-658a1909851fef984ffe152b": 3,
+              "fs-69a39c567ed228b9b33696df": 1,
+              "fs-6ad4526a9708fea9a326e7bf": 2,
+              "fs-6d68b4ca3047fd35fc2fa230": 2,
+              "fs-72eb6726764eb57274cb5e84": 1,
+              "fs-73668a6f224fb8db2cdbbc7d": 1,
+              "fs-760c2a0a50fb19030e50663a": 3,
+              "fs-7ab8187ecb2a0aab4607917e": 5,
+              "fs-80f6507435705c633db83815": 3,
+              "fs-814b45c39b2b14bde32fcac4": 1,
+              "fs-814c155165d51161f494e15d": 2,
+              "fs-86b5ff9b4d55f5b446d19265": 3,
+              "fs-88dfa525953e0ee7c2271127": 2,
+              "fs-893fca6b7006ce282425179a": 2,
+              "fs-8bc8b886d5e53f26e14778f2": 1,
+              "fs-8c9cd0175d788762684f3a6e": 3,
+              "fs-981720877afed712d32fa36b": 1,
+              "fs-983dd4754d6adad32a305804": 2,
+              "fs-9d39295a6b34508ec6a5fdaa": 2,
+              "fs-a081c11ca8a9895595a5bc77": 1,
+              "fs-a1f7504b20246e7645713326": 1,
+              "fs-a327706a71c311218bf6ae4b": 1,
+              "fs-a427d9e9315cb08ab84ae507": 2,
+              "fs-a5eada14b0876bc41e209a89": 1,
+              "fs-a6cfaa3397d63e24d4032809": 3,
+              "fs-a9a63a0f94fd800e6bff33f0": 2,
+              "fs-aec03eed61e4af02fe1b0bb4": 1,
+              "fs-b09f02e34ea7e84b3f9dd52a": 2,
+              "fs-b43d211b937f8d9cb85d0eaa": 2,
+              "fs-b994d4aac158f8e01a407c49": 2,
+              "fs-b9a38c6a5142b62287a1af7b": 3,
+              "fs-ba537955f6a84e1e1aa6eb38": 2,
+              "fs-bb5172390d0c0f36201a3421": 2,
+              "fs-bc7dbfa394430c6b028ac509": 1,
+              "fs-bcb6b663f75fbeac693f51b9": 2,
+              "fs-c2d56014f8b3f563d15a4496": 2,
+              "fs-c64d084e00330fe57a44a98d": 1,
+              "fs-c7797307eaf65cc36bfcf165": 3,
+              "fs-d09a9db7f29ed4d90c912013": 2,
+              "fs-d365c1066138ee3128213e61": 2,
+              "fs-d53467bfc77723dd9b3ad6e6": 3,
+              "fs-dc26d67c1938e3aaa95a3023": 1,
+              "fs-e0c5f0f77c06e7e533ec21ee": 6,
+              "fs-e214bf8482b0d6a1d6032b18": 1,
+              "fs-e2dbbbc5c368742e7ba1807f": 3,
+              "fs-e6d608e3d20c736c13b43da3": 1,
+              "fs-e7d620ad0c98d800b66908a9": 2,
+              "fs-eb3f7e961903105ada6e4eef": 4,
+              "fs-ed30438ca38b42a030d48a35": 1,
+              "fs-ed49768a25ec1171961c18e0": 2,
+              "fs-efbcf11e0f500b50a9a02284": 1,
+              "fs-f0f19c603b4b52ddf3aeebe3": 1,
+              "fs-f27742a02fe44c2a734dd3c1": 2,
+              "fs-f31482514f4c462218bfef8a": 2,
+              "fs-f5683d5b4a78ab84f854b950": 3,
+              "fs-f75fa393d2d686590c1a4713": 2,
+              "fs-f7a1c37bf6b5b96a760cd939": 3,
+              "fs-fb2eb6f70deff54f66644a07": 3,
+              "fs-feac4b9d17bb2679ce471da0": 2
+            },
+            "distinct_sources_injected": 121,
+            "injected_seat_turns": 1326,
+            "number_injected_per_lane": {
+              "7": 50,
+              "5": 52,
+              "6": 116,
+              "4": 5
+            },
+            "mean_distinct_sources_per_injected_lobby": 5.820627802690583,
+            "seven_seat_lobbies": 50,
+            "mean_distinct_in_complete_seven_draws": 6.78,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 19,
+                "median": 157
+              },
+              "injection": {
+                "measured": 204,
+                "median": 697.0
+              }
+            },
+            "library_rows": 121,
+            "library_source_games": 121,
+            "library_median_attack_health": 644,
+            "paired_draw_and_actual_strength": {
+              "n": 204,
+              "drawn_median": 674.5,
+              "actual_median": 697.0,
+              "equal": 148,
+              "actual_larger": 56,
+              "actual_smaller": 0
+            }
+          },
+          "11": {
+            "reached": 172,
+            "actual_combats": 172,
+            "actual_measurable": 172,
+            "median_opponent_attack_health": 1167.0,
+            "attributions": {
+              "injection": 156,
+              "ghost": 16
+            },
+            "actual_recording_sources": 87,
+            "source_uses": {
+              "fs-00d9ca94d71bed2802c07a16": 1,
+              "fs-01028408936e1fc6539f3f38": 1,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-06b43bb762a9ee0c5e19d727": 3,
+              "fs-0894ecb9a36141590e00a8d7": 1,
+              "fs-09a4f1db6bf1f4ce102568e7": 4,
+              "fs-0cac1de550aea61b4dffcb3e": 2,
+              "fs-0cd0ee03a974ddf06e893c2a": 1,
+              "fs-0d1b4bfdccb14f47053e2cab": 1,
+              "fs-18c22a1c0a06fd5ee8a2e0f1": 1,
+              "fs-1cb551f5016c2b07df236226": 1,
+              "fs-1f3ae4e6911e4ca56b441cd4": 2,
+              "fs-21efb3baeedb8e21c3b477bb": 2,
+              "fs-22179144bba8799060c5ea60": 1,
+              "fs-225e00e2c57fe1e9bd7160a4": 1,
+              "fs-231aeb2d4fa387b6b699fcea": 1,
+              "fs-26502d80b4b4888b1643f273": 1,
+              "fs-29521ccd392793acbfeb0631": 2,
+              "fs-2b124ea99c9cced5ed63031b": 1,
+              "fs-2cdeb6633820725789810346": 1,
+              "fs-2f1ee275b64f39b26ee791b9": 2,
+              "fs-32f2f6990eda0369e7bce9f6": 1,
+              "fs-37fca3a8e24c7760059eae18": 2,
+              "fs-3a42eb817d2a8a1808f6ae99": 2,
+              "fs-3bfe03b969a01c42e56fe7a1": 2,
+              "fs-402bf0e37e67c06126fd3fc5": 3,
+              "fs-4480adbcf96457ad130d5257": 2,
+              "fs-44b00a13c1e1d02b44c64073": 1,
+              "fs-477988c162da67b3d7925ba7": 1,
+              "fs-48d5b2808024f8556d0de562": 3,
+              "fs-4add244df34558f558ab614d": 2,
+              "fs-4b840ae404a62a6941919757": 1,
+              "fs-4bb907450e2057cb0200d8d3": 1,
+              "fs-4c63505193d4806ec1ba53bd": 1,
+              "fs-4c98eaafe11d0ee011c053fe": 1,
+              "fs-4d5bab5d568b3329222ca939": 1,
+              "fs-4f0df67be3b7522607d5f51a": 2,
+              "fs-5412334e511a882bff9d8ad8": 2,
+              "fs-54990bce8a51017e4631fa1c": 1,
+              "fs-56608b14a85e797f57bf0224": 4,
+              "fs-57f882bc6ec0cd6968579293": 1,
+              "fs-59feb40a410870a5c3699c61": 2,
+              "fs-5ae068889c99fcc0bbbb0dca": 1,
+              "fs-5b03cd6eed44e782dc3709d8": 1,
+              "fs-61d3a7c24a83284fb327e6a8": 2,
+              "fs-659fd4e21927fe02960e3012": 2,
+              "fs-698bb50545d495466b0ed668": 4,
+              "fs-72eb6726764eb57274cb5e84": 3,
+              "fs-77995a23a453710bda72545e": 2,
+              "fs-79133292f254947c97d91699": 3,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-893fca6b7006ce282425179a": 2,
+              "fs-8ce1468b14200ee7305c6b36": 1,
+              "fs-942c324e758f8844534831ca": 4,
+              "fs-947e0756f17c81a1f29eebe5": 3,
+              "fs-948de9f64eaa06e297dce422": 1,
+              "fs-981720877afed712d32fa36b": 2,
+              "fs-983dd4754d6adad32a305804": 1,
+              "fs-99b2f95a3999a20b2e014b69": 1,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9d2cafda3c75f752dc4c8173": 2,
+              "fs-9e121417f1f43544be5edcb6": 1,
+              "fs-a6f553a7cc5bcf599cf52a43": 3,
+              "fs-aec03eed61e4af02fe1b0bb4": 4,
+              "fs-b43d211b937f8d9cb85d0eaa": 3,
+              "fs-b87b0281a9d401691d9b0f5f": 1,
+              "fs-b994d4aac158f8e01a407c49": 2,
+              "fs-bae7e5ecd28afcc0bf342fc2": 1,
+              "fs-bc7dbfa394430c6b028ac509": 2,
+              "fs-bcb6b663f75fbeac693f51b9": 1,
+              "fs-bcc043d740019f89ee7fab4d": 3,
+              "fs-c08b1ddcc7d644040ee10170": 4,
+              "fs-c7797307eaf65cc36bfcf165": 1,
+              "fs-cca2bd924a1c1eda3a9db1a0": 1,
+              "fs-dc89eabc54d5ede33516900a": 2,
+              "fs-dfa2a58c4dae4fda3999edf5": 4,
+              "fs-e2dbbbc5c368742e7ba1807f": 1,
+              "fs-e6d608e3d20c736c13b43da3": 1,
+              "fs-e7d620ad0c98d800b66908a9": 4,
+              "fs-eb3f7e961903105ada6e4eef": 3,
+              "fs-f27742a02fe44c2a734dd3c1": 1,
+              "fs-f4edf32d6f7a1aea58b2a9d9": 1,
+              "fs-f5683d5b4a78ab84f854b950": 3,
+              "fs-f7561d0fe7b360ea76bd3e7f": 1,
+              "fs-f75fa393d2d686590c1a4713": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 1,
+              "fs-feac4b9d17bb2679ce471da0": 1
+            },
+            "distinct_sources_injected": 117,
+            "injected_seat_turns": 840,
+            "number_injected_per_lane": {
+              "4": 52,
+              "5": 72,
+              "6": 40,
+              "3": 6,
+              "7": 2
+            },
+            "mean_distinct_sources_per_injected_lobby": 4.75,
+            "seven_seat_lobbies": 2,
+            "mean_distinct_in_complete_seven_draws": 7,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 16,
+                "median": 419.5
+              },
+              "injection": {
+                "measured": 156,
+                "median": 1385.5
+              }
+            },
+            "library_rows": 117,
+            "library_source_games": 117,
+            "library_median_attack_health": 1278,
+            "paired_draw_and_actual_strength": {
+              "n": 156,
+              "drawn_median": 1337.0,
+              "actual_median": 1385.5,
+              "equal": 110,
+              "actual_larger": 46,
+              "actual_smaller": 0
+            }
+          },
+          "12": {
+            "reached": 109,
+            "actual_combats": 109,
+            "actual_measurable": 109,
+            "median_opponent_attack_health": 2406,
+            "attributions": {
+              "injection": 100,
+              "ghost": 9
+            },
+            "actual_recording_sources": 64,
+            "source_uses": {
+              "fs-00d9ca94d71bed2802c07a16": 1,
+              "fs-016e7cf43285ae480aae4ef4": 1,
+              "fs-04ae3d6d7951f73ec39c5cb1": 1,
+              "fs-083b5a4cd4357e3861b32d4a": 1,
+              "fs-1208631b304b170f1d970d31": 1,
+              "fs-1c271ef988af48643e69aeb7": 2,
+              "fs-1cd25d547cabe9301c21e27f": 1,
+              "fs-21efb3baeedb8e21c3b477bb": 1,
+              "fs-29521ccd392793acbfeb0631": 1,
+              "fs-299e2eec78f810badf2dc861": 2,
+              "fs-2f3dcf271bf682a6683d5e46": 1,
+              "fs-30cd833a74648984c145df61": 2,
+              "fs-3591318375c4d12ed934c92d": 2,
+              "fs-38f9b8803466109d04b2bdda": 2,
+              "fs-3b06ac7ed192425b9b0d2059": 1,
+              "fs-3bfe03b969a01c42e56fe7a1": 1,
+              "fs-3fa9551505ff8d84c9e5799e": 3,
+              "fs-402bf0e37e67c06126fd3fc5": 2,
+              "fs-44b00a13c1e1d02b44c64073": 3,
+              "fs-477988c162da67b3d7925ba7": 2,
+              "fs-4add244df34558f558ab614d": 2,
+              "fs-4bb907450e2057cb0200d8d3": 1,
+              "fs-4d05dfbc2e07b39052a55a72": 2,
+              "fs-535e8dc3dabd9b66929b614e": 1,
+              "fs-5ae068889c99fcc0bbbb0dca": 1,
+              "fs-5d131fb82add9e663d863c0d": 1,
+              "fs-5f795e8430e94647bc15614e": 2,
+              "fs-659fd4e21927fe02960e3012": 2,
+              "fs-6b046251e1679fbd1ba96689": 1,
+              "fs-72eb6726764eb57274cb5e84": 2,
+              "fs-73bf155be01c42648b23041d": 2,
+              "fs-73c870db3f959860adfa03b8": 2,
+              "fs-77995a23a453710bda72545e": 3,
+              "fs-7ab8187ecb2a0aab4607917e": 1,
+              "fs-814c155165d51161f494e15d": 2,
+              "fs-86b5ff9b4d55f5b446d19265": 1,
+              "fs-8865cc59c246265097d3677a": 1,
+              "fs-8bc8b886d5e53f26e14778f2": 3,
+              "fs-8cdc5a185ac94a3dd85ed4bc": 3,
+              "fs-92393654fce6ae4287bf9aeb": 3,
+              "fs-947e0756f17c81a1f29eebe5": 1,
+              "fs-948de9f64eaa06e297dce422": 1,
+              "fs-9c0dea697fa1fd36ee8397d6": 2,
+              "fs-9d39295a6b34508ec6a5fdaa": 1,
+              "fs-a07667f3fb2273e93508473b": 1,
+              "fs-a327706a71c311218bf6ae4b": 1,
+              "fs-a92d5a0b99745fd1ab2e4bb0": 1,
+              "fs-a9a63a0f94fd800e6bff33f0": 2,
+              "fs-b43d211b937f8d9cb85d0eaa": 1,
+              "fs-bb5172390d0c0f36201a3421": 2,
+              "fs-bc3bd2544293dbb8ffd539d1": 1,
+              "fs-bcb6b663f75fbeac693f51b9": 2,
+              "fs-c2d56014f8b3f563d15a4496": 1,
+              "fs-c64d084e00330fe57a44a98d": 1,
+              "fs-d57ce12a10fd298698b14121": 3,
+              "fs-d93ebe08e99234551237752f": 2,
+              "fs-dc89eabc54d5ede33516900a": 1,
+              "fs-dfa2a58c4dae4fda3999edf5": 1,
+              "fs-e0c5f0f77c06e7e533ec21ee": 1,
+              "fs-e9b72ab6edaa9797d198ace2": 1,
+              "fs-efbcf11e0f500b50a9a02284": 3,
+              "fs-f7561d0fe7b360ea76bd3e7f": 1,
+              "fs-f7a1c37bf6b5b96a760cd939": 1,
+              "fs-fa39927ca5e62ca9e149f3aa": 1
+            },
+            "distinct_sources_injected": 108,
+            "injected_seat_turns": 441,
+            "number_injected_per_lane": {
+              "3": 28,
+              "5": 27,
+              "2": 2,
+              "4": 47,
+              "6": 5
+            },
+            "mean_distinct_sources_per_injected_lobby": 4.009174311926605,
+            "seven_seat_lobbies": 0,
+            "mean_distinct_in_complete_seven_draws": null,
+            "fallback_draws": 0,
+            "missing_fights": 0,
+            "opponent_strength_by_attribution": {
+              "ghost": {
+                "measured": 9,
+                "median": 1163
+              },
+              "injection": {
+                "measured": 100,
+                "median": 2650.0
+              }
+            },
+            "library_rows": 108,
+            "library_source_games": 108,
+            "library_median_attack_health": 2249.0,
+            "paired_draw_and_actual_strength": {
+              "n": 100,
+              "drawn_median": 2615.0,
+              "actual_median": 2650.0,
+              "equal": 76,
+              "actual_larger": 24,
+              "actual_smaller": 0
+            }
+          }
+        },
+        "total_rollout_games": 1920,
+        "all_injected_seat_turns": 142568,
+        "all_learner_actions_collected": 435391,
+        "all_effective_decisions": 300000,
+        "training_windows": {
+          "updates_01_to_10": {
+            "games": 80,
+            "placement_histogram": {
+              "2": 2,
+              "3": 7,
+              "4": 14,
+              "5": 16,
+              "6": 22,
+              "7": 13,
+              "8": 6
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 61.0,
+                "actual_recording_sources": 66,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 93.5,
+                "actual_recording_sources": 65,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 78,
+                "actual_combats": 78,
+                "median_opponent_attack_health": 152.0,
+                "actual_recording_sources": 60,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 77,
+                "actual_combats": 77,
+                "median_opponent_attack_health": 316,
+                "actual_recording_sources": 58,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 74,
+                "actual_combats": 74,
+                "median_opponent_attack_health": 491.0,
+                "actual_recording_sources": 50,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 60,
+                "actual_combats": 60,
+                "median_opponent_attack_health": 1162.0,
+                "actual_recording_sources": 47,
+                "missing_fights": 0
+              },
+              "12": {
+                "reached": 31,
+                "actual_combats": 31,
+                "median_opponent_attack_health": 3067,
+                "actual_recording_sources": 24,
+                "missing_fights": 0
+              }
+            }
+          },
+          "updates_21_to_30": {
+            "games": 80,
+            "placement_histogram": {
+              "2": 1,
+              "3": 14,
+              "4": 11,
+              "5": 17,
+              "6": 18,
+              "7": 13,
+              "8": 6
+            },
+            "by_turn": {
+              "6": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 61.0,
+                "actual_recording_sources": 64,
+                "missing_fights": 0
+              },
+              "7": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 91.0,
+                "actual_recording_sources": 63,
+                "missing_fights": 0
+              },
+              "8": {
+                "reached": 80,
+                "actual_combats": 80,
+                "median_opponent_attack_health": 152.0,
+                "actual_recording_sources": 64,
+                "missing_fights": 0
+              },
+              "9": {
+                "reached": 78,
+                "actual_combats": 78,
+                "median_opponent_attack_health": 280.0,
+                "actual_recording_sources": 57,
+                "missing_fights": 0
+              },
+              "10": {
+                "reached": 73,
+                "actual_combats": 73,
+                "median_opponent_attack_health": 620,
+                "actual_recording_sources": 54,
+                "missing_fights": 0
+              },
+              "11": {
+                "reached": 54,
+                "actual_combats": 54,
+                "median_opponent_attack_health": 1374.0,
+                "actual_recording_sources": 35,
+                "missing_fights": 0
+              },
+              "12": {
+                "reached": 40,
+                "actual_combats": 40,
+                "median_opponent_attack_health": 2196.5,
+                "actual_recording_sources": 32,
+                "missing_fights": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

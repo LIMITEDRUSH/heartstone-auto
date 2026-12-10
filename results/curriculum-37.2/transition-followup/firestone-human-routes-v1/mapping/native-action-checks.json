@@ -1,0 +1,82 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "native_action_count": 245,
+  "native_layout": {
+    "A_END": 0,
+    "A_REFRESH": 1,
+    "A_FREEZE": 2,
+    "A_UPGRADE": 3,
+    "A_CANCEL": 7,
+    "A_BUY": 8,
+    "A_SELL": 16,
+    "A_ACTIVATE": 23,
+    "A_CHOOSE": 30,
+    "A_PLAY": 46,
+    "A_MAGNETIZE": 126,
+    "A_MOVE": 196,
+    "N_SHOP": 8,
+    "N_BOARD": 7,
+    "N_HAND": 10,
+    "N_CHOICE": 16,
+    "N_POS": 8
+  },
+  "source_sha256": {
+    "check_human_native_action_mapping37.py": "e288d574a0e5ae99bd567d2730c3130ec75a401e8cb5633512fe63740bb4d7a7",
+    "firestone_human_action_mapping37.py": "0add058ed65b3b4da5f71f84b1ab72b33a1f2e48bd5c54380be0096d4facaae9"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "fixture_manifests": {
+    "19001": "45f4a3afe0ea02ca0bc6a73427be784a80cfa44bee27b2dca3921cb131aaafb3",
+    "29003": "847a499f8fbba82df3c08044b56206f48af5b86a0b9733b2a4fffbb18b12470a"
+  },
+  "tests": {
+    "upgrade": {
+      "root": "confirm.19001.094.t5.paid",
+      "action": 3,
+      "entity": null,
+      "native_effect_verified": true
+    },
+    "refresh": {
+      "root": "confirm.19001.094.t5.paid",
+      "action": 1,
+      "entity": null,
+      "native_effect_verified": true
+    },
+    "sell": {
+      "root": "confirm.19001.094.t5.paid",
+      "action": 16,
+      "entity": 1,
+      "native_effect_verified": true
+    },
+    "buy": {
+      "root": "confirm.19001.094.t5.paid",
+      "action": 10,
+      "entity": 215,
+      "native_effect_verified": true
+    },
+    "play": {
+      "root": "confirm.19001.094.t5.paid",
+      "buy": 10,
+      "hand_hid": 215,
+      "action": 51,
+      "inserted_position": 5,
+      "admissible_positions_before_choosing": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "deployed_eid": 215,
+      "native_effect_verified": true
+    }
+  },
+  "scope": "Native legal action and post-step effects on saved training-side simulator states. These tests do not provide native snapshots of the human games."
+}

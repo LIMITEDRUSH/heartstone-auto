@@ -1,0 +1,1351 @@
+diff --git a/crates/taverngym/src/actions.rs b/crates/taverngym/src/actions.rs
+index 56a8c76..e5d771e 100644
+--- a/crates/taverngym/src/actions.rs
++++ b/crates/taverngym/src/actions.rs
+@@ -58,6 +58,7 @@ pub enum Action {
+     HeroPower(usize),
+     DarkGift,
+     Cancel,
++    NextHandPage,
+     Buy(usize),
+     Sell(usize),
+     Activate(usize),
+@@ -77,6 +78,8 @@ impl Action {
+             Action::HeroPower(slot) => A_HERO_POWER + slot,
+             Action::DarkGift => A_DARK_GIFT,
+             Action::Cancel => A_CANCEL,
++            // Moving board position zero to itself was always illegal.
++            Action::NextHandPage => A_MOVE,
+             Action::Buy(i) => A_BUY + i,
+             Action::Sell(i) => A_SELL + i,
+             Action::Activate(i) => A_ACTIVATE + i,
+@@ -114,6 +117,7 @@ impl Action {
+                     board: k % N_BOARD,
+                 }
+             }
++            A_MOVE => Action::NextHandPage,
+             _ if a < N_ACTIONS => {
+                 let k = a - A_MOVE;
+                 Action::Move {
+@@ -141,9 +145,7 @@ impl Game {
+             *n = n.saturating_sub(1);
+         }
+         self.recruit_deaths();
+-        if self.cfg.experimental_mode {
+-            self.players[p].normalize_timewarp_hand_limit(self.cfg.hand_size);
+-        }
++        self.players[p].normalize_timewarp_hand_limit(self.cfg.hand_size);
+         if self.players[p].alive && !self.players[p].hand_queue.is_empty() {
+             self.flush_hand_queue(p);
+         }
+@@ -160,6 +162,17 @@ impl Game {
+         match a {
+             Action::Choose(i) => self.choose(p, i),
+             Action::Cancel => self.cancel(p),
++            Action::NextHandPage => {
++                let pl = &mut self.players[p];
++                let pages = pl.hand.len().div_ceil(N_HAND);
++                if self.phase != Phase::Recruit || !pl.alive || pl.ended_turn || pl.skipping
++                    || !pl.pending.is_empty() || pages <= 1
++                    || (!pl.uncapped && pl.actions_this_turn > self.cfg.action_cap(self.turn)) {
++                    return Err("no other hand page available");
++                }
++                pl.hand_page = (pl.hand_page + 1) % pages;
++                Ok(())
++            }
+             _ if self.phase == Phase::HeroSelect => Err("choose a hero first"),
+             Action::EndTurn => self.end_turn(p),
+             _ if !self.players[p].uncapped
+@@ -197,7 +210,12 @@ impl Game {
+     }
+ 
+     pub fn apply_index(&mut self, p: PlayerId, a: usize) -> ActResult {
+-        let act = Action::decode(a).ok_or("bad action index")?;
++        let offset = self.players[p].hand_page * N_HAND;
++        let act = match Action::decode(a).ok_or("bad action index")? {
++            Action::Play { hand, pos } => Action::Play { hand: offset+hand, pos },
++            Action::Magnetize { hand, board } => Action::Magnetize { hand: offset+hand, board },
++            other => other
++        };
+         self.apply(p, act)
+     }
+ 
+@@ -256,7 +274,9 @@ impl Game {
+             m[A_ACTIVATE + i] = self.can_activate(p, i);
+         }
+         let board_full = pl.board.len() >= cfg.board_size;
+-        for (h, card) in pl.hand.iter().enumerate().take(N_HAND) {
++        m[A_MOVE] = pl.hand.len() > N_HAND;
++        let offset = pl.hand_page*N_HAND;
++        for (h, card) in pl.hand.iter().skip(offset).take(N_HAND).enumerate() {
+             if card.locked > 0 {
+                 continue;
+             }
+@@ -268,7 +288,7 @@ impl Game {
+                         }
+                     }
+                     for b in 0..pl.board.len().min(N_BOARD) {
+-                        m[A_MAGNETIZE + h * N_BOARD + b] = self.can_magnetize(p, h, b);
++                        m[A_MAGNETIZE + h * N_BOARD + b] = self.can_magnetize(p, offset+h, b);
+                     }
+                 }
+                 Item::Spell { card: c, .. } => {
+diff --git a/crates/taverngym/src/batch.rs b/crates/taverngym/src/batch.rs
+index 9c8c5eb..8478e8c 100644
+--- a/crates/taverngym/src/batch.rs
++++ b/crates/taverngym/src/batch.rs
+@@ -344,7 +344,9 @@ impl BatchEnv {
+             }
+         }
+         if e.finished.iter().all(|x| *x) {
+-            *e = self.fresh(gi, e.index + 1);
++            let mut next = self.fresh(gi,e.index+1);
++            next.game.inherit_warbands(&e.game);
++            *e = next;
+         }
+     }
+ 
+diff --git a/crates/taverngym/src/cards.rs b/crates/taverngym/src/cards.rs
+index b33f060..10778af 100644
+--- a/crates/taverngym/src/cards.rs
++++ b/crates/taverngym/src/cards.rs
+@@ -555,8 +555,8 @@ mod tests {
+         let d = db();
+         assert_eq!(d.iter().filter(|c| c.pools.minion).count(), 239);
+         assert_eq!(d.iter().filter(|c| c.pools.hero).count(), 118);
+-        assert_eq!(d.iter().filter(|c| c.pools.spell).count(), 70);
+-        assert_eq!(d.iter().filter(|c| c.pools.trinket).count(), 213);
++        assert_eq!(d.iter().filter(|c| c.pools.spell).count(), 74);
++        assert_eq!(d.iter().filter(|c| c.pools.trinket).count(), 211);
+     }
+ 
+     #[test]
+diff --git a/crates/taverngym/src/combat.rs b/crates/taverngym/src/combat.rs
+index e7784f5..59d143d 100644
+--- a/crates/taverngym/src/combat.rs
++++ b/crates/taverngym/src/combat.rs
+@@ -147,6 +147,7 @@ impl Game {
+             if let Some(p) = p {
+                 let st = &mut self.players[p].stats;
+                 st.last_deity = out.stats[side].deity_wakes > 0;
++                st.last_combat_summons = out.stats[side].summons;
+                 st.last_returned_max = out.stats[side].returned_max as i32;
+             }
+         }
+diff --git a/crates/taverngym/src/config.rs b/crates/taverngym/src/config.rs
+index 1bcf482..b31fcd9 100644
+--- a/crates/taverngym/src/config.rs
++++ b/crates/taverngym/src/config.rs
+@@ -260,14 +260,14 @@ impl Default for RulesConfig {
+             damage_cap_until_alive: 4,
+             max_combat_attacks: 400,
+             max_effect_depth: 64,
+-            lesser_trinket_turn: 6,
+-            greater_trinket_turn: 9,
++            lesser_trinket_turn: u32::MAX,
++            greater_trinket_turn: u32::MAX,
+             trinket_choices: 4,
+             trinket_type_min: trinket_type_min(),
+             trinket_pivot_discount: 2,
+             trinket_likely_pct: trinket_likely_pct(),
+             effect_casts_count: false,
+-            dark_gift_unlock_turn: 3,
++            dark_gift_unlock_turn: u32::MAX,
+             dark_gift_rare_pct: 50,
+             harpy_rally_mult: 2,
+             dark_gift_cost: 3,
+@@ -276,7 +276,7 @@ impl Default for RulesConfig {
+             dark_gift_t9_first_t5_pct: 50,
+             dark_gift_late_t6_pct: 50,
+             volumizer_attached_grow: false,
+-            timewarp_enabled: false,
++            timewarp_enabled: true,
+             experimental_mode: false,
+             timewarp_turns: timewarp_turns(),
+             timewarp_chronum: 2,
+diff --git a/crates/taverngym/src/content/hero_powers.rs b/crates/taverngym/src/content/hero_powers.rs
+index 555588c..59e94e3 100644
+--- a/crates/taverngym/src/content/hero_powers.rs
++++ b/crates/taverngym/src/content/hero_powers.rs
+@@ -38,6 +38,25 @@ fn discount_each_turn(c: &mut Ctx, me: Me) {
+ 
+ pub fn scripts() -> Vec<(&'static str, Script)> {
+     let mut v = vec![
++        ("BG37_HERO_300p", Script {
++            shown: Some(|c, sh| vec![(1 + c.player_ref(sh.side).unwrap().stats.minions_bought_turn as i32).min(6)]),
++            hero_power: Some(|c, me, _| {
++                let tier = (1 + c.player_ref(me.side).unwrap().stats.minions_bought_turn).min(6) as u8;
++                c.discover_minion(me.side, me.card, 3, |d| d.tier == tier);
++            }), ..E
++        }),
++        ("BG37_HERO_301p", Script {
++            shown: Some(|c, sh| vec![45, (45 - c.player_ref(sh.side).unwrap().stats.gold_spent_total).max(0)]),
++            flags: flag::PASSIVE, hero_power_uses: 0,
++            start_of_turn: Some(|c, me| {
++                if c.g.turn == 1 {
++                    let p = c.player(me.side).unwrap();
++                    p.gold = 0;
++                    p.skipping = true;
++                    timewarp::open(c, me.side, true);
++                }
++            }), ..E
++        }),
+         // Sir Finley: at the start of the game, Discover a Hero Power (replaces this).
+         (
+             "TB_BaconShop_HP_057",
+diff --git a/crates/taverngym/src/content/heroes_eco.rs b/crates/taverngym/src/content/heroes_eco.rs
+index 6d97168..679f4b9 100644
+--- a/crates/taverngym/src/content/heroes_eco.rs
++++ b/crates/taverngym/src/content/heroes_eco.rs
+@@ -4,12 +4,7 @@ use super::heroes::shown_left;
+ use super::*;
+ 
+ fn give_banana(c: &mut Ctx, side: Side) {
+-    let card = if c.g.rng.chance(33, 100) {
+-        "BG_TB_006"
+-    } else {
+-        "BG_EX1_014t"
+-    };
+-    c.give_card(side, cid(card));
++    c.give_card(side, cid("BG28_897"));
+ }
+ 
+ fn passive(s: Script) -> Script {
+@@ -372,8 +367,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
+             "TB_BaconShop_HP_038",
+             passive(Script {
+                 start_of_turn: Some(|c, me| {
+-                    // Official 26.6.2: each recipient's banana independently has a 33%
+-                    // chance to be a Big Banana; both spells may target any minion.
++                    // 37.2 gives Tavern Dish Bananas to all living players.
+                     for _ in 0..2 {
+                         give_banana(c, me.side);
+                     }
+diff --git a/crates/taverngym/src/content/mission_test.rs b/crates/taverngym/src/content/mission_test.rs
+index 757ca56..0c64a81 100644
+--- a/crates/taverngym/src/content/mission_test.rs
++++ b/crates/taverngym/src/content/mission_test.rs
+@@ -110,6 +110,8 @@ mod tests {
+     fn a_golden_keeps_the_furthest_progress_of_its_parts() {
+         let mut g = game();
+         let mut parts: Vec<Minion> = (0..3).map(|_| minion(&mut g, 0, 5, 5)).collect();
++        parts[0].mission = GOAL;
++        parts[0].mission_done = true;
+         parts[1].mission = 1;
+         g.players[0].board = parts;
+         g.with_recruit(0, |c| c.check_triples(0));
+@@ -124,6 +126,10 @@ mod tests {
+             .expect("a Golden in hand");
+         assert_eq!(golden.mission_state(), Some((1, GOAL)));
+         assert!(!golden.mission_done);
++        let eid = golden.eid;
++        g.players[0].board.push(golden);
++        assert!(g.with_recruit(0, |c| c.mission_progress(0, eid, GOAL)));
++        assert!(g.players[0].board[0].mission_done);
+     }
+ 
+     #[test]
+diff --git a/crates/taverngym/src/content/mod.rs b/crates/taverngym/src/content/mod.rs
+index 36a8d02..b869368 100644
+--- a/crates/taverngym/src/content/mod.rs
++++ b/crates/taverngym/src/content/mod.rs
+@@ -45,6 +45,7 @@ mod murlocs;
+ mod murlocs_p1;
+ mod naga;
+ mod neutral;
++mod release372;
+ mod new372_a;
+ mod new372_b;
+ mod new372_c;
+@@ -171,6 +172,7 @@ pub fn all_scripts() -> Vec<(&'static str, Script)> {
+     v.extend(mechs_p1::scripts());
+     v.extend(naga::scripts());
+     v.extend(hero_powers::scripts());
++    v.extend(release372::scripts());
+     v.extend(quests::scripts());
+     v.extend(undead::scripts());
+     v.extend(neutral::scripts());
+@@ -399,6 +401,7 @@ pub fn schedule(c: &mut Ctx, side: Side, s: Scheduled) {
+ /// `start_of_turn` also runs in hand (flag TURN_IN_HAND).
+ pub fn hand_start_of_turn(c: &mut Ctx, side: Side) {
+     let Some(p) = c.owner[side] else { return };
++    release372::transform_scrolls(c, side);
+     let lb = cid(LOCKBOX);
+     // Lockboxes: count down, open at 0.
+     let mut opened = 0;
+@@ -1331,6 +1334,7 @@ pub fn has_trinket(c: &Ctx, side: Side, id: &str) -> bool {
+ /// "Get a Lockbox. If you already have one, it opens N turns sooner instead."
+ pub fn lockbox_or_hasten(c: &mut Ctx, side: Side, sooner: i32) {
+     let Some(p) = c.owner[side] else { return };
++    release372::transform_scrolls(c, side);
+     let lb = cid(LOCKBOX);
+     let existing = c.g.players[p].hand.iter().position(|h| h.item.card() == lb);
+     match existing {
+diff --git a/crates/taverngym/src/content/new372_d.rs b/crates/taverngym/src/content/new372_d.rs
+index 7962bfd..25772b5 100644
+--- a/crates/taverngym/src/content/new372_d.rs
++++ b/crates/taverngym/src/content/new372_d.rs
+@@ -625,13 +625,17 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
+                         .into_iter()
+                         .map(|x| x.card())
+                         .collect();
+-                    // Guessing is a coin flip among the shown names; the right one is a copy.
+                     cards.push(right);
+-                    let pick = c.g.rng.below(cards.len());
+-                    if cards[pick] == right {
+-                        c.give_card(me.side, right);
+-                    }
++                    c.g.rng.shuffle(&mut cards);
++                    c.set_card_data(me.side, me.card, right.0 as i32);
++                    let options = cards.into_iter().map(|id| minion_item(c,me.side,id)).collect();
++                    c.offer_discover(me.side,me.card,options);
+                 })),
++                discover_pick: Some(|c,side,source,item| {
++                    if item.card().0 as i32 != c.card_data(side,source) { return None; }
++                    if db().get(source).normal.is_some() { c.give_card(side,item.card()); }
++                    Some(item)
++                }),
+                 ..E
+             },
+         ),
+@@ -1062,8 +1066,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
+                         return;
+                     };
+                     let gifts = window_gifts(c);
+-                    let options =
+-                        gifted_options(c, me.side, &[card], 1, &gifts, Races::NONE, false);
++                    let mut valid:Vec<_> = gifts.into_iter().filter(|g| gift_fits(c,me.side,*g,db().get(card),db().get(card).tier)).collect();
++                    c.g.rng.shuffle(&mut valid);
++                    let options:Vec<_> = valid.into_iter().take(3).map(|g| {
++                        let mut m=c.new_minion(me.side,card);
++                        m.attached.push(g); gift_init(&mut m,g,c.g.turn);
++                        Item::Minion(m)
++                    }).collect();
+                     if options.is_empty() {
+                         c.give_card(me.side, card);
+                     } else {
+diff --git a/crates/taverngym/src/content/release372.rs b/crates/taverngym/src/content/release372.rs
+new file mode 100644
+index 0000000..ce2f33c
+--- /dev/null
++++ b/crates/taverngym/src/content/release372.rs
+@@ -0,0 +1,71 @@
++use super::*;
++use crate::cards::CardKind;
++
++pub fn transform_scrolls(c: &mut Ctx, side: Side) {
++    let Some(p) = c.owner[side] else { return };
++    let slots: Vec<_> = c.g.players[p].hand.iter()
++        .filter(|h| h.locked == 0 && (h.timewarp_scroll || h.item.card() == cid("BG34_Treasure_610")))
++        .map(|h| h.hid).collect();
++    for hid in slots {
++        let Some(card) = timewarp::discover_cards(c, side, false, 2, 1, false).first().copied() else { continue };
++        let item = if db().get(card).kind == CardKind::Minion {
++            Item::Minion(c.new_minion(side, card))
++        } else { Item::spell(card) };
++        let h = c.g.players[p].hand.iter_mut().find(|h| h.hid == hid).unwrap();
++        h.item = item;
++        h.timewarp_scroll = true;
++    }
++}
++
++fn previous_warband(c: &mut Ctx, me: Me, _: EntityId) {
++    let mut candidates = c.player_ref(me.side).unwrap().previous_warband.clone();
++    c.g.rng.shuffle(&mut candidates);
++    let mut options = Vec::new();
++    for (card, atk, hp, keywords) in candidates {
++        if options.iter().any(|m: &Item| m.card() == card) { continue }
++        let mut m = c.new_minion(me.side, card);
++        if me.card == cid("BG34_Treasure_902") {
++            m.set_stats(atk,hp);
++            for k in Kw::BONUS { if keywords.has(k) { m.kw.set(k) } }
++        } else { m.set_stats(20,20); }
++        options.push(Item::Minion(m));
++        if options.len() == 3 { break }
++    }
++    c.offer_discover(me.side,me.card,options);
++}
++
++fn transform_tavern(c: &mut Ctx, me: Me, target: EntityId) {
++    let Some(races) = c.find_any(target).map(|m| m.races) else { return };
++    let slots: Vec<_> = c.player_ref(me.side).unwrap().shop.iter().filter_map(|s|
++        s.item.as_minion().map(|m| (s.sid,db().get(m.card).tier))).collect();
++    for (sid,tier) in slots {
++        if let Some(card) = c.random_minion(|d| d.tier == tier && d.races.intersects(races)) {
++            super::trinkets_p8::transform_any(c,me.side,sid,card);
++        }
++    }
++}
++
++pub fn scripts() -> Vec<(&'static str, Script)> {
++    let summoning = Script { spell: Some(transform_tavern), spell_target: TargetSpec::FriendlyOrTavern, ..E };
++    let thief = Script { spell: Some(previous_warband), ..E };
++    vec![
++        ("BGFYM_009", Script { deathrattle:Some(|c,me| {
++            if c.cs[me.side].deity_eid == me.eid {
++                c.cs[me.side].deity_awakened = false;
++                c.cs[me.side].aberration_deaths = 0;
++            }
++        }), ..E }),
++        ("BG34_Giant_324",E), // Native Spellcraft gives the linked spell.
++        ("BG34_Giant_324t",summoning), ("BG34_Giant_324_Gt",summoning),
++        ("BG34_Giant_362",Script { deathrattle:Some(|c,me| {
++            for _ in 0..2*me.g() { c.cast_spell(me.side,cid("BG37_320"),0,0,0) }
++        }), ..E }),
++        ("BG34_Giant_585",Script { rally:Some(|c,me,_| {
++            for _ in 0..me.g() {
++                if let Some(id)=c.random_minion(|d| d.races.intersects(Races::DRAGON)) { c.give_card(me.side,id); }
++            }
++        }), ..E }),
++        ("BG34_Treasure_610",E), // Transform attached to the hand slot at start of turn.
++        ("BG34_Treasure_902",thief), ("BG34_Treasure_966",thief),
++    ]
++}
+diff --git a/crates/taverngym/src/content/timewarp.rs b/crates/taverngym/src/content/timewarp.rs
+index 33c3b1f..b6027b7 100644
+--- a/crates/taverngym/src/content/timewarp.rs
++++ b/crates/taverngym/src/content/timewarp.rs
+@@ -23,12 +23,10 @@ const INVESTMENT: &str = "BG34_Treasure_300";
+ 
+ /// Timewarp "Power of X" spells (a second Hero Power; Minor Timewarp only).
+ fn is_power(d: &CardDef) -> bool {
+-    d.id.starts_with("BG34_HeroPowerSpell_")
++    d.id.starts_with("BG34_HeroPowerSpell_") || d.id.starts_with("BG37_HeroPowerSpell_")
+ }
+ 
+ /// Card-specific offer conditions (Developer Insight).
+-/// Not implemented on purpose: "Jungle King / Tamuzo only if you summoned a minion in the previous
+-/// combat" -- they follow the Beast type rule alone.
+ fn card_ok(c: &Ctx, side: Side, d: &CardDef) -> bool {
+     let Some(pl) = c.player_ref(side) else {
+         return false;
+@@ -37,6 +35,9 @@ fn card_ok(c: &Ctx, side: Side, d: &CardDef) -> bool {
+     let hero = pl.hero.map(|h| db().get(h).id.as_str()).unwrap_or("");
+     let has = |f: fn(&Minion) -> bool| board.iter().any(f);
+     match d.id.as_str() {
++        "BG34_Giant_595" | "BG34_PreMadeChamp_004" => pl.stats.last_combat_summons > 0,
++        "BG34_Treasure_902" => !pl.previous_warband.is_empty(),
++        "BG34_Treasure_966" => pl.previous_warband.len() >= 6,
+         // Timewarped Skipper: not for heroes whose minions sell or cost differently.
+         "BG34_Giant_072" => ![
+             "TB_BaconShop_HERO_10",
+@@ -215,7 +216,6 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
+         return vec![];
+     }
+     let (cands, most) = eligible(c, side, major);
+-    let experimental = c.g.cfg.experimental_mode;
+ 
+     // Buckets: (minion?, costs 1?).
+     let bucket = |d: &CardDef| (d.kind == CardKind::Minion, d.cost <= 1);
+@@ -236,7 +236,7 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
+             .copied()
+             .filter(|d| d.kind == CardKind::Minion && d.tw_types.intersects(most))
+             .filter(|d| !lead.iter().any(|x| x.cid == d.cid))
+-            .filter(|d| !experimental || !is_starcraft(d) || !lead.iter().any(|x| is_starcraft(x)))
++            .filter(|d| !is_starcraft(d) || !lead.iter().any(|x| is_starcraft(x)))
+             .collect();
+         let Some(d) = draw(c, pool) else { break };
+         lead.push(d);
+@@ -246,11 +246,11 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
+     let mut shapes = [(3usize, 0usize), (2, 1), (1, 2)];
+     c.g.rng.shuffle(&mut shapes);
+     let mut best: Vec<&CardDef> = vec![];
+-    // The Minor Timewarp always offers a Hero Power. Since 37.2 every one costs 1, so a
+-    // shape without a cheap non-minion would leave it out.
++    // Make room for an eligible Power, which can cost either one or two Chronum.
+     let needs_power = !major && cands.iter().any(|d| is_power(d));
+     for (m1, s1) in shapes {
+-        if needs_power && s1 == 0 {
++        if needs_power && !cands.iter().any(|d| is_power(d) &&
++            if d.cost <= 1 { s1 > 0 } else { s1 < 2 }) {
+             continue;
+         }
+         if cheap_lead > m1 || lead.len() - cheap_lead > 3 - m1 {
+@@ -274,7 +274,7 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
+             let (m, cheap) = bucket(d);
+             room[usize::from(m)][usize::from(cheap)] > 0
+                 && !picked.iter().any(|x| x.cid == d.cid)
+-                && (!experimental || !is_starcraft(d) || !picked.iter().any(|x| is_starcraft(x)))
++                && (!is_starcraft(d) || !picked.iter().any(|x| is_starcraft(x)))
+                 // At most one card of a type that isn't the most common one.
+                 && (d.tw_types.intersects(most) || !d.tw_types.intersects(used))
+         };
+@@ -311,7 +311,10 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
+         }
+     }
+     // (When no shape can be filled completely, the fullest one is offered.)
+-    best.sort_by_key(|d| (d.cost, d.cid));
++    // Client choice indices list the two expensive offers first. Avoid card-ID
++    // ordering inside a price band: repeated live menus do not have that ordering.
++    c.g.rng.shuffle(&mut best);
++    best.sort_by_key(|d| std::cmp::Reverse(d.cost));
+     best.into_iter()
+         .map(|d| {
+             let item = if d.kind == CardKind::Minion {
+@@ -369,19 +372,19 @@ fn bought_inner(c: &mut Ctx, side: Side, item: Item) {
+     let card = item.card();
+     let name = &db().get(card).name;
+     c.g.log(|| format!("p{p} takes {name} from the Timewarp"));
++    if c.g.turn == 1 && c.g.players[p].has_power("BG37_HERO_301p") {
++        if let Some(hid) = c.add_timewarp_purchase(side, item) {
++            super::hold_in_hand(c, side, hid, 45);
++        }
++        return;
++    }
+     if !matches!(item, Item::Minion(_))
+         && script(card).is_some_and(|s| s.has_flag(flag::CAST_ON_BUY))
+     {
+         c.cast_spell(side, card, 0, 0, 0);
+         return;
+     }
+-    if c.g.cfg.experimental_mode {
+-        c.add_timewarp_purchase(side, item);
+-    } else if c.g.players[p].hand.len() >= c.g.cfg.hand_size {
+-        c.g.players[p].hand_queue.push(item);
+-    } else {
+-        c.add_to_hand(side, item);
+-    }
++    c.add_timewarp_purchase(side, item);
+ }
+ 
+ /// The StarCraft-themed assets; Ultralisk is currently outside the enabled offer pool.
+diff --git a/crates/taverngym/src/engine.rs b/crates/taverngym/src/engine.rs
+index 6fc2950..b65242f 100644
+--- a/crates/taverngym/src/engine.rs
++++ b/crates/taverngym/src/engine.rs
+@@ -405,7 +405,7 @@ pub enum SpaceReq {
+     /// if it had none, else at the index it had.
+     InPlace(Minion, EntityId, usize),
+     /// An awakening deity (runs its "after this awakens" effect once summoned).
+-    Deity(Minion),
++    Deity(Minion, usize),
+     /// A hand card summoned "for this combat only".
+     FromHand(EntityId),
+     /// The highest-Attack hand minion of a type, chosen when space appears (Diremuck Forager).
+@@ -2091,7 +2091,8 @@ impl<'g> Ctx<'g> {
+                 let name = m.name();
+                 let who = self.who(s);
+                 self.g.log(|| format!("{who}'s {name} dies"));
+-                if m.races.intersects(Races::ABERRATION) {
++                if m.races.intersects(Races::ABERRATION)
++                    && !crate::flow::DEITIES.iter().any(|id| db().id(id) == db().normal_of(m.card)) {
+                     self.cs[s].aberration_deaths += 1;
+                 }
+                 self.cs[s].dead.push(DeadRecord {
+@@ -2400,7 +2401,9 @@ impl<'g> Ctx<'g> {
+     }
+ 
+     fn check_deity(&mut self, side: Side) {
+-        let thr = self.g.cfg.deity_threshold;
++        let nzoth = self.player_ref(side).and_then(|p| p.deity.as_ref())
++            .is_some_and(|d| db().normal_of(d.card) == db().id("BGFYM_009"));
++        let thr = if nzoth { 3 } else { self.g.cfg.deity_threshold };
+         if self.cs[side].deity_awakened || self.cs[side].aberration_deaths < thr {
+             return;
+         }
+@@ -2419,9 +2422,12 @@ impl<'g> Ctx<'g> {
+         if d.reborn {
+             m.give(Kw::REBORN);
+         }
+-        let pos = self.boards[side].len();
++        let pos = self.cs[side].dead.iter().rev()
++            .find(|m| m.races.intersects(Races::ABERRATION)
++                && !crate::flow::DEITIES.iter().any(|id| db().id(id)==db().normal_of(m.card)))
++            .map_or(self.boards[side].len(), |m| m.pos.min(self.boards[side].len()));
+         if self.board_full(side) {
+-            self.cs[side].waiting.push(SpaceReq::Deity(m));
++            self.cs[side].waiting.push(SpaceReq::Deity(m,pos));
+             return;
+         }
+         if let Some(e) = self.summon(side, pos, m) {
+@@ -3030,7 +3036,8 @@ impl<'g> Ctx<'g> {
+                             }
+                         }
+                     }
+-                    SpaceReq::Deity(m) => {
++                    SpaceReq::Deity(m, index) => {
++                        let pos = index.min(pos);
+                         let (card, golden) = (m.card, m.golden);
+                         if let Some(e) = self.summon(s, pos, m) {
+                             self.cs[s].deity_eid = e;
+@@ -3176,21 +3183,13 @@ impl<'g> Ctx<'g> {
+         // Trinkets and Quest Rewards have hand protection: with a full hand their cards wait for
+         // space (`Player::hand_queue`, delivered by `Game::flush_hand_queue`; official trinket
+         // rules 2026-04-06); everything else is lost.
+-        let expand = expand && self.g.cfg.experimental_mode;
+         if expand {
+             self.g.players[p].timewarp_hand_limit = self.g.players[p]
+                 .timewarp_hand_limit
+                 .max(self.g.players[p].hand.len() + 1)
+                 .max(self.g.cfg.hand_size);
+         }
+-        let hand_limit = if self.g.cfg.experimental_mode {
+-            self.g
+-                .cfg
+-                .hand_size
+-                .max(self.g.players[p].timewarp_hand_limit)
+-        } else {
+-            self.g.cfg.hand_size
+-        };
++        let hand_limit = self.g.cfg.hand_size.max(self.g.players[p].timewarp_hand_limit);
+         let protected = self.src.is_some_and(hand_protected);
+         if !expand && self.g.players[p].hand.len() >= hand_limit && protected {
+             let name = &db().get(item.card()).name;
+@@ -3252,6 +3251,7 @@ impl<'g> Ctx<'g> {
+             combined: false,
+             held: false,
+             held_gold: 0,
++            timewarp_scroll: false,
+         });
+         self.emit(Event::CardAdded { side, hid });
+         if !self.combat {
+@@ -3752,12 +3752,10 @@ impl<'g> Ctx<'g> {
+         if crate::content::starcraft::is_zerg(gcard) && parts.iter().any(|m| m.counter < 0) {
+             g.counter = -1;
+         }
+-        // Mission: the Golden keeps the furthest progress of its parts, and a Mission any
+-        // part completed stays complete (its reward is not given again). A simulator
+-        // convention until the server's rule is known.
++        // A triple starts a fresh Mission and carries unfinished progress.
+         if script(gcard).is_some_and(|s| s.mission.is_some()) {
+-            g.mission = parts.iter().map(|m| m.mission).max().unwrap_or(0);
+-            g.mission_done = parts.iter().any(|m| m.mission_done);
++            g.mission = parts.iter().filter(|m| !m.mission_done).map(|m| m.mission).max().unwrap_or(0);
++            g.mission_done = false;
+         }
+         if let Some(f) = script(gcard).and_then(|s| s.on_merge) {
+             f(&mut g, parts);
+diff --git a/crates/taverngym/src/env.rs b/crates/taverngym/src/env.rs
+index 6e69ec1..5926f5d 100644
+--- a/crates/taverngym/src/env.rs
++++ b/crates/taverngym/src/env.rs
+@@ -46,7 +46,9 @@ impl SoloEnv {
+     }
+ 
+     pub fn reset(&mut self, seed: u64) {
+-        self.game = Game::new(seed, self.cfg.clone());
++        let mut next = Game::new(seed,self.cfg.clone());
++        next.inherit_warbands(&self.game);
++        self.game = next;
+         self.advance();
+     }
+ 
+diff --git a/crates/taverngym/src/flow.rs b/crates/taverngym/src/flow.rs
+index 6a36042..a5360b4 100644
+--- a/crates/taverngym/src/flow.rs
++++ b/crates/taverngym/src/flow.rs
+@@ -21,8 +21,8 @@ use crate::types::{EntityId, Kw, PlayerId, Races};
+ /// order and keeps the lobby's random stream.
+ const HERO_BANS_BEFORE_SHUFFLE: usize = 4;
+ const HERO_BANNED_WITH: [(&str, Races); 10] = [
+-    ("BG34_HERO_000", Races::ABERRATION), // Murozond, Unbounded
+-    ("BG34_HERO_004", Races::ABERRATION), // Morchie
++    ("TB_BaconShop_HERO_27", Races::PIRATE), // Sindragosa
++    ("TB_BaconShop_HERO_49", Races::PIRATE), // Millhouse Manastorm
+     ("BG23_HERO_306", Races::ABERRATION), // Sylvanas Windrunner
+     ("TB_BaconShop_HERO_45", Races::ABERRATION), // Arch-Villain Rafaam (36.6.3)
+     ("TB_BaconShop_HERO_10", Races::ELEMENTAL), // Trade Prince Gallywix
+@@ -72,9 +72,17 @@ pub const PARADOX_VARIANTS: [&str; 5] = [
+     "BG36_360t6",
+     "BG36_360t9",
+ ];
+-pub const DEITIES: [&str; 2] = ["BGFYM_000", "BGFYM_011"];
++pub const DEITIES: [&str; 3] = ["BGFYM_000", "BGFYM_011", "BGFYM_009"];
+ 
+ impl Game {
++    pub fn inherit_warbands(&mut self, previous: &Game) {
++        for (player,last) in self.players.iter_mut().zip(&previous.players) {
++            if !last.alive || previous.is_over() {
++                player.previous_warband = last.board.iter().map(|m| (m.card,m.atk,m.max_hp,m.kw)).collect();
++            }
++        }
++    }
++
+     /// The heroes of the hero pool that belong in this lobby (`hero_fits`): the same set
+     /// the hero offers were dealt from. Hero Power and Buddy Discovers draw from them.
+     pub fn lobby_heroes(&self) -> impl Iterator<Item = &'static crate::cards::CardDef> + '_ {
+@@ -386,6 +394,7 @@ impl Game {
+         pl.actions_this_turn = 0;
+         pl.freezes_this_turn = 0;
+         pl.skipping = false;
++        pl.stats.minions_bought_turn = 0;
+         pl.turn_data.clear();
+         pl.tavern_turn_health = 0;
+         // Refill: the natural amount plus max-Gold bonuses, capped at 99; Gold gained on top at the
+@@ -815,9 +824,7 @@ impl Game {
+         // Temporary cards (Spellcraft spells) leave the hand, and the queue of cards waiting
+         // for space; this is not a discard.
+         pl.drop_temporary_cards();
+-        if self.cfg.experimental_mode {
+-            pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
+-        }
++        pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
+         pl.last_board = pl.board.clone();
+         self.fight_when_all_ended();
+         Ok(())
+@@ -846,9 +853,7 @@ impl Game {
+         pl.ended_turn = true;
+         pl.chronum_balance = 0;
+         pl.drop_temporary_cards();
+-        if self.cfg.experimental_mode {
+-            pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
+-        }
++        pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
+         pl.last_board = pl.board.clone();
+         self.fight_when_all_ended();
+     }
+diff --git a/crates/taverngym/src/invariants.rs b/crates/taverngym/src/invariants.rs
+index 2894f89..33a3504 100644
+--- a/crates/taverngym/src/invariants.rs
++++ b/crates/taverngym/src/invariants.rs
+@@ -13,11 +13,7 @@ pub fn check(g: &Game) -> Vec<String> {
+         if p.board.len() > g.cfg.board_size {
+             bad.push(format!("p{who}: {} minions on the board", p.board.len()));
+         }
+-        let hand_limit = if g.cfg.experimental_mode {
+-            g.cfg.hand_size.max(p.timewarp_hand_limit)
+-        } else {
+-            g.cfg.hand_size
+-        };
++        let hand_limit = g.cfg.hand_size.max(p.timewarp_hand_limit);
+         if p.hand.len() > hand_limit {
+             bad.push(format!("p{who}: {} cards in hand", p.hand.len()));
+         }
+diff --git a/crates/taverngym/src/lib.rs b/crates/taverngym/src/lib.rs
+index 05f3f5f..4309ec9 100644
+--- a/crates/taverngym/src/lib.rs
++++ b/crates/taverngym/src/lib.rs
+@@ -49,7 +49,7 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+ /// Hearthstone client build the simulator replicates.
+ pub const GAME_VERSION: &str = "37.2.0.258741";
+ /// Server-side rule overlay applied on top of the client data.
+-pub const SERVER_RULES_VERSION: &str = "37.0.2";
++pub const SERVER_RULES_VERSION: &str = "37.2";
+ 
+ #[cfg(test)]
+ mod tests {
+@@ -58,7 +58,7 @@ mod tests {
+     #[test]
+     fn versions() {
+         assert_eq!(GAME_VERSION, "37.2.0.258741");
+-        assert_eq!(SERVER_RULES_VERSION, "37.0.2");
++        assert_eq!(SERVER_RULES_VERSION, "37.2");
+         assert!(!VERSION.is_empty());
+     }
+ }
+diff --git a/crates/taverngym/src/obs.rs b/crates/taverngym/src/obs.rs
+index 812bf31..969e73c 100644
+--- a/crates/taverngym/src/obs.rs
++++ b/crates/taverngym/src/obs.rs
+@@ -268,7 +268,7 @@ pub fn observe_view(g: &Game, p: PlayerId, all: bool) -> Observation {
+             .is_some_and(|m| m.doomed_turn != 0 && m.doomed_turn == g.turn)
+     };
+     for i in 0..N_HAND {
+-        let h = pl.hand.get(i);
++        let h = pl.hand.get(pl.hand_page * N_HAND + i);
+         // Playing a hand card costs nothing, and the client reports 0 for a card in hand: the cost
+         // float of a hand item is 0 (which the client never fed).
+         push_item(
+diff --git a/crates/taverngym/src/recruit.rs b/crates/taverngym/src/recruit.rs
+index ab3f0a0..87e57c4 100644
+--- a/crates/taverngym/src/recruit.rs
++++ b/crates/taverngym/src/recruit.rs
+@@ -1800,6 +1800,7 @@ impl Game {
+                 pl.stats.cards_bought += 1;
+                 if is_minion {
+                     pl.stats.minions_bought += 1;
++                    pl.stats.minions_bought_turn += 1;
+                     // Future Fighter: the discount goes to the next Battlecry minion bought.
+                     if db().get(card).mech.has(Mech::BATTLECRY)
+                         && !pl.stats.battlecry_discounts.is_empty()
+diff --git a/crates/taverngym/src/state.rs b/crates/taverngym/src/state.rs
+index e4f3c35..d07e277 100644
+--- a/crates/taverngym/src/state.rs
++++ b/crates/taverngym/src/state.rs
+@@ -460,6 +460,8 @@ pub struct HandCard {
+     /// Tier (Faelin).
+     #[serde(default)]
+     pub held_gold: i32,
++    #[serde(default)]
++    pub timewarp_scroll: bool,
+ }
+ 
+ /// The most Secrets a player can have in play (a rule of the game; the observation has a
+@@ -541,6 +543,8 @@ pub struct PlayerStats {
+     pub cards_discarded: i32,
+     pub golden_played: i32,
+     pub minions_bought: i32,
++    #[serde(default)]
++    pub minions_bought_turn: i32,
+     pub cards_bought: i32,
+     pub minions_sold: i32,
+     pub gold_spent_total: i32,
+@@ -626,6 +630,8 @@ pub struct PlayerStats {
+     #[serde(default)]
+     pub last_deity: bool,
+     #[serde(default)]
++    pub last_combat_summons: u16,
++    #[serde(default)]
+     pub last_returned_max: i32,
+     pub damage_taken_outside_combat: i32,
+     /// Damage your hero has taken this game (37.2 Pain Promoter).
+@@ -967,6 +973,9 @@ pub struct Player {
+     /// Only direct Timewarp purchases may extend the hand.
+     #[serde(default)]
+     pub timewarp_hand_limit: usize,
++    /// Page visible to the flat ten-slot policy, if a Timewarp expands this hand.
++    #[serde(default)]
++    pub hand_page: usize,
+     /// Improvement levels of non-minion cards ("improve this" on Rewards...).
+     #[serde(default)]
+     pub levels: Vec<(CardId, i32)>,
+@@ -991,6 +1000,8 @@ pub struct Player {
+     /// Targets of unresolved transforming Discovers, in pending-menu stack order.
+     #[serde(default)]
+     pub discover_targets: Vec<(CardId, EntityId)>,
++    #[serde(default)]
++    pub previous_warband: Vec<(CardId,i32,i32,Kw)>,
+     /// The minions wearing hats of Asher the Haberdasher, one entry per +1/+1 hat: a hat
+     /// passes to a friendly minion when its wearer is sold (`Ctx::pass_hats`).
+     #[serde(default)]
+@@ -1073,6 +1084,7 @@ pub struct Player {
+ 
+ impl Player {
+     pub fn normalize_timewarp_hand_limit(&mut self, base: usize) {
++        self.hand_page = self.hand_page.min(self.hand.len().saturating_sub(1)/crate::actions::N_HAND);
+         self.timewarp_hand_limit = if self.hand.len() > base {
+             self.hand.len()
+         } else {
+@@ -1139,6 +1151,7 @@ impl Player {
+             counters: Vec::new(),
+             cube_sources: Vec::new(),
+             discover_targets: Vec::new(),
++            previous_warband: Vec::new(),
+             hats: Vec::new(),
+             quests: Vec::new(),
+             rewards: Vec::new(),
+@@ -1154,6 +1167,7 @@ impl Player {
+             chronum_granted_turn: 0,
+             buddy_button: None,
+             timewarp_hand_limit: 0,
++            hand_page: 0,
+             triples_held: false,
+             ended_turn: false,
+             last_opponent: None,
+diff --git a/crates/taverngym/tests/complex_interactions.rs b/crates/taverngym/tests/complex_interactions.rs
+index ef1a156..de231ba 100644
+--- a/crates/taverngym/tests/complex_interactions.rs
++++ b/crates/taverngym/tests/complex_interactions.rs
+@@ -468,21 +468,12 @@ fn timewarp_triples_keep_improvement_growth_but_reset_ordinary_progress() {
+ }
+ 
+ #[test]
+-fn mukla_uses_independent_big_banana_rolls_for_every_living_recipient() {
++fn mukla_gives_tavern_dish_bananas_to_every_living_recipient() {
+     use taverngym::script::{Me, script};
+     let mut kinds = std::collections::HashSet::new();
+     for seed in 17021..17041 {
+         let mut g = game(seed);
+-        let mut rng = g.rng.clone();
+-        let expected: Vec<CardId> = (0..9)
+-            .map(|_| {
+-                cid(if rng.chance(33, 100) {
+-                    "BG_TB_006"
+-                } else {
+-                    "BG_EX1_014t"
+-                })
+-            })
+-            .collect();
++        let expected = vec![cid("BG28_897"); 9];
+         let power = cid("TB_BaconShop_HP_038");
+         g.with_recruit(0, |c| {
+             script(power).unwrap().start_of_turn.unwrap()(
+@@ -508,7 +499,7 @@ fn mukla_uses_independent_big_banana_rolls_for_every_living_recipient() {
+         assert!(g.players.iter().skip(1).all(|p| p.hand.len() == 1));
+         kinds.extend(actual);
+     }
+-    assert_eq!(kinds.len(), 2);
++    assert_eq!(kinds.len(), 1);
+ }
+ 
+ #[test]
+diff --git a/crates/taverngym/tests/experimental_rules.rs b/crates/taverngym/tests/experimental_rules.rs
+index 7c241dd..e7ee371 100644
+--- a/crates/taverngym/tests/experimental_rules.rs
++++ b/crates/taverngym/tests/experimental_rules.rs
+@@ -252,6 +252,7 @@ fn tavern_visits_block_actions_and_suspend_ordinary_stat_watchers() {
+ #[test]
+ fn timewarp_takes_precedence_over_retained_turn_six_trinket() {
+     let mut g = experiment(PATCH);
++    g.cfg.lesser_trinket_turn = 6;
+     g.turn = 5;
+     g.start_turn();
+     assert!(matches!(
+@@ -349,7 +350,7 @@ fn baseline_keeps_default_contract_and_experimental_actions_are_opt_in() {
+     assert!(RulesConfig::from_json(r#"{"experimental_mdoe":true}"#).is_err());
+     let mut g = game(2);
+     assert!(!g.cfg.experimental_mode);
+-    assert!(!g.cfg.timewarp_enabled);
++    assert!(g.cfg.timewarp_enabled);
+     assert!(
+         serde_json::to_value(RulesConfig::default())
+             .unwrap()
+@@ -391,11 +392,11 @@ fn minor_visit_includes_second_power_and_offers_have_fixed_shape() {
+                 3
+             );
+             assert_eq!(offer.iter().filter(|x| x.1 == 1).count(), 3);
+-            assert!(offer.windows(2).all(|x| x[0].1 <= x[1].1));
++            assert!(offer.windows(2).all(|x| x[0].1 >= x[1].1));
+             assert_eq!(
+                 offer
+                     .iter()
+-                    .filter(|x| db().get(x.0.card()).id.starts_with("BG34_HeroPowerSpell_"))
++                    .filter(|x| db().get(x.0.card()).id.contains("_HeroPowerSpell_"))
+                     .count(),
+                 usize::from(!major)
+             );
+@@ -416,7 +417,7 @@ fn minor_visit_includes_second_power_and_offers_have_fixed_shape() {
+     assert!(
+         offer
+             .iter()
+-            .all(|x| !db().get(x.0.card()).id.starts_with("BG34_HeroPowerSpell_"))
++            .all(|x| !db().get(x.0.card()).id.contains("_HeroPowerSpell_"))
+     );
+ }
+ 
+diff --git a/crates/taverngym/tests/mechanics.rs b/crates/taverngym/tests/mechanics.rs
+index ceca8da..456fb45 100644
+--- a/crates/taverngym/tests/mechanics.rs
++++ b/crates/taverngym/tests/mechanics.rs
+@@ -414,6 +414,7 @@ fn the_action_cap_can_differ_by_turn() {
+ #[test]
+ fn dark_gift_offers_distinct_gifts() {
+     let mut g = game(13);
++    g.cfg.dark_gift_unlock_turn = 3; // legacy global button fixture
+     // Fast-forward to turn 3 with bots.
+     while g.turn < 3 {
+         for p in 0..8 {
+@@ -2196,6 +2197,7 @@ fn golden_pirates() {
+         combined: false,
+         held: false,
+         held_gold: 0,
++        timewarp_scroll: false,
+     });
+     play_last(&mut g, 0); // play the golden Laureate
+     let x = g.players[0].hand[0].item.as_minion().unwrap();
+@@ -4176,6 +4178,7 @@ fn remaining_dark_gifts_and_stages() {
+ fn dark_gift_compatibility() {
+     use taverngym::content::gift_fits;
+     let mut g = game(484);
++    g.cfg.dark_gift_unlock_turn = 3;
+     g.turn = 7;
+     let fits = |g: &mut Game, gift: &str, m: &str| {
+         g.with_recruit(0, |c| gift_fits(c, 0, cid(gift), db().get(cid(m)), 1))
+@@ -4218,6 +4221,7 @@ fn dark_gift_compatibility() {
+     // Every button offer: different gifts, each fitting its minion.
+     for seed in 0..30 {
+         let mut g = game(500 + seed);
++        g.cfg.dark_gift_unlock_turn = 3;
+         g.turn = 3 + (seed as u32 % 8);
+         g.players[0].gold = 10;
+         g.apply(0, Action::DarkGift).unwrap();
+@@ -4666,7 +4670,8 @@ fn a_reborn_creation_is_assembled_from_its_two_cards_again() {
+                 .filter_map(|h| h.item.as_minion())
+                 .find(|m| m.is_card("BG25_HERO_100pt"))?
+                 .clone();
+-            m.has(Kw::REBORN).then_some((g, m))
++            // Pick a pair with no summon/death stat buffs to isolate plain Reborn.
++            (m.attached == [cid("BG_LOE_012"), cid("BG25_001")]).then_some((g, m))
+         });
+     let (mut g, made) = built.expect("a Creation with Reborn among the picks tried");
+     assert_eq!(made.attached.len(), 2);
+@@ -5665,6 +5670,7 @@ fn demon_card_rules() {
+         combined: false,
+         held: false,
+         held_gold: 0,
++        timewarp_scroll: false,
+     });
+     g.apply(0, Action::Play { hand: 0, pos: 0 }).unwrap();
+     assert!(g.players[0].pending.is_empty());
+@@ -7256,7 +7262,7 @@ fn dark_gift_button_follows_the_client_slots() {
+     // typed Tier 4 options.
+     let murloc = |m: &Minion| taverngym::content::goes_with_type(db().get(m.card), Races::PIRATE);
+     let offer = |seed: u64, turn: u32| {
+-        let mut g = pirate_game(seed, turn, RulesConfig::default());
++        let mut g = pirate_game(seed, turn, RulesConfig { dark_gift_unlock_turn: 3, ..RulesConfig::default() });
+         g.apply(0, Action::DarkGift).unwrap();
+         discover_options(&g)
+     };
+@@ -7305,6 +7311,7 @@ fn dark_gift_button_follows_the_client_slots() {
+     let at = |t9_pct: u64, late_pct: u64, turn: u32| {
+         let cfg = RulesConfig {
+             dark_gift_t9_first_t5_pct: t9_pct,
++            dark_gift_unlock_turn: 3,
+             dark_gift_late_t6_pct: late_pct,
+             ..RulesConfig::default()
+         };
+@@ -7323,7 +7330,7 @@ fn dark_gift_button_follows_the_client_slots() {
+         let mut g = gift_game(
+             seed,
+             6,
+-            RulesConfig::default(),
++            RulesConfig { dark_gift_unlock_turn: 3, ..RulesConfig::default() },
+             &["PIRATE", "DRAGON"],
+             &["BG32_235", "BG36_520", "BG29_888"],
+         );
+@@ -7345,6 +7352,7 @@ fn dark_gift_button_follows_the_client_slots() {
+     for seed in 0..200 {
+         let turn = 3 + (seed as u32 % 9);
+         let mut g = game(9000 + seed);
++        g.cfg.dark_gift_unlock_turn = 3;
+         g.turn = turn;
+         g.players[0].gold = 10;
+         g.apply(0, Action::DarkGift).unwrap();
+diff --git a/crates/taverngym/tests/season15_release.rs b/crates/taverngym/tests/season15_release.rs
+new file mode 100644
+index 0000000..7d95466
+--- /dev/null
++++ b/crates/taverngym/tests/season15_release.rs
+@@ -0,0 +1,165 @@
++mod common;
++use common::*;
++use taverngym::cards::CardKind;
++use taverngym::content::{release_ready_held, timewarp};
++
++#[test]
++fn eternus_buys_in_the_major_timewarp_on_turn_one_and_unlocks_at_45() {
++    let mut g = game(77);
++    g.set_hero_power(0, 0, cid("BG37_HERO_301p"));
++    g.with_recruit(0, |c| c.run_player_hook(0, |s| s.start_of_turn, "start"));
++    assert!(g.players[0].skipping);
++    assert_eq!(g.players[0].gold, 0);
++    let Some(Pending::Timewarp { options, major: true, .. }) = g.players[0].pending.last() else { panic!("missing major visit") };
++    let i = options.iter().position(|(i, cost)| i.as_minion().is_some() && *cost<=2).unwrap();
++    let card = options[i].0.card();
++    g.apply(0,Action::Choose(i)).unwrap();
++    let slot = g.players[0].hand.iter().position(|h| h.item.card()==card).unwrap();
++    assert_eq!(g.players[0].hand[slot].held_gold,45);
++    g.with_recruit(0,|c| release_ready_held(c,0,44));
++    assert_eq!(g.players[0].hand[slot].locked,1);
++    g.with_recruit(0,|c| release_ready_held(c,0,1));
++    assert_eq!(g.players[0].hand[slot].locked,0);
++}
++
++#[test]
++fn vanessa_counts_minion_buys_for_this_turn() {
++    let mut g = game(78);
++    g.set_hero_power(0,0,cid("BG37_HERO_300p"));
++    g.players[0].gold=10;
++    let shop = g.players[0].shop.iter().position(|s| s.item.as_minion().is_some()).unwrap();
++    g.apply(0,Action::Buy(shop)).unwrap();
++    g.apply(0,Action::HeroPower(0)).unwrap();
++    g.apply(0,Action::Choose(0)).unwrap();
++    assert_eq!(db().get(g.players[0].hand.last().unwrap().item.card()).tier,2);
++    end_turn_all(&mut g);
++    assert_eq!(g.players[0].stats.minions_bought_turn,0);
++}
++
++#[test]
++fn all_four_invocations_give_permanent_stats_and_a_temporary_elemental_keyword() {
++    for (id, amount, kw) in [("BG37_890",6,Kw::DIVINE_SHIELD),("BG37_891",3,Kw::TAUNT),
++        ("BG37_892",4,Kw::REBORN),("BG37_893",5,Kw::WINDFURY)] {
++        let mut g=game(82);
++        set_board(&mut g,0,&["BGS_115","BG29_864t"]);
++        let before=stats(&g,0);
++        for i in 0..2 {
++            give(&mut g,0,id);
++            cast_on(&mut g,0,i);
++            assert_eq!(g.players[0].board[i].has(kw),i==0);
++            assert_eq!(stats(&g,0)[i],(before[i].0+amount,before[i].1+amount));
++        }
++        end_turn_all(&mut g);
++        assert!(!g.players[0].board[0].has(kw));
++        assert_eq!(stats(&g,0)[0],(before[0].0+amount,before[0].1+amount));
++    }
++}
++
++#[test]
++fn holmes_rewards_only_correct_guesses_and_the_golden_gives_two_copies() {
++    for (id,copies) in [("BG37_Giant_910",1),("BG37_Giant_910_G",2)] {
++        for correct in [false,true] {
++            let mut g=game(83);
++            set_board(&mut g,0,&[id]);
++            set_board(&mut g,1,&["BG29_864t"]);
++            g.players[0].next_opponent=Some(1);
++            g.apply(0,Action::Activate(0)).unwrap();
++            let Some(Pending::Discover{options,..})=g.players[0].pending.last() else {panic!("missing guess")};
++            let i=options.iter().position(|x|(x.card()==cid("BG29_864t"))==correct).unwrap();
++            g.apply(0,Action::Choose(i)).unwrap();
++            assert_eq!(g.players[0].hand.len(),if correct {copies} else {0});
++        }
++    }
++}
++
++#[test]
++fn nzoth_sleeps_and_reawakens_after_three_more_non_deity_aberrations() {
++    let mut g = game(79);
++    g.players[0].deity.as_mut().unwrap().card=cid("BGFYM_009");
++    set_board(&mut g,0,&["BG36_098";6]);
++    let mut c=combat_ctx(&mut g);
++    let six:Vec<_>=c.boards[0].iter().map(|m|m.eid).collect();
++    for (i,e) in six.into_iter().enumerate() {
++        c.destroy(e);
++        c.resolve_deaths();
++        if i==2 || i==5 {
++            let m=c.boards[0].iter().find(|m|m.is_card("BGFYM_009")).unwrap();
++            assert!(m.has(Kw::TAUNT));
++            let id=m.eid;
++            c.destroy(id);
++            c.resolve_deaths();
++        } else { assert!(!c.boards[0].iter().any(|m|m.is_card("BGFYM_009"))); }
++    }
++}
++
++#[test]
++fn previous_warband_spells_offer_prior_minions_with_the_printed_stats() {
++    for (spell, expected) in [("BG34_Treasure_902",(32,48)),("BG34_Treasure_966",(20,20))] {
++        let mut g=game(80);
++        g.players[0].previous_warband=vec![(cid("BG29_864t"),32,48,Kw::TAUNT)];
++        give(&mut g,0,spell);
++        play_last(&mut g,0);
++        g.apply(0,Action::Choose(0)).unwrap();
++        let m=g.players[0].hand.last().unwrap().item.as_minion().unwrap();
++        assert_eq!((m.atk,m.hp),expected);
++        assert_eq!(m.has(Kw::TAUNT),spell=="BG34_Treasure_902");
++    }
++}
++
++// Exercise normal and Golden minion recruit/combat hooks and spell play via real actions.
++// This catches broken routing and crashes; exact per-card effect assertions are separate.
++#[test]
++fn exercise_new_release_cards_at_their_playable_entry_points() {
++    let mut visited=0;
++    for d in db().iter().filter(|d|d.id.starts_with("BG37_") &&
++        (d.pools.minion || d.pools.spell || d.pools.timewarp || d.normal.is_some_and(|n| {
++            let b=db().get(n); b.pools.minion || b.pools.timewarp
++        }))) {
++        let mut g=game(1000+u64::from(d.cid.0));
++        set_board(&mut g,0,&["BG29_864t","BG25_001"]);
++        set_board(&mut g,1,&["BG29_864t","BG25_001"]);
++        g.players[0].tier=6;
++        if d.pools.timewarp && d.normal.is_none() {
++            let item=if d.kind==CardKind::Minion { Item::Minion(minion(&mut g,0,&d.id)) } else { Item::spell(d.cid) };
++            g.with_recruit(0,|c|timewarp::bought(c,0,item));
++        } else { give(&mut g,0,&d.id); }
++        if let Some(hand)=g.players[0].hand.iter().position(|h|h.item.card()==d.cid) {
++            let a=Action::Play{hand,pos:0};
++            if g.legal_mask(0)[a.encode()] { g.apply(0,a).unwrap(); }
++        }
++        for _ in 0..16 {
++            if g.players[0].pending.is_empty(){ break }
++            g.apply(0,Action::Choose(0)).unwrap();
++        }
++        let o=fight(&mut g);
++        assert!(!o.truncated,"{}",d.id);
++        visited+=1;
++    }
++    assert!(visited>=150,"only {visited} pool cards exercised");
++}
++
++
++#[test]
++fn ordinary_timewarped_thief_needs_six_previous_minions() {
++    let mut g = game(97);
++    for previous_size in [5, 6] {
++        g.players[0].previous_warband =
++            vec![(cid("BG29_864t"), 5, 5, Kw::default()); previous_size];
++        g.with_recruit(0, |c| {
++            let choices = timewarp::discover_cards(c, 0, true, 1, 512, false);
++            assert_eq!(choices.contains(&cid("BG34_Treasure_966")), previous_size >= 6);
++        });
++    }
++}
++
++#[test]
++fn december_first_server_bans_and_unbans() {
++    for id in ["BG34_HeroPowerSpell_017", "BG37_Giant_233", "BG37_Giant_233_G"] {
++        assert!(!db().get(cid(id)).pools.timewarp);
++    }
++    for id in ["BG36_MagicItem_412", "BG36_MagicItem_412t2"] {
++        assert!(!db().get(cid(id)).pools.trinket);
++    }
++    assert!(db().get(cid("BGS_121")).pools.minion);
++    assert!(db().get(cid("BG34_320")).pools.tier7);
++}
+diff --git a/crates/taverngym/tests/tw_quilboar_neutral.rs b/crates/taverngym/tests/tw_quilboar_neutral.rs
+index 4c4df2b..f5649e2 100644
+--- a/crates/taverngym/tests/tw_quilboar_neutral.rs
++++ b/crates/taverngym/tests/tw_quilboar_neutral.rs
+@@ -201,10 +201,10 @@ fn nalaa_buffs_one_minion_of_each_type_at_end_of_turn() {
+         let before = stats(&g, 0);
+         g.apply(0, Action::EndTurn).unwrap();
+         let s = stats(&g, 0);
+-        // Nalaa has no type.
+-        assert_eq!(s[0], before[0]);
++        // The 258741 client gives Nalaa all types. She fills a different type.
+         // Exactly one of the two Quilboar gets it.
+         let v = 3 * k * (1 + spells);
++        assert_eq!(s[0], (before[0].0 + v, before[0].1 + v));
+         let got = |i: usize| s[i] == (before[i].0 + v, before[i].1 + v);
+         assert!(got(1) != got(2), "{id} {spells}: {s:?}");
+         assert!(got(1) || s[1] == before[1]);
+@@ -255,7 +255,7 @@ fn lil_quilboar_gems_your_quilboar() {
+     let m = c.minion(piper).unwrap();
+     assert_eq!((m.atk, m.hp, m.gems), (5, 11, 3));
+     let m = c.minion(nalaa).unwrap();
+-    assert_eq!((m.atk, m.hp), (13, 13));
++    assert_eq!((m.atk, m.hp, m.gems), (16, 16, 3));
+     // Reborn comes back after the Deathrattle: no gems on it.
+     assert_eq!(c.boards[0].len(), 3);
+     assert_eq!((c.boards[0][0].atk, c.boards[0][0].hp), (5, 1));
+diff --git a/crates/taverngym/tests/validation.rs b/crates/taverngym/tests/validation.rs
+index c70fdee..3db3a0e 100644
+--- a/crates/taverngym/tests/validation.rs
++++ b/crates/taverngym/tests/validation.rs
+@@ -106,6 +106,7 @@ fn t05_t06_damage_caps_and_top_four() {
+ #[test]
+ fn t10_dark_gift_button_limits() {
+     let mut g = game(710);
++    g.cfg.dark_gift_unlock_turn = 3; // legacy global button fixture
+     g.players[0].gold = 10;
+     assert!(!g.can_dark_gift(0), "turn 1");
+     end_turn_all(&mut g);
+@@ -190,7 +191,8 @@ fn t20_yshaarj_lobby_bans() {
+ #[test]
+ fn t21_temporary_bans_are_in_no_pool() {
+     // Gentle Djinni (BGS_121), banned before, is back in 37.2.
+-    for id in ["BG34_Giant_585", "BG34_Giant_585_G", "BG32_MagicItem_300"] {
++    assert!(db().get(cid("BG34_Giant_585")).pools.timewarp); // 37.2 returning Vaelastrasz.
++    for id in ["BG32_MagicItem_300"] {
+         let p = db().get(cid(id)).pools;
+         assert!(!p.minion && !p.tier7 && !p.trinket && !p.timewarp, "{id}");
+     }
+@@ -277,9 +279,9 @@ fn t15_t16_trinket_turns_and_early_trinket_heroes() {
+         seen
+     };
+     use CardKind::{TrinketGreater as G, TrinketLesser as L};
+-    assert_eq!(offers(None), vec![(6, L), (9, G)]);
+-    assert_eq!(offers(Some("BG30_HERO_304p")), vec![(5, L), (6, L), (9, G)]);
+-    assert_eq!(offers(Some("BG32_HERO_002p")), vec![(6, L), (8, G), (9, G)]);
++    assert!(offers(None).is_empty());
++    assert_eq!(offers(Some("BG30_HERO_304p")), vec![(5, L)]);
++    assert_eq!(offers(Some("BG32_HERO_002p")), vec![(8, G)]);
+ }
+ 
+ /// An effect that triggers a Deathrattle does not kill the minion.
+@@ -342,13 +344,13 @@ fn timewarp_offer_follows_the_official_rules() {
+             let offer = g.with_recruit(0, |c| timewarp::offer(c, 0, major));
+             assert_eq!(offer.len(), 5, "seed {seed} major {major}");
+             let costs: Vec<i32> = offer.iter().map(|o| o.1).collect();
+-            assert!(costs.windows(2).all(|w| w[0] <= w[1]), "by cost: {costs:?}");
++            assert!(costs.windows(2).all(|w| w[0] >= w[1]), "by cost: {costs:?}");
+             assert_eq!(costs.iter().filter(|c| **c == 1).count(), 3, "{costs:?}");
+             let minions = offer.iter().filter(|o| o.0.as_minion().is_some()).count();
+             assert_eq!(minions, 3);
+             let powers = offer
+                 .iter()
+-                .filter(|o| db().get(o.0.card()).id.starts_with("BG34_HeroPowerSpell_"))
++                .filter(|o| db().get(o.0.card()).id.contains("_HeroPowerSpell_"))
+                 .count();
+             assert_eq!(powers, usize::from(!major), "seed {seed} major {major}");
+             // Two of the three minions are tied to the most common type (the warband is
+@@ -413,8 +415,9 @@ fn timewarp_visit_spends_chronum_and_keeps_the_rest() {
+     assert!(legal.contains(&Action::Choose(5).encode()), "leave");
+     // Buy a 1-Chronum card: it is in hand (no Gold spent), the visit goes on with 1 Chronum.
+     let gold = g.players[0].gold;
+-    let first = options[0].0.card();
+-    g.apply(0, Action::Choose(0)).unwrap();
++    let cheap = options.iter().position(|o| o.1 == 1 && o.0.as_minion().is_some()).unwrap();
++    let first = options[cheap].0.card();
++    g.apply(0, Action::Choose(cheap)).unwrap();
+     assert_eq!(g.players[0].gold, gold);
+     assert!(g.players[0].hand.iter().any(|h| h.item.card() == first));
+     let (rest, chronum, _) = timewarp(&g, 0).expect("still visiting");
+@@ -436,7 +439,7 @@ fn timewarp_visit_spends_chronum_and_keeps_the_rest() {
+         assert_eq!(timewarp(&g, 0).map_or(0, |v| v.1), left);
+     }
+     assert!(timewarp(&g, 0).is_none(), "0 Chronum: the visit is over");
+-    // With a full hand the cards wait for space instead of being lost.
++    // A full hand expands. The same learning interface can inspect and play the extra card.
+     let mut g = game(851);
+     g.cfg.content = taverngym::config::ContentMode::AllVanilla;
+     g.cfg.triple_copies = 99;
+@@ -453,8 +456,21 @@ fn timewarp_visit_spends_chronum_and_keeps_the_rest() {
+         .position(|o| o.0.as_minion().is_some() && o.1 == 1)
+         .unwrap();
+     g.apply(0, Action::Choose(i)).unwrap();
+-    assert_eq!(g.players[0].hand.len(), g.cfg.hand_size);
+-    assert_eq!(g.players[0].hand_queue.len(), 1);
++    assert_eq!(g.players[0].hand.len(), g.cfg.hand_size+1);
++    assert!(g.players[0].hand_queue.is_empty());
++    if let Some(Pending::Timewarp { options, .. })=g.players[0].pending.last() {
++        g.apply(0,Action::Choose(options.len())).unwrap();
++    }
++    let bought=g.players[0].hand[10].item.card();
++    let first=taverngym::obs::observe(&g,0);
++    assert!(g.legal_mask(0)[Action::NextHandPage.encode()]);
++    g.apply_index(0,Action::NextHandPage.encode()).unwrap();
++    assert_ne!(first.cards,taverngym::obs::observe(&g,0).cards);
++    let play=Action::Play{hand:0,pos:0}.encode();
++    assert!(g.legal_mask(0)[play]);
++    g.apply_index(0,play).unwrap();
++    assert!(g.players[0].board.iter().any(|m|m.card==bought));
++    assert_eq!(g.players[0].hand_page,0);
+ }
+ 
+ #[test]
+diff --git a/tests/test_blizzard_cards.py b/tests/test_blizzard_cards.py
+index b7125e0..7ba2f28 100644
+--- a/tests/test_blizzard_cards.py
++++ b/tests/test_blizzard_cards.py
+@@ -2,6 +2,7 @@
+ 
+ import importlib.util
+ import json
++import subprocess
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -58,8 +59,11 @@ def test_the_overlay_applies_to_the_table(tmp_path):
+     base.write_text(json.dumps(bz.base_table(), ensure_ascii=False), encoding="utf-8")
+     manual = bz.OVERLAY.with_name("37.2.manual.json")
+     text = gen.generate(["--base", str(base), "--overlay", str(bz.OVERLAY), "--overlay", str(manual)])
+-    # The committed table is the 37.0.2 table with both 37.2 overlays.
+-    assert text == bz.TABLE.read_text(encoding="utf-8")
++    # This test covers the archived preview generator. The release materializer
++    # then replaces the preview identifiers and pools using the shipped client.
++    preview = subprocess.check_output(["git","-C",str(ROOT),"show",
++        "1bdf5fdf4e54d0031643bf4976310bda8474dc67:crates/taverngym/data/cards.json"])
++    assert json.loads(text) == json.loads(preview)
+     db = json.loads(text)
+     cards = {c["id"]: c for c in db["cards"]}
+     new = list(o["new_cards"])
+diff --git a/tests/test_smoke.py b/tests/test_smoke.py
+index d87dd40..ef11abc 100644
+--- a/tests/test_smoke.py
++++ b/tests/test_smoke.py
+@@ -4,10 +4,8 @@ import taverngym
+ 
+ 
+ def test_versions_match_card_data():
+-    # The card table uses the pinned 37.0.2 client data and server overlay
+-    # (tools/overlays/37.0.2.json).
+     root = taverngym.REPO_ROOT
+-    meta = json.loads((root / "tools" / "overlays" / "37.0.2.json").read_text())["meta"]
++    meta = json.loads((root / "crates/taverngym/data/cards.json").read_bytes())["meta"]
+     assert taverngym.game_version() == meta["client_version"] == "37.2.0.258741"
+     assert taverngym.server_rules_version() == meta["server_patch"]
+     assert taverngym.version()
+diff --git a/tools/gen_carddb.py b/tools/gen_carddb.py
+index 01ad4aa..5983d3c 100644
+--- a/tools/gen_carddb.py
++++ b/tools/gen_carddb.py
+@@ -420,6 +420,8 @@ def generate(argv):
+     base = arg_values(argv, "--base")
+     if base:
+         db = load_base(base[-1])
++        if db["meta"].get("client_version") == "37.2.0.258741" and "--overlay" not in argv:
++            overlays = []
+         touched = set()
+         for path in overlays:
+             db = apply_overlay(db, json.loads(path.read_text(encoding="utf-8")), touched)

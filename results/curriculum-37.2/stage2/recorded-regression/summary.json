@@ -1,0 +1,1386 @@
+{
+  "scope": "Historical local recorded-board proxy regression only. This does not participate in Stage 1 or Stage 2 selection and does not use a new human final exam.",
+  "status": "complete",
+  "seed_design": "Fresh common diagnostic simulation seed; original recorded source bank and draw scheme reused, original sealed simulation seed was not rerun.",
+  "original_7_3_note": "The older G1 7.297 result used an earlier effective configuration with scheduled Timewarp off. This uses current corrected 37.2 Timewarp-enabled full rules. Interpret the contemporaneous paired G1 reference, not a subtraction across those historical results.",
+  "seed": 883000000,
+  "games": 128,
+  "batch_size": 32,
+  "first_lobby_only": true,
+  "engine": "6c2afe6701810e7c",
+  "build": "37.2.0.258741",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+  "bank_sources": 11,
+  "bank_boards": 116,
+  "stage1_acceptance_sha256": "8b2c71121e9d5f50fc28a61b34d56579660c1393b46c7225f66de300a3948d23",
+  "opponents": "Seven unscaled recorded-board seats, with the existing keyed independent seat-turn draws and unresolved original hidden state.",
+  "records": {
+    "script": {
+      "summary": {
+        "mean": 7.1328125,
+        "first": 0,
+        "top4": 2,
+        "eighth": 58,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 7,
+          "6": 21,
+          "7": 40,
+          "8": 58
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 127,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 4.0,
+              "board_size": 7.0,
+              "total_atk_hp": 76.0
+            }
+          },
+          "8": {
+            "reached": 127,
+            "reached_next": 105,
+            "end_recruit_n": 127,
+            "medians": {
+              "tier": 4.0,
+              "board_size": 7.0,
+              "total_atk_hp": 116.0
+            }
+          },
+          "9": {
+            "reached": 105,
+            "reached_next": 52,
+            "end_recruit_n": 105,
+            "medians": {
+              "tier": 5.0,
+              "board_size": 7.0,
+              "total_atk_hp": 137.0
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "script",
+          "policy_sha256": "native-bot_action",
+          "weights_tensor_sha256": null,
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": null,
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "f4dac01b1a2ae6830d1e06d5596c6bcc9058ec82721007bb465a87dd052e3580",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 8.508472100002109
+      }
+    },
+    "G1": {
+      "summary": {
+        "mean": 7.25,
+        "first": 0,
+        "top4": 1,
+        "eighth": 64,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 8,
+          "6": 13,
+          "7": 42,
+          "8": 64
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 127,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 2.0,
+              "board_size": 7.0,
+              "total_atk_hp": 79.5
+            }
+          },
+          "8": {
+            "reached": 127,
+            "reached_next": 107,
+            "end_recruit_n": 127,
+            "medians": {
+              "tier": 2.0,
+              "board_size": 7.0,
+              "total_atk_hp": 86.0
+            }
+          },
+          "9": {
+            "reached": 107,
+            "reached_next": 54,
+            "end_recruit_n": 107,
+            "medians": {
+              "tier": 3.0,
+              "board_size": 7.0,
+              "total_atk_hp": 96.0
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "G1",
+          "policy_sha256": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f",
+          "weights_tensor_sha256": "5653217979e75d87433c13a9311fb8ea7f47471c6d61ef901b1fc129fe30dc4a",
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": "historical stock ActionFilter",
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "a0390b6dfcad8b2face8d628a8da933e8eb4bfeb6e44b2b84f0ed6943eb91072",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 28.237062899992452
+      }
+    },
+    "old-script-3M": {
+      "summary": {
+        "mean": 6.6875,
+        "first": 0,
+        "top4": 8,
+        "eighth": 41,
+        "rank_counts": {
+          "1": 0,
+          "2": 1,
+          "3": 2,
+          "4": 5,
+          "5": 13,
+          "6": 27,
+          "7": 39,
+          "8": 41
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 128,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 2.0,
+              "board_size": 6.0,
+              "total_atk_hp": 90.5
+            }
+          },
+          "8": {
+            "reached": 128,
+            "reached_next": 122,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 2.0,
+              "board_size": 6.0,
+              "total_atk_hp": 116.0
+            }
+          },
+          "9": {
+            "reached": 122,
+            "reached_next": 80,
+            "end_recruit_n": 118,
+            "medians": {
+              "tier": 2.0,
+              "board_size": 6.0,
+              "total_atk_hp": 185.0
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "old-script-3M",
+          "policy_sha256": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958",
+          "weights_tensor_sha256": "14ed9793326a99fd87b843f081597c268999cce28d8eb1ef7393ad7dbf982b11",
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": "historical stock ActionFilter",
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "3f0a22583a52c8ba10a50bb6dfbaf8a71e70f4620e65cd739e49b916fdcf2c19",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 45.69872489999398
+      }
+    },
+    "stage1-19001-3M": {
+      "summary": {
+        "mean": 7.125,
+        "first": 0,
+        "top4": 1,
+        "eighth": 58,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 7,
+          "6": 25,
+          "7": 37,
+          "8": 58
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 128,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 84.5
+            }
+          },
+          "8": {
+            "reached": 128,
+            "reached_next": 111,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 103.0
+            }
+          },
+          "9": {
+            "reached": 111,
+            "reached_next": 66,
+            "end_recruit_n": 111,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 116.0
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "stage1-19001-3M",
+          "policy_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+          "weights_tensor_sha256": "837c6f5c27d27b9f36e94bbd719629ab4c8a9160052b1dfea8165871ddf2eb22",
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": "curriculum PageAwareFilter",
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "30b4e10c3a1558aa6c309c0d640f13f48070ff9693ad1730bb5246b73cbeeebe",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 105.1407862000051
+      }
+    },
+    "stage1-29003-3M": {
+      "summary": {
+        "mean": 7.0625,
+        "first": 0,
+        "top4": 1,
+        "eighth": 53,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 9,
+          "6": 24,
+          "7": 41,
+          "8": 53
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 127,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 90.0
+            }
+          },
+          "8": {
+            "reached": 127,
+            "reached_next": 117,
+            "end_recruit_n": 127,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 98.0
+            }
+          },
+          "9": {
+            "reached": 117,
+            "reached_next": 69,
+            "end_recruit_n": 117,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 111.0
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "stage1-29003-3M",
+          "policy_sha256": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e",
+          "weights_tensor_sha256": "0bbfc0756269252f254cbf7729b0936c6738d644027a4878088ce43da86c5df0",
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": "curriculum PageAwareFilter",
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "be3de57f2e4a07f45171d570dca318a6f36c69e1839916da00e419e258e569f1",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 88.77530380000826
+      }
+    },
+    "stage2-19001": {
+      "summary": {
+        "mean": 6.953125,
+        "first": 0,
+        "top4": 3,
+        "eighth": 51,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 3,
+          "5": 11,
+          "6": 26,
+          "7": 37,
+          "8": 51
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 128,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 92.5
+            }
+          },
+          "8": {
+            "reached": 128,
+            "reached_next": 121,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 114.0
+            }
+          },
+          "9": {
+            "reached": 121,
+            "reached_next": 74,
+            "end_recruit_n": 121,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 137.0
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "stage2-19001",
+          "policy_sha256": "87a611323fc504a15cacbaff5f4767de694d0369439919a5227b4a1262b6b806",
+          "weights_tensor_sha256": "1cba107eff10bb77eba0550bb29fe1a5485ee9f7f355163e1a2fe4184eccb0d2",
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": "curriculum PageAwareFilter",
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "fd3a533de610aba64c5007624cbb84af6f74dce76f9830fa3848dc159bd6b678",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 99.8795267999958
+      }
+    },
+    "stage2-29003": {
+      "summary": {
+        "mean": 6.703125,
+        "first": 0,
+        "top4": 10,
+        "eighth": 44,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 9,
+          "5": 18,
+          "6": 15,
+          "7": 41,
+          "8": 44
+        },
+        "turns": {
+          "7": {
+            "reached": 128,
+            "reached_next": 127,
+            "end_recruit_n": 128,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 95.0
+            }
+          },
+          "8": {
+            "reached": 127,
+            "reached_next": 120,
+            "end_recruit_n": 127,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 110.0
+            }
+          },
+          "9": {
+            "reached": 120,
+            "reached_next": 89,
+            "end_recruit_n": 120,
+            "medians": {
+              "tier": 1.0,
+              "board_size": 7.0,
+              "total_atk_hp": 141.5
+            }
+          }
+        }
+      },
+      "receipt": {
+        "identity": {
+          "seat": 0,
+          "opponent_seats": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "build": "37.2.0.258741",
+          "native": "6c2afe6701810e7c",
+          "policy": "stage2-29003",
+          "policy_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a",
+          "weights_tensor_sha256": "fb25a278cdbc8c14b2ab09f496fe88d536175f6f3de3cf9a213bd55aa490c3cc",
+          "rules": {
+            "turn_action_caps": [
+              50
+            ],
+            "timewarp_enabled": true
+          },
+          "first_lobby_only": true,
+          "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+          "seed": 883000000,
+          "batch_size": 32,
+          "games": 128,
+          "inference": "CPU FP32 greedy, no autocast",
+          "action_filter": "curriculum PageAwareFilter",
+          "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+          "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+        },
+        "raw_sha256": "b9fae31e93293c65616a78649458bd13830153d4dd1a8eb3ad25f8b9200ca6cc",
+        "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+        "learner_rejected": 0,
+        "recorded_seat_rejected": 0,
+        "active_seconds": 188.4753367999947
+      }
+    }
+  },
+  "paired_vs_old_script_3M": {
+    "script": {
+      "mean_placement_difference": 0.4453125,
+      "ci95": [
+        0.2109375,
+        0.6796875
+      ],
+      "top4_rate_difference": -0.046875,
+      "eighth_rate_difference": 0.1328125,
+      "better_equal_worse": [
+        31,
+        41,
+        56
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 2.0,
+            "total_atk_hp": -13.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": -0.0078125,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": 2.0,
+            "total_atk_hp": -2.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.1328125,
+          "reached_rate_ci95": [
+            -0.2109375,
+            -0.0546875
+          ],
+          "both_snapshots": 98,
+          "conditional_median_differences": {
+            "tier": 3.0,
+            "total_atk_hp": -50.5
+          }
+        }
+      }
+    },
+    "G1": {
+      "mean_placement_difference": 0.5625,
+      "ci95": [
+        0.3046875,
+        0.828125
+      ],
+      "top4_rate_difference": -0.0546875,
+      "eighth_rate_difference": 0.1796875,
+      "better_equal_worse": [
+        26,
+        44,
+        58
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": -10.5
+          }
+        },
+        "8": {
+          "reached_rate_delta": -0.0078125,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": -26.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.1171875,
+          "reached_rate_ci95": [
+            -0.1953125,
+            -0.046875
+          ],
+          "both_snapshots": 99,
+          "conditional_median_differences": {
+            "tier": 1.0,
+            "total_atk_hp": -87.0
+          }
+        }
+      }
+    },
+    "stage1-19001-3M": {
+      "mean_placement_difference": 0.4375,
+      "ci95": [
+        0.1875,
+        0.6953125
+      ],
+      "top4_rate_difference": -0.0546875,
+      "eighth_rate_difference": 0.1328125,
+      "better_equal_worse": [
+        34,
+        35,
+        59
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -13.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -15.5
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.0859375,
+          "reached_rate_ci95": [
+            -0.15625,
+            -0.015625
+          ],
+          "both_snapshots": 101,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -63.0
+          }
+        }
+      }
+    },
+    "stage1-29003-3M": {
+      "mean_placement_difference": 0.375,
+      "ci95": [
+        0.1015625,
+        0.6484375
+      ],
+      "top4_rate_difference": -0.0546875,
+      "eighth_rate_difference": 0.09375,
+      "better_equal_worse": [
+        33,
+        37,
+        58
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -3.5
+          }
+        },
+        "8": {
+          "reached_rate_delta": -0.0078125,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -16.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.0390625,
+          "reached_rate_ci95": [
+            -0.1015625,
+            0.0234375
+          ],
+          "both_snapshots": 108,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -66.0
+          }
+        }
+      }
+    },
+    "stage2-19001": {
+      "mean_placement_difference": 0.265625,
+      "ci95": [
+        0.0078125,
+        0.515625
+      ],
+      "top4_rate_difference": -0.0390625,
+      "eighth_rate_difference": 0.078125,
+      "better_equal_worse": [
+        34,
+        44,
+        50
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 0.5
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -5.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.0078125,
+          "reached_rate_ci95": [
+            -0.0625,
+            0.0390625
+          ],
+          "both_snapshots": 112,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -43.0
+          }
+        }
+      }
+    },
+    "stage2-29003": {
+      "mean_placement_difference": 0.015625,
+      "ci95": [
+        -0.265625,
+        0.296875
+      ],
+      "top4_rate_difference": 0.015625,
+      "eighth_rate_difference": 0.0234375,
+      "better_equal_worse": [
+        41,
+        44,
+        43
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -1.5
+          }
+        },
+        "8": {
+          "reached_rate_delta": -0.0078125,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 3.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.015625,
+          "reached_rate_ci95": [
+            -0.0703125,
+            0.0390625
+          ],
+          "both_snapshots": 110,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": -44.0
+          }
+        }
+      }
+    }
+  },
+  "paired_vs_G1": {
+    "script": {
+      "mean_placement_difference": -0.1171875,
+      "ci95": [
+        -0.3359375,
+        0.109375
+      ],
+      "top4_rate_difference": 0.0078125,
+      "eighth_rate_difference": -0.046875,
+      "better_equal_worse": [
+        46,
+        49,
+        33
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 2.0,
+            "total_atk_hp": 0.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0234375
+          ],
+          "both_snapshots": 126,
+          "conditional_median_differences": {
+            "tier": 2.0,
+            "total_atk_hp": 29.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": -0.015625,
+          "reached_rate_ci95": [
+            -0.1015625,
+            0.0703125
+          ],
+          "both_snapshots": 91,
+          "conditional_median_differences": {
+            "tier": 2.0,
+            "total_atk_hp": 37.0
+          }
+        }
+      }
+    },
+    "old-script-3M": {
+      "mean_placement_difference": -0.5625,
+      "ci95": [
+        -0.828125,
+        -0.3046875
+      ],
+      "top4_rate_difference": 0.0546875,
+      "eighth_rate_difference": -0.1796875,
+      "better_equal_worse": [
+        58,
+        44,
+        26
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 10.5
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0078125,
+          "reached_rate_ci95": [
+            0.0,
+            0.0234375
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 26.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.1171875,
+          "reached_rate_ci95": [
+            0.046875,
+            0.1953125
+          ],
+          "both_snapshots": 99,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 87.0
+          }
+        }
+      }
+    },
+    "stage1-19001-3M": {
+      "mean_placement_difference": -0.125,
+      "ci95": [
+        -0.3359375,
+        0.09375
+      ],
+      "top4_rate_difference": 0.0,
+      "eighth_rate_difference": -0.046875,
+      "better_equal_worse": [
+        40,
+        56,
+        32
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 4.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0078125,
+          "reached_rate_ci95": [
+            0.0,
+            0.0234375
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 9.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.03125,
+          "reached_rate_ci95": [
+            -0.046875,
+            0.109375
+          ],
+          "both_snapshots": 96,
+          "conditional_median_differences": {
+            "tier": -2.0,
+            "total_atk_hp": 11.0
+          }
+        }
+      }
+    },
+    "stage1-29003-3M": {
+      "mean_placement_difference": -0.1875,
+      "ci95": [
+        -0.3984375,
+        0.03125
+      ],
+      "top4_rate_difference": 0.0,
+      "eighth_rate_difference": -0.0859375,
+      "better_equal_worse": [
+        43,
+        57,
+        28
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 11.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0234375
+          ],
+          "both_snapshots": 126,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 12.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.078125,
+          "reached_rate_ci95": [
+            0.0,
+            0.15625
+          ],
+          "both_snapshots": 99,
+          "conditional_median_differences": {
+            "tier": -2.0,
+            "total_atk_hp": 21.0
+          }
+        }
+      }
+    },
+    "stage2-19001": {
+      "mean_placement_difference": -0.296875,
+      "ci95": [
+        -0.515625,
+        -0.078125
+      ],
+      "top4_rate_difference": 0.015625,
+      "eighth_rate_difference": -0.1015625,
+      "better_equal_worse": [
+        46,
+        57,
+        25
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 13.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0078125,
+          "reached_rate_ci95": [
+            0.0,
+            0.0234375
+          ],
+          "both_snapshots": 127,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 22.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.109375,
+          "reached_rate_ci95": [
+            0.046875,
+            0.1796875
+          ],
+          "both_snapshots": 104,
+          "conditional_median_differences": {
+            "tier": -2.0,
+            "total_atk_hp": 41.5
+          }
+        }
+      }
+    },
+    "stage2-29003": {
+      "mean_placement_difference": -0.546875,
+      "ci95": [
+        -0.796875,
+        -0.296875
+      ],
+      "top4_rate_difference": 0.0703125,
+      "eighth_rate_difference": -0.15625,
+      "better_equal_worse": [
+        58,
+        47,
+        23
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 15.5
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0234375
+          ],
+          "both_snapshots": 126,
+          "conditional_median_differences": {
+            "tier": -1.0,
+            "total_atk_hp": 27.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.1015625,
+          "reached_rate_ci95": [
+            0.03125,
+            0.171875
+          ],
+          "both_snapshots": 101,
+          "conditional_median_differences": {
+            "tier": -2.0,
+            "total_atk_hp": 40.0
+          }
+        }
+      }
+    }
+  },
+  "uncertainty": "Paired whole-game percentile bootstrap on this frozen 11-source bank. Recruitment medians are conditioned on observed end-recruit snapshots.",
+  "precision": "Both Stage 2 candidates and all five frozen references use CPU FP32. Historical CUDA BF16 scoring can differ per game.",
+  "stage2_acceptance_sha256": "6c8c37559ac46fb3f8ca27f10e4d4eb062522da363ae2533910745d6d65d7894",
+  "reused_reference_summary_sha256": "24a7a7335b6d3882d5379d8d1e8b4370cb17694e37994e8cc44d34f41c469215",
+  "paired_vs_own_stage1_parent": {
+    "stage2-19001": {
+      "mean_placement_difference": -0.171875,
+      "ci95": [
+        -0.3828125,
+        0.03125
+      ],
+      "top4_rate_difference": 0.015625,
+      "eighth_rate_difference": -0.0546875,
+      "better_equal_worse": [
+        46,
+        48,
+        34
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 12.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 11.5
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.078125,
+          "reached_rate_ci95": [
+            0.0234375,
+            0.140625
+          ],
+          "both_snapshots": 108,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 24.0
+          }
+        }
+      }
+    },
+    "stage2-29003": {
+      "mean_placement_difference": -0.359375,
+      "ci95": [
+        -0.6171875,
+        -0.09375
+      ],
+      "top4_rate_difference": 0.0703125,
+      "eighth_rate_difference": -0.0703125,
+      "better_equal_worse": [
+        57,
+        36,
+        35
+      ],
+      "turns": {
+        "7": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 128,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 9.0
+          }
+        },
+        "8": {
+          "reached_rate_delta": 0.0,
+          "reached_rate_ci95": [
+            -0.0234375,
+            0.0234375
+          ],
+          "both_snapshots": 126,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 22.0
+          }
+        },
+        "9": {
+          "reached_rate_delta": 0.0234375,
+          "reached_rate_ci95": [
+            -0.03125,
+            0.0859375
+          ],
+          "both_snapshots": 111,
+          "conditional_median_differences": {
+            "tier": 0.0,
+            "total_atk_hp": 31.0
+          }
+        }
+      }
+    }
+  }
+}

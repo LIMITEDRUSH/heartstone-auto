@@ -1,0 +1,910 @@
+{
+  "protocol_sha256": "a66155d4b1b4ed755b6ab486bb3685ba78085085f64db4ab3c3d9aba9323df56",
+  "reviewer_sha256": "b407137db9bafdab93ce8f863dffce6e938540d90ec1567b90e9bf6a6e205ec0",
+  "seeds": {
+    "19001": {
+      "phases": {
+        "0.05": {
+          "A": {
+            "decisions": 395,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 40,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 4369,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 246,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          },
+          "B": {
+            "decisions": 309,
+            "proposed_upgrades": 15,
+            "accepted_upgrades": 15,
+            "biased_decisions": 309,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 40,
+            "upgrade_lobbies": 15,
+            "recorded_turns": 4321,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 205,
+            "optimizer_upgrades": 10,
+            "optimizer_biased_decisions": 205
+          }
+        },
+        "0.025": {
+          "A": {
+            "decisions": 408,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 43,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 4475,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 260,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          },
+          "B": {
+            "decisions": 306,
+            "proposed_upgrades": 13,
+            "accepted_upgrades": 13,
+            "biased_decisions": 306,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 44,
+            "upgrade_lobbies": 13,
+            "recorded_turns": 4376,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 192,
+            "optimizer_upgrades": 7,
+            "optimizer_biased_decisions": 192
+          }
+        },
+        "0.0": {
+          "A": {
+            "decisions": 677,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 87,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 8851,
+            "ppo": 20000,
+            "training_games": 120,
+            "optimizer_contexts": 393,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          },
+          "B": {
+            "decisions": 816,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 89,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 8876,
+            "ppo": 20000,
+            "training_games": 120,
+            "optimizer_contexts": 499,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          }
+        }
+      },
+      "receipts": {
+        "A": {
+          "arm": "A",
+          "seed": 19001,
+          "identity": "4bd4c9e8fa88dfc329d37a10bb51ba47239d224e7e33c0146a5e12c0ccabb941",
+          "added_ppo": 40000,
+          "cumulative_ppo": 6040000,
+          "parent_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+          "policy_sha256": "e41b63e4fb6ea6dba940e1e39276a2049ec56c6169638c45d7a4bbc03d8a058d",
+          "optimizer_steps": 16,
+          "exported_policy_bias": 0,
+          "zero_offset_ppo": 40000
+        },
+        "B": {
+          "arm": "B",
+          "seed": 19001,
+          "identity": "4bd4c9e8fa88dfc329d37a10bb51ba47239d224e7e33c0146a5e12c0ccabb941",
+          "added_ppo": 40000,
+          "cumulative_ppo": 6040000,
+          "parent_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+          "policy_sha256": "4cf810d1e9e73cfa5b5745cb53672d3b86b47f1e70180fddd50c4742c57a7590",
+          "optimizer_steps": 16,
+          "exported_policy_bias": 0,
+          "zero_offset_ppo": 20000
+        }
+      },
+      "probe": {
+        "A": {
+          "roots": 16,
+          "legal_upgrade": 16,
+          "upgrade_median": 2.787855990504795e-08,
+          "upgrade_min": 5.184542239966561e-10,
+          "upgrade_max": 3.139938826279831e-06,
+          "expected_upgrades_one_choice_per_root": 5.5359569159918465e-06,
+          "greedy_upgrades": 0,
+          "greedy_target_buys": 3,
+          "rows": [
+            {
+              "id": "confirm.19001.180.t5.paid",
+              "upward_probability": 2.428814482868802e-09,
+              "triple_purchase_probability": 0.0011164606548845768,
+              "greedy": 232
+            },
+            {
+              "id": "confirm.19001.135.t5.paid",
+              "upward_probability": 4.932307717808726e-08,
+              "triple_purchase_probability": 6.418314569600625e-06,
+              "greedy": 201
+            },
+            {
+              "id": "confirm.19001.078.t5.paid",
+              "upward_probability": 6.434040855651801e-09,
+              "triple_purchase_probability": 0.00687224930152297,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.015.t5.paid",
+              "upward_probability": 5.1933032096940224e-08,
+              "triple_purchase_probability": 0.24068093299865723,
+              "greedy": 128
+            },
+            {
+              "id": "confirm.19001.172.t6.paid",
+              "upward_probability": 1.0493661495303286e-09,
+              "triple_purchase_probability": 0.002877583261579275,
+              "greedy": 229
+            },
+            {
+              "id": "confirm.19001.094.t5.paid",
+              "upward_probability": 2.7704150085128276e-09,
+              "triple_purchase_probability": 0.0057739755138754845,
+              "greedy": 211
+            },
+            {
+              "id": "confirm.19001.154.t5.paid",
+              "upward_probability": 6.060059565271558e-09,
+              "triple_purchase_probability": 0.0017548608593642712,
+              "greedy": 225
+            },
+            {
+              "id": "confirm.19001.021.t5.paid",
+              "upward_probability": 4.0822754954206175e-07,
+              "triple_purchase_probability": 0.355223685503006,
+              "greedy": 9
+            },
+            {
+              "id": "confirm.19001.075.t6.free",
+              "upward_probability": 5.184542239966561e-10,
+              "triple_purchase_probability": 0.002399029675871134,
+              "greedy": 208
+            },
+            {
+              "id": "confirm.19001.141.t6.free",
+              "upward_probability": 3.139938826279831e-06,
+              "triple_purchase_probability": 3.368734905961901e-05,
+              "greedy": 11
+            },
+            {
+              "id": "confirm.19001.149.t6.free",
+              "upward_probability": 1.7402129737220662e-09,
+              "triple_purchase_probability": 0.0026002624072134495,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.150.t6.free",
+              "upward_probability": 2.289151979084636e-09,
+              "triple_purchase_probability": 0.0034426357597112656,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.027.t7.free",
+              "upward_probability": 1.0282980866804792e-07,
+              "triple_purchase_probability": 0.6146081686019897,
+              "greedy": 8
+            },
+            {
+              "id": "confirm.19001.145.t6.free",
+              "upward_probability": 1.9528368966348353e-07,
+              "triple_purchase_probability": 0.13154688477516174,
+              "greedy": 128
+            },
+            {
+              "id": "confirm.19001.155.t8.free",
+              "upward_probability": 1.0304861461918335e-06,
+              "triple_purchase_probability": 0.0017915042117238045,
+              "greedy": 11
+            },
+            {
+              "id": "confirm.19001.069.t8.free",
+              "upward_probability": 5.346443003872992e-07,
+              "triple_purchase_probability": 0.6175501346588135,
+              "greedy": 12
+            }
+          ]
+        },
+        "B": {
+          "roots": 16,
+          "legal_upgrade": 16,
+          "upgrade_median": 2.579997770979503e-09,
+          "upgrade_min": 1.571017760326754e-10,
+          "upgrade_max": 3.013522700712201e-06,
+          "expected_upgrades_one_choice_per_root": 3.7828772292414214e-06,
+          "greedy_upgrades": 0,
+          "greedy_target_buys": 4,
+          "rows": [
+            {
+              "id": "confirm.19001.180.t5.paid",
+              "upward_probability": 4.316546009519584e-10,
+              "triple_purchase_probability": 0.0014165362808853388,
+              "greedy": 232
+            },
+            {
+              "id": "confirm.19001.135.t5.paid",
+              "upward_probability": 3.736095433026776e-09,
+              "triple_purchase_probability": 4.226078544888878e-06,
+              "greedy": 225
+            },
+            {
+              "id": "confirm.19001.078.t5.paid",
+              "upward_probability": 1.42390010893223e-09,
+              "triple_purchase_probability": 0.005952948238700628,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.015.t5.paid",
+              "upward_probability": 2.7331179097700442e-08,
+              "triple_purchase_probability": 0.32455918192863464,
+              "greedy": 128
+            },
+            {
+              "id": "confirm.19001.172.t6.paid",
+              "upward_probability": 2.1138778227847155e-10,
+              "triple_purchase_probability": 0.00176439736969769,
+              "greedy": 229
+            },
+            {
+              "id": "confirm.19001.094.t5.paid",
+              "upward_probability": 6.39728936491224e-10,
+              "triple_purchase_probability": 0.005151544697582722,
+              "greedy": 211
+            },
+            {
+              "id": "confirm.19001.154.t5.paid",
+              "upward_probability": 7.570857829541922e-10,
+              "triple_purchase_probability": 0.0012714103795588017,
+              "greedy": 225
+            },
+            {
+              "id": "confirm.19001.021.t5.paid",
+              "upward_probability": 1.0595110211397696e-07,
+              "triple_purchase_probability": 0.4100319445133209,
+              "greedy": 9
+            },
+            {
+              "id": "confirm.19001.075.t6.free",
+              "upward_probability": 1.571017760326754e-10,
+              "triple_purchase_probability": 0.0019075151067227125,
+              "greedy": 211
+            },
+            {
+              "id": "confirm.19001.141.t6.free",
+              "upward_probability": 3.013522700712201e-06,
+              "triple_purchase_probability": 4.721127334050834e-05,
+              "greedy": 11
+            },
+            {
+              "id": "confirm.19001.149.t6.free",
+              "upward_probability": 4.1723210997268723e-10,
+              "triple_purchase_probability": 0.0015910896472632885,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.150.t6.free",
+              "upward_probability": 4.0129743972272536e-10,
+              "triple_purchase_probability": 0.002765625948086381,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.027.t7.free",
+              "upward_probability": 4.2918610887454633e-08,
+              "triple_purchase_probability": 0.5098556876182556,
+              "greedy": 8
+            },
+            {
+              "id": "confirm.19001.145.t6.free",
+              "upward_probability": 4.77186468117452e-08,
+              "triple_purchase_probability": 0.173610121011734,
+              "greedy": 9
+            },
+            {
+              "id": "confirm.19001.155.t8.free",
+              "upward_probability": 4.248631455538998e-07,
+              "triple_purchase_probability": 0.0035142055712640285,
+              "greedy": 11
+            },
+            {
+              "id": "confirm.19001.069.t8.free",
+              "upward_probability": 1.123962221072361e-07,
+              "triple_purchase_probability": 0.5892619490623474,
+              "greedy": 12
+            }
+          ]
+        },
+        "parent": {
+          "roots": 16,
+          "legal_upgrade": 16,
+          "upgrade_median": 2.784408703604413e-09,
+          "upgrade_min": 3.8873743113398973e-10,
+          "upgrade_max": 0.00010578775254543871,
+          "expected_upgrades_one_choice_per_root": 0.0001127731884480454,
+          "greedy_upgrades": 0,
+          "greedy_target_buys": 4,
+          "rows": [
+            {
+              "id": "confirm.19001.180.t5.paid",
+              "upward_probability": 5.13073472596659e-10,
+              "triple_purchase_probability": 0.0011528290342539549,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.135.t5.paid",
+              "upward_probability": 3.692130379207015e-09,
+              "triple_purchase_probability": 2.0146289898548275e-06,
+              "greedy": 225
+            },
+            {
+              "id": "confirm.19001.078.t5.paid",
+              "upward_probability": 1.5739408665282895e-09,
+              "triple_purchase_probability": 0.006316238548606634,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.015.t5.paid",
+              "upward_probability": 4.2746609807409186e-08,
+              "triple_purchase_probability": 0.2490159422159195,
+              "greedy": 128
+            },
+            {
+              "id": "confirm.19001.172.t6.paid",
+              "upward_probability": 3.8873743113398973e-10,
+              "triple_purchase_probability": 0.0016417477745562792,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.094.t5.paid",
+              "upward_probability": 8.648995963866923e-10,
+              "triple_purchase_probability": 0.004756164737045765,
+              "greedy": 211
+            },
+            {
+              "id": "confirm.19001.154.t5.paid",
+              "upward_probability": 1.5312702217329388e-09,
+              "triple_purchase_probability": 0.0010979132493957877,
+              "greedy": 225
+            },
+            {
+              "id": "confirm.19001.021.t5.paid",
+              "upward_probability": 1.3440703128253517e-07,
+              "triple_purchase_probability": 0.4609159231185913,
+              "greedy": 9
+            },
+            {
+              "id": "confirm.19001.075.t6.free",
+              "upward_probability": 4.851912205339204e-10,
+              "triple_purchase_probability": 0.001510170055553317,
+              "greedy": 211
+            },
+            {
+              "id": "confirm.19001.141.t6.free",
+              "upward_probability": 0.00010578775254543871,
+              "triple_purchase_probability": 3.0918406537239207e-06,
+              "greedy": 1
+            },
+            {
+              "id": "confirm.19001.149.t6.free",
+              "upward_probability": 6.068157643035477e-10,
+              "triple_purchase_probability": 0.001438333885744214,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.150.t6.free",
+              "upward_probability": 1.876687028001811e-09,
+              "triple_purchase_probability": 0.002296947641298175,
+              "greedy": 197
+            },
+            {
+              "id": "confirm.19001.027.t7.free",
+              "upward_probability": 2.236168370473024e-07,
+              "triple_purchase_probability": 0.4742650091648102,
+              "greedy": 8
+            },
+            {
+              "id": "confirm.19001.145.t6.free",
+              "upward_probability": 4.085597637981664e-08,
+              "triple_purchase_probability": 0.28052031993865967,
+              "greedy": 9
+            },
+            {
+              "id": "confirm.19001.155.t8.free",
+              "upward_probability": 6.374286840582499e-06,
+              "triple_purchase_probability": 0.0014985305024310946,
+              "greedy": 11
+            },
+            {
+              "id": "confirm.19001.069.t8.free",
+              "upward_probability": 1.579911526050637e-07,
+              "triple_purchase_probability": 0.529022753238678,
+              "greedy": 12
+            }
+          ]
+        }
+      }
+    },
+    "29003": {
+      "phases": {
+        "0.05": {
+          "A": {
+            "decisions": 437,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 44,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 4441,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 324,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          },
+          "B": {
+            "decisions": 303,
+            "proposed_upgrades": 19,
+            "accepted_upgrades": 19,
+            "biased_decisions": 303,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 44,
+            "upgrade_lobbies": 19,
+            "recorded_turns": 4363,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 240,
+            "optimizer_upgrades": 14,
+            "optimizer_biased_decisions": 240
+          }
+        },
+        "0.025": {
+          "A": {
+            "decisions": 467,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 48,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 4377,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 344,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          },
+          "B": {
+            "decisions": 347,
+            "proposed_upgrades": 11,
+            "accepted_upgrades": 11,
+            "biased_decisions": 347,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 42,
+            "upgrade_lobbies": 11,
+            "recorded_turns": 4413,
+            "ppo": 10000,
+            "training_games": 60,
+            "optimizer_contexts": 265,
+            "optimizer_upgrades": 7,
+            "optimizer_biased_decisions": 265
+          }
+        },
+        "0.0": {
+          "A": {
+            "decisions": 859,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 94,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 8871,
+            "ppo": 20000,
+            "training_games": 120,
+            "optimizer_contexts": 647,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          },
+          "B": {
+            "decisions": 853,
+            "proposed_upgrades": 0,
+            "accepted_upgrades": 0,
+            "biased_decisions": 0,
+            "unassisted_greedy_upgrades": 0,
+            "context_lobbies": 87,
+            "upgrade_lobbies": 0,
+            "recorded_turns": 8883,
+            "ppo": 20000,
+            "training_games": 120,
+            "optimizer_contexts": 655,
+            "optimizer_upgrades": 0,
+            "optimizer_biased_decisions": 0
+          }
+        }
+      },
+      "receipts": {
+        "A": {
+          "arm": "A",
+          "seed": 29003,
+          "identity": "a9412bda8f94ad0c4c852a23ad3bc45b8d79a9e1a0a07ad1f410eaaaee8676cc",
+          "added_ppo": 40000,
+          "cumulative_ppo": 6040000,
+          "parent_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+          "policy_sha256": "45a037f34cf72d1f88dc13c36b9637586026d6f6ee8c4904ed3fee08b278975e",
+          "optimizer_steps": 16,
+          "exported_policy_bias": 0,
+          "zero_offset_ppo": 40000
+        },
+        "B": {
+          "arm": "B",
+          "seed": 29003,
+          "identity": "a9412bda8f94ad0c4c852a23ad3bc45b8d79a9e1a0a07ad1f410eaaaee8676cc",
+          "added_ppo": 40000,
+          "cumulative_ppo": 6040000,
+          "parent_sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+          "policy_sha256": "c721959aff005dc674ed358d401574d60323a4be3efe2e2575f503ffa15b481b",
+          "optimizer_steps": 16,
+          "exported_policy_bias": 0,
+          "zero_offset_ppo": 20000
+        }
+      },
+      "probe": {
+        "A": {
+          "roots": 16,
+          "legal_upgrade": 16,
+          "upgrade_median": 3.8206434282983537e-07,
+          "upgrade_min": 5.572237116169276e-10,
+          "upgrade_max": 6.450531600421527e-06,
+          "expected_upgrades_one_choice_per_root": 1.5864463421166874e-05,
+          "greedy_upgrades": 0,
+          "greedy_target_buys": 2,
+          "rows": [
+            {
+              "id": "confirm.29003.070.t5.paid",
+              "upward_probability": 6.681302266997591e-08,
+              "triple_purchase_probability": 0.007953296415507793,
+              "greedy": 48
+            },
+            {
+              "id": "confirm.29003.022.t5.paid",
+              "upward_probability": 6.238460770191523e-08,
+              "triple_purchase_probability": 2.2325559257296845e-05,
+              "greedy": 51
+            },
+            {
+              "id": "confirm.29003.144.t5.paid",
+              "upward_probability": 4.025914677185938e-07,
+              "triple_purchase_probability": 0.0034594684839248657,
+              "greedy": 224
+            },
+            {
+              "id": "confirm.29003.105.t5.paid",
+              "upward_probability": 4.3266578586553806e-07,
+              "triple_purchase_probability": 0.120256207883358,
+              "greedy": 219
+            },
+            {
+              "id": "confirm.29003.018.t5.paid",
+              "upward_probability": 4.25625927391593e-07,
+              "triple_purchase_probability": 0.054678671061992645,
+              "greedy": 205
+            },
+            {
+              "id": "confirm.29003.103.t5.paid",
+              "upward_probability": 3.8880489228176884e-07,
+              "triple_purchase_probability": 0.07497397810220718,
+              "greedy": 226
+            },
+            {
+              "id": "confirm.29003.097.t5.paid",
+              "upward_probability": 7.690971415286185e-07,
+              "triple_purchase_probability": 4.3293081830597657e-07,
+              "greedy": 226
+            },
+            {
+              "id": "confirm.29003.145.t5.paid",
+              "upward_probability": 3.753238217996113e-07,
+              "triple_purchase_probability": 0.003967784345149994,
+              "greedy": 49
+            },
+            {
+              "id": "confirm.29003.059.t8.free",
+              "upward_probability": 1.0358611035599097e-07,
+              "triple_purchase_probability": 0.013589246198534966,
+              "greedy": 86
+            },
+            {
+              "id": "confirm.29003.037.t7.free",
+              "upward_probability": 1.5787620100127242e-07,
+              "triple_purchase_probability": 7.306846327992389e-06,
+              "greedy": 70
+            },
+            {
+              "id": "confirm.29003.133.t7.free",
+              "upward_probability": 5.311990207701456e-06,
+              "triple_purchase_probability": 0.7899380922317505,
+              "greedy": 8
+            },
+            {
+              "id": "confirm.29003.010.t6.free",
+              "upward_probability": 2.007794535074936e-07,
+              "triple_purchase_probability": 0.005992090329527855,
+              "greedy": 50
+            },
+            {
+              "id": "confirm.29003.031.t7.free",
+              "upward_probability": 7.148781264731952e-07,
+              "triple_purchase_probability": 0.060620054602622986,
+              "greedy": 29
+            },
+            {
+              "id": "confirm.29003.129.t6.free",
+              "upward_probability": 5.572237116169276e-10,
+              "triple_purchase_probability": 5.5872780649224296e-05,
+              "greedy": 127
+            },
+            {
+              "id": "confirm.29003.155.t8.free",
+              "upward_probability": 9.583499549492558e-10,
+              "triple_purchase_probability": 1.340447306574788e-05,
+              "greedy": 126
+            },
+            {
+              "id": "confirm.29003.100.t6.free",
+              "upward_probability": 6.450531600421527e-06,
+              "triple_purchase_probability": 0.41983285546302795,
+              "greedy": 8
+            }
+          ]
+        },
+        "B": {
+          "roots": 16,
+          "legal_upgrade": 16,
+          "upgrade_median": 2.0641961384626484e-07,
+          "upgrade_min": 2.3766894008403483e-10,
+          "upgrade_max": 4.026996521133697e-06,
+          "expected_upgrades_one_choice_per_root": 9.191812750941608e-06,
+          "greedy_upgrades": 0,
+          "greedy_target_buys": 2,
+          "rows": [
+            {
+              "id": "confirm.29003.070.t5.paid",
+              "upward_probability": 4.3374782876526297e-08,
+              "triple_purchase_probability": 0.010689185000956059,
+              "greedy": 48
+            },
+            {
+              "id": "confirm.29003.022.t5.paid",
+              "upward_probability": 3.7723292933833363e-08,
+              "triple_purchase_probability": 3.153190846205689e-05,
+              "greedy": 51
+            },
+            {
+              "id": "confirm.29003.144.t5.paid",
+              "upward_probability": 2.226954052275687e-07,
+              "triple_purchase_probability": 0.009397963993251324,
+              "greedy": 224
+            },
+            {
+              "id": "confirm.29003.105.t5.paid",
+              "upward_probability": 2.648787926773366e-07,
+              "triple_purchase_probability": 0.1206476241350174,
+              "greedy": 219
+            },
+            {
+              "id": "confirm.29003.018.t5.paid",
+              "upward_probability": 2.4801548192954215e-07,
+              "triple_purchase_probability": 0.05319080129265785,
+              "greedy": 205
+            },
+            {
+              "id": "confirm.29003.103.t5.paid",
+              "upward_probability": 2.2323052917272435e-07,
+              "triple_purchase_probability": 0.056474559009075165,
+              "greedy": 226
+            },
+            {
+              "id": "confirm.29003.097.t5.paid",
+              "upward_probability": 3.761747393582482e-07,
+              "triple_purchase_probability": 7.932646894914797e-07,
+              "greedy": 226
+            },
+            {
+              "id": "confirm.29003.145.t5.paid",
+              "upward_probability": 1.9014382246496098e-07,
+              "triple_purchase_probability": 0.003144269110634923,
+              "greedy": 51
+            },
+            {
+              "id": "confirm.29003.059.t8.free",
+              "upward_probability": 7.292452863794097e-08,
+              "triple_purchase_probability": 0.016026798635721207,
+              "greedy": 86
+            },
+            {
+              "id": "confirm.29003.037.t7.free",
+              "upward_probability": 6.568952670704675e-08,
+              "triple_purchase_probability": 1.0715603821154218e-05,
+              "greedy": 70
+            },
+            {
+              "id": "confirm.29003.133.t7.free",
+              "upward_probability": 2.945864252978936e-06,
+              "triple_purchase_probability": 0.8596369624137878,
+              "greedy": 8
+            },
+            {
+              "id": "confirm.29003.010.t6.free",
+              "upward_probability": 1.2131907567436429e-07,
+              "triple_purchase_probability": 0.00803285837173462,
+              "greedy": 50
+            },
+            {
+              "id": "confirm.29003.031.t7.free",
+              "upward_probability": 3.521789722071844e-07,
+              "triple_purchase_probability": 0.0586649589240551,
+              "greedy": 29
+            },
+            {
+              "id": "confirm.29003.129.t6.free",
+              "upward_probability": 2.3766894008403483e-10,
+              "triple_purchase_probability": 6.536906585097313e-05,
+              "greedy": 127
+            },
+            {
+              "id": "confirm.29003.155.t8.free",
+              "upward_probability": 3.65641072974654e-10,
+              "triple_purchase_probability": 1.140064705396071e-05,
+              "greedy": 126
+            },
+            {
+              "id": "confirm.29003.100.t6.free",
+              "upward_probability": 4.026996521133697e-06,
+              "triple_purchase_probability": 0.42962127923965454,
+              "greedy": 8
+            }
+          ]
+        },
+        "parent": {
+          "roots": 16,
+          "legal_upgrade": 16,
+          "upgrade_median": 3.733917708359513e-07,
+          "upgrade_min": 1.1297468516247022e-10,
+          "upgrade_max": 3.0669882107758895e-05,
+          "expected_upgrades_one_choice_per_root": 4.161942342761904e-05,
+          "greedy_upgrades": 0,
+          "greedy_target_buys": 2,
+          "rows": [
+            {
+              "id": "confirm.29003.070.t5.paid",
+              "upward_probability": 2.1645441847795155e-06,
+              "triple_purchase_probability": 0.035489071160554886,
+              "greedy": 48
+            },
+            {
+              "id": "confirm.29003.022.t5.paid",
+              "upward_probability": 2.0942938760981633e-07,
+              "triple_purchase_probability": 0.00012665950634982437,
+              "greedy": 51
+            },
+            {
+              "id": "confirm.29003.144.t5.paid",
+              "upward_probability": 2.699647438930697e-07,
+              "triple_purchase_probability": 0.00923768151551485,
+              "greedy": 224
+            },
+            {
+              "id": "confirm.29003.105.t5.paid",
+              "upward_probability": 4.0000071521717473e-07,
+              "triple_purchase_probability": 0.13753841817378998,
+              "greedy": 219
+            },
+            {
+              "id": "confirm.29003.018.t5.paid",
+              "upward_probability": 8.38494031540904e-07,
+              "triple_purchase_probability": 0.054943542927503586,
+              "greedy": 205
+            },
+            {
+              "id": "confirm.29003.103.t5.paid",
+              "upward_probability": 4.277724201529054e-07,
+              "triple_purchase_probability": 0.057549849152565,
+              "greedy": 226
+            },
+            {
+              "id": "confirm.29003.097.t5.paid",
+              "upward_probability": 2.6598490876494907e-07,
+              "triple_purchase_probability": 3.7606881164720107e-07,
+              "greedy": 226
+            },
+            {
+              "id": "confirm.29003.145.t5.paid",
+              "upward_probability": 2.546343011999852e-07,
+              "triple_purchase_probability": 0.006542151793837547,
+              "greedy": 51
+            },
+            {
+              "id": "confirm.29003.059.t8.free",
+              "upward_probability": 2.9100517622282496e-06,
+              "triple_purchase_probability": 0.023743318393826485,
+              "greedy": 86
+            },
+            {
+              "id": "confirm.29003.037.t7.free",
+              "upward_probability": 1.223660746063615e-07,
+              "triple_purchase_probability": 1.2466998668969609e-05,
+              "greedy": 70
+            },
+            {
+              "id": "confirm.29003.133.t7.free",
+              "upward_probability": 3.0669882107758895e-05,
+              "triple_purchase_probability": 0.7632390856742859,
+              "greedy": 8
+            },
+            {
+              "id": "confirm.29003.010.t6.free",
+              "upward_probability": 4.042689170091762e-07,
+              "triple_purchase_probability": 0.015672624111175537,
+              "greedy": 50
+            },
+            {
+              "id": "confirm.29003.031.t7.free",
+              "upward_probability": 3.467828264547279e-07,
+              "triple_purchase_probability": 0.07373853027820587,
+              "greedy": 29
+            },
+            {
+              "id": "confirm.29003.129.t6.free",
+              "upward_probability": 1.1297468516247022e-10,
+              "triple_purchase_probability": 2.4953973479568958e-05,
+              "greedy": 127
+            },
+            {
+              "id": "confirm.29003.155.t8.free",
+              "upward_probability": 1.330511534280987e-10,
+              "triple_purchase_probability": 3.544784476616769e-06,
+              "greedy": 126
+            },
+            {
+              "id": "confirm.29003.100.t6.free",
+              "upward_probability": 2.3350005449174205e-06,
+              "triple_purchase_probability": 0.4582778215408325,
+              "greedy": 8
+            }
+          ]
+        }
+      }
+    }
+  }
+}

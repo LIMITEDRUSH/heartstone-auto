@@ -1,0 +1,106 @@
+{
+  "protocol_sha256": "838f2d0bf97cdea9738cd03c9ed248f7a84bd98d9a47b8c32396eb46dafd471a",
+  "evidence_sha256": {
+    "pilot": "f505b93d397ddb39a9ced524bf05d449d0fe8fb37aa865b360cfa6aac51b0db7",
+    "confirm": "c3d37f6f6c9b7474f5c5d923d21a4c77ae7b5b58d839e2d8ec0e30b222e90ffe"
+  },
+  "receipts_verified": true,
+  "phases": {
+    "pilot": {
+      "model": {
+        "branches": 32,
+        "T2_voluntary_freeze_paths": 16,
+        "T2_direct_end_verified": 0,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 0,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "unassisted": 32
+        }
+      },
+      "route": {
+        "branches": 32,
+        "T2_voluntary_freeze_paths": 0,
+        "T2_direct_end_verified": 32,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 32,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "complete": 31,
+          "partial": 1
+        }
+      },
+      "upgrade-and-end-only": {
+        "branches": 32,
+        "T2_voluntary_freeze_paths": 0,
+        "T2_direct_end_verified": 32,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 0,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "complete": 32
+        }
+      },
+      "raw-close-route": {
+        "branches": 32,
+        "T2_voluntary_freeze_paths": 16,
+        "T2_direct_end_verified": 0,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 0,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "complete": 25,
+          "partial": 7
+        }
+      }
+    },
+    "confirm": {
+      "model": {
+        "branches": 256,
+        "T2_voluntary_freeze_paths": 138,
+        "T2_direct_end_verified": 0,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 0,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "unassisted": 256
+        }
+      },
+      "route": {
+        "branches": 256,
+        "T2_voluntary_freeze_paths": 0,
+        "T2_direct_end_verified": 256,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 256,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "complete": 253,
+          "partial": 3
+        }
+      },
+      "upgrade-and-end-only": {
+        "branches": 256,
+        "T2_voluntary_freeze_paths": 0,
+        "T2_direct_end_verified": 256,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 0,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "complete": 256
+        }
+      },
+      "raw-close-route": {
+        "branches": 256,
+        "T2_voluntary_freeze_paths": 136,
+        "T2_direct_end_verified": 0,
+        "T2_direct_end_with_frozen_shop_after": 0,
+        "T3_opening_observed": 0,
+        "T3_opening_carryover_paths": 0,
+        "exact_open": {
+          "complete": 212,
+          "partial": 44
+        }
+      }
+    }
+  }
+}

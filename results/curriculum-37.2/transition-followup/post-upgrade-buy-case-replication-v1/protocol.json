@@ -1,0 +1,107 @@
+{
+  "source_protocol_sha256": "a201ab385c46c63ae8ca5d4407fda1b016df6b4a76de41766cd36c2a96f76d7f",
+  "source_evidence_sha256": "3e0eb0a44dbdf03954e5018fa7bb6a463e5465779cda3581aff3e70d15841df7",
+  "archives": {
+    "19001": {
+      "manifest": "fcee339cb117336a35e437902844650c9d2d6287a859715d6c4a5f4a0e6985c9",
+      "archive": "c7223eaca2216e02652fcb2d9dc72bfbb065ecd6d8281e4c71d7ee35aeba804d"
+    },
+    "29003": {
+      "manifest": "d6f19355843615b81bf6f745af16d5a25708343b8c43bd825583f5eecb2684b7",
+      "archive": "f232fdc55d13731b48b72d4c211c88fe6bdf1de31ce616601472afcdef3a05ff"
+    }
+  },
+  "source_sha256": {
+    "replicate_post_upgrade_buy37.py": "9711c70bd8d0b62da273967fcd022c13470b806825fc834ce3fa22eb67eb908e",
+    "evaluate_post_upgrade_buy37.py": "86366662b79013114cb953af9857199bc422cedee62ea60804e8fe2620847802",
+    "report_post_triple37.py": "37150ad9b380e6b3b2599d4ce4d54c862b35c0658772a891c6e2d8e0d17dab78"
+  },
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "futures": [
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407,
+    2408,
+    2409,
+    2410,
+    2411,
+    2412,
+    2413,
+    2414,
+    2415,
+    2416,
+    2417,
+    2418,
+    2419,
+    2420,
+    2421,
+    2422,
+    2423,
+    2424,
+    2425,
+    2426,
+    2427,
+    2428,
+    2429,
+    2430,
+    2431,
+    2432
+  ],
+  "arena": 2018000000,
+  "cases": [
+    {
+      "id": "19001.116.t5",
+      "seed": 19001,
+      "native_seed": 10882682043316483163,
+      "original_paired_sum": 24,
+      "original_effect": 2.0,
+      "direction": "gain"
+    },
+    {
+      "id": "19001.187.t5",
+      "seed": 19001,
+      "native_seed": 12815399603129249202,
+      "original_paired_sum": 8,
+      "original_effect": 0.6666666666666666,
+      "direction": "gain"
+    },
+    {
+      "id": "29003.099.t7",
+      "seed": 29003,
+      "native_seed": 5877562526033363464,
+      "original_paired_sum": -9,
+      "original_effect": -0.75,
+      "direction": "harm"
+    },
+    {
+      "id": "19001.045.t6",
+      "seed": 19001,
+      "native_seed": 15333357150915589966,
+      "original_paired_sum": -6,
+      "original_effect": -0.5,
+      "direction": "harm"
+    }
+  ],
+  "arms": [
+    "buy-now",
+    "alternative-now"
+  ],
+  "selection": "Only original primary model-decline roots. Within each direction, choose the two largest signed exact paired placement sums. Break first-place ties by root ID. Among exact ties at second place prefer a different checkpoint from the first case, then smallest root ID. No case repeats.",
+  "paired_design": "Common exact state after actual Upgrade. Same original buy and excluded-action alternative for each case, then unrestricted original policy in both arms. Use the new experiment namespace for both native and recorded-opponent RNG keys.",
+  "test": "Report case-specific placement advantage, paired bootstrap 95% intervals, two nonoverlapping 16-future halves in order and the one-sided exact sign test conditional on non-ties, oriented toward the preselected direction. Holm familywise correction over all four case tests. Case replication requires corrected p \u2264 .05, an oriented 95% lower bound above zero, and strictly positive means in both halves. The claims are conditional on the selected roots and fixed continuation policy and opponent data."
+}

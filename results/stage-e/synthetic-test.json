@@ -1,0 +1,94 @@
+{
+  "games": 320,
+  "decisions": {
+    "discover": 317,
+    "early": 320,
+    "late": 320
+  },
+  "repeats_per_action": 48,
+  "terminal_branches": 168384,
+  "sha256_concatenated_shard_digests": "4ca01fb220d92a0707636038713d7246404b32fd51f1f5085bec9deb2c3ff9ab",
+  "turn_range_by_kind": {
+    "early": [
+      4,
+      7
+    ],
+    "late": [
+      8,
+      11
+    ],
+    "discover": [
+      4,
+      15
+    ]
+  },
+  "models": {
+    "A1": {
+      "mean_regret": 0.25539323687553406,
+      "by_kind": {
+        "early": 0.24980469048023224,
+        "late": 0.2835937440395355,
+        "discover": 0.2327812761068344
+      },
+      "macro_difference_vs_A1_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "C1": {
+      "mean_regret": 0.20993238190809885,
+      "by_kind": {
+        "early": 0.2669921815395355,
+        "late": 0.18444009125232697,
+        "discover": 0.17836487293243408
+      },
+      "macro_difference_vs_A1_ci95": [
+        -0.07444325008933024,
+        -0.018357738137649925
+      ]
+    },
+    "D1": {
+      "mean_regret": 0.25810832778612774,
+      "by_kind": {
+        "early": 0.25501304864883423,
+        "late": 0.2927083671092987,
+        "discover": 0.22660356760025024
+      },
+      "macro_difference_vs_A1_ci95": [
+        -0.010572781242616973,
+        0.017860903997320897
+      ]
+    },
+    "E1": {
+      "mean_regret": 0.2697466313838959,
+      "by_kind": {
+        "early": 0.2656900882720947,
+        "late": 0.29407554864883423,
+        "discover": 0.24947425723075867
+      },
+      "macro_difference_vs_A1_ci95": [
+        -0.00019660904410420498,
+        0.030962937307678212
+      ]
+    },
+    "F1": {
+      "mean_regret": 0.2708534002304077,
+      "by_kind": {
+        "early": 0.26901039481163025,
+        "late": 0.29407554864883423,
+        "discover": 0.24947425723075867
+      },
+      "macro_difference_vs_A1_ci95": [
+        0.0006525642572176668,
+        0.03201904540832416
+      ]
+    }
+  },
+  "policy_sha256": {
+    "A1": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+    "C1": "b07e3b676578edaa586fd9a8ed63780c4d72dbcd447dd050bf6d678300d72832",
+    "D1": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b",
+    "E1": "b183016bd872de1e7ec9614a5d8acf6b42c49348815154d8c1af437967c25587",
+    "F1": "f4e4a6dcf858484a84aa050acb9ce85c825a0b420247bce01973170613ca8277"
+  }
+}

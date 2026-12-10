@@ -1,0 +1,343 @@
+{
+  "parent_sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+  "frozen_sha256": "b07e3b676578edaa586fd9a8ed63780c4d72dbcd447dd050bf6d678300d72832",
+  "selected_arm": "last-layer",
+  "selection": "minimum equal-kind validation regret among trained arms within +0.15 script placement of A1; if neither passes, minimum regret",
+  "a1_validation_script_placement": 3.1953125,
+  "validation_script_seed": 85000000,
+  "validation_script_games": 128,
+  "anchors": 6560,
+  "seed_ranges": {
+    "train": [
+      81000000,
+      3072,
+      24
+    ],
+    "val": [
+      82000000,
+      320,
+      48
+    ],
+    "test": [
+      83000000,
+      320,
+      48
+    ]
+  },
+  "train": {
+    "games": 3072,
+    "decisions": {
+      "discover": 3049,
+      "early": 3072,
+      "late": 3072
+    },
+    "repeats_per_action": 24,
+    "terminal_branches": 808896,
+    "sha256_concatenated_shard_digests": "3e6ec8a437d633def691e04dbd406142b0e9c97621b83aec19809159eef71d81",
+    "turn_range_by_kind": {
+      "early": [
+        4,
+        7
+      ],
+      "late": [
+        8,
+        11
+      ],
+      "discover": [
+        4,
+        15
+      ]
+    }
+  },
+  "val": {
+    "games": 320,
+    "decisions": {
+      "discover": 319,
+      "early": 320,
+      "late": 320
+    },
+    "repeats_per_action": 48,
+    "terminal_branches": 168768,
+    "sha256_concatenated_shard_digests": "cdb1e8a984f849abf08462e1a634fb7d7a6295c6d3542e3f684556d6d4e2279b",
+    "turn_range_by_kind": {
+      "early": [
+        4,
+        7
+      ],
+      "late": [
+        8,
+        11
+      ],
+      "discover": [
+        4,
+        14
+      ]
+    }
+  },
+  "arms": {
+    "heads": {
+      "history": [
+        {
+          "epoch": 0,
+          "mean_regret": 0.27408139407634735,
+          "by_kind": {
+            "early": 0.24401040375232697,
+            "late": 0.31425783038139343,
+            "discover": 0.26397594809532166
+          }
+        },
+        {
+          "epoch": 1,
+          "mean_regret": 0.2546796053647995,
+          "by_kind": {
+            "early": 0.30683594942092896,
+            "late": 0.21477864682674408,
+            "discover": 0.24242421984672546
+          }
+        },
+        {
+          "epoch": 2,
+          "mean_regret": 0.24144978821277618,
+          "by_kind": {
+            "early": 0.23255208134651184,
+            "late": 0.26250001788139343,
+            "discover": 0.22929726541042328
+          }
+        },
+        {
+          "epoch": 3,
+          "mean_regret": 0.23716413974761963,
+          "by_kind": {
+            "early": 0.23593750596046448,
+            "late": 0.25631511211395264,
+            "discover": 0.21923980116844177
+          }
+        },
+        {
+          "epoch": 4,
+          "mean_regret": 0.22807697455088297,
+          "by_kind": {
+            "early": 0.23261718451976776,
+            "late": 0.226888045668602,
+            "discover": 0.22472569346427917
+          }
+        },
+        {
+          "epoch": 5,
+          "mean_regret": 0.23297936717669168,
+          "by_kind": {
+            "early": 0.22714844346046448,
+            "late": 0.24908852577209473,
+            "discover": 0.22270113229751587
+          }
+        },
+        {
+          "epoch": 6,
+          "mean_regret": 0.24227642516295114,
+          "by_kind": {
+            "early": 0.29446616768836975,
+            "late": 0.222005233168602,
+            "discover": 0.2103578746318817
+          }
+        },
+        {
+          "epoch": 7,
+          "mean_regret": 0.22364995876948038,
+          "by_kind": {
+            "early": 0.23886719346046448,
+            "late": 0.22812500596046448,
+            "discover": 0.2039576768875122
+          }
+        },
+        {
+          "epoch": 8,
+          "mean_regret": 0.22121926645437875,
+          "by_kind": {
+            "early": 0.23457030951976776,
+            "late": 0.2252604216337204,
+            "discover": 0.20382706820964813
+          }
+        },
+        {
+          "epoch": 9,
+          "mean_regret": 0.23263996839523315,
+          "by_kind": {
+            "early": 0.2685546875,
+            "late": 0.2199869602918625,
+            "discover": 0.20937825739383698
+          }
+        },
+        {
+          "epoch": 10,
+          "mean_regret": 0.24957863489786783,
+          "by_kind": {
+            "early": 0.3131510615348816,
+            "late": 0.23593750596046448,
+            "discover": 0.19964733719825745
+          }
+        },
+        {
+          "epoch": 11,
+          "mean_regret": 0.23730305333932242,
+          "by_kind": {
+            "early": 0.24453125894069672,
+            "late": 0.26061198115348816,
+            "discover": 0.20676591992378235
+          }
+        },
+        {
+          "epoch": 12,
+          "mean_regret": 0.24142503241697946,
+          "by_kind": {
+            "early": 0.2959635555744171,
+            "late": 0.22278647124767303,
+            "discover": 0.20552507042884827
+          }
+        }
+      ],
+      "selected_epoch": 8,
+      "validation_regret": 0.22121926645437875,
+      "validation_script_placement": 3.296875,
+      "within_game_guard": true
+    },
+    "last-layer": {
+      "history": [
+        {
+          "epoch": 0,
+          "mean_regret": 0.27408139407634735,
+          "by_kind": {
+            "early": 0.24401040375232697,
+            "late": 0.31425783038139343,
+            "discover": 0.26397594809532166
+          }
+        },
+        {
+          "epoch": 1,
+          "mean_regret": 0.2484705795844396,
+          "by_kind": {
+            "early": 0.2878255546092987,
+            "late": 0.2175130397081375,
+            "discover": 0.24007314443588257
+          }
+        },
+        {
+          "epoch": 2,
+          "mean_regret": 0.24620095392068228,
+          "by_kind": {
+            "early": 0.23248696327209473,
+            "late": 0.27819010615348816,
+            "discover": 0.22792579233646393
+          }
+        },
+        {
+          "epoch": 3,
+          "mean_regret": 0.23248706261316934,
+          "by_kind": {
+            "early": 0.2331380397081375,
+            "late": 0.2559244930744171,
+            "discover": 0.20839865505695343
+          }
+        },
+        {
+          "epoch": 4,
+          "mean_regret": 0.22164342304070792,
+          "by_kind": {
+            "early": 0.22838540375232697,
+            "late": 0.2421875,
+            "discover": 0.19435736536979675
+          }
+        },
+        {
+          "epoch": 5,
+          "mean_regret": 0.21384385724862418,
+          "by_kind": {
+            "early": 0.22578124701976776,
+            "late": 0.229817733168602,
+            "discover": 0.18593259155750275
+          }
+        },
+        {
+          "epoch": 6,
+          "mean_regret": 0.23290236294269562,
+          "by_kind": {
+            "early": 0.2867187559604645,
+            "late": 0.24238280951976776,
+            "discover": 0.16960552334785461
+          }
+        },
+        {
+          "epoch": 7,
+          "mean_regret": 0.21193991601467133,
+          "by_kind": {
+            "early": 0.23164062201976776,
+            "late": 0.23352865874767303,
+            "discover": 0.17065046727657318
+          }
+        },
+        {
+          "epoch": 8,
+          "mean_regret": 0.21954057117303213,
+          "by_kind": {
+            "early": 0.24648438394069672,
+            "late": 0.23652343451976776,
+            "discover": 0.1756138950586319
+          }
+        },
+        {
+          "epoch": 9,
+          "mean_regret": 0.22011921803156534,
+          "by_kind": {
+            "early": 0.2676432132720947,
+            "late": 0.22408853471279144,
+            "discover": 0.16862590610980988
+          }
+        },
+        {
+          "epoch": 10,
+          "mean_regret": 0.24462845921516418,
+          "by_kind": {
+            "early": 0.31230467557907104,
+            "late": 0.24492187798023224,
+            "discover": 0.17665882408618927
+          }
+        },
+        {
+          "epoch": 11,
+          "mean_regret": 0.23213187356789908,
+          "by_kind": {
+            "early": 0.25605472922325134,
+            "late": 0.2604166567325592,
+            "discover": 0.17992423474788666
+          }
+        },
+        {
+          "epoch": 12,
+          "mean_regret": 0.22965294619401297,
+          "by_kind": {
+            "early": 0.2746744751930237,
+            "late": 0.23912762105464935,
+            "discover": 0.17515674233436584
+          }
+        }
+      ],
+      "selected_epoch": 7,
+      "validation_regret": 0.21193991601467133,
+      "validation_script_placement": 3.203125,
+      "within_game_guard": true
+    }
+  },
+  "hyperparameters": {
+    "seed": 8101,
+    "batch": 96,
+    "epochs": 12,
+    "temperature": 0.35,
+    "head_lr": 0.0005,
+    "shared_lr": 7e-05,
+    "weight_decay": 0.001,
+    "full_action_kl": 0.08,
+    "anchor_kl": 0.65,
+    "gradient_clip": 1.0
+  },
+  "engine_patch": "36.6.3.253932",
+  "torch": "2.14.1+cu130"
+}

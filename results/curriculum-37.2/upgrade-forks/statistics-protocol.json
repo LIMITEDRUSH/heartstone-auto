@@ -1,0 +1,16 @@
+{
+  "analysis_version": 1,
+  "training_seeds": [19001, 29003],
+  "independent_unit": "Original diagnostic simulation lobby, within each frozen model. Its decision points, futures and four arms always travel together.",
+  "population": "Full-rule cold lobbies visited by that model with seven opponents drawn from the fixed 40-source Firestone validation bank. Eligible targeted upgrade states are sampled within lobby. Each model supplies its own state distribution.",
+  "weighting": "For each arm first average its complete paired futures in a state, average eligible states in each hall, then average halls equally. Strata use only halls containing a matching baseline state. Count each hall once per stratum. Report nominal raw counts separately.",
+  "outcomes": ["mean final placement", "first rate", "top-four rate", "eighth rate"],
+  "primary_contrasts": ["up minus stay during independent model continuation", "interaction = (assisted up minus assisted stay) minus (model up minus model stay)"],
+  "additional_contrasts": ["up minus stay with assistance", "assisted minus model after up", "assisted minus model after stay"],
+  "intervals": {"method": "paired percentile resampling with replacement of original hall-level vectors, independently within seed/stratum", "draws": 10000, "generator": "NumPy PCG64", "seed": 179, "limits": [0.025, 0.975], "min_halls_for_interval": 2},
+  "sensitivity": "Repeat primary placement contrasts with the two independently reseeded futures only and separately with the original-stream future. An original-stream continuation may share randomness with target-state selection. Do not count futures as independent halls.",
+  "strata": ["all", "four prespecified windows", "preferred upgrade vs best alternative at root"],
+  "mechanisms": "Describe starting health, armor, price, board, recorded catalog growth representatives where available. During the intervention window report reach/observed counts, conditional health, armor, tier, board size and total attack + health, visible shop and acquisition/use/retention, and helper decisions. Treat post-action survival-conditioned differences as descriptive.",
+  "representatives": "Select the smallest available original hall index separately within each model and prespecified window, breaking ties by ascending state ID. Use the same four arms and all three futures. Display original-stream card actions, note any collapsed repeats, and link complete raw records. Choices do not depend on placements or treatment effects.",
+  "interpretation": "Negative placement differences favor the first named arm. Compare the two within-initial-action helper effects to interpret the interaction. Interpret assistance only for this prespecified visible limited helper. Different outcomes between model seeds can reflect different visited states and different continuation policies. Confidence intervals condition on these frozen checkpoints, diagnostic sampling rules and this opponent bank. No multiplicity correction or promotion decision."
+}

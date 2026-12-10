@@ -1,0 +1,36 @@
+{
+  "status": "PASS_FOR_TWO_ORDINARY_THIEF_CASES",
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "native_receipt_sha256": "4195270084bdc3a5fef1f2c4690c5269e82b0fc2b59ec2389df5dafc3f004743",
+  "seeds": [
+    771000000,
+    771000255
+  ],
+  "mechanism": "Seeded recruit fixture with client-observed previous-warband IDs and an injected spell in hand. Native legal Play and Choose actions only. Initial stats and keywords set to neutral for this effect.",
+  "scope": "Tests conditional post-cast behavior, card identity, Golden and recipient stats. Does not estimate live offer odds or test server-side cross-account storage, price, Master Thief, or ordinary Thief offer eligibility below six minions.",
+  "cases": [
+    {
+      "successor": "fcbc91a7f69ef075ab736cb3",
+      "seed_count": 256,
+      "legal_pick_branches": 768,
+      "offers_with_same_unordered_three_as_client": 6,
+      "all_prior_card_ids_exercised": true,
+      "all_picked_stats": [
+        20,
+        20
+      ]
+    },
+    {
+      "successor": "ebadf3562b1fedc97cb20935",
+      "seed_count": 256,
+      "legal_pick_branches": 768,
+      "offers_with_same_unordered_three_as_client": 8,
+      "all_prior_card_ids_exercised": true,
+      "all_picked_stats": [
+        20,
+        20
+      ]
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "decisions": 3000000,
+  "protocol_sha256": "3f7c9416e45ec12d279c1a1f802a57920da3be5c2ce1d974d2b44b54b3a958b1",
+  "policies": {
+    "script": "native-bot_action",
+    "baseline-3m": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958"
+  },
+  "raw_sha256": {
+    "script": "74b2d4d3e8b20dfadf635e6ccbf79c15a82c6b573ae89094dfb6ece0b957e097",
+    "baseline-3m": "8fb7f74231ab2772fcb76c539378ed44a85a41a69ba6f0da810de05e99ae6e68"
+  },
+  "placement": {
+    "script": {
+      "mean": 7.2421875,
+      "first": 0.0,
+      "top4": 0.015625
+    },
+    "baseline-3m": {
+      "mean": 6.6953125,
+      "first": 0.0,
+      "top4": 0.0546875
+    }
+  },
+  "place_counts": {
+    "script": {
+      "4": 2,
+      "5": 7,
+      "6": 18,
+      "7": 32,
+      "8": 69
+    },
+    "baseline-3m": {
+      "3": 2,
+      "4": 5,
+      "5": 15,
+      "6": 26,
+      "7": 40,
+      "8": 40
+    }
+  },
+  "turns": {
+    "script": {
+      "7": {
+        "reached_recruit": 128,
+        "reached_next_recruit": 128,
+        "eliminated_by_end_of_turn": 0,
+        "end_action_n": 128,
+        "timewarp_observed_games": 0,
+        "end_action_medians": {
+          "tier": 4.0,
+          "gold": 0.0,
+          "board_size": 7.0,
+          "total_atk_hp": 76.5
+        }
+      },
+      "8": {
+        "reached_recruit": 128,
+        "reached_next_recruit": 104,
+        "eliminated_by_end_of_turn": 24,
+        "end_action_n": 128,
+        "timewarp_observed_games": 4,
+        "end_action_medians": {
+          "tier": 4.0,
+          "gold": 0.5,
+          "board_size": 7.0,
+          "total_atk_hp": 111.0
+        }
+      },
+      "9": {
+        "reached_recruit": 104,
+        "reached_next_recruit": 53,
+        "eliminated_by_end_of_turn": 75,
+        "end_action_n": 103,
+        "timewarp_observed_games": 104,
+        "end_action_medians": {
+          "tier": 5.0,
+          "gold": 0.0,
+          "board_size": 7.0,
+          "total_atk_hp": 133.0
+        }
+      }
+    },
+    "baseline-3m": {
+      "7": {
+        "reached_recruit": 128,
+        "reached_next_recruit": 128,
+        "eliminated_by_end_of_turn": 0,
+        "end_action_n": 128,
+        "timewarp_observed_games": 0,
+        "end_action_medians": {
+          "tier": 2.0,
+          "gold": 0.0,
+          "board_size": 6.0,
+          "total_atk_hp": 93.0
+        }
+      },
+      "8": {
+        "reached_recruit": 128,
+        "reached_next_recruit": 122,
+        "eliminated_by_end_of_turn": 6,
+        "end_action_n": 128,
+        "timewarp_observed_games": 6,
+        "end_action_medians": {
+          "tier": 2.0,
+          "gold": 0.0,
+          "board_size": 6.0,
+          "total_atk_hp": 118.5
+        }
+      },
+      "9": {
+        "reached_recruit": 122,
+        "reached_next_recruit": 91,
+        "eliminated_by_end_of_turn": 37,
+        "end_action_n": 121,
+        "timewarp_observed_games": 122,
+        "end_action_medians": {
+          "tier": 2.0,
+          "gold": 0.0,
+          "board_size": 6.0,
+          "total_atk_hp": 183.0
+        }
+      }
+    }
+  },
+  "contrast_candidate_minus_reference": {
+    "script": {
+      "mean_placement": {
+        "difference": -0.546875,
+        "ci95": [
+          -0.796875,
+          -0.3046875
+        ]
+      },
+      "top4_rate": {
+        "difference": 0.0390625,
+        "ci95": [
+          0.0,
+          0.0859375
+        ]
+      },
+      "seventh_rate": {
+        "difference": 0.0625,
+        "ci95": [
+          -0.046875,
+          0.1796875
+        ]
+      },
+      "eighth_rate": {
+        "difference": -0.2265625,
+        "ci95": [
+          -0.3359375,
+          -0.109375
+        ]
+      },
+      "better_equal_worse": [
+        65,
+        37,
+        26
+      ],
+      "turns": {
+        "7": {
+          "reached_recruit_rate": {
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "reached_next_recruit_rate": {
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_end_recruit_n": 128,
+          "paired_end_recruit_median_differences": {
+            "tier": -2.0,
+            "total_atk_hp": 20.0
+          }
+        },
+        "8": {
+          "reached_recruit_rate": {
+            "difference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "reached_next_recruit_rate": {
+            "difference": 0.140625,
+            "ci95": [
+              0.0703125,
+              0.21875
+            ]
+          },
+          "paired_end_recruit_n": 128,
+          "paired_end_recruit_median_differences": {
+            "tier": -2.0,
+            "total_atk_hp": 9.0
+          }
+        },
+        "9": {
+          "reached_recruit_rate": {
+            "difference": 0.140625,
+            "ci95": [
+              0.0703125,
+              0.21875
+            ]
+          },
+          "reached_next_recruit_rate": {
+            "difference": 0.296875,
+            "ci95": [
+              0.1875,
+              0.40625
+            ]
+          },
+          "paired_end_recruit_n": 98,
+          "paired_end_recruit_median_differences": {
+            "tier": -3.0,
+            "total_atk_hp": 41.5
+          }
+        }
+      }
+    }
+  },
+  "interval_scope": "paired simulation game indices conditional on fixed checkpoints and source bank"
+}

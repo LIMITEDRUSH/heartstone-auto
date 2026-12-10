@@ -249,6 +249,7 @@ def hdt(root, directory):
 
 NATIVE_TAGS = {t.name: t for t in (*KEYWORDS, T.CARDTYPE, T.HEALTH, T.DAMAGE, T.ATK, T.ZONE,
                T.ZONE_POSITION, T.PREMIUM, T.CONTROLLER, T.WINDFURY, T.PLAYER_TECH_LEVEL, T.TURN)}
+NATIVE_TAGS["KEYWORD_RESILIENT"] = "KEYWORD_RESILIENT"
 TEXT_CHANGE = re.compile(r"TAG_CHANGE Entity=(.*?) tag=(\w+) value=(\S+)")
 TEXT_CREATE = re.compile(r"FULL_ENTITY - Creating ID=(\d+) CardID=(\w*)")
 TEXT_SHOW = re.compile(r"(?:SHOW|CHANGE)_ENTITY - Updating Entity=(.*?) CardID=(\w*)")
@@ -274,9 +275,9 @@ def native_id(text, game_eid):
     return int(match[1]) if match else None
 
 
-def native_boards(path):
+def native_boards(path, game_prefix=None):
     """Read only GameState's power stream; task list logging repeats power events."""
-    base = path.stem[:16]
+    base = game_prefix or path.stem[:16]
     result = []
     session = None
     segment = 0

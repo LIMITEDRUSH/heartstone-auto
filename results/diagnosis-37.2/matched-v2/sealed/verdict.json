@@ -1,0 +1,45 @@
+{
+  "candidate": "script-3000000",
+  "promoted": true,
+  "comparisons": {
+    "script": {
+      "mean_placement_difference": -0.671875,
+      "paired_seed_ci95": [
+        -0.828125,
+        -0.5234375
+      ]
+    },
+    "A1": {
+      "mean_placement_difference": -0.7395833333333334,
+      "paired_seed_ci95": [
+        -0.8932291666666666,
+        -0.5885416666666666
+      ]
+    },
+    "G1": {
+      "mean_placement_difference": -0.734375,
+      "paired_seed_ci95": [
+        -0.8697916666666666,
+        -0.5963541666666666
+      ]
+    },
+    "D1": {
+      "mean_placement_difference": -0.6458333333333334,
+      "paired_seed_ci95": [
+        -0.7890625,
+        -0.5026041666666666
+      ]
+    }
+  },
+  "native_vs_A1": {
+    "mean_placement_difference": -2.3958333333333335,
+    "paired_seed_ci95": [
+      -2.6484375,
+      -2.140625
+    ]
+  },
+  "existing_leader": "D1",
+  "games": 384,
+  "seed": 132000000,
+  "scope": "first-lobby simulator, conditional on known held-out source bank; new random seeds"
+}

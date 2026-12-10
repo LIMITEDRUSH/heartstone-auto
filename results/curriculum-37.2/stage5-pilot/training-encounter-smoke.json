@@ -1,0 +1,623 @@
+{
+  "seed": 1225100000,
+  "scope": "Eight CPU script-controlled learner lobbies per arm. No policy updates.",
+  "build": "6c2afe6701810e7c",
+  "arms": {
+    "A": {
+      "sampled_updates": 1,
+      "games": 8,
+      "terminal_evidence": {
+        "terminal_replay": 8
+      },
+      "placement_histogram": {
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "terminal_guard_unobserved": 0,
+      "observed_lobbies_with_combat_truncation": 0,
+      "observed_turn_cap": 0,
+      "observed_engine_stops": 0,
+      "by_turn": {
+        "6": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 57.5,
+          "attributions": {
+            "script": 8
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "7": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 86.0,
+          "attributions": {
+            "script": 8
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "8": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 129.0,
+          "attributions": {
+            "script": 8
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "9": {
+          "reached": 8,
+          "actual_combats": 7,
+          "actual_measurable": 7,
+          "median_opponent_attack_health": 125,
+          "attributions": {
+            "script": 7
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 1
+        },
+        "10": {
+          "reached": 7,
+          "actual_combats": 6,
+          "actual_measurable": 6,
+          "median_opponent_attack_health": 253.0,
+          "attributions": {
+            "script": 6
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 7
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 1
+        },
+        "11": {
+          "reached": 6,
+          "actual_combats": 5,
+          "actual_measurable": 5,
+          "median_opponent_attack_health": 415,
+          "attributions": {
+            "ghost": 2,
+            "script": 3
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 6
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 1
+        },
+        "12": {
+          "reached": 5,
+          "actual_combats": 3,
+          "actual_measurable": 3,
+          "median_opponent_attack_health": 528,
+          "attributions": {
+            "script": 3
+          },
+          "actual_recording_sources": 0,
+          "source_uses": {},
+          "distinct_sources_injected": 0,
+          "injected_seat_turns": 0,
+          "number_injected_per_lane": {
+            "0": 5
+          },
+          "mean_distinct_sources_per_injected_lobby": null,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 2
+        }
+      }
+    },
+    "B": {
+      "sampled_updates": 1,
+      "games": 8,
+      "terminal_evidence": {
+        "native": 8
+      },
+      "placement_histogram": {
+        "4": 2,
+        "5": 3,
+        "7": 1,
+        "8": 2
+      },
+      "terminal_guard_unobserved": 0,
+      "observed_lobbies_with_combat_truncation": 0,
+      "observed_turn_cap": 0,
+      "observed_engine_stops": 0,
+      "by_turn": {
+        "6": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 52.5,
+          "attributions": {
+            "injection": 8
+          },
+          "actual_recording_sources": 7,
+          "source_uses": {
+            "fs-38f9b8803466109d04b2bdda": 1,
+            "fs-49894631c7faf88077b75468": 1,
+            "fs-4b840ae404a62a6941919757": 2,
+            "fs-92393654fce6ae4287bf9aeb": 1,
+            "fs-a76e564bbfe4ca8e22f3aeb1": 1,
+            "fs-d09a9db7f29ed4d90c912013": 1,
+            "fs-e9b72ab6edaa9797d198ace2": 1
+          },
+          "distinct_sources_injected": 29,
+          "injected_seat_turns": 56,
+          "number_injected_per_lane": {
+            "7": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": 6.125,
+          "seven_seat_lobbies": 8,
+          "mean_distinct_in_complete_seven_draws": 6.125,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "7": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 74.5,
+          "attributions": {
+            "injection": 8
+          },
+          "actual_recording_sources": 7,
+          "source_uses": {
+            "fs-09a4f1db6bf1f4ce102568e7": 1,
+            "fs-61d3a7c24a83284fb327e6a8": 1,
+            "fs-7a62be7a06f0c84be797030e": 1,
+            "fs-a081c11ca8a9895595a5bc77": 1,
+            "fs-a1f7504b20246e7645713326": 2,
+            "fs-afe9e026699f57464eb4f242": 1,
+            "fs-d09a9db7f29ed4d90c912013": 1
+          },
+          "distinct_sources_injected": 28,
+          "injected_seat_turns": 56,
+          "number_injected_per_lane": {
+            "7": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": 6.5,
+          "seven_seat_lobbies": 8,
+          "mean_distinct_in_complete_seven_draws": 6.5,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "8": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 173.5,
+          "attributions": {
+            "injection": 8
+          },
+          "actual_recording_sources": 7,
+          "source_uses": {
+            "fs-2778ac918fa265924295c8ea": 1,
+            "fs-2d18f7f213d3fb0ff92ad274": 2,
+            "fs-375c5016efb4633bab520817": 1,
+            "fs-61d3a7c24a83284fb327e6a8": 1,
+            "fs-77995a23a453710bda72545e": 1,
+            "fs-8ce1468b14200ee7305c6b36": 1,
+            "fs-e9b72ab6edaa9797d198ace2": 1
+          },
+          "distinct_sources_injected": 20,
+          "injected_seat_turns": 54,
+          "number_injected_per_lane": {
+            "7": 6,
+            "6": 2
+          },
+          "mean_distinct_sources_per_injected_lobby": 5.875,
+          "seven_seat_lobbies": 6,
+          "mean_distinct_in_complete_seven_draws": 6.166666666666667,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "9": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 299.0,
+          "attributions": {
+            "injection": 7,
+            "ghost": 1
+          },
+          "actual_recording_sources": 7,
+          "source_uses": {
+            "fs-27803e1c3db41516a5021967": 1,
+            "fs-7741652ffb2a8e70383d7288": 1,
+            "fs-7a62be7a06f0c84be797030e": 1,
+            "fs-8ce1468b14200ee7305c6b36": 1,
+            "fs-a081c11ca8a9895595a5bc77": 1,
+            "fs-a1f7504b20246e7645713326": 1,
+            "fs-a6f553a7cc5bcf599cf52a43": 1
+          },
+          "distinct_sources_injected": 20,
+          "injected_seat_turns": 52,
+          "number_injected_per_lane": {
+            "7": 5,
+            "6": 2,
+            "5": 1
+          },
+          "mean_distinct_sources_per_injected_lobby": 5.5,
+          "seven_seat_lobbies": 5,
+          "mean_distinct_in_complete_seven_draws": 5.8,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "10": {
+          "reached": 7,
+          "actual_combats": 6,
+          "actual_measurable": 6,
+          "median_opponent_attack_health": 707.0,
+          "attributions": {
+            "injection": 6
+          },
+          "actual_recording_sources": 5,
+          "source_uses": {
+            "fs-01028408936e1fc6539f3f38": 1,
+            "fs-29521ccd392793acbfeb0631": 1,
+            "fs-38f9b8803466109d04b2bdda": 2,
+            "fs-57f9c1543d40c519c92c0816": 1,
+            "fs-b43d211b937f8d9cb85d0eaa": 1
+          },
+          "distinct_sources_injected": 17,
+          "injected_seat_turns": 41,
+          "number_injected_per_lane": {
+            "6": 2,
+            "7": 2,
+            "5": 3
+          },
+          "mean_distinct_sources_per_injected_lobby": 5.285714285714286,
+          "seven_seat_lobbies": 2,
+          "mean_distinct_in_complete_seven_draws": 6,
+          "fallback_draws": 0,
+          "missing_fights": 1
+        },
+        "11": {
+          "reached": 5,
+          "actual_combats": 5,
+          "actual_measurable": 5,
+          "median_opponent_attack_health": 572,
+          "attributions": {
+            "injection": 5
+          },
+          "actual_recording_sources": 4,
+          "source_uses": {
+            "fs-01028408936e1fc6539f3f38": 1,
+            "fs-7741652ffb2a8e70383d7288": 1,
+            "fs-7a62be7a06f0c84be797030e": 2,
+            "fs-9d2cafda3c75f752dc4c8173": 1
+          },
+          "distinct_sources_injected": 13,
+          "injected_seat_turns": 24,
+          "number_injected_per_lane": {
+            "5": 4,
+            "4": 1
+          },
+          "mean_distinct_sources_per_injected_lobby": 4.6,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "12": {
+          "reached": 4,
+          "actual_combats": 4,
+          "actual_measurable": 4,
+          "median_opponent_attack_health": 1220.5,
+          "attributions": {
+            "injection": 4
+          },
+          "actual_recording_sources": 4,
+          "source_uses": {
+            "fs-5d131fb82add9e663d863c0d": 1,
+            "fs-92393654fce6ae4287bf9aeb": 1,
+            "fs-9d2cafda3c75f752dc4c8173": 1,
+            "fs-d09a9db7f29ed4d90c912013": 1
+          },
+          "distinct_sources_injected": 10,
+          "injected_seat_turns": 16,
+          "number_injected_per_lane": {
+            "4": 2,
+            "5": 1,
+            "3": 1
+          },
+          "mean_distinct_sources_per_injected_lobby": 3.75,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        }
+      }
+    },
+    "C": {
+      "sampled_updates": 1,
+      "games": 8,
+      "terminal_evidence": {
+        "native": 8
+      },
+      "placement_histogram": {
+        "4": 2,
+        "5": 3,
+        "6": 2,
+        "7": 1
+      },
+      "terminal_guard_unobserved": 0,
+      "observed_lobbies_with_combat_truncation": 0,
+      "observed_turn_cap": 0,
+      "observed_engine_stops": 0,
+      "by_turn": {
+        "6": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 48.0,
+          "attributions": {
+            "injection": 8
+          },
+          "actual_recording_sources": 8,
+          "source_uses": {
+            "fs-0d1b4bfdccb14f47053e2cab": 1,
+            "fs-18c22a1c0a06fd5ee8a2e0f1": 1,
+            "fs-2f23847f4b8892c801708244": 1,
+            "fs-35657526aed2fad066d7690d": 1,
+            "fs-4d5bab5d568b3329222ca939": 1,
+            "fs-5b03cd6eed44e782dc3709d8": 1,
+            "fs-947e0756f17c81a1f29eebe5": 1,
+            "fs-f5683d5b4a78ab84f854b950": 1
+          },
+          "distinct_sources_injected": 50,
+          "injected_seat_turns": 56,
+          "number_injected_per_lane": {
+            "7": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": 6.875,
+          "seven_seat_lobbies": 8,
+          "mean_distinct_in_complete_seven_draws": 6.875,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "7": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 94.5,
+          "attributions": {
+            "injection": 8
+          },
+          "actual_recording_sources": 8,
+          "source_uses": {
+            "fs-35657526aed2fad066d7690d": 1,
+            "fs-4add244df34558f558ab614d": 1,
+            "fs-6418a58fb89f41c6b252c9cc": 1,
+            "fs-73bf155be01c42648b23041d": 1,
+            "fs-d33066e2c2d084b9b34d0080": 1,
+            "fs-e6d608e3d20c736c13b43da3": 1,
+            "fs-f75fa393d2d686590c1a4713": 1,
+            "fs-f9b419a201e8cc11afaf6e07": 1
+          },
+          "distinct_sources_injected": 49,
+          "injected_seat_turns": 56,
+          "number_injected_per_lane": {
+            "7": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": 6.875,
+          "seven_seat_lobbies": 8,
+          "mean_distinct_in_complete_seven_draws": 6.875,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "8": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 107.5,
+          "attributions": {
+            "injection": 8
+          },
+          "actual_recording_sources": 8,
+          "source_uses": {
+            "fs-04ae3d6d7951f73ec39c5cb1": 1,
+            "fs-225e00e2c57fe1e9bd7160a4": 1,
+            "fs-44b00a13c1e1d02b44c64073": 1,
+            "fs-6418a58fb89f41c6b252c9cc": 1,
+            "fs-9d2cafda3c75f752dc4c8173": 1,
+            "fs-ba537955f6a84e1e1aa6eb38": 1,
+            "fs-e9b72ab6edaa9797d198ace2": 1,
+            "fs-f9b419a201e8cc11afaf6e07": 1
+          },
+          "distinct_sources_injected": 46,
+          "injected_seat_turns": 56,
+          "number_injected_per_lane": {
+            "7": 8
+          },
+          "mean_distinct_sources_per_injected_lobby": 7,
+          "seven_seat_lobbies": 8,
+          "mean_distinct_in_complete_seven_draws": 7,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "9": {
+          "reached": 8,
+          "actual_combats": 8,
+          "actual_measurable": 8,
+          "median_opponent_attack_health": 305.5,
+          "attributions": {
+            "ghost": 1,
+            "injection": 7
+          },
+          "actual_recording_sources": 7,
+          "source_uses": {
+            "fs-73bf155be01c42648b23041d": 1,
+            "fs-a1f7504b20246e7645713326": 1,
+            "fs-aec03eed61e4af02fe1b0bb4": 1,
+            "fs-b43d211b937f8d9cb85d0eaa": 1,
+            "fs-bcb6b663f75fbeac693f51b9": 1,
+            "fs-f7561d0fe7b360ea76bd3e7f": 1,
+            "fs-fa39927ca5e62ca9e149f3aa": 1
+          },
+          "distinct_sources_injected": 44,
+          "injected_seat_turns": 55,
+          "number_injected_per_lane": {
+            "6": 1,
+            "7": 7
+          },
+          "mean_distinct_sources_per_injected_lobby": 6.75,
+          "seven_seat_lobbies": 7,
+          "mean_distinct_in_complete_seven_draws": 7,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "10": {
+          "reached": 6,
+          "actual_combats": 6,
+          "actual_measurable": 6,
+          "median_opponent_attack_health": 282.0,
+          "attributions": {
+            "injection": 6
+          },
+          "actual_recording_sources": 5,
+          "source_uses": {
+            "fs-30cd833a74648984c145df61": 1,
+            "fs-49a22e17ec011fb999167709": 2,
+            "fs-73668a6f224fb8db2cdbbc7d": 1,
+            "fs-aec03eed61e4af02fe1b0bb4": 1,
+            "fs-bb5172390d0c0f36201a3421": 1
+          },
+          "distinct_sources_injected": 30,
+          "injected_seat_turns": 35,
+          "number_injected_per_lane": {
+            "4": 1,
+            "7": 2,
+            "6": 2,
+            "5": 1
+          },
+          "mean_distinct_sources_per_injected_lobby": 5.833333333333333,
+          "seven_seat_lobbies": 2,
+          "mean_distinct_in_complete_seven_draws": 7,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "11": {
+          "reached": 5,
+          "actual_combats": 5,
+          "actual_measurable": 5,
+          "median_opponent_attack_health": 856,
+          "attributions": {
+            "injection": 5
+          },
+          "actual_recording_sources": 5,
+          "source_uses": {
+            "fs-09a4f1db6bf1f4ce102568e7": 1,
+            "fs-1c271ef988af48643e69aeb7": 1,
+            "fs-48d5b2808024f8556d0de562": 1,
+            "fs-4d5bab5d568b3329222ca939": 1,
+            "fs-56608b14a85e797f57bf0224": 1
+          },
+          "distinct_sources_injected": 22,
+          "injected_seat_turns": 22,
+          "number_injected_per_lane": {
+            "3": 1,
+            "4": 2,
+            "6": 1,
+            "5": 1
+          },
+          "mean_distinct_sources_per_injected_lobby": 4.4,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        },
+        "12": {
+          "reached": 1,
+          "actual_combats": 1,
+          "actual_measurable": 1,
+          "median_opponent_attack_health": 198,
+          "attributions": {
+            "injection": 1
+          },
+          "actual_recording_sources": 1,
+          "source_uses": {
+            "fs-4add244df34558f558ab614d": 1
+          },
+          "distinct_sources_injected": 5,
+          "injected_seat_turns": 5,
+          "number_injected_per_lane": {
+            "5": 1
+          },
+          "mean_distinct_sources_per_injected_lobby": 5,
+          "seven_seat_lobbies": 0,
+          "mean_distinct_in_complete_seven_draws": null,
+          "fallback_draws": 0,
+          "missing_fights": 0
+        }
+      }
+    }
+  }
+}

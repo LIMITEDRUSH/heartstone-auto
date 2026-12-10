@@ -1,0 +1,130 @@
+{
+  "source_sha256": {
+    "evaluate_triple_controller37.py": "c8750f9a7f5f066729050691bd6fb9ef6b02be1b6f1f6b611f0cc11f1043e1e3",
+    "evaluate_triple_upgrade37.py": "eee8fa9b827761156e22a4eca3b8a1c76896829db9d5f059840ca05cadeffafa",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "upgrade_route_policy37.py": "ffc992dbf40c64f522561d17b9c195d2f38e5d33b0d2094c9bd51f8c9321a6b9",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f"
+  },
+  "original_protocol_sha256": "6449003408b730ae54db289c36ea1f7d8a02bd9391889ca1c95fc474e4ba81cd",
+  "original_confirm_archives": {
+    "19001": {
+      "manifest": "5d15ec2f10ee8f9d3763e49ec1236bd7dc3a4d75087658a16593a07d54469eef",
+      "archive": "e49668b1acf19ba5c8ff4cb24b2bca7075dda73c91eeebecb5a00f79dda6c775"
+    },
+    "29003": {
+      "manifest": "7a92811233a3018c342a3923c1f4d0c8ef09126a1135ceb2fbf9505a8a3908a2",
+      "archive": "9a980370c3a5ceb527232038db23a3c7264f0ccb8b7846738a024da37c79e024"
+    }
+  },
+  "native": "6c2afe6701810e7c",
+  "build": "37.2.0.258741",
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "futures": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208
+  ],
+  "arms": {
+    "neither-model": [
+      false,
+      false
+    ],
+    "neither-growth": [
+      false,
+      false
+    ],
+    "triple-model": [
+      true,
+      false
+    ],
+    "triple-growth": [
+      true,
+      false
+    ],
+    "upgrade-model": [
+      false,
+      true
+    ],
+    "upgrade-growth": [
+      false,
+      true
+    ],
+    "both-model": [
+      true,
+      true
+    ],
+    "both-growth": [
+      true,
+      true
+    ]
+  },
+  "contrasts": {
+    "both_minus_neither": [
+      -1,
+      0,
+      0,
+      1
+    ],
+    "triple_without_upgrade": [
+      -1,
+      1,
+      0,
+      0
+    ],
+    "upgrade_without_triple": [
+      -1,
+      0,
+      1,
+      0
+    ],
+    "triple_with_upgrade": [
+      0,
+      0,
+      -1,
+      1
+    ],
+    "upgrade_with_triple": [
+      0,
+      -1,
+      0,
+      1
+    ],
+    "triple_main": [
+      -0.5,
+      0.5,
+      -0.5,
+      0.5
+    ],
+    "upgrade_main": [
+      -0.5,
+      -0.5,
+      0.5,
+      0.5
+    ],
+    "triple_upgrade_interaction": [
+      1,
+      -1,
+      -1,
+      1
+    ]
+  },
+  "scope": "Diagnostic reused original formal roots. Native sources are independent lobbies from two original checkpoints, reused in this new-stream contrast. Only historical 185 training replay sources; no validation or sealed holdout access. No ranking or training labels.",
+  "assignment": "Run the four exact original interventions unchanged, with original masked growth or frozen model argmax under exactly the same masks for subsequent choices. Both forces upgrade before the same buy. Every arm forbids voluntary root-round upgrades and no-buy arms forbid buying the target base card until the next round. All eight arms share the original state and fresh per-root native RNG and opponent draws on each future.",
+  "analysis": "Primary both-minus-neither placement improvement per controller and difference-of-contrasts. Report factorial interaction, standalone and averaged effects under each controller and controller differences. Average within root first; bootstrap 10,000 draws of roots stratified by checkpoint seed and starting price. Golden deployment and reward spell casts are tracked by visible card type, not entity ID or creation reason, and described all paths per arm."
+}

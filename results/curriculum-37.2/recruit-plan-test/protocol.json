@@ -1,0 +1,57 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "opponent_bank": {
+    "first_seed": 1772000000,
+    "ordinary_source_games": 40,
+    "recorder_groups": 40,
+    "boards": 336,
+    "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+    "source_set_sha256": "88a61bb2db6e7f0568a01333c31fdba3f8abe9a9620521d150c64e2a9d654548"
+  },
+  "policy_sha256": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "diagnostic_seed": 1802410000,
+  "halls_per_policy": 64,
+  "max_per_stratum": 12,
+  "selection": "On-policy first ordinary eligible decision per group and hall in T4-T8. Tempo: paid upgrade costs at least 2 and prevents a visible qualifying tempo purchase due to gold. Growth: free upgrade, legal refresh, at least 4 gold, 24 health plus armor and 4 board minions. Select halls by fixed salted hash independently in each group; never read outcomes for selection.",
+  "arms": {
+    "model": "unmodified frozen policy",
+    "upgrade_only": "upgrade at root, then frozen policy",
+    "hold": "stay tier 1 and prioritize visible tempo through the next recruit",
+    "grow": "upgrade at root, budget a refresh for compatible high-tier engines, use ordinary assist for remaining recruitment through the next recruit, then hand back"
+  },
+  "paired_futures": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "randomness": "0 natural; 1-3 independently keyed native RNG words and future opponent streams shared across arms within the state. Same root state and observation.",
+  "analysis": "Primary growth-plan minus hold-plan final placement per stratum and seed. Average futures within original lobby, percentile bootstrap original halls (10000, seed 179). Report next-turn reach, second-next reach, observed damage and board/engine metrics with denominators. Diagnostic contrasts compare growth and upgrade-only, upgrade-only and model, hold and model. Focal action overrides are descriptive; cases chosen after results and labelled. No multiplicity adjustment.",
+  "engine_requirements": {
+    "BG32_331": "board",
+    "BG27_028": "board",
+    "BG37_031": "board",
+    "BG33_310": "rally",
+    "BG25_040": "battlecry",
+    "BG37_009": "battlecry",
+    "BG26_969": "board",
+    "BG26_174": "weaver",
+    "BG31_173": "mech",
+    "BGS_075": "deathrattle",
+    "BG_TTN_401": "copy"
+  },
+  "source_sha256": {
+    "test_recruit_plans37.py": "62f36b967e7ecd22f5e33dc5108a9125ead61454a9443e4fb1ff5a2ee27d91fe",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f",
+    "fork_upgrade37_recruit.py": "b7b0eea75578c49757ae1f836f99a671c47ffd079f7f9c0b0874b80ff8b47dfc",
+    "evaluate_direct_full37.py": "225c6453e2e160e946885851fc6b00f10a251c4418bfc50d93b71d781fde8c87",
+    "optimize_recorded_boards.py": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd",
+    "curriculum37_model.py": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "filters.py": "6af4f510713f99f89372cb7cba3d7bb8dfa1a3a80a9f276b7e709a4e241b461d"
+  }
+}

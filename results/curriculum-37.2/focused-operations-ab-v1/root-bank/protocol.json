@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "train",
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "start_bases": {
+    "19001": 2100000000,
+    "29003": 2101000000
+  },
+  "producer_tracks": {
+    "upgrade_early": 80,
+    "upgrade_deep": 72,
+    "triple": 152,
+    "transition": 80
+  },
+  "quotas_per_seed": {
+    "upgrade_early": 32,
+    "upgrade_deep": 32,
+    "triple": 56,
+    "transition": 56
+  },
+  "source_sha256": {
+    "build_focused_operations37.py": "7643d3313de7588802bd4f319bb82f2cf2868d8cb819a5c3700ddab78d23149d",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "build_operations_foundation37.py": "b622a06ae514ce43b8289e3ea55f7683a6dc6e189ed1a46e3db0c3ada2edb0ce"
+  },
+  "mechanism_evidence_sha256": {
+    "firestone-human-routes-v1\\human\\reconstruction-v2\\summary.json": "a24696db493252cbbf1c46764c29b21319873d84207eb59be3f010d11f1353a8",
+    "firestone-human-routes-v1\\evaluation-direct-end\\confirm\\evidence.json": "c3d37f6f6c9b7474f5c5d923d21a4c77ae7b5b58d839e2d8ec0e30b222e90ffe",
+    "post-triple-upgrade-v1\\evidence.json": "745a551366eb85b7c23aa6107fa0b7f2f66c8d1bf56b64ab154e3cbf9c541bc9",
+    "upgrade-stabilizer-route-v1\\run-evidence.json": "861b4c1ea66d16192db28c5d69c525ade85dc4da97a11f92781800688dd1e8d3"
+  },
+  "preoutcome_selection": "Normal first-episode simulator starts with the pinned 185 train replay opponents, separate exact native lobbies and one root per lobby. Stop on eligibility, never rank by placement, combat outcomes or realized future. Deterministic round robin by track, context subtype and turn, with seed-keyed order inside cells. Sparse cells stay sparse.",
+  "post_upgrade": "Early producer plays witnessed paid ordinary Tier 1\u21922 Upgrade on Turn 2 and only uses direct close when Gold is exhausted. Deep producer follows legal native bot operations, allowing paid ordinary upgrade when supported and one explicitly recorded affordable setup refresh on the turn of upgrade or next. Capture only ordinary decision on Turns 3\u20138 within one turn of a verified paid tier increase, with active current shop options for a real legally affordable minion of printed tier at least the new tier. The next actor action is free, no End or purchase forced in the bank.",
+  "post_triple": "Freeze original greedy until a legal ordinary purchase of a visible genuine third copy. Verify two native owned non-goldens, exact ShopSlot SID and minion EID, and exact new golden EID after acquisition. Capture same-turn ordinary free recovery with exact held golden visible and legal play or a sale if full. No forced choices or reward prompts saved.",
+  "protected_transition": "Frozen raw ordinary Tier 1 T4\u20138 before choice with legal Upgrade, combined life\u226522, at least four bodies and total visible attack+health\u22655 times turn. Require a legal ordinary positive price buy or fieldable minion and legal End. Deterministically rotate a preferred free, paid-and-competes, or paid-with-reserve cell per lobby. Keep first fallback candidate if no preferred context was observed. No forced setup for this track.",
+  "scope": "Replays are only opponents and context evidence. No reconstruction injection, development exam bank, sealed Firestone access, or captured producer actions supplied as PPO demonstrations."
+}

@@ -1,0 +1,164 @@
+{
+  "checked_at_utc": "2026-12-02T06:07:50+00:00",
+  "build": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "acceptance": {
+    "strict_process_exit_code": 2,
+    "training_gate": "HOLD",
+    "errors": [],
+    "unresolved_offer_ids": [
+      "BG34_Treasure_902"
+    ],
+    "episodes": 128,
+    "steps": 3465,
+    "full_bot_lobbies": 128
+  },
+  "tests": {
+    "rust_passed": 913,
+    "python_passed": 61
+  },
+  "power_logs": {
+    "sessions_with_season15_content": 5,
+    "new_card_ids_seen": 132,
+    "new_card_ids_announced": 158,
+    "resilient_direct_hits": {
+      "matched": 36,
+      "zero_damage": 11,
+      "attack_not_observed": 1
+    },
+    "complete_timewarped_menus": 29,
+    "by_turn": {
+      "6": 15,
+      "9": 14
+    },
+    "minion_counts": {
+      "3": 29
+    },
+    "cost_shapes": {
+      "2,2,1,1,1": 29
+    },
+    "minor_menus_offering_investment": 3,
+    "major_menus_after_confirmed_investment_purchase": 1,
+    "master_thief_menus": 0
+  },
+  "netease": {
+    "archive_version": "37.2.0.0",
+    "scope": "solo streams containing Season 15 content",
+    "deduplication": "SHA-256 of the framed packet stream",
+    "overlap_key": "turn, opponent hero and ordered visible card ID, attack, HP and Golden flag",
+    "games": 11,
+    "boards": 126,
+    "games_with_exam_overlap": 9,
+    "matched_boards": 94,
+    "tier_disagreements": 0,
+    "matched_minions": 439,
+    "resilient_minions": 17,
+    "resilient_disagreements": 0,
+    "master_thief_streams": 0,
+    "ordinary_thief_streams": 1,
+    "role": "independent decoder cross-check; overlapping games are never additional training data"
+  },
+  "official_gallery": {
+    "source": "https://hearthstone.blizzard.com/en-us/api/cards?locale=en_US&gameMode=battlegrounds&bgCardType=timewarp&pageSize=1000",
+    "response_date": "Wed, 02 Dec 2026 06:05:45 GMT",
+    "decoded_sha256": "56744d12986c8c36c3ba840e24030034d3c09d739a8d5bdab4dd82258e9f6486",
+    "added": [],
+    "removed": [],
+    "master_listed": false,
+    "ordinary_listed": true,
+    "card_count": 214
+  },
+  "official_posts": {
+    "bans": {
+      "source": "https://us.forums.blizzard.com/en/hearthstone/t/bans-what-and-where/151289/1.json",
+      "post_updated_at": "2026-12-01T18:10:51.537Z",
+      "post_cooked_sha256": "6070b593a117c209187bf20dff294c4a05f3bda665b8316bae9588ad773fc751",
+      "master_thief_mentioned": false
+    },
+    "known_issues": {
+      "source": "https://us.forums.blizzard.com/en/hearthstone/t/372-highlights-known-issues/153567/1.json",
+      "post_updated_at": "2026-12-01T22:39:39.613Z",
+      "post_cooked_sha256": "705fa562cc7e41256c6bfa2d4e42de3a95bb3cc398724aa95d3b283284429057",
+      "master_thief_mentioned": false
+    }
+  },
+  "official_patch_list": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "current_bans": {
+    "timewarps": [
+      "BG34_HeroPowerSpell_017",
+      "BG37_Giant_233"
+    ],
+    "trinkets": [
+      "BG36_MagicItem_412",
+      "BG36_MagicItem_412t2"
+    ]
+  },
+  "firestone_usage_only": {
+    "firestone-100-past-three": {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/past-three/overview-from-hourly.gz.json",
+      "response_date": "Wed, 02 Dec 2026 06:05:44 GMT",
+      "decoded_sha256": "28362d0fe35fbaadf5a0e6b6fa6057f554895ea6c0e2e4cabfb715167a709ad7",
+      "last_update_utc": "2026-12-02T00:10:40.725Z",
+      "data_points": 172179,
+      "bg37": 156,
+      "played": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 295,
+        "BG34_Treasure_625": 14,
+        "BG34_Giant_207": 57,
+        "BG37_Giant_893": 1
+      }
+    },
+    "firestone-100-last-patch": {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/last-patch/overview-from-hourly.gz.json",
+      "response_date": "Wed, 02 Dec 2026 06:05:44 GMT",
+      "decoded_sha256": "b72a0226e4768518a474efb4b85b9f1817f1df7030c394c2cf026ea95e611055",
+      "last_update_utc": "2026-12-02T00:10:40.725Z",
+      "data_points": 789601,
+      "bg37": 156,
+      "played": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 452,
+        "BG34_Treasure_625": 15,
+        "BG34_Giant_207": 124,
+        "BG37_Giant_893": 1
+      }
+    },
+    "firestone-25-past-three": {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-25/past-three/overview-from-hourly.gz.json",
+      "response_date": "Wed, 02 Dec 2026 06:05:44 GMT",
+      "decoded_sha256": "763737d76ae996fb893abad119e42ffc587b7c2e8d1aaa410cb51f0fc074d38c",
+      "last_update_utc": "2026-12-02T00:10:29.892Z",
+      "data_points": 172179,
+      "bg37": 155,
+      "played": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 75,
+        "BG34_Treasure_625": 4,
+        "BG34_Giant_207": 13,
+        "BG37_Giant_893": null
+      }
+    },
+    "firestone-25-last-patch": {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-25/last-patch/overview-from-hourly.gz.json",
+      "response_date": "Wed, 02 Dec 2026 06:05:44 GMT",
+      "decoded_sha256": "a5aaf0bf540cd2ee77c321a3eb86afcb0ad097935ef252441cfb445f5a28960c",
+      "last_update_utc": "2026-12-02T00:10:29.892Z",
+      "data_points": 789601,
+      "bg37": 155,
+      "played": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 113,
+        "BG34_Treasure_625": 4,
+        "BG34_Giant_207": 28,
+        "BG37_Giant_893": null
+      }
+    }
+  },
+  "evidence_sha256": {
+    "observed-offers.json": "e0794e11288b9cf87f43333f9a57019a592b312f787cdee5d792fc4ac52f953a",
+    "live-evidence.json": "ae5a5fb2dc1ec9de08d544e7703edfccd289151699b1304a2b3bffb075c16b26",
+    "verification.json": "865a2e79b0ca0d1861b3ed1cec8c5eef8a1324a6f6a301d747e18b01aaa1f2cd"
+  },
+  "interpretation": "The 37.2 patch list includes Master Thief. The current catalog omits it, as do all observed Major menus. The samples may overlap and have unknown eligibility. Public aggregates count usage. A 37.2 live Major choice containing BG34_Treasure_902 or a Blizzard clarification of current offer status remains necessary to resolve this gate."
+}

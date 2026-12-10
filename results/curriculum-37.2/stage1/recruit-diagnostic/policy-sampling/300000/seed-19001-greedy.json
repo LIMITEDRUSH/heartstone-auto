@@ -1,0 +1,85 @@
+{
+  "identity": {
+    "weight_sha256": "3c9f53957810d7a13290ed39b442c977edef9aea362e6d6bae91d6ceffc02687",
+    "budget": 300000,
+    "training_seed": 19001,
+    "mode": "greedy",
+    "base_lobby_seed": 944371000,
+    "paired_games": 16,
+    "action_seed_base": 945371000,
+    "build": "6c2afe6701810e7c",
+    "rules": {
+      "turn_action_caps": [
+        50
+      ],
+      "experimental_mode": false,
+      "timewarp_enabled": false,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "dark_gift_unlock_turn": 4294967295,
+      "lobby_races": 3,
+      "lobby_types": [
+        "BEAST",
+        "MECHANICAL",
+        "MURLOC"
+      ],
+      "aberration_forced": false,
+      "hero_pool": [
+        "BG20_HERO_301",
+        "BG21_HERO_000",
+        "BG22_HERO_000",
+        "BG22_HERO_305",
+        "TB_BaconShop_HERO_01",
+        "TB_BaconShop_HERO_11",
+        "TB_BaconShop_HERO_12",
+        "TB_BaconShop_HERO_14",
+        "TB_BaconShop_HERO_22",
+        "TB_BaconShop_HERO_34",
+        "TB_BaconShop_HERO_35",
+        "TB_BaconShop_HERO_36",
+        "TB_BaconShop_HERO_38",
+        "TB_BaconShop_HERO_39",
+        "TB_BaconShop_HERO_52",
+        "TB_BaconShop_HERO_60"
+      ],
+      "excluded_cards": [
+        "EBG_Spell_037"
+      ]
+    },
+    "model_source_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "diagnostic_driver_sha256": "3f72ae50b94169b0b0401103f3885754fe67ea2909113dbd83f54d9de6525fd3",
+    "device": "cpu",
+    "precision": "float32_logits"
+  },
+  "raw_sha256": "0f5583e97847788a499b259624a165dc17920bd00fc8540891f4071229df1ffc",
+  "summary": {
+    "games": 16,
+    "mean_placement": 8,
+    "rank_counts_1_to_8": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      16
+    ],
+    "reached_recruit_4": 16,
+    "rejected": 0,
+    "buy_minion": {
+      "games_acting_at_least_once_by_turn4": 0,
+      "actions_taken": 0,
+      "state_decisions_with_legal_action_in_class": 119,
+      "mean_probability_mass_when_legal": 0.18313383705202896,
+      "greedy_argmax_in_class_when_legal": 0
+    },
+    "play_or_magnetize_minion": {
+      "games_acting_at_least_once_by_turn4": 0,
+      "actions_taken": 0,
+      "state_decisions_with_legal_action_in_class": 0,
+      "mean_probability_mass_when_legal": null,
+      "greedy_argmax_in_class_when_legal": 0
+    }
+  }
+}

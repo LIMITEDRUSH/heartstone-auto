@@ -1,0 +1,548 @@
+{
+  "protocol_sha256": "49080ffb739ffd159e68a9fb585190831e794eea3d363c773b98e209cdfb69d1",
+  "terminal_rows": 2048,
+  "reused_independent_roots": 32,
+  "new_futures": 8,
+  "raw_receipts": {
+    "raw/19001-00.json.receipt.json": "eaceaaa66caea9177ef637212eee6f9a6aad7574443014c05458a0dd0208de54",
+    "raw/19001-02.json.receipt.json": "a4c3a3cccf3bc7fa60393c29894a41c8fa0f4db1240b957914e37449b2496b2f",
+    "raw/19001-04.json.receipt.json": "e6927820265b74de6fb2001b1c10802f5b7b2d73fa6b5ae639d8733d25e519d6",
+    "raw/19001-06.json.receipt.json": "ec3618496b359c8ed26a99f238a807a707c8ead161c85ccf3bba8fba24718362",
+    "raw/19001-08.json.receipt.json": "bbde9e59804e9a725e15dac708ac554cee6107be0501a891595e1b2522a874b1",
+    "raw/19001-10.json.receipt.json": "650cb7375c8cbedcc77b192bc9eafb92315f475551c150bac1d9e85bd1b66274",
+    "raw/19001-12.json.receipt.json": "bb143b1b231852ef730a2ade511e3c90156bb454cfb17a53f139d397aed73b40",
+    "raw/19001-14.json.receipt.json": "55433d5cff7edb43e82661b4845990694f612ffb375c017fad372152a94dcfbd",
+    "raw/29003-00.json.receipt.json": "4fc5f67fe2dfc25073dd328bfde7196660fad0bff1173f0948a7946923bb9fa5",
+    "raw/29003-02.json.receipt.json": "1c4848547d1e24523f192468aba1da2a255c0a1c26be17f948687536f413b1df",
+    "raw/29003-04.json.receipt.json": "419be7f59688723d351598efd481e4f119b1d4488f596f92264145226a78d0f6",
+    "raw/29003-06.json.receipt.json": "d26f49121cf395cec1c8ea043dc73b0132a4254979983ae513be8f05c890388a",
+    "raw/29003-08.json.receipt.json": "9e0f2206ff4fd3b29085244d07793ed8972e79577796f92b4794ad3b0c088b11",
+    "raw/29003-10.json.receipt.json": "10e454d8c0eb853f350fe5254f33b36ed4374fd48e72bb0df39b5b7da75fd152",
+    "raw/29003-12.json.receipt.json": "0beec4f96f07976198381b1c9c596b2bbea52160df74031306aa0b365e233e7d",
+    "raw/29003-14.json.receipt.json": "429a9c7d18075a0960df18fb052da9c8049dbeb922f3ccf7e6ecd04d0a63e172"
+  },
+  "first_order": {
+    "both_minus_neither": {
+      "model": {
+        "mean": -0.12109375,
+        "ci95": [
+          -0.2734375,
+          0.02734375
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.26171875,
+        "ci95": [
+          0.05859375,
+          0.4609375
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": 0.3828125,
+        "ci95": [
+          0.1678710937500001,
+          0.6015625
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": -0.203125,
+          "growth": 0.28125,
+          "growth_minus_model": 0.484375
+        },
+        "19001.paid": {
+          "model": -0.265625,
+          "growth": 0.25,
+          "growth_minus_model": 0.515625
+        },
+        "29003.free": {
+          "model": 0.0,
+          "growth": 0.3125,
+          "growth_minus_model": 0.3125
+        },
+        "29003.paid": {
+          "model": -0.015625,
+          "growth": 0.203125,
+          "growth_minus_model": 0.21875
+        }
+      }
+    },
+    "triple_without_upgrade": {
+      "model": {
+        "mean": -0.02734375,
+        "ci95": [
+          -0.2265625,
+          0.16796875
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.0625,
+        "ci95": [
+          -0.1171875,
+          0.25
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": 0.08984375,
+        "ci95": [
+          -0.1680664062499999,
+          0.34375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": 0.171875,
+          "growth": 0.3125,
+          "growth_minus_model": 0.140625
+        },
+        "19001.paid": {
+          "model": -0.015625,
+          "growth": 0.046875,
+          "growth_minus_model": 0.0625
+        },
+        "29003.free": {
+          "model": -0.140625,
+          "growth": 0.109375,
+          "growth_minus_model": 0.25
+        },
+        "29003.paid": {
+          "model": -0.125,
+          "growth": -0.21875,
+          "growth_minus_model": -0.09375
+        }
+      }
+    },
+    "upgrade_without_triple": {
+      "model": {
+        "mean": -0.30859375,
+        "ci95": [
+          -0.5,
+          -0.11328125
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.1171875,
+        "ci95": [
+          -0.11328125,
+          0.33984375
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": 0.42578125,
+        "ci95": [
+          0.13671875,
+          0.7188476562499986
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": -0.03125,
+          "growth": 0.078125,
+          "growth_minus_model": 0.109375
+        },
+        "19001.paid": {
+          "model": -0.46875,
+          "growth": 0.296875,
+          "growth_minus_model": 0.765625
+        },
+        "29003.free": {
+          "model": -0.28125,
+          "growth": -0.046875,
+          "growth_minus_model": 0.234375
+        },
+        "29003.paid": {
+          "model": -0.453125,
+          "growth": 0.140625,
+          "growth_minus_model": 0.59375
+        }
+      }
+    },
+    "triple_with_upgrade": {
+      "model": {
+        "mean": 0.1875,
+        "ci95": [
+          0.01953125,
+          0.36328125
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.14453125,
+        "ci95": [
+          -0.05078125,
+          0.34375
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": -0.04296875,
+        "ci95": [
+          -0.3046875,
+          0.2109375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": -0.171875,
+          "growth": 0.203125,
+          "growth_minus_model": 0.375
+        },
+        "19001.paid": {
+          "model": 0.203125,
+          "growth": -0.046875,
+          "growth_minus_model": -0.25
+        },
+        "29003.free": {
+          "model": 0.28125,
+          "growth": 0.359375,
+          "growth_minus_model": 0.078125
+        },
+        "29003.paid": {
+          "model": 0.4375,
+          "growth": 0.0625,
+          "growth_minus_model": -0.375
+        }
+      }
+    },
+    "upgrade_with_triple": {
+      "model": {
+        "mean": -0.09375,
+        "ci95": [
+          -0.26953125,
+          0.08203125
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.19921875,
+        "ci95": [
+          0.03125,
+          0.3633789062499986
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": 0.29296875,
+        "ci95": [
+          0.05859375,
+          0.5234375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": -0.375,
+          "growth": -0.03125,
+          "growth_minus_model": 0.34375
+        },
+        "19001.paid": {
+          "model": -0.25,
+          "growth": 0.203125,
+          "growth_minus_model": 0.453125
+        },
+        "29003.free": {
+          "model": 0.140625,
+          "growth": 0.203125,
+          "growth_minus_model": 0.0625
+        },
+        "29003.paid": {
+          "model": 0.109375,
+          "growth": 0.421875,
+          "growth_minus_model": 0.3125
+        }
+      }
+    },
+    "triple_main": {
+      "model": {
+        "mean": 0.080078125,
+        "ci95": [
+          -0.048828125,
+          0.2109375
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.103515625,
+        "ci95": [
+          -0.033203125,
+          0.2421875
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": 0.0234375,
+        "ci95": [
+          -0.16606445312499996,
+          0.208984375
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": 0.0,
+          "growth": 0.2578125,
+          "growth_minus_model": 0.2578125
+        },
+        "19001.paid": {
+          "model": 0.09375,
+          "growth": 0.0,
+          "growth_minus_model": -0.09375
+        },
+        "29003.free": {
+          "model": 0.0703125,
+          "growth": 0.234375,
+          "growth_minus_model": 0.1640625
+        },
+        "29003.paid": {
+          "model": 0.15625,
+          "growth": -0.078125,
+          "growth_minus_model": -0.234375
+        }
+      }
+    },
+    "upgrade_main": {
+      "model": {
+        "mean": -0.201171875,
+        "ci95": [
+          -0.3359375,
+          -0.06640625
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.158203125,
+        "ci95": [
+          0.005859375,
+          0.306640625
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": 0.359375,
+        "ci95": [
+          0.16206054687500004,
+          0.5546875
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": -0.203125,
+          "growth": 0.0234375,
+          "growth_minus_model": 0.2265625
+        },
+        "19001.paid": {
+          "model": -0.359375,
+          "growth": 0.25,
+          "growth_minus_model": 0.609375
+        },
+        "29003.free": {
+          "model": -0.0703125,
+          "growth": 0.078125,
+          "growth_minus_model": 0.1484375
+        },
+        "29003.paid": {
+          "model": -0.171875,
+          "growth": 0.28125,
+          "growth_minus_model": 0.453125
+        }
+      }
+    },
+    "triple_upgrade_interaction": {
+      "model": {
+        "mean": 0.21484375,
+        "ci95": [
+          -0.046875,
+          0.47265625
+        ],
+        "independent_roots": 32
+      },
+      "growth": {
+        "mean": 0.08203125,
+        "ci95": [
+          -0.1796875,
+          0.3359375
+        ],
+        "independent_roots": 32
+      },
+      "growth_minus_model": {
+        "mean": -0.1328125,
+        "ci95": [
+          -0.49609375,
+          0.20703125
+        ],
+        "independent_roots": 32
+      },
+      "by_seed_price": {
+        "19001.free": {
+          "model": -0.34375,
+          "growth": -0.109375,
+          "growth_minus_model": 0.234375
+        },
+        "19001.paid": {
+          "model": 0.21875,
+          "growth": -0.09375,
+          "growth_minus_model": -0.3125
+        },
+        "29003.free": {
+          "model": 0.421875,
+          "growth": 0.25,
+          "growth_minus_model": -0.171875
+        },
+        "29003.paid": {
+          "model": 0.5625,
+          "growth": 0.28125,
+          "growth_minus_model": -0.28125
+        }
+      }
+    }
+  },
+  "arms": {
+    "neither-model": {
+      "n": 256,
+      "mean_rank": 5.12109375,
+      "first_count": 0,
+      "top4_count": 91,
+      "eighth_count": 15,
+      "assigned_target_buys_verified": 0,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 23,
+      "matching_golden_type_play_events_by_tier": {
+        "1": 23
+      },
+      "triple_reward_type_cast_rows": 47,
+      "triple_reward_type_cast_events_by_tier": {
+        "1": 49
+      }
+    },
+    "neither-growth": {
+      "n": 256,
+      "mean_rank": 5.484375,
+      "first_count": 0,
+      "top4_count": 69,
+      "eighth_count": 25,
+      "assigned_target_buys_verified": 0,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 9,
+      "matching_golden_type_play_events_by_tier": {
+        "1": 9
+      },
+      "triple_reward_type_cast_rows": 51,
+      "triple_reward_type_cast_events_by_tier": {
+        "1": 54
+      }
+    },
+    "triple-model": {
+      "n": 256,
+      "mean_rank": 5.1484375,
+      "first_count": 0,
+      "top4_count": 87,
+      "eighth_count": 16,
+      "assigned_target_buys_verified": 256,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 253,
+      "matching_golden_type_play_events_by_tier": {
+        "1": 253
+      },
+      "triple_reward_type_cast_rows": 253,
+      "triple_reward_type_cast_events_by_tier": {
+        "1": 262
+      }
+    },
+    "triple-growth": {
+      "n": 256,
+      "mean_rank": 5.421875,
+      "first_count": 0,
+      "top4_count": 72,
+      "eighth_count": 19,
+      "assigned_target_buys_verified": 256,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 256,
+      "matching_golden_type_play_events_by_tier": {
+        "1": 256
+      },
+      "triple_reward_type_cast_rows": 256,
+      "triple_reward_type_cast_events_by_tier": {
+        "1": 288
+      }
+    },
+    "upgrade-model": {
+      "n": 256,
+      "mean_rank": 5.4296875,
+      "first_count": 0,
+      "top4_count": 77,
+      "eighth_count": 22,
+      "assigned_target_buys_verified": 0,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 14,
+      "matching_golden_type_play_events_by_tier": {
+        "2": 14
+      },
+      "triple_reward_type_cast_rows": 32,
+      "triple_reward_type_cast_events_by_tier": {
+        "2": 32
+      }
+    },
+    "upgrade-growth": {
+      "n": 256,
+      "mean_rank": 5.3671875,
+      "first_count": 0,
+      "top4_count": 72,
+      "eighth_count": 18,
+      "assigned_target_buys_verified": 0,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 10,
+      "matching_golden_type_play_events_by_tier": {
+        "2": 10
+      },
+      "triple_reward_type_cast_rows": 34,
+      "triple_reward_type_cast_events_by_tier": {
+        "2": 34
+      }
+    },
+    "both-model": {
+      "n": 256,
+      "mean_rank": 5.2421875,
+      "first_count": 0,
+      "top4_count": 92,
+      "eighth_count": 21,
+      "assigned_target_buys_verified": 256,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 256,
+      "matching_golden_type_play_events_by_tier": {
+        "2": 256
+      },
+      "triple_reward_type_cast_rows": 256,
+      "triple_reward_type_cast_events_by_tier": {
+        "2": 260
+      }
+    },
+    "both-growth": {
+      "n": 256,
+      "mean_rank": 5.22265625,
+      "first_count": 1,
+      "top4_count": 82,
+      "eighth_count": 11,
+      "assigned_target_buys_verified": 256,
+      "old_matching_golden_rows": 8,
+      "matching_golden_type_play_rows": 256,
+      "matching_golden_type_play_events_by_tier": {
+        "2": 256
+      },
+      "triple_reward_type_cast_rows": 256,
+      "triple_reward_type_cast_events_by_tier": {
+        "2": 273
+      }
+    }
+  }
+}

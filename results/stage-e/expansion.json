@@ -1,0 +1,23 @@
+{
+  "source_sha256": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b",
+  "result_sha256": "a9d1200af7591bbff74904f8a633f065b9457c671af0623d90663417629301ec",
+  "sanity_states": 160,
+  "max_errors": {
+    "logits": 4.76837158203125e-06,
+    "value": 2.2351741790771484e-07,
+    "placement": 1.6689300537109375e-06
+  },
+  "parameters": 16873010,
+  "architecture": {
+    "d": 384,
+    "layers": 8,
+    "heads": 8,
+    "ff_mult": 4,
+    "dropout": 0.0,
+    "factored": true,
+    "move_cap": 6,
+    "no_refreeze": true,
+    "cancel_cap": 2,
+    "combat_head": false
+  }
+}

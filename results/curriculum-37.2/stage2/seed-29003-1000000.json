@@ -1,0 +1,58 @@
+{
+  "iteration": 100,
+  "ppo_decisions": 1000000,
+  "collected_decisions": 1537104,
+  "games": 10432,
+  "active_seconds": 1025.3958081999735,
+  "next_rollout_seed": 701000000,
+  "optimizer_steps": 400,
+  "last_update": {
+    "seed": 700990000,
+    "games": 64,
+    "collected": 11603,
+    "used": 10000,
+    "rank_counts": [
+      2,
+      7,
+      6,
+      9,
+      16,
+      14,
+      6,
+      4
+    ],
+    "ppo": {
+      "pg": -0.0003824204970151188,
+      "vf": 0.03807805268466473,
+      "ent": 1.640212566614151,
+      "aux": 1.6337067275047303,
+      "combat": 0.0,
+      "kl": 0.0008962148001103004,
+      "clipfrac": 0.0057,
+      "anchor_kl": 0.0,
+      "updates": 4,
+      "early_stop": 0.0,
+      "skipped": 0
+    },
+    "sample_seconds": 4.788378799989005,
+    "total_seconds": 9.464481099988916,
+    "projection_max_change": 0.0005656471475958824,
+    "rejected": 0,
+    "forced": 0,
+    "cold_cohorts": 1,
+    "verified_empty_players": 512,
+    "learner_timewarp_games": {
+      "6": 64,
+      "9": 63
+    }
+  },
+  "configuration_sha256": "46a7533544ee5edfa23a7d0803dc3f03580a3d08cd69f878473a0781f7ad41d3",
+  "seed": 29003,
+  "parent_budget": 3000000,
+  "parent_policy_sha256": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e",
+  "trainable_parameters": 17129523,
+  "device": "cuda:0",
+  "optimizer_states": 140,
+  "policy_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a",
+  "state_sha256": "269a5fdfac10718598504e5b2b0db09fde86f71a64693a407b14759a23d8b06b"
+}

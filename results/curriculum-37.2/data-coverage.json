@@ -1,0 +1,387 @@
+{
+  "active_population_percentiles": {
+    "p90_rating": null,
+    "p99_rating": null,
+    "reason": "No verified active-player rating denominator and no reliable field mapping foe snapshot to pregame rating",
+    "same_region_and_window_denominator_verified": false
+  },
+  "audited_local_date": "2026-12-02",
+  "client_build": "37.2.0.258741",
+  "local_training_only_descriptives": {
+    "conditioning": "One reliable visible pre-combat opponent snapshot per observed source-turn; neighboring rounds may face different players; no result, region or rank grouping",
+    "firestone_winner_selected_train": {
+      "by_turn": {
+        "6": {
+          "distinct_observed_source_games": 30,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 5,
+            "ALL": 2,
+            "BEAST": 9,
+            "DEMON": 2,
+            "DRAGON": 9,
+            "ELEMENTAL": 4,
+            "MECHANICAL": 6,
+            "MURLOC": 9,
+            "PIRATE": 10,
+            "QUILBOAR": 5,
+            "UNDEAD": 4
+          },
+          "observed_combat_tier_counts": {
+            "3": 7,
+            "4": 22,
+            "5": 1
+          },
+          "visible_attack_plus_health_median": 55.5,
+          "visible_attack_plus_health_q25_q50_q75": [
+            45.5,
+            55.5,
+            72.75
+          ]
+        },
+        "7": {
+          "distinct_observed_source_games": 35,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 6,
+            "ALL": 3,
+            "BEAST": 5,
+            "DEMON": 9,
+            "DRAGON": 9,
+            "ELEMENTAL": 10,
+            "MECHANICAL": 8,
+            "MURLOC": 8,
+            "NAGA": 1,
+            "PIRATE": 15,
+            "QUILBOAR": 5,
+            "UNDEAD": 6
+          },
+          "observed_combat_tier_counts": {
+            "2": 2,
+            "3": 3,
+            "4": 20,
+            "5": 10
+          },
+          "visible_attack_plus_health_median": 86,
+          "visible_attack_plus_health_q25_q50_q75": [
+            64.5,
+            86.0,
+            103.5
+          ]
+        },
+        "8": {
+          "distinct_observed_source_games": 26,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 4,
+            "ALL": 2,
+            "BEAST": 6,
+            "DEMON": 7,
+            "DRAGON": 9,
+            "ELEMENTAL": 6,
+            "MECHANICAL": 7,
+            "MURLOC": 6,
+            "PIRATE": 8,
+            "QUILBOAR": 8,
+            "UNDEAD": 4
+          },
+          "observed_combat_tier_counts": {
+            "4": 10,
+            "5": 12,
+            "6": 4
+          },
+          "visible_attack_plus_health_median": 146.5,
+          "visible_attack_plus_health_q25_q50_q75": [
+            102.5,
+            146.5,
+            214.25
+          ]
+        },
+        "9": {
+          "distinct_observed_source_games": 20,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 2,
+            "ALL": 3,
+            "BEAST": 3,
+            "DEMON": 3,
+            "DRAGON": 6,
+            "ELEMENTAL": 4,
+            "MECHANICAL": 2,
+            "MURLOC": 1,
+            "PIRATE": 4,
+            "QUILBOAR": 2,
+            "UNDEAD": 2
+          },
+          "observed_combat_tier_counts": {
+            "4": 3,
+            "5": 9,
+            "6": 8
+          },
+          "visible_attack_plus_health_median": 299.0,
+          "visible_attack_plus_health_q25_q50_q75": [
+            201.5,
+            299.0,
+            444.75
+          ]
+        },
+        "10": {
+          "distinct_observed_source_games": 22,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 4,
+            "ALL": 2,
+            "BEAST": 4,
+            "DEMON": 5,
+            "DRAGON": 6,
+            "ELEMENTAL": 6,
+            "MECHANICAL": 4,
+            "MURLOC": 5,
+            "NAGA": 1,
+            "PIRATE": 5,
+            "QUILBOAR": 2,
+            "UNDEAD": 2
+          },
+          "observed_combat_tier_counts": {
+            "2": 2,
+            "4": 2,
+            "5": 5,
+            "6": 13
+          },
+          "visible_attack_plus_health_median": 526.5,
+          "visible_attack_plus_health_q25_q50_q75": [
+            333.75,
+            526.5,
+            791.25
+          ]
+        },
+        "11": {
+          "distinct_observed_source_games": 24,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 3,
+            "ALL": 4,
+            "BEAST": 3,
+            "DEMON": 5,
+            "DRAGON": 7,
+            "ELEMENTAL": 4,
+            "MECHANICAL": 4,
+            "MURLOC": 5,
+            "NAGA": 1,
+            "PIRATE": 7,
+            "QUILBOAR": 5,
+            "UNDEAD": 3
+          },
+          "observed_combat_tier_counts": {
+            "4": 1,
+            "5": 4,
+            "6": 19
+          },
+          "visible_attack_plus_health_median": 858.0,
+          "visible_attack_plus_health_q25_q50_q75": [
+            419.75,
+            858.0,
+            1797.75
+          ]
+        },
+        "12": {
+          "distinct_observed_source_games": 15,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 2,
+            "ALL": 4,
+            "BEAST": 2,
+            "DEMON": 2,
+            "DRAGON": 6,
+            "ELEMENTAL": 3,
+            "MECHANICAL": 2,
+            "MURLOC": 2,
+            "PIRATE": 5,
+            "QUILBOAR": 4,
+            "UNDEAD": 1
+          },
+          "observed_combat_tier_counts": {
+            "4": 1,
+            "5": 1,
+            "6": 13
+          },
+          "visible_attack_plus_health_median": 1810,
+          "visible_attack_plus_health_q25_q50_q75": [
+            766.5,
+            1810.0,
+            3879.0
+          ]
+        }
+      },
+      "rows_all_turns": 391,
+      "source_games": 47,
+      "train_sha256": "5a38c34018472e5df643fc100f584b7feafc2e71ac8723b9b2e3e606c187fa2f"
+    },
+    "native_v2_train": {
+      "by_turn": {
+        "6": {
+          "distinct_observed_source_games": 2,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "BEAST": 1,
+            "DRAGON": 1,
+            "MURLOC": 1,
+            "PIRATE": 2
+          },
+          "observed_combat_tier_counts": {
+            "4": 2
+          },
+          "visible_attack_plus_health_median": 112.5,
+          "visible_attack_plus_health_q25_q50_q75": [
+            105.25,
+            112.5,
+            119.75
+          ]
+        },
+        "7": {
+          "distinct_observed_source_games": 2,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 1,
+            "MURLOC": 1,
+            "PIRATE": 2
+          },
+          "observed_combat_tier_counts": {
+            "4": 1,
+            "5": 1
+          },
+          "visible_attack_plus_health_median": 168.0,
+          "visible_attack_plus_health_q25_q50_q75": [
+            139.0,
+            168.0,
+            197.0
+          ]
+        },
+        "8": {
+          "distinct_observed_source_games": 3,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 2,
+            "BEAST": 1,
+            "DRAGON": 1,
+            "PIRATE": 1,
+            "QUILBOAR": 1
+          },
+          "observed_combat_tier_counts": {
+            "4": 1,
+            "5": 2
+          },
+          "visible_attack_plus_health_median": 192,
+          "visible_attack_plus_health_q25_q50_q75": [
+            175.0,
+            192.0,
+            354.0
+          ]
+        },
+        "9": {
+          "distinct_observed_source_games": 3,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ABERRATION": 1,
+            "BEAST": 1,
+            "DRAGON": 1,
+            "MECHANICAL": 2,
+            "PIRATE": 1
+          },
+          "observed_combat_tier_counts": {
+            "5": 3
+          },
+          "visible_attack_plus_health_median": 505,
+          "visible_attack_plus_health_q25_q50_q75": [
+            477.5,
+            505.0,
+            1007.5
+          ]
+        },
+        "10": {
+          "distinct_observed_source_games": 2,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "ALL": 1,
+            "DRAGON": 1,
+            "PIRATE": 1,
+            "UNDEAD": 1
+          },
+          "observed_combat_tier_counts": {
+            "5": 2
+          },
+          "visible_attack_plus_health_median": 647.5,
+          "visible_attack_plus_health_q25_q50_q75": [
+            517.75,
+            647.5,
+            777.25
+          ]
+        },
+        "11": {
+          "distinct_observed_source_games": 2,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "BEAST": 1,
+            "PIRATE": 1
+          },
+          "observed_combat_tier_counts": {
+            "5": 2
+          },
+          "visible_attack_plus_health_median": 1611.0,
+          "visible_attack_plus_health_q25_q50_q75": [
+            1511.5,
+            1611.0,
+            1710.5
+          ]
+        },
+        "12": {
+          "distinct_observed_source_games": 2,
+          "observed_boards_with_at_least_one_minion_of_type": {
+            "PIRATE": 1,
+            "QUILBOAR": 1
+          },
+          "observed_combat_tier_counts": {
+            "5": 1,
+            "6": 1
+          },
+          "visible_attack_plus_health_median": 1813.0,
+          "visible_attack_plus_health_q25_q50_q75": [
+            1195.5,
+            1813.0,
+            2430.5
+          ]
+        }
+      },
+      "rows_all_turns": 28,
+      "source_games": 4,
+      "train_sha256": "cd0db6fa16949a6d6a964409009ad7c2ad4a569bb1cce36ebbd1b5210b8e859a"
+    },
+    "statistic": "Sum of observed current minion Attack and Health. Inclusive linear quartiles, omitted for n<2. Multi-type minions count in every applicable board-incidence category; categories may overlap."
+  },
+  "public_context_only": {
+    "battlebytes_combined_patch_labels": [
+      "37.2",
+      "37.0.2"
+    ],
+    "battlebytes_observed_games": 912,
+    "eligibility": "No public numeric table pinned by build, window, region and target population percentiles was verified for fitting",
+    "hsbg_cards_hero_table_observed_matches": 534
+  },
+  "scope": "ordinary solo; target regions and observation windows must be calibrated separately",
+  "source_game_separated_existing_proxy_counts": {
+    "firestone_held_out": {
+      "boards": 93,
+      "games": 10
+    },
+    "firestone_validation": {
+      "boards": 94,
+      "games": 10
+    },
+    "native_firestone_exact_source_matches": 0,
+    "native_frozen": {
+      "boards": 116,
+      "games": 11
+    },
+    "native_v2_validation": {
+      "boards": 9,
+      "games": 1
+    },
+    "new_independent_target_population_exam_verified": false
+  },
+  "target_calibration": {
+    "combat_strength_distribution_rounds_6_to_12": false,
+    "interpretation": "Unavailable verified target strata, not an observed zero in player populations",
+    "lobby_minion_type_share_rounds_6_to_12": false,
+    "tavern_purchase_rate_rounds_6_to_12": false,
+    "tavern_upgrade_rounds_6_to_12": false,
+    "top10_top1_eligible_source_games": null,
+    "warband_minion_type_share_rounds_6_to_12": false
+  }
+}

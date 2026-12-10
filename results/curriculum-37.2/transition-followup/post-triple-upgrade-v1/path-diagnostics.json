@@ -1,0 +1,118 @@
+{
+  "protocol_sha256": "a9fe6a746eac0abb8390c8122e892d1d0068faa50e30312cd7adec70332fb568",
+  "evidence_sha256": "745a551366eb85b7c23aa6107fa0b7f2f66c8d1bf56b64ab154e3cbf9c541bc9",
+  "scope": "Exploratory whole-controller placement contrast under each assigned plan using primary confirm rows. Action traces, golden plays, reward casts, and combat damage describe observed paths after assignment.",
+  "matched_whole_controller_effects": {
+    "up": {
+      "mean": -0.1328125,
+      "ci95": [
+        -0.32812500000000006,
+        0.06770833333333334
+      ],
+      "independent_roots": 32
+    },
+    "defer": {
+      "mean": -0.21614583333333334,
+      "ci95": [
+        -0.3984375,
+        -0.03124999999999999
+      ],
+      "independent_roots": 32
+    },
+    "pooled": {
+      "mean": -0.17447916666666669,
+      "ci95": [
+        -0.3307291666666667,
+        -0.003906250000000028
+      ],
+      "independent_roots": 32
+    }
+  },
+  "by_seed_price": {
+    "19001.paid": {
+      "up": -0.010416666666666685,
+      "defer": -0.5
+    },
+    "19001.free": {
+      "up": -0.19791666666666666,
+      "defer": 0.03125
+    },
+    "29003.paid": {
+      "up": -0.08333333333333331,
+      "defer": -0.2604166666666667
+    },
+    "29003.free": {
+      "up": -0.23958333333333334,
+      "defer": -0.13541666666666666
+    }
+  },
+  "roots": 32,
+  "futures": 12,
+  "root_alternatives": {
+    "move": 12,
+    "play_purchased_golden": 15,
+    "buy": 2,
+    "play": 3
+  },
+  "root_alternatives_by_seed": {
+    "19001": {
+      "move": 12,
+      "play_purchased_golden": 3,
+      "buy": 1
+    },
+    "29003": {
+      "play_purchased_golden": 12,
+      "play": 3,
+      "buy": 1
+    }
+  },
+  "root_turns_by_price": {
+    "paid": {
+      "5": 16
+    },
+    "free": {
+      "6": 7,
+      "8": 5,
+      "7": 4
+    }
+  },
+  "frozen_root_prefers_upgrade": 0,
+  "root_turn_paths": {
+    "up-model": {
+      "terminal_rows": 384,
+      "golden_play": 372,
+      "triple_reward_cast": 372,
+      "reward_at_tier_two": 372,
+      "upgrade_suppressed": 0,
+      "combat_observed": 384,
+      "damage_taken": 640
+    },
+    "defer-model": {
+      "terminal_rows": 384,
+      "golden_play": 372,
+      "triple_reward_cast": 372,
+      "reward_at_tier_two": 0,
+      "upgrade_suppressed": 0,
+      "combat_observed": 384,
+      "damage_taken": 652
+    },
+    "up-growth": {
+      "terminal_rows": 384,
+      "golden_play": 372,
+      "triple_reward_cast": 384,
+      "reward_at_tier_two": 384,
+      "upgrade_suppressed": 0,
+      "combat_observed": 384,
+      "damage_taken": 574
+    },
+    "defer-growth": {
+      "terminal_rows": 384,
+      "golden_play": 372,
+      "triple_reward_cast": 384,
+      "reward_at_tier_two": 0,
+      "upgrade_suppressed": 0,
+      "combat_observed": 384,
+      "damage_taken": 636
+    }
+  }
+}

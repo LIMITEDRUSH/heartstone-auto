@@ -1,0 +1,440 @@
+{
+  "build": 258741,
+  "mode": "solo",
+  "sampling": "end_of_first_visible_combat_setup_block",
+  "hsar_version": "37.2.0.0",
+  "exact_build_evidence": "native BuildNumber",
+  "comparison": "turn, hero, ordered card ID, attack, HP, golden and tavern tier",
+  "unobserved": [
+    "opposing original hand",
+    "hidden counters",
+    "server-only hotfix revision"
+  ],
+  "split_hashes": {
+    "train": "8a290542946c16c9895b2c05fe6ebf88afad112177af8f1162e496352c7ee60d",
+    "validation": "5235823a1774c90eb9508ab7e7974a49195a9da945999f1171c1532eb9e75614",
+    "frozen": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9"
+  },
+  "unique_native_files": 6,
+  "native_groups": [
+    {
+      "source_group": "38c384a09a332d944e98-1",
+      "ledger_role": "validation",
+      "eligible_boards": 9,
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "source_group": "606be26b014fe92d12ec-1",
+      "ledger_role": "frozen",
+      "eligible_boards": 9,
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "source_group": "759c6ad3a0d75746a4ff-1",
+      "ledger_role": "quarantine",
+      "eligible_boards": 2,
+      "turns": [
+        8,
+        9
+      ]
+    },
+    {
+      "source_group": "be36eab6dcd1d0f9f6c1-1",
+      "ledger_role": "frozen",
+      "eligible_boards": 13,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-1",
+      "ledger_role": "frozen",
+      "eligible_boards": 8,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-10",
+      "ledger_role": "train",
+      "eligible_boards": 11,
+      "turns": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-11",
+      "ledger_role": "train",
+      "eligible_boards": 14,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-12",
+      "ledger_role": "quarantine",
+      "eligible_boards": 1,
+      "turns": [
+        5
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-2",
+      "ledger_role": "frozen",
+      "eligible_boards": 11,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-3",
+      "ledger_role": "frozen",
+      "eligible_boards": 12,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-4",
+      "ledger_role": "frozen",
+      "eligible_boards": 12,
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-5",
+      "ledger_role": "frozen",
+      "eligible_boards": 13,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-6",
+      "ledger_role": "frozen",
+      "eligible_boards": 14,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-7",
+      "ledger_role": "frozen",
+      "eligible_boards": 13,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-8",
+      "ledger_role": "frozen",
+      "eligible_boards": 8,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "source_group": "db0da433e7224b73c760-9",
+      "ledger_role": "frozen",
+      "eligible_boards": 10,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "reproduced_release_counts": {
+    "train": 25,
+    "validation": 9,
+    "frozen": 116
+  },
+  "archive_inputs": [
+    {
+      "input_number": 1,
+      "hsar_files": 30,
+      "version_and_solo_files": 11
+    },
+    {
+      "input_number": 2,
+      "hsar_files": 66
+    },
+    {
+      "input_number": 3
+    },
+    {
+      "input_number": 4,
+      "hsar_files": 84
+    }
+  ],
+  "unique_version_solo_streams": 11,
+  "streams": [
+    {
+      "stream_sha256": "59e1a8419e4b6b9a44e33b467fde711a653fcad57470d9d484bbfc2e7fd2d39b",
+      "eligible_boards": 8,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-1"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-1": 8
+      },
+      "eligible_setups_matching_frozen_exam": 8
+    },
+    {
+      "stream_sha256": "dbff3bc0dbb93b9c6e713ff1cd2f075db77f5a01e1a2cf646caf400b561fcf7a",
+      "eligible_boards": 11,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-2"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-2": 11
+      },
+      "eligible_setups_matching_frozen_exam": 11
+    },
+    {
+      "stream_sha256": "ca71e5f84245fc0d585c4d0cacf0c5eace2646d361f96b4648b47999165def1f",
+      "eligible_boards": 12,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-3"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-3": 12
+      },
+      "eligible_setups_matching_frozen_exam": 12
+    },
+    {
+      "stream_sha256": "58ffeac465198a8084aa38c6b659fbdbb2a6d81a5353be834d15e75b7c6c1cda",
+      "eligible_boards": 12,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-4"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-4": 12
+      },
+      "eligible_setups_matching_frozen_exam": 12
+    },
+    {
+      "stream_sha256": "1a4de3fcd387aa14cdda64bb2f9bc796ff4a559c4e1e28152acceb301ac0fd1b",
+      "eligible_boards": 13,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-5"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-5": 13
+      },
+      "eligible_setups_matching_frozen_exam": 13
+    },
+    {
+      "stream_sha256": "569550cb7086f24b4e4dc1ba65d3ed1499ba097622d3f34659b893f4a4df7534",
+      "eligible_boards": 14,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-6"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-6": 14
+      },
+      "eligible_setups_matching_frozen_exam": 14
+    },
+    {
+      "stream_sha256": "cc0fc929ca40dfe39541682fbf451be16fc55916c59ab81874e9d3ea1cfe361a",
+      "eligible_boards": 13,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-7"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-7": 13
+      },
+      "eligible_setups_matching_frozen_exam": 13
+    },
+    {
+      "stream_sha256": "7d05c04e1f3d250eb6f494cf8ef45feff77adfb02958aaebe367ef4a6d81838e",
+      "eligible_boards": 8,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-8"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-8": 8
+      },
+      "eligible_setups_matching_frozen_exam": 8
+    },
+    {
+      "stream_sha256": "479471970a160bffeee752cdcbf728a4958e7caf473d4631db551a138686c41e",
+      "eligible_boards": 10,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-9"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-9": 10
+      },
+      "eligible_setups_matching_frozen_exam": 3
+    },
+    {
+      "stream_sha256": "cdbd8a2fdc2023aa7e6b060f07b30e41e23e620457bae5f03e49afda38f0e81c",
+      "eligible_boards": 11,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-10"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-10": 11
+      },
+      "eligible_setups_matching_frozen_exam": 0
+    },
+    {
+      "stream_sha256": "4cc9a21eb5e88f60d316f1191090032242c7813acde43609b7ef78875db5b86d",
+      "eligible_boards": 14,
+      "matches_native_entire_visible_history_and_tier": [
+        "db0da433e7224b73c760-11"
+      ],
+      "shared_turn_setups_by_native_group": {
+        "db0da433e7224b73c760-11": 14
+      },
+      "eligible_setups_matching_frozen_exam": 0
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "plan_sha256": "f8f126cc8585df5a44ced853a676695dd091c04d52ab869b7297121c491d46ca",
+  "arms": {
+    "script": {
+      "sha256": "cb048826789bdf879b33c9545658bc2d4f3bbb7910757e4b55cd04eb762ab3bc",
+      "games": 16,
+      "mean": 4.625,
+      "mean_ci95": [
+        3.6875,
+        5.625
+      ],
+      "top4": 7,
+      "eighth": 2,
+      "rank_counts": {
+        "1": 0,
+        "2": 4,
+        "3": 1,
+        "4": 2,
+        "5": 3,
+        "6": 4,
+        "7": 0,
+        "8": 2
+      },
+      "actions": 2027,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "19001-baseline": {
+      "sha256": "4df47b14cd96f8f240a62f53c9c2ca62c7bd970487e086454778c9cbec01c846",
+      "games": 16,
+      "mean": 3.375,
+      "mean_ci95": [
+        2.3109375000000014,
+        4.5
+      ],
+      "top4": 10,
+      "eighth": 0,
+      "rank_counts": {
+        "1": 4,
+        "2": 5,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 5,
+        "7": 1,
+        "8": 0
+      },
+      "actions": 5362,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "19001-reduced": {
+      "sha256": "0e34f4a1514b4184b69a14cc054870aca92c03f069e91714a8f914232b149f81",
+      "games": 16,
+      "mean": 3.3125,
+      "mean_ci95": [
+        2.1875,
+        4.4375
+      ],
+      "top4": 10,
+      "eighth": 0,
+      "rank_counts": {
+        "1": 4,
+        "2": 6,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 5,
+        "7": 1,
+        "8": 0
+      },
+      "actions": 5771,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "29003-baseline": {
+      "sha256": "edd0903b54ea9362dd2c243d2498cd398e4f49fa6a6c2135216444dacdb682a9",
+      "games": 16,
+      "mean": 3.375,
+      "mean_ci95": [
+        2.625,
+        4.125
+      ],
+      "top4": 13,
+      "eighth": 0,
+      "rank_counts": {
+        "1": 3,
+        "2": 1,
+        "3": 4,
+        "4": 5,
+        "5": 1,
+        "6": 2,
+        "7": 0,
+        "8": 0
+      },
+      "actions": 4617,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "29003-reduced": {
+      "sha256": "2212eb0bad2d2eab2a38dcb01f55be7c7c9bfa57a805488bd6bf224434f2bc87",
+      "games": 16,
+      "mean": 3.25,
+      "mean_ci95": [
+        2.5625,
+        3.9375
+      ],
+      "top4": 14,
+      "eighth": 0,
+      "rank_counts": {
+        "1": 3,
+        "2": 1,
+        "3": 4,
+        "4": 6,
+        "5": 1,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "actions": 4724,
+      "rejected": 0,
+      "outside_mask": 0
+    }
+  },
+  "paired": {
+    "19001": {
+      "reduced_minus_baseline": {
+        "mean_placement_difference": -0.0625,
+        "ci95": [
+          -0.25,
+          0.125
+        ],
+        "top4_rate_difference": 0.0,
+        "eighth_rate_difference": 0.0,
+        "better_equal_worse": [
+          2,
+          13,
+          1
+        ]
+      },
+      "reduced_minus_bot": {
+        "mean_placement_difference": -1.3125,
+        "ci95": [
+          -2.5625,
+          0.0
+        ],
+        "top4_rate_difference": 0.1875,
+        "eighth_rate_difference": -0.125,
+        "better_equal_worse": [
+          11,
+          3,
+          2
+        ]
+      }
+    },
+    "29003": {
+      "reduced_minus_baseline": {
+        "mean_placement_difference": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ],
+        "top4_rate_difference": 0.0625,
+        "eighth_rate_difference": 0.0,
+        "better_equal_worse": [
+          1,
+          15,
+          0
+        ]
+      },
+      "reduced_minus_bot": {
+        "mean_placement_difference": -1.375,
+        "ci95": [
+          -2.25,
+          -0.5
+        ],
+        "top4_rate_difference": 0.4375,
+        "eighth_rate_difference": -0.125,
+        "better_equal_worse": [
+          11,
+          3,
+          2
+        ]
+      }
+    }
+  },
+  "legality": "zero outside-mask or rejected actions on the focal seat in all five arms",
+  "uncertainty": "Percentile bootstrap over 16 paired scripted lobbies; source of training seeds and model uncertainty excluded."
+}

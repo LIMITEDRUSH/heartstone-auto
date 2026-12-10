@@ -1,0 +1,88 @@
+{
+  "server_status": "https://us.forums.blizzard.com/en/hearthstone/t/bans-what-and-where/151289",
+  "known_issues": "https://us.forums.blizzard.com/en/hearthstone/t/372-highlights-known-issues/153567/1",
+  "tracker": [
+    {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/past-three/overview-from-hourly.gz.json",
+      "sha256": "28362d0fe35fbaadf5a0e6b6fa6057f554895ea6c0e2e4cabfb715167a709ad7",
+      "metadata": {
+        "lastUpdateDate": "2026-12-02T00:10:40.725Z",
+        "dataPoints": 172179,
+        "timePeriod": "past-three"
+      },
+      "bg37": 156,
+      "plays": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 295,
+        "BG34_Treasure_625": 14,
+        "BG34_Giant_207": 57,
+        "BG37_Giant_893": 1
+      }
+    },
+    {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/last-patch/overview-from-hourly.gz.json",
+      "sha256": "885c264e967dea1020cf4ab7e9182ea49f86bf7f1184aefd26d9dd990cce6c53",
+      "metadata": {
+        "lastUpdateDate": "2026-12-01T12:10:49.056Z",
+        "dataPoints": 752543,
+        "timePeriod": "last-patch"
+      },
+      "bg37": 121,
+      "plays": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 189,
+        "BG34_Treasure_625": 1,
+        "BG34_Giant_207": 75,
+        "BG37_Giant_893": null
+      }
+    },
+    {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-25/last-patch/overview-from-hourly.gz.json",
+      "sha256": "4a9aee4ceb47595ca375ee98419e3d5cfffa959b1210fb6b3a3de3bad4ec5431",
+      "metadata": {
+        "lastUpdateDate": "2026-12-01T12:10:35.032Z",
+        "dataPoints": 752543,
+        "timePeriod": "last-patch"
+      },
+      "bg37": 0,
+      "plays": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 53,
+        "BG34_Treasure_625": null,
+        "BG34_Giant_207": 17,
+        "BG37_Giant_893": null
+      }
+    },
+    {
+      "source": "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-25/past-three/overview-from-hourly.gz.json",
+      "sha256": "763737d76ae996fb893abad119e42ffc587b7c2e8d1aaa410cb51f0fc074d38c",
+      "metadata": {
+        "lastUpdateDate": "2026-12-02T00:10:29.892Z",
+        "dataPoints": 172179,
+        "timePeriod": "past-three"
+      },
+      "bg37": 155,
+      "plays": {
+        "BG34_Treasure_902": null,
+        "BG34_Treasure_966": 75,
+        "BG34_Treasure_625": 4,
+        "BG34_Giant_207": 13,
+        "BG37_Giant_893": null
+      }
+    }
+  ],
+  "unit": "aggregated plays, not a record of options in a shop",
+  "blizzard_unfiltered_card_name_search": {
+    "date_toronto": "2026-12-01",
+    "url_template": "https://hearthstone.blizzard.com/en-us/api/cards?locale=en_US&gameMode=battlegrounds&textFilter={name}&pageSize=100",
+    "results": {"Timewarped Master Thief": [], "Timewarped Thief": [128015], "Timewarped Secrecy": []}
+  },
+  "hsreplay_public_timewarp_listing": {
+    "source": "https://hsreplay.net/battlegrounds/timewarp/",
+    "date_toronto": "2026-12-01",
+    "view": "Major, public Top 50%, last 7 days",
+    "thief_search": ["Timewarped Thief"],
+    "master_thief_search": [],
+    "interpretation": "The search verifies the ordinary variant is listed. The listing does not expose a denominator of eligible shops or establish whether the rare three-Chronum variant can be offered."
+  }
+}

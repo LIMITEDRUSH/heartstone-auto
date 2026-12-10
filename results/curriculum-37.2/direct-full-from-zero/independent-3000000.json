@@ -1,0 +1,79 @@
+{
+  "cumulative_effective_per_seed": 3000000,
+  "training": {
+    "19001": {
+      "rounds": [
+        300,
+        0
+      ],
+      "effective": [
+        3000000,
+        0
+      ],
+      "collected": 4209312,
+      "games": 32832,
+      "second_block_resets": 0,
+      "source_sha256": "a0d3be615ceab78016fc18b6f73b5528979b27436f19d4d7b9b6f2abe1de1062",
+      "state_sha256": "704c8d9f28fbe8a5a6cdbfd68dfc713de07f1ab531e94f0c214acc323e8955e8",
+      "policy_sha256": "bb40dd1eac34ac5c82b08298e758ef294d46cadb5125cf531d19a4b9ce9c9a12"
+    },
+    "29003": {
+      "rounds": [
+        300,
+        0
+      ],
+      "effective": [
+        3000000,
+        0
+      ],
+      "collected": 3449811,
+      "games": 75584,
+      "second_block_resets": 0,
+      "source_sha256": "0560f37c9e53a3d2744a8bd30c6d7b92934779bb1cbe07b6a548ebf314cf6d34",
+      "state_sha256": "dbe4b89333fa07b54759796157bf3dbc99b7cfce0d113076bfcb3989e6e09ab3",
+      "policy_sha256": "7bc711b4f19be7531d55b0e43d84f256cdc374198b68b237bfb8543b3681d94b"
+    }
+  },
+  "evaluation_sha256": "b1bcd941bfc1c9c06cbbb09edf33f4d476d1cd70465686068964f1055a3ae518",
+  "fixed_halls_per_field": 256,
+  "scored_games_per_budget": 2560,
+  "distinct_field_lobbies": {
+    "script": "bb7b7e9c095f4c22f2fb3b81c2cefa9ba90cb493e4eb345b178e62ee9c054d09",
+    "validation": "7cf350e15e9b7de5e4588de85fea3417d28b6fa7ef06b2b326355e5148f4a6fc"
+  },
+  "scope": "Whole paired halls on fixed policies and banks; CPU reaggregation from hashed game records.",
+  "direct_minus_original": {
+    "script": {
+      "19001": {
+        "mean_placement_difference": -1.234375,
+        "ci95": [
+          -1.4921875,
+          -0.97265625
+        ]
+      },
+      "29003": {
+        "mean_placement_difference": 1.375,
+        "ci95": [
+          1.08203125,
+          1.66015625
+        ]
+      }
+    },
+    "validation": {
+      "19001": {
+        "mean_placement_difference": -0.69140625,
+        "ci95": [
+          -0.89453125,
+          -0.4920898437500014
+        ]
+      },
+      "29003": {
+        "mean_placement_difference": 1.140625,
+        "ci95": [
+          0.97265625,
+          1.3046875
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "protocol_sha256": "a9fe6a746eac0abb8390c8122e892d1d0068faa50e30312cd7adec70332fb568",
+  "native": "6c2afe6701810e7c",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "source_scope": "Exact SHA-256 of the historical train-only bank. No holdout or validation files read.",
+  "source_manifests": {
+    "pilot": {
+      "19001": "e9a360f6eccda7dc3f880280da042fac38e15d7b41c19362370123ed24cc8a7a",
+      "29003": "fb981821eb42e8c5524eb3b03880065afc3c073732fbff15bc7c040d0191d56b"
+    },
+    "confirm": {
+      "19001": "f34f0db3cf7244948f78ae817e5f20ddc7484deeee501a8fde9830ad06f78381",
+      "29003": "1bf74f328befcc9a663389c202c481f97d3328d289daad6bb12152efb053ac12"
+    }
+  },
+  "raw_receipts": {
+    "atomic/raw/19001-00.json.receipt.json": "28f8312e9ae1daf3762cd1822d23998a083cf3fce65eff13be78967f85996469",
+    "confirm/raw/19001-00.json.receipt.json": "7d5f1496a94a80d879fe22fbb4d4e4290e127f41926478654d6249d27860a1ea",
+    "confirm/raw/19001-02.json.receipt.json": "6937db5514ebea869b7f2030cff4132a0e38d58878bfaf596bbae4ce2b953e2d",
+    "confirm/raw/19001-04.json.receipt.json": "4618ce3d714e50794263bf7afdb77d223056df8335dc75bfab77cacf10efd73d",
+    "confirm/raw/19001-06.json.receipt.json": "437ccbb69ac5d3817e2e3bd3d357114c48dd24f79e513c885fa88c6e1bb8bee2",
+    "confirm/raw/19001-08.json.receipt.json": "9965517260c1835788db628aac19360644bca6a991385055fe6b04bca1bce11f",
+    "confirm/raw/19001-10.json.receipt.json": "4f391af2cc09afbff74203ccff7acf42f362a12208700da51ae463b0fffac846",
+    "confirm/raw/19001-12.json.receipt.json": "bec0a6cdd490c3427f77d4752ceb3fde9fabd69174ba38a81413d3d196f98c05",
+    "confirm/raw/19001-14.json.receipt.json": "199e731ca3bdff8f5844a4d9aebb7b4537024e0cc64b9f6d8fb9493bb339560c",
+    "confirm/raw/29003-00.json.receipt.json": "e911292620989b73fb59b927f1cec0b1971b84242be4ece7e5b7362f5727dee1",
+    "confirm/raw/29003-02.json.receipt.json": "6c278ac4f052ad1a36faca504bd0bce96d4c3c50d5955988908246455bd97991",
+    "confirm/raw/29003-04.json.receipt.json": "7c3f3b9e1587ca917844318f7c985c19ac290c6c47dd0db6acfcb39cc2a289e3",
+    "confirm/raw/29003-06.json.receipt.json": "be9ad0b7fd74087b8b021838ebf8532f21653b055cab57a5051f8b4d2383857b",
+    "confirm/raw/29003-08.json.receipt.json": "4721dad4ce85978b708f8b5f7e16880a59532f7864834d4248b9dd5e4b75d8ef",
+    "confirm/raw/29003-10.json.receipt.json": "ff9c9dc51c250288315ac970123de05f7db7a896ee026e00358828312ef8d028",
+    "confirm/raw/29003-12.json.receipt.json": "8952f0d5f2aa852559cbd4d3388b8f63dce5a48fc4d37d542a4146923f047a5d",
+    "confirm/raw/29003-14.json.receipt.json": "9a42e1eaca159624ad6f471906d85a68dd204b4ae052b13cc2d0d86388dd593b",
+    "pilot/raw/19001-00.json.receipt.json": "5df0276a984ef4910e64ec5d11724503ce07b32cf3172af18170ccbaa559cb62",
+    "pilot/raw/19001-02.json.receipt.json": "134d0906dcf8e2e84aa1e6f35b10f6b473d2c0d4a3d0a3b676fc8d6d3d439c65",
+    "pilot/raw/29003-00.json.receipt.json": "c738398eaf6b2ec3c4b6757d6cc66157b38ab656e2ee0ea58380d5f5b9c8b00b",
+    "pilot/raw/29003-02.json.receipt.json": "52604335dce56609bc85b4fc9a0964fac226e7573604f00b5f59821382501bea"
+  },
+  "atomic_plan_sha256": "8f8522b3478f106d2b1c9a094d54d2084d453b3eda0976ddeaa7feba1468c5de",
+  "contrasts": {
+    "pilot": {
+      "roots": 8,
+      "scored_futures": 4,
+      "terminal_rows": 128,
+      "outcomes": {
+        "placement": {
+          "means": {
+            "up-model": 5.09375,
+            "defer-model": 4.6875,
+            "up-growth": 5.0625,
+            "defer-growth": 5.03125
+          },
+          "effects": {
+            "model": {
+              "mean": -0.40625,
+              "ci95": [
+                -0.6875,
+                -0.125
+              ],
+              "independent_roots": 8
+            },
+            "growth": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.25,
+                0.1875
+              ],
+              "independent_roots": 8
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.375,
+              "ci95": [
+                -0.09375,
+                0.84375
+              ],
+              "independent_roots": 8
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": -0.75,
+              "growth": -0.5,
+              "growth_minus_model_interaction": 0.25
+            },
+            "19001.free": {
+              "model": 0.75,
+              "growth": 0.875,
+              "growth_minus_model_interaction": 0.125
+            },
+            "29003.paid": {
+              "model": -0.5,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.5
+            },
+            "29003.free": {
+              "model": -1.125,
+              "growth": -0.5,
+              "growth_minus_model_interaction": 0.625
+            }
+          }
+        },
+        "top4_rate": {
+          "means": {
+            "up-model": 0.28125,
+            "defer-model": 0.5,
+            "up-growth": 0.34375,
+            "defer-growth": 0.375
+          },
+          "effects": {
+            "model": {
+              "mean": -0.21875,
+              "ci95": [
+                -0.28125,
+                -0.15625
+              ],
+              "independent_roots": 8
+            },
+            "growth": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.125,
+                0.0625
+              ],
+              "independent_roots": 8
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.1875,
+              "ci95": [
+                0.0625,
+                0.3125
+              ],
+              "independent_roots": 8
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": -0.25,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.25
+            },
+            "19001.free": {
+              "model": 0.125,
+              "growth": 0.25,
+              "growth_minus_model_interaction": 0.125
+            },
+            "29003.paid": {
+              "model": -0.375,
+              "growth": -0.125,
+              "growth_minus_model_interaction": 0.25
+            },
+            "29003.free": {
+              "model": -0.375,
+              "growth": -0.25,
+              "growth_minus_model_interaction": 0.125
+            }
+          }
+        },
+        "first_rate": {
+          "means": {
+            "up-model": 0.0,
+            "defer-model": 0.0,
+            "up-growth": 0.0,
+            "defer-growth": 0.0
+          },
+          "effects": {
+            "model": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 8
+            },
+            "growth": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 8
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 8
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            },
+            "19001.free": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            },
+            "29003.paid": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            },
+            "29003.free": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            }
+          }
+        },
+        "avoid_eighth_rate": {
+          "means": {
+            "up-model": 0.96875,
+            "defer-model": 0.9375,
+            "up-growth": 0.96875,
+            "defer-growth": 0.90625
+          },
+          "effects": {
+            "model": {
+              "mean": 0.03125,
+              "ci95": [
+                0.0,
+                0.0625
+              ],
+              "independent_roots": 8
+            },
+            "growth": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0625,
+                0.0625
+              ],
+              "independent_roots": 8
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.03125,
+              "ci95": [
+                0.0,
+                0.0625
+              ],
+              "independent_roots": 8
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            },
+            "19001.free": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            },
+            "29003.paid": {
+              "model": 0.125,
+              "growth": 0.25,
+              "growth_minus_model_interaction": 0.125
+            },
+            "29003.free": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            }
+          }
+        }
+      }
+    },
+    "confirm": {
+      "roots": 32,
+      "scored_futures": 12,
+      "terminal_rows": 2048,
+      "outcomes": {
+        "placement": {
+          "means": {
+            "up-model": 5.278645833333334,
+            "defer-model": 5.052083333333334,
+            "up-growth": 5.411458333333334,
+            "defer-growth": 5.268229166666666
+          },
+          "effects": {
+            "model": {
+              "mean": -0.22656250000000008,
+              "ci95": [
+                -0.38541666666666674,
+                -0.06510416666666673
+              ],
+              "independent_roots": 32
+            },
+            "growth": {
+              "mean": -0.14322916666666674,
+              "ci95": [
+                -0.3203125,
+                0.031249999999999944
+              ],
+              "independent_roots": 32
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.08333333333333334,
+              "ci95": [
+                -0.11458333333333337,
+                0.27864583333333337
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": -0.4375000000000001,
+              "growth": 0.05208333333333315,
+              "growth_minus_model_interaction": 0.48958333333333326
+            },
+            "19001.free": {
+              "model": 0.11458333333333309,
+              "growth": -0.11458333333333331,
+              "growth_minus_model_interaction": -0.2291666666666664
+            },
+            "29003.paid": {
+              "model": -0.45833333333333337,
+              "growth": -0.2812500000000001,
+              "growth_minus_model_interaction": 0.17708333333333326
+            },
+            "29003.free": {
+              "model": -0.12499999999999989,
+              "growth": -0.22916666666666663,
+              "growth_minus_model_interaction": -0.10416666666666674
+            }
+          }
+        },
+        "top4_rate": {
+          "means": {
+            "up-model": 0.3229166666666667,
+            "defer-model": 0.4114583333333333,
+            "up-growth": 0.31510416666666663,
+            "defer-growth": 0.3619791666666667
+          },
+          "effects": {
+            "model": {
+              "mean": -0.08854166666666666,
+              "ci95": [
+                -0.14322916666666666,
+                -0.0390625
+              ],
+              "independent_roots": 32
+            },
+            "growth": {
+              "mean": -0.046875,
+              "ci95": [
+                -0.09902343749999996,
+                0.007812499999999998
+              ],
+              "independent_roots": 32
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.041666666666666664,
+              "ci95": [
+                -0.020833333333333343,
+                0.10677083333333334
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": -0.14583333333333337,
+              "growth": -0.04166666666666667,
+              "growth_minus_model_interaction": 0.10416666666666669
+            },
+            "19001.free": {
+              "model": -0.020833333333333315,
+              "growth": 0.010416666666666657,
+              "growth_minus_model_interaction": 0.031249999999999965
+            },
+            "29003.paid": {
+              "model": -0.11458333333333331,
+              "growth": -0.08333333333333333,
+              "growth_minus_model_interaction": 0.03125
+            },
+            "29003.free": {
+              "model": -0.07291666666666666,
+              "growth": -0.07291666666666666,
+              "growth_minus_model_interaction": 0.0
+            }
+          }
+        },
+        "first_rate": {
+          "means": {
+            "up-model": 0.0078125,
+            "defer-model": 0.0,
+            "up-growth": 0.0026041666666666665,
+            "defer-growth": 0.0
+          },
+          "effects": {
+            "model": {
+              "mean": 0.0078125,
+              "ci95": [
+                0.0,
+                0.015625
+              ],
+              "independent_roots": 32
+            },
+            "growth": {
+              "mean": 0.0026041666666666665,
+              "ci95": [
+                0.0,
+                0.0078125
+              ],
+              "independent_roots": 32
+            },
+            "growth_minus_model_interaction": {
+              "mean": -0.005208333333333334,
+              "ci95": [
+                -0.015624999999999998,
+                0.002604166666666667
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": 0.0,
+              "growth": 0.0,
+              "growth_minus_model_interaction": 0.0
+            },
+            "19001.free": {
+              "model": 0.010416666666666666,
+              "growth": 0.0,
+              "growth_minus_model_interaction": -0.010416666666666666
+            },
+            "29003.paid": {
+              "model": 0.020833333333333332,
+              "growth": 0.0,
+              "growth_minus_model_interaction": -0.020833333333333332
+            },
+            "29003.free": {
+              "model": 0.0,
+              "growth": 0.010416666666666666,
+              "growth_minus_model_interaction": 0.010416666666666666
+            }
+          }
+        },
+        "avoid_eighth_rate": {
+          "means": {
+            "up-model": 0.9088541666666666,
+            "defer-model": 0.9375,
+            "up-growth": 0.8932291666666667,
+            "defer-growth": 0.8958333333333333
+          },
+          "effects": {
+            "model": {
+              "mean": -0.02864583333333334,
+              "ci95": [
+                -0.06510416666666667,
+                0.005208333333333325
+              ],
+              "independent_roots": 32
+            },
+            "growth": {
+              "mean": -0.0026041666666666713,
+              "ci95": [
+                -0.03385416666666667,
+                0.028645833333333332
+              ],
+              "independent_roots": 32
+            },
+            "growth_minus_model_interaction": {
+              "mean": 0.026041666666666664,
+              "ci95": [
+                -0.01822916666666667,
+                0.0703125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_price": {
+            "19001.paid": {
+              "model": -0.03125,
+              "growth": 0.041666666666666664,
+              "growth_minus_model_interaction": 0.07291666666666666
+            },
+            "19001.free": {
+              "model": 0.02083333333333333,
+              "growth": -0.07291666666666669,
+              "growth_minus_model_interaction": -0.09375000000000001
+            },
+            "29003.paid": {
+              "model": -0.09375000000000001,
+              "growth": -0.010416666666666664,
+              "growth_minus_model_interaction": 0.08333333333333334
+            },
+            "29003.free": {
+              "model": -0.010416666666666671,
+              "growth": 0.03125,
+              "growth_minus_model_interaction": 0.04166666666666667
+            }
+          }
+        }
+      },
+      "growth_overrides": {
+        "up-growth": {
+          "overrides_by_reason": {
+            "field_minion": 1061,
+            "buy_stabilizer": 885,
+            "conserve_position": 1832,
+            "buy_engine": 1253,
+            "play_engine": 641,
+            "search_with_purchase_reserve": 2511,
+            "advance_with_reserve": 305,
+            "clear_engine_slot": 546,
+            "replace_weak_unit": 492
+          },
+          "first_by_reason": {
+            "field_minion": 190,
+            "conserve_position": 60,
+            "replace_weak_unit": 27,
+            "buy_stabilizer": 51,
+            "buy_engine": 12,
+            "search_with_purchase_reserve": 32,
+            "play_engine": 12
+          },
+          "examples": {
+            "field_minion": {
+              "id": "confirm.19001.078.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "play",
+                "card": "BG37_400_G",
+                "index": 48,
+                "turn": 5,
+                "step": 1,
+                "tier": 2,
+                "gold": 3,
+                "reason": "field_minion",
+                "model_action": 197,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 197
+                },
+                "board_size": 2
+              }
+            },
+            "conserve_position": {
+              "id": "confirm.19001.069.t5.paid",
+              "future": 107,
+              "event": {
+                "kind": "end",
+                "card": null,
+                "index": 0,
+                "turn": 5,
+                "step": 5,
+                "tier": 2,
+                "gold": 0,
+                "reason": "conserve_position",
+                "model_action": 2,
+                "model_alternative": {
+                  "kind": "freeze",
+                  "card": null,
+                  "index": 2
+                },
+                "board_size": 5
+              }
+            },
+            "replace_weak_unit": {
+              "id": "confirm.19001.182.t8.free",
+              "future": 105,
+              "event": {
+                "kind": "sell",
+                "card": "BG31_149",
+                "index": 18,
+                "turn": 8,
+                "step": 5,
+                "tier": 2,
+                "gold": 3,
+                "reason": "replace_weak_unit",
+                "model_action": 1,
+                "model_alternative": {
+                  "kind": "refresh",
+                  "card": null,
+                  "index": 1
+                },
+                "board_size": 7
+              }
+            },
+            "buy_stabilizer": {
+              "id": "confirm.29003.170.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "buy",
+                "card": "BG37_238",
+                "index": 10,
+                "turn": 5,
+                "step": 6,
+                "tier": 2,
+                "gold": 3,
+                "reason": "buy_stabilizer",
+                "model_action": 219,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 219
+                },
+                "board_size": 6
+              }
+            },
+            "buy_engine": {
+              "id": "confirm.29003.072.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "buy",
+                "card": "BGS_004",
+                "index": 9,
+                "turn": 5,
+                "step": 5,
+                "tier": 2,
+                "gold": 3,
+                "reason": "buy_engine",
+                "model_action": 233,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 233
+                },
+                "board_size": 6
+              }
+            },
+            "search_with_purchase_reserve": {
+              "id": "confirm.29003.150.t6.free",
+              "future": 105,
+              "event": {
+                "kind": "refresh",
+                "card": null,
+                "index": 1,
+                "turn": 6,
+                "step": 8,
+                "tier": 2,
+                "gold": 5,
+                "reason": "search_with_purchase_reserve",
+                "model_action": 226,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 226
+                },
+                "board_size": 7
+              }
+            },
+            "play_engine": {
+              "id": "confirm.29003.032.t7.free",
+              "future": 105,
+              "event": {
+                "kind": "play",
+                "card": "BG35_814_G",
+                "index": 67,
+                "turn": 7,
+                "step": 1,
+                "tier": 2,
+                "gold": 6,
+                "reason": "play_engine",
+                "model_action": 58,
+                "model_alternative": {
+                  "kind": "play",
+                  "card": "BG27_005",
+                  "index": 58
+                },
+                "board_size": 5
+              }
+            }
+          }
+        },
+        "defer-growth": {
+          "overrides_by_reason": {
+            "field_minion": 1021,
+            "buy_stabilizer": 916,
+            "conserve_position": 1831,
+            "buy_engine": 1326,
+            "play_engine": 603,
+            "advance_with_reserve": 554,
+            "search_with_purchase_reserve": 2528,
+            "replace_weak_unit": 487,
+            "clear_engine_slot": 490
+          },
+          "first_by_reason": {
+            "field_minion": 156,
+            "conserve_position": 41,
+            "replace_weak_unit": 36,
+            "buy_stabilizer": 73,
+            "search_with_purchase_reserve": 62,
+            "buy_engine": 12,
+            "play_engine": 3,
+            "clear_engine_slot": 1
+          },
+          "examples": {
+            "field_minion": {
+              "id": "confirm.19001.078.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "play",
+                "card": "BG37_400_G",
+                "index": 48,
+                "turn": 5,
+                "step": 1,
+                "tier": 1,
+                "gold": 4,
+                "reason": "field_minion",
+                "model_action": 197,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 197
+                },
+                "board_size": 2
+              }
+            },
+            "conserve_position": {
+              "id": "confirm.19001.069.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "end",
+                "card": null,
+                "index": 0,
+                "turn": 5,
+                "step": 4,
+                "tier": 1,
+                "gold": 1,
+                "reason": "conserve_position",
+                "model_action": 1,
+                "model_alternative": {
+                  "kind": "refresh",
+                  "card": null,
+                  "index": 1
+                },
+                "board_size": 5
+              }
+            },
+            "replace_weak_unit": {
+              "id": "confirm.19001.182.t8.free",
+              "future": 105,
+              "event": {
+                "kind": "sell",
+                "card": "BG31_149",
+                "index": 18,
+                "turn": 8,
+                "step": 4,
+                "tier": 1,
+                "gold": 3,
+                "reason": "replace_weak_unit",
+                "model_action": 1,
+                "model_alternative": {
+                  "kind": "refresh",
+                  "card": null,
+                  "index": 1
+                },
+                "board_size": 7
+              }
+            },
+            "buy_stabilizer": {
+              "id": "confirm.29003.170.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "buy",
+                "card": "BG37_238",
+                "index": 10,
+                "turn": 5,
+                "step": 4,
+                "tier": 1,
+                "gold": 4,
+                "reason": "buy_stabilizer",
+                "model_action": 226,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 226
+                },
+                "board_size": 6
+              }
+            },
+            "search_with_purchase_reserve": {
+              "id": "confirm.29003.174.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "refresh",
+                "card": null,
+                "index": 1,
+                "turn": 5,
+                "step": 4,
+                "tier": 1,
+                "gold": 4,
+                "reason": "search_with_purchase_reserve",
+                "model_action": 205,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 205
+                },
+                "board_size": 7
+              }
+            },
+            "buy_engine": {
+              "id": "confirm.29003.072.t5.paid",
+              "future": 105,
+              "event": {
+                "kind": "buy",
+                "card": "BGS_004",
+                "index": 9,
+                "turn": 5,
+                "step": 4,
+                "tier": 1,
+                "gold": 4,
+                "reason": "buy_engine",
+                "model_action": 226,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 226
+                },
+                "board_size": 6
+              }
+            },
+            "play_engine": {
+              "id": "confirm.29003.173.t5.paid",
+              "future": 106,
+              "event": {
+                "kind": "play",
+                "card": "BG26_146",
+                "index": 52,
+                "turn": 5,
+                "step": 5,
+                "tier": 1,
+                "gold": 0,
+                "reason": "play_engine",
+                "model_action": 128,
+                "model_alternative": {
+                  "kind": "magnetize",
+                  "card": "BG26_146",
+                  "index": 128
+                },
+                "board_size": 6
+              }
+            },
+            "clear_engine_slot": {
+              "id": "confirm.29003.032.t7.free",
+              "future": 112,
+              "event": {
+                "kind": "sell",
+                "card": "BG27_005",
+                "index": 21,
+                "turn": 7,
+                "step": 4,
+                "tier": 1,
+                "gold": 6,
+                "reason": "clear_engine_slot",
+                "model_action": 226,
+                "model_alternative": {
+                  "kind": "other",
+                  "card": null,
+                  "index": 226
+                },
+                "board_size": 7
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "atomic_terminal_rows": 32,
+  "atomic": [
+    {
+      "root_id": "confirm.19001.130.t5.paid",
+      "native_seed": 2137248562577233931,
+      "seed": 19001,
+      "group": "paid",
+      "direction": "defer",
+      "preferred_action": 197,
+      "rejected_action": 3,
+      "paired_n": 16,
+      "mean_placement_advantage": 0.375,
+      "placement_ci95": [
+        -0.5625,
+        1.3125
+      ],
+      "half_means": [
+        0.875,
+        -0.125
+      ],
+      "mean_reward_difference": 0.10714285714285714,
+      "lower_reward_difference": -0.1607142857142857,
+      "upper_reward_difference": 0.375,
+      "screen": {
+        "id": "confirm.19001.130.t5.paid",
+        "seed": 19001,
+        "group": "paid",
+        "direction": "defer",
+        "screen_means": {
+          "model": 1.0,
+          "growth": 0.25
+        },
+        "plan_confirm_means": {
+          "model": 1.25,
+          "growth": 0.6666666666666666
+        },
+        "plan_confirm_halves": {
+          "model": [
+            0.6666666666666666,
+            1.8333333333333333
+          ],
+          "growth": [
+            1.1666666666666667,
+            0.16666666666666666
+          ]
+        },
+        "plan_gate_passed": true
+      },
+      "wins": 6,
+      "ties": 6,
+      "sign_p": 0.376953125,
+      "strength_passed": false,
+      "defer_upgraded_same_round": 0,
+      "arm_placements": {
+        "up-atomic": [
+          5,
+          6,
+          5,
+          4,
+          7,
+          8,
+          7,
+          8,
+          8,
+          6,
+          5,
+          5,
+          5,
+          8,
+          5,
+          6
+        ],
+        "defer-atomic": [
+          5,
+          5,
+          6,
+          6,
+          7,
+          5,
+          5,
+          4,
+          5,
+          6,
+          7,
+          5,
+          8,
+          8,
+          5,
+          5
+        ]
+      },
+      "feature_sha256": "ee16c26c8d8b589ea59d1a75274f4f5e5d9fc9a4e998ae41b7569da68b3f10ca",
+      "cards_sha256": "0e055b35be9a9593a3c5c351d4f7f420555a5e6a0b1e92a034e50662de52c149",
+      "effective_mask_sha256": "cbe175fc9fc1f403a14d141a01bac34cc3ac7b3e6e59c627fcb0a97deb35ad5c",
+      "holm_sign_p": 0.376953125,
+      "accepted": false
+    }
+  ],
+  "accepted_direction_counts": {}
+}

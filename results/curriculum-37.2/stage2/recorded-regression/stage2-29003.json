@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "seat": 0,
+    "opponent_seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "build": "37.2.0.258741",
+    "native": "6c2afe6701810e7c",
+    "policy": "stage2-29003",
+    "policy_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a",
+    "weights_tensor_sha256": "fb25a278cdbc8c14b2ab09f496fe88d536175f6f3de3cf9a213bd55aa490c3cc",
+    "rules": {
+      "turn_action_caps": [
+        50
+      ],
+      "timewarp_enabled": true
+    },
+    "first_lobby_only": true,
+    "bank_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+    "seed": 883000000,
+    "batch_size": 32,
+    "games": 128,
+    "inference": "CPU FP32 greedy, no autocast",
+    "action_filter": "curriculum PageAwareFilter",
+    "driver_sha256": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e",
+    "recorded_seats_sha256": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+  },
+  "raw_sha256": "b9fae31e93293c65616a78649458bd13830153d4dd1a8eb3ad25f8b9200ca6cc",
+  "initial_sha256": "ec503e29bba22c4f8b2f1064dd456fb9d43243274e810fb8cae525bc5a014c1d",
+  "learner_rejected": 0,
+  "recorded_seat_rejected": 0,
+  "active_seconds": 188.4753367999947
+}

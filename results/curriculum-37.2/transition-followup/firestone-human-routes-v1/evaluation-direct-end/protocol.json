@@ -1,0 +1,138 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "parent_sha256": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "training_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "human_and_mapping_sha256": {
+    "human/reconstruction-v2/protocol.json": "db09eeb768acbd967c862569efc595490f256711545e881d80a3719aa4f49822",
+    "human/reconstruction-v2/summary.json": "a24696db493252cbbf1c46764c29b21319873d84207eb59be3f010d11f1353a8",
+    "human/reconstruction-v2/candidate-routes.json": "f87898ca7e0bf2979e818795b488a4d39b0d9c2635936ad53117987294f93235",
+    "mapping/reconstruction-v2/mapping-evidence.json": "c9f16f3fe5199c9e3f3e01b327ae4556a3fe8604c78e3c5fc8c6fe26dda54807",
+    "mapping/reconstruction-v2/mapped-actions.json.gz": "2c7ab2591d8a371cdf6724c04446a23efda7a2eaa6c2db6aba1221ceb3d1f968",
+    "mapping/reconstruction-v2/early-route-original-xml.json.gz": "4035e7b0bab8ac92896782b7659e61c99b5cb916ecb07e14fd8e68efb5749ef5",
+    "mapping/native-action-checks.json": "982aba57a5e28077f262a0d743a1024f917283f29ed46c596c4afe3898c9738a",
+    "mapping/native-shop-close-checks.json": "2f3450f33975d3749e8e43e7f3abf6834ad1c40ca87ef3d4daa23f55aea1e5c3"
+  },
+  "source_sha256": {
+    "evaluate_firestone_human_route37.py": "3d0f7d7233d55b86e02a8dfd5163c771e4e5a5f09d8a32348ab1f9b619126cfa",
+    "firestone_early_open_shop_direct_end37.py": "c7bac02fc9307fddb55e0a38e2b80c8ad80e52bd30fe1e5f5f81be294bb272a2",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "report_post_triple37.py": "37150ad9b380e6b3b2599d4ce4d54c862b35c0658772a891c6e2d8e0d17dab78",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "build_operations_foundation37.py": "b622a06ae514ce43b8289e3ea55f7683a6dc6e189ed1a46e3db0c3ada2edb0ce",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f",
+    "firestone_early_open_shop_route37.py": "f32a2c677535fffb8a1bcb2fd1aec2f7649a7b342c47c64bcbf27ec6b9ff2ad3",
+    "firestone_human_action_mapping37.py": "0add058ed65b3b4da5f71f84b1ab72b33a1f2e48bd5c54380be0096d4facaae9",
+    "evaluate_firestone_human_direct_end37.py": "1f9d588ab6366ddb836c1fee089a700af23daac9c908a77810d4c4a05193a9f4"
+  },
+  "mapped_rule": {
+    "source_pattern": "upgrade_next_turn_open_shop_higher_tier_buy_field.T2-T3.1-to-2",
+    "V2_wire_counts": {
+      "sources": 107,
+      "no_logged_T2_action_after_upgrade": 87,
+      "only_logged_T2_action_upgrade": 78,
+      "recorded_freeze_after_upgrade": 2,
+      "only_logged_T2_action_upgrade_and_T3_buy_deploy_first_two": 53
+    },
+    "V2_recorder_mapping": {
+      "positive_sources": 107,
+      "targetless_initial_deployment": 107,
+      "T3_first_two_buy_and_immediate_field": 63,
+      "no_interleaving_from_T2_upgrade_through_T3_field": 55,
+      "T2_only_upgrade_and_T3_first_two": 53,
+      "conditional_single_buy_slot": 66,
+      "conditional_single_deployment_slot": 5,
+      "multiple_combinatorial_deployment_slots": 61,
+      "unknown_deployment_slot_context": 41
+    },
+    "source_close_inference": "No subsequent recorder action was logged before the verified T2 recruit-to-combat boundary. The XML does not directly record the End Turn press. Use explicit End in the simulator.",
+    "root": "First ordinary T2 Tier 1 paid Upgrade which uses all current Gold, at zero native T2 actions. All current native ordinary shop slots must have frozen=false. A kept slot from T1 whose freeze was cleared at T2 opening can be eligible; retained counts are recorded.",
+    "route": "Upgrade T2 and immediately issue native End, with live masks and the no-frozen-slot guard checked again after Upgrade. At first ordinary T3 decision at Tier 2, apply the existing exact highest-score affordable Tier 2 opening-shop Buy then same-EID Play. If opening contains any retained or overlapping T2 shop slot, fall back to the model. This includes potential automatic hero freeze at End.",
+    "comparator": "Upgrade-and-End-only applies the identical legal T2 pair, then raw T3; unrestricted model receives no intervention. Raw-close-route replicates the older rule, using raw T2 remainder after Upgrade and the same Tier 2 opening Buy/Play without a clean-shop restriction. Direct-End versus raw-close-route is diagnostic for the changed close policy.",
+    "verification": "Native End proof requires prior T2 actions_this_turn=1, unfrozen shop and actual ended_turn or advanced native turn. When the route reaches T3, record retained flags and T2/T3 SID overlap. All assigned failures remain in terminal comparison. No voluntary Freeze is forced or masked."
+  },
+  "arms": [
+    "model",
+    "route",
+    "upgrade-and-end-only",
+    "raw-close-route"
+  ],
+  "contrasts": [
+    [
+      "route",
+      "model"
+    ],
+    [
+      "upgrade-and-end-only",
+      "model"
+    ],
+    [
+      "route",
+      "upgrade-and-end-only"
+    ],
+    [
+      "route",
+      "raw-close-route"
+    ],
+    [
+      "raw-close-route",
+      "model"
+    ]
+  ],
+  "phases": {
+    "pilot": [
+      {
+        "19001": 2074000000,
+        "29003": 2075000000
+      },
+      128,
+      2,
+      [
+        2001,
+        2002,
+        2003,
+        2004
+      ]
+    ],
+    "confirm": [
+      {
+        "19001": 2076000000,
+        "29003": 2077000000
+      },
+      256,
+      8,
+      [
+        2101,
+        2102,
+        2103,
+        2104,
+        2105,
+        2106,
+        2107,
+        2108
+      ]
+    ]
+  },
+  "max_capture_recruit_turn": 2,
+  "root_quotas": {
+    "pilot": {
+      "paid": 4
+    },
+    "confirm": {
+      "paid": 16
+    }
+  },
+  "arena": 2078000000,
+  "selection": "Normal first-episode starts. Frozen raw greedy policy to the first eligible decision. Outcome-blind native purchase and holding predicates use only the visible learner state. Deterministic cap per producer seed and initial upgrade-price cell. One root per lobby.",
+  "pairing": "At a common exact native root, branches share action-filter state and remapped recorded opponent bookkeeping. Seeded independent future streams only rerandomize native RNG and future recorded opponent draws. Every assigned branch reaches native terminal.",
+  "measurement": "Primary mapped route minus unrestricted frozen model by placement. Interpret each diagnostic contrast relative to its locked intervention sequence. Average futures in each lobby before clustered bootstrap, equally weight represented seed-price cells. Report full path, partial delivery and raw fallback without conditioning placement on success.",
+  "scope": "Firestone train side and fresh simulator roots only. Empty held-out inputs. No training labels."
+}

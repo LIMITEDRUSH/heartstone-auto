@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "seed": 149000117,
+  "cohort_size": 4,
+  "build": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "inference": "A1 stochastic training sampler on CPU, no optimizer update",
+  "a1_source_sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+  "transfer_file_sha256": "0017dceff301a3de0b8b5d1f396b8dc3cf0fd21084f5fc049e7c7756fe705117",
+  "transfer_weights_sha256": "ce19a05bc18052c595284c0f43dc6d689de9696233ea071db66e7f51b2287085",
+  "trainer_commit": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "file_sha256": {
+    "audit_cold_start_rollouts.py": "42da7c75af62a526a162318a48cd2472820c02960652f45faed5d5f3cbcd5349",
+    "cold_start_rollouts.py": "420b944647c3ef07a2e4ff194dbd57001ab7e249d7048a565d62a1cce191338b",
+    "train_mixed_opponents.py": "717e85a6ccd401797545af9499a252a3f2d7daab7984cf0777258fd423c139e1",
+    "evaluate_mixed_opponents.py": "322439af6544dc2c30251ac8ad9e5bf4521802bad06626943ee3ac21924fee31",
+    "evaluate_season15_transfer.py": "3c35ac4cc932d501a4856e0a05d5d9bb07d6331b59866b3fbdcad7a8b2fc3361",
+    "optimize_recorded_boards.py": "66da5f8f764721c5d37f042474bf3eb2724f4ca45ebf542d7d40e9c9948c74dd"
+  },
+  "upstream_sha256": {
+    "bgagent.ppo": "8e1fee46b8e9225d943f2cb916955f59c777396a53f7a978adc869b80a96d980",
+    "bgagent.library": "18cbfe82045efbc049832c2bc96800b43297a0642572a728e776c321f09cd7b8"
+  },
+  "bank_sha256": {
+    "train": "8a290542946c16c9895b2c05fe6ebf88afad112177af8f1162e496352c7ee60d",
+    "validation": "5235823a1774c90eb9508ab7e7974a49195a9da945999f1171c1532eb9e75614",
+    "provenance": "37000e7fac5704fc05614dbb323d8a52581dcf3fc8900629cb8e1f843cde1b02"
+  },
+  "training_rows_before_after_central_half": {
+    "1": [
+      2,
+      2
+    ],
+    "2": [
+      1,
+      1
+    ],
+    "3": [
+      2,
+      2
+    ],
+    "4": [
+      2,
+      2
+    ],
+    "5": [
+      2,
+      2
+    ],
+    "6": [
+      2,
+      2
+    ],
+    "7": [
+      2,
+      2
+    ],
+    "8": [
+      2,
+      2
+    ],
+    "9": [
+      2,
+      2
+    ],
+    "10": [
+      2,
+      2
+    ],
+    "11": [
+      2,
+      2
+    ],
+    "12": [
+      2,
+      2
+    ],
+    "13": [
+      1,
+      1
+    ],
+    "14": [
+      1,
+      1
+    ]
+  },
+  "training_rows_retained": 25,
+  "validation_rows_by_turn": {
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1
+  },
+  "evidence": "Only the last decision receives a reward, (9-2*placement)/7. All advantages and returns are checked against an independent float64 recursion. Every replay action request is checked for an active ready replay slot in episode zero.",
+  "arms": {
+    "script": {
+      "terminal_placements": [
+        8,
+        8,
+        6,
+        1
+      ],
+      "complete_trajectories": 4,
+      "replay_action_slots": 0,
+      "max_abs_return_or_advantage_error": 8.778124949149202e-08,
+      "observed_actions": 476,
+      "rejected": 0,
+      "dropped": 0,
+      "injected_boards": 0,
+      "cold_cohorts": 1,
+      "verified_empty_players": 32,
+      "learner_minor_games": 4,
+      "learner_major_games": 2
+    },
+    "mixed": {
+      "terminal_placements": [
+        8,
+        7,
+        4,
+        7
+      ],
+      "complete_trajectories": 4,
+      "replay_action_slots": 165,
+      "max_abs_return_or_advantage_error": 5.9496223725474806e-08,
+      "observed_actions": 492,
+      "rejected": 0,
+      "dropped": 0,
+      "injected_boards": 120,
+      "cold_cohorts": 1,
+      "verified_empty_players": 32,
+      "learner_minor_games": 4,
+      "learner_major_games": 3
+    }
+  },
+  "scope": "Two four-game CPU cohorts for collection semantics. GPU weights, optimizer state and sealed evaluation seeds were not used or changed.",
+  "reproduction": "From the project root run & \"$env:USERPROFILE/.local/share/heartstone-stage-a/.venv/Scripts/python.exe\" -X utf8 scripts/audit_cold_start_rollouts.py"
+}

@@ -1,0 +1,1407 @@
+{
+  "protocol_sha256": "838f2d0bf97cdea9738cd03c9ed248f7a84bd98d9a47b8c32396eb46dafd471a",
+  "availability": {
+    "19001": {
+      "paid": 121,
+      "free": 0
+    },
+    "29003": {
+      "paid": 123,
+      "free": 0
+    }
+  },
+  "source_manifest_sha256": {
+    "19001": "46c5e7b49087ee1bceffd2f8fd1e77eb4b08360e1e909ffe38288939e1732a55",
+    "29003": "e2cad4dc338365efc7e8a970c79658f8d293651f9b731ff57db805553ba3480e"
+  },
+  "raw_receipt_sha256": {
+    "19001-00.json.gz": "9e1ace0b8f491b68d5885e26ca9928179f326ff53fcdba2bce7204b1d91e3482",
+    "19001-02.json.gz": "fe40b084c288defd6dce0d06fc7287de14c92e1520556b1ff6e595eee4744347",
+    "29003-00.json.gz": "8e70f97045466af776a16236ff66bab2976aa6c7100c0e63d7178d258ca7b127",
+    "29003-02.json.gz": "a4e4c5d1893611069c3d07962c091f833c0b866e1de5cd1a7a726aa13b3cc769"
+  },
+  "roots": 8,
+  "futures": 4,
+  "terminal_rows": 128,
+  "effects": {
+    "route-minus-model": {
+      "placement": {
+        "mean": -0.875,
+        "ci95": [
+          -1.5625,
+          -0.1875
+        ],
+        "independent_roots": 8
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 4,
+          "mean": -1.25
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 4,
+          "mean": -0.5
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -1.25,
+          "ci95": [
+            -2.375,
+            -0.125
+          ],
+          "independent_roots": 4
+        },
+        "29003": {
+          "mean": -0.5,
+          "ci95": [
+            -1.3125,
+            0.25
+          ],
+          "independent_roots": 4
+        }
+      },
+      "top_four": {
+        "mean": -0.21875,
+        "ci95": [
+          -0.40625,
+          -0.03125
+        ],
+        "independent_roots": 8
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 8
+      },
+      "avoid_eighth": {
+        "mean": -0.1875,
+        "ci95": [
+          -0.34375,
+          -0.0625
+        ],
+        "independent_roots": 8
+      }
+    },
+    "upgrade-and-end-only-minus-model": {
+      "placement": {
+        "mean": -0.8125,
+        "ci95": [
+          -1.4375,
+          -0.15625
+        ],
+        "independent_roots": 8
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 4,
+          "mean": -1.25
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 4,
+          "mean": -0.375
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -1.25,
+          "ci95": [
+            -1.875,
+            -0.625
+          ],
+          "independent_roots": 4
+        },
+        "29003": {
+          "mean": -0.375,
+          "ci95": [
+            -1.375,
+            0.6875
+          ],
+          "independent_roots": 4
+        }
+      },
+      "top_four": {
+        "mean": -0.28125,
+        "ci95": [
+          -0.46875,
+          -0.0625
+        ],
+        "independent_roots": 8
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 8
+      },
+      "avoid_eighth": {
+        "mean": -0.125,
+        "ci95": [
+          -0.125,
+          -0.125
+        ],
+        "independent_roots": 8
+      }
+    },
+    "route-minus-upgrade-and-end-only": {
+      "placement": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.375,
+          0.21875
+        ],
+        "independent_roots": 8
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 4,
+          "mean": 0.0
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 4,
+          "mean": -0.125
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": 0.0,
+          "ci95": [
+            -0.5,
+            0.5
+          ],
+          "independent_roots": 4
+        },
+        "29003": {
+          "mean": -0.125,
+          "ci95": [
+            -0.5625,
+            0.1875
+          ],
+          "independent_roots": 4
+        }
+      },
+      "top_four": {
+        "mean": 0.0625,
+        "ci95": [
+          -0.0625,
+          0.21875
+        ],
+        "independent_roots": 8
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 8
+      },
+      "avoid_eighth": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.21875,
+          0.0625
+        ],
+        "independent_roots": 8
+      }
+    },
+    "route-minus-raw-close-route": {
+      "placement": {
+        "mean": 0.09375,
+        "ci95": [
+          -0.3125,
+          0.71875
+        ],
+        "independent_roots": 8
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 4,
+          "mean": 0.1875
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 4,
+          "mean": 0.0
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": 0.1875,
+          "ci95": [
+            -0.625,
+            1.4375
+          ],
+          "independent_roots": 4
+        },
+        "29003": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "independent_roots": 4
+        }
+      },
+      "top_four": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.125,
+          0.0
+        ],
+        "independent_roots": 8
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 8
+      },
+      "avoid_eighth": {
+        "mean": 0.09375,
+        "ci95": [
+          -0.0625,
+          0.28125
+        ],
+        "independent_roots": 8
+      }
+    },
+    "raw-close-route-minus-model": {
+      "placement": {
+        "mean": -0.96875,
+        "ci95": [
+          -1.5625,
+          -0.28125
+        ],
+        "independent_roots": 8
+      },
+      "by_seed_price": {
+        "19001.paid": {
+          "n": 4,
+          "mean": -1.4375
+        },
+        "19001.free": {
+          "n": 0,
+          "mean": null
+        },
+        "29003.paid": {
+          "n": 4,
+          "mean": -0.5
+        },
+        "29003.free": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "by_seed": {
+        "19001": {
+          "mean": -1.4375,
+          "ci95": [
+            -2.125,
+            -0.3125
+          ],
+          "independent_roots": 4
+        },
+        "29003": {
+          "mean": -0.5,
+          "ci95": [
+            -1.3125,
+            0.25
+          ],
+          "independent_roots": 4
+        }
+      },
+      "top_four": {
+        "mean": -0.15625,
+        "ci95": [
+          -0.34375,
+          0.0625
+        ],
+        "independent_roots": 8
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 8
+      },
+      "avoid_eighth": {
+        "mean": -0.28125,
+        "ci95": [
+          -0.4375,
+          -0.09375
+        ],
+        "independent_roots": 8
+      }
+    }
+  },
+  "counts": {
+    "model": {
+      "terminal_rows": 32,
+      "mean_placement": 5.3125,
+      "rank_counts": {
+        "3": 3,
+        "4": 8,
+        "5": 4,
+        "6": 11,
+        "7": 5,
+        "8": 1
+      },
+      "top_four": 11,
+      "first": 0,
+      "eighth": 1,
+      "early_fights": {
+        "0": {
+          "observed": 32,
+          "win": 22,
+          "loss": 6,
+          "tie": 4
+        },
+        "1": {
+          "observed": 32,
+          "tie": 7,
+          "win": 22,
+          "loss": 3
+        }
+      },
+      "paths": {
+        "unassisted": 32
+      },
+      "fallbacks": {},
+      "deviations": 0,
+      "deliveries": {}
+    },
+    "route": {
+      "terminal_rows": 32,
+      "mean_placement": 6.1875,
+      "rank_counts": {
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 4,
+        "6": 10,
+        "7": 7,
+        "8": 7
+      },
+      "top_four": 4,
+      "first": 0,
+      "eighth": 7,
+      "early_fights": {
+        "0": {
+          "observed": 32,
+          "tie": 16,
+          "loss": 16
+        },
+        "1": {
+          "observed": 32,
+          "win": 18,
+          "loss": 8,
+          "tie": 6
+        }
+      },
+      "paths": {
+        "complete": 31,
+        "partial": 1
+      },
+      "fallbacks": {
+        "planned_native_route_delivered": 31,
+        "no_legal_affordable_fresh_T3_tier_2_purchase": 1
+      },
+      "deviations": 85,
+      "deliveries": {
+        "T2-upgrade:True": 32,
+        "T2-direct-end:True": 32,
+        "opening-shop-buy:True": 31,
+        "field-bought-entity:True": 31
+      }
+    },
+    "upgrade-and-end-only": {
+      "terminal_rows": 32,
+      "mean_placement": 6.125,
+      "rank_counts": {
+        "2": 1,
+        "4": 1,
+        "5": 8,
+        "6": 9,
+        "7": 8,
+        "8": 5
+      },
+      "top_four": 2,
+      "first": 0,
+      "eighth": 5,
+      "early_fights": {
+        "0": {
+          "observed": 32,
+          "tie": 16,
+          "loss": 16
+        },
+        "1": {
+          "observed": 32,
+          "win": 17,
+          "loss": 10,
+          "tie": 5
+        }
+      },
+      "paths": {
+        "complete": 32
+      },
+      "fallbacks": {
+        "planned_native_route_delivered": 32
+      },
+      "deviations": 48,
+      "deliveries": {
+        "T2-upgrade:True": 32,
+        "T2-direct-end:True": 32
+      }
+    },
+    "raw-close-route": {
+      "terminal_rows": 32,
+      "mean_placement": 6.28125,
+      "rank_counts": {
+        "2": 1,
+        "3": 1,
+        "4": 4,
+        "5": 3,
+        "6": 6,
+        "7": 7,
+        "8": 10
+      },
+      "top_four": 6,
+      "first": 0,
+      "eighth": 10,
+      "early_fights": {
+        "0": {
+          "observed": 32,
+          "tie": 16,
+          "loss": 16
+        },
+        "1": {
+          "observed": 32,
+          "tie": 9,
+          "win": 13,
+          "loss": 10
+        }
+      },
+      "paths": {
+        "complete": 25,
+        "partial": 7
+      },
+      "fallbacks": {
+        "planned_native_route_delivered": 25,
+        "no_legal_affordable_opening_tier_2_purchase": 7
+      },
+      "deviations": 59,
+      "deliveries": {
+        "T2-upgrade:True": 32,
+        "opening-shop-buy:True": 25,
+        "field-bought-entity:True": 25
+      }
+    }
+  },
+  "first_divergences": [
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2001,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2002,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2003,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2004,
+      "arm": "route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2001,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2002,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2003,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2004,
+      "arm": "upgrade-and-end-only",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.104.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.039.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.003.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 197
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.19001.105.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.071.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 8
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.092.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 11
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.032.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 9
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2001,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2002,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2003,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    },
+    {
+      "id": "pilot.29003.061.t2",
+      "future": 2004,
+      "arm": "raw-close-route",
+      "step": 0,
+      "turn": 2,
+      "action": 3,
+      "baseline_action": 10
+    }
+  ]
+}

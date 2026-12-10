@@ -1,0 +1,87 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "cumulative_ppo": 6000000,
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "replay_banks": {
+    "exam": {
+      "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+      "source_games": 40,
+      "recorders": 40,
+      "boards": 336
+    },
+    "warmstart": {
+      "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+      "source_games": 185,
+      "recorders": 158,
+      "boards": 1623
+    }
+  },
+  "capture_lanes": 64,
+  "starts": {
+    "exam": 1824000000,
+    "warmstart": 1836000000
+  },
+  "item_quotas": {
+    "exam": {
+      "tempo": 12,
+      "transition": 12,
+      "engine2": 4,
+      "engine3": 4,
+      "engine4": 4
+    },
+    "warmstart": {
+      "tempo": 18,
+      "transition": 18,
+      "engine2": 8,
+      "engine3": 8,
+      "engine4": 8
+    }
+  },
+  "sources": [
+    "19001",
+    "29003",
+    "native",
+    "measured",
+    "patient"
+  ],
+  "full_tier_two_quota": {
+    "exam": 2,
+    "warmstart": 3
+  },
+  "selection": "Pre-outcome. First eligible source decision per family/board-fullness, choose one item per native lobby. Balance by deterministic producer rotation per family. For the two learned producers, use only tempo and transition. For native producers, use only engine cases. Exam T4-9. Warm-start T5-9.",
+  "groups": {
+    "tempo": "Tier 1, visible affordable tempo candidate becomes unaffordable after a paid upgrade.",
+    "transition": "Tier 1, T6\u20138, free upgrade, at least 24 health plus armor, at least four units, at least four gold, and legal refresh and alternate action.",
+    "engine": "Tier 2/3/4, compatible tier-2+ card already buyable with board space or a legal sale that preserves its supporting context, or playable from hand, with a distinct visible tempo action."
+  },
+  "engine_tag": "Curated recurring effects and conservative text checks for catalog growth effects with compatible board context. Human-readable cues are candidates rather than verified optimal actions.",
+  "references": "Tempo first action vs growth first action, two recruitment turns controlled, then resume the same frozen policy used by the model arm. Growth upgrades from tier one; on higher tiers it attempts to acquire/play the visible growth card. Tempo preserves current tier for that window.",
+  "eligibility_scope": "Native mask and checkpoint filter. Root observations copied without future RNG, hidden opponent information or candidate outcomes in public samples.",
+  "paired_futures": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "conditional_labels": "Provisional label only when reference plans' means differ by at least 0.5 placement independently under both frozen continuations, and the better plan wins at least 3 of 4 paired futures under each. Otherwise unresolved.",
+  "warmstart_validation": "Restore every item once per checkpoint, reproduce pre-action observation and filtered mask, and reach a native terminal with no illegal or rejected actions. Verify one duplicate per family and weight on a second restoration.",
+  "source_sha256": {
+    "build_operations_foundation37.py": "b622a06ae514ce43b8289e3ea55f7683a6dc6e189ed1a46e3db0c3ada2edb0ce",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f",
+    "fork_upgrade37_recruit.py": "b7b0eea75578c49757ae1f836f99a671c47ffd079f7f9c0b0874b80ff8b47dfc",
+    "test_recruit_plans37.py": "62f36b967e7ecd22f5e33dc5108a9125ead61454a9443e4fb1ff5a2ee27d91fe",
+    "evaluate_direct_full37.py": "225c6453e2e160e946885851fc6b00f10a251c4418bfc50d93b71d781fde8c87",
+    "evaluate_stage5_pilot.py": "d41eb4d45d25be50c95c5ab027f23b6def40000c5987bcbd4170ab99d7cb7d59"
+  }
+}

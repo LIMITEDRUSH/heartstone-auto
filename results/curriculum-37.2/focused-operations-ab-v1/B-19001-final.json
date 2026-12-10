@@ -1,0 +1,73 @@
+{
+  "arm": "B",
+  "seed": 19001,
+  "added_ppo": 2000000,
+  "cumulative_ppo": 8000000,
+  "identity": "63acfebb0d3bcdcb074f03fd24338b29993011835a0448a9a3ac0856bcfa9f63",
+  "parent_sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+  "policy_sha256": "4b795cfb79a2963b65bd555d72758297be1543c538bafe52bbbce970a99ae1df",
+  "optimizer_steps": 800,
+  "starts": {
+    "cold": {
+      "starts": 8400,
+      "collected": 2451784,
+      "voluntary_upgrade": 191,
+      "rank_7": 1312,
+      "rank_8": 566,
+      "rank_6": 1749,
+      "rank_5": 1989,
+      "rank_4": 1656,
+      "rank_3": 885,
+      "rank_2": 238,
+      "ppo_used": 1506776,
+      "rank_1": 5
+    },
+    "post_upgrade": {
+      "starts": 1200,
+      "collected": 250728,
+      "tier3_reached": 599,
+      "rank_6": 275,
+      "rank_8": 268,
+      "rank_4": 107,
+      "rank_5": 197,
+      "ppo_used": 154216,
+      "ppo_tier3_plus": 61315,
+      "rank_7": 277,
+      "rank_3": 60,
+      "rank_1": 2,
+      "rank_2": 14,
+      "voluntary_upgrade": 4
+    },
+    "post_triple": {
+      "starts": 1200,
+      "collected": 259975,
+      "rank_4": 261,
+      "rank_8": 57,
+      "rank_6": 260,
+      "rank_7": 164,
+      "rank_5": 302,
+      "ppo_used": 159601,
+      "rank_3": 130,
+      "rank_2": 26,
+      "voluntary_upgrade": 16
+    },
+    "protected_transition": {
+      "starts": 1200,
+      "collected": 292629,
+      "rank_7": 154,
+      "rank_3": 140,
+      "rank_6": 243,
+      "rank_5": 262,
+      "rank_2": 54,
+      "ppo_used": 179407,
+      "rank_8": 69,
+      "rank_4": 278,
+      "voluntary_upgrade": 25
+    }
+  },
+  "exported_policy_bias": 0,
+  "collected_decisions": 3255116,
+  "games": 12000,
+  "updates": 200,
+  "active_seconds": 2885.226525899896
+}

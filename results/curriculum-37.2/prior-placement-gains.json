@@ -1,0 +1,998 @@
+{
+  "setup": {
+    "path": "results/diagnosis-37.2/matched-v2/sealed",
+    "first_seed": 132000000,
+    "games_per_policy_and_condition": 384,
+    "fixed_recorded_bank_sources": 11,
+    "fixed_recorded_bank_snapshots": 116,
+    "statement": "The first-lobby trajectory index is a common randomization pairing, not a source replay ID."
+  },
+  "bootstrap": {
+    "method": "global paired percentile bootstrap of whole game indices; reuse each complete draw for all cutoffs",
+    "replicates": 10000,
+    "seed": 179,
+    "coverage": 0.95,
+    "caveat": "Pointwise descriptive intervals, not simultaneous bounds."
+  },
+  "identity": "E[rank]=8-sum(P(rank<=k), k=1..7). Positive difference is improvement; each cutoff contributes one unit times its probability change.",
+  "policy_placement": {
+    "native": {
+      "script": {
+        "mean": 4.390625,
+        "rank_counts": {
+          "1": 54,
+          "2": 48,
+          "3": 50,
+          "4": 41,
+          "5": 55,
+          "6": 40,
+          "7": 61,
+          "8": 35
+        }
+      },
+      "A1": {
+        "mean": 5.661458333333333,
+        "rank_counts": {
+          "1": 7,
+          "2": 18,
+          "3": 26,
+          "4": 44,
+          "5": 64,
+          "6": 77,
+          "7": 89,
+          "8": 59
+        }
+      },
+      "D1": {
+        "mean": 5.888020833333333,
+        "rank_counts": {
+          "1": 3,
+          "2": 14,
+          "3": 24,
+          "4": 36,
+          "5": 70,
+          "6": 68,
+          "7": 96,
+          "8": 73
+        }
+      },
+      "G1": {
+        "mean": 5.932291666666667,
+        "rank_counts": {
+          "1": 3,
+          "2": 13,
+          "3": 18,
+          "4": 36,
+          "5": 65,
+          "6": 90,
+          "7": 86,
+          "8": 73
+        }
+      },
+      "script-3000000": {
+        "mean": 3.265625,
+        "rank_counts": {
+          "1": 87,
+          "2": 75,
+          "3": 68,
+          "4": 53,
+          "5": 48,
+          "6": 23,
+          "7": 17,
+          "8": 13
+        }
+      },
+      "mixed-3000000": {
+        "mean": 4.190104166666667,
+        "rank_counts": {
+          "1": 23,
+          "2": 48,
+          "3": 74,
+          "4": 79,
+          "5": 67,
+          "6": 47,
+          "7": 33,
+          "8": 13
+        }
+      }
+    },
+    "recorded": {
+      "script": {
+        "mean": 7.138020833333333,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 4,
+          "5": 29,
+          "6": 59,
+          "7": 105,
+          "8": 186
+        }
+      },
+      "A1": {
+        "mean": 7.205729166666667,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 6,
+          "5": 21,
+          "6": 56,
+          "7": 106,
+          "8": 195
+        }
+      },
+      "D1": {
+        "mean": 7.111979166666667,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 2,
+          "5": 20,
+          "6": 65,
+          "7": 138,
+          "8": 158
+        }
+      },
+      "G1": {
+        "mean": 7.200520833333333,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 5,
+          "5": 24,
+          "6": 55,
+          "7": 105,
+          "8": 195
+        }
+      },
+      "script-3000000": {
+        "mean": 6.466145833333333,
+        "rank_counts": {
+          "1": 0,
+          "2": 1,
+          "3": 3,
+          "4": 26,
+          "5": 63,
+          "6": 84,
+          "7": 107,
+          "8": 100
+        }
+      },
+      "mixed-3000000": {
+        "mean": 6.502604166666667,
+        "rank_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 19,
+          "5": 65,
+          "6": 104,
+          "7": 91,
+          "8": 104
+        }
+      }
+    }
+  },
+  "input_integrity": {
+    "native-script": {
+      "raw_sha256": "dc521217edf2de87564c7327e413c26cca7cbbc0a80109b57b12d358a85120fe",
+      "policy_sha256": "native-bot_action"
+    },
+    "native-A1": {
+      "raw_sha256": "387b85458d39307c85ca5a7dae7263899d73878771b77c2a5a6af092f0ec5396",
+      "policy_sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9"
+    },
+    "native-D1": {
+      "raw_sha256": "51c847cc30d26b4e195506c83b016f7e5b4161c64144fe3a5b81fd767a693324",
+      "policy_sha256": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b"
+    },
+    "native-G1": {
+      "raw_sha256": "d2db7c4668a4592fdb54554e86cff05c6e3a22bc20a067b5be3e42203a8a5f36",
+      "policy_sha256": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f"
+    },
+    "native-script-3000000": {
+      "raw_sha256": "559a986737a0a6fef394a05342406f6701d1c93f3129d6112c578a0d8cf400d4",
+      "policy_sha256": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958"
+    },
+    "native-mixed-3000000": {
+      "raw_sha256": "95d6fa7f4ffdd475ed893bbef5f686300da7f92e59ca3ff30eeb5bebd32eba51",
+      "policy_sha256": "7cb683e1b68ce5af603f1715160974bbab08174fe5b0bf8635a6fa767cba1a9b"
+    },
+    "native_identity": {
+      "native": "6c2afe6701810e7c",
+      "bank": null,
+      "seed": 132000000,
+      "games": 384,
+      "recorded_seats": [],
+      "rules": {
+        "turn_action_caps": [
+          50
+        ],
+        "timewarp_enabled": true
+      },
+      "protocol": "d35719638e0e799adedb3def08f8c2571c238c464fa70499e62ef8fa304e111d",
+      "evaluator": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e"
+    },
+    "recorded-script": {
+      "raw_sha256": "8cddf00c05ef76c713ccc45668c8b22d8ed7eb4296a6c8d631535f6694f839ff",
+      "policy_sha256": "native-bot_action"
+    },
+    "recorded-A1": {
+      "raw_sha256": "2bf65da95f1e15a44e74a1571d4e7df8af40ee88d4b832ec49cdf400b3740362",
+      "policy_sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9"
+    },
+    "recorded-D1": {
+      "raw_sha256": "0951e208fa5f0ae62d5dac2bed2624ef92fdfde8da2577f315cb4266f93d102c",
+      "policy_sha256": "9e61fd56a4b3f0c0fbf3feab3a15741942561a9938e98ce0b65b8a029c4d4f3b"
+    },
+    "recorded-G1": {
+      "raw_sha256": "72bf42125bf2f8ae639b14b748a384935ce5badeda696b84e4d16f11a84b54c0",
+      "policy_sha256": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f"
+    },
+    "recorded-script-3000000": {
+      "raw_sha256": "d183e4f022f67e3508d318f700c2c638439d99136ac2a028875b00e45ee55b03",
+      "policy_sha256": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958"
+    },
+    "recorded-mixed-3000000": {
+      "raw_sha256": "218c4912d681378bf2ffe9994b14c04f9b859d12dc1174eff39e32b9fa2a2b33",
+      "policy_sha256": "7cb683e1b68ce5af603f1715160974bbab08174fe5b0bf8635a6fa767cba1a9b"
+    },
+    "recorded_identity": {
+      "native": "6c2afe6701810e7c",
+      "bank": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+      "seed": 132000000,
+      "games": 384,
+      "recorded_seats": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rules": {
+        "turn_action_caps": [
+          50
+        ],
+        "timewarp_enabled": true
+      },
+      "protocol": "d35719638e0e799adedb3def08f8c2571c238c464fa70499e62ef8fa304e111d",
+      "evaluator": "2b2b1b66ba7d88aa59bf9a0938715b08c294fdb92319badedd508f09bcea5a2e"
+    }
+  },
+  "recorded": {
+    "G1": {
+      "rank_improvement": {
+        "estimate": 0.734375,
+        "paired_ci95": [
+          0.5963541666666666,
+          0.8697916666666666
+        ]
+      },
+      "by_threshold": [
+        {
+          "rank_at_most": 1,
+          "reference_count": 0,
+          "candidate_count": 0,
+          "places": 0.0,
+          "paired_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "rank_at_most": 2,
+          "reference_count": 0,
+          "candidate_count": 1,
+          "places": 0.0026041666666666665,
+          "paired_ci95": [
+            0.0,
+            0.0078125
+          ]
+        },
+        {
+          "rank_at_most": 3,
+          "reference_count": 0,
+          "candidate_count": 4,
+          "places": 0.010416666666666666,
+          "paired_ci95": [
+            0.0026041666666666665,
+            0.020833333333333332
+          ]
+        },
+        {
+          "rank_at_most": 4,
+          "reference_count": 5,
+          "candidate_count": 30,
+          "places": 0.06510416666666667,
+          "paired_ci95": [
+            0.0390625,
+            0.09375
+          ]
+        },
+        {
+          "rank_at_most": 5,
+          "reference_count": 29,
+          "candidate_count": 93,
+          "places": 0.16666666666666666,
+          "paired_ci95": [
+            0.12239583333333333,
+            0.2109375
+          ]
+        },
+        {
+          "rank_at_most": 6,
+          "reference_count": 84,
+          "candidate_count": 177,
+          "places": 0.2421875,
+          "paired_ci95": [
+            0.18489583333333334,
+            0.2994791666666667
+          ]
+        },
+        {
+          "rank_at_most": 7,
+          "reference_count": 189,
+          "candidate_count": 284,
+          "places": 0.24739583333333334,
+          "paired_ci95": [
+            0.18489583333333334,
+            0.3072916666666667
+          ]
+        }
+      ],
+      "first_place_contribution": {
+        "estimate": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_three_cutoff_contribution": {
+        "estimate": 0.65625,
+        "paired_ci95": [
+          0.5286458333333334,
+          0.7786458333333334
+        ]
+      },
+      "final_three_cutoff_share": {
+        "estimate": 0.8936170212765957,
+        "paired_ci95": [
+          0.8512396694214875,
+          0.9333333333333332
+        ],
+        "bootstrap_draws_with_positive_total": 10000
+      },
+      "avoid_eighth_contribution": {
+        "estimate": 0.24739583333333334,
+        "paired_ci95": [
+          0.18489583333333334,
+          0.3072916666666667
+        ]
+      },
+      "eighth_reference_escaped": 132,
+      "eighth_candidate_new": 37,
+      "top4": {
+        "estimate": 0.06510416666666667,
+        "paired_ci95": [
+          0.0390625,
+          0.09375
+        ]
+      }
+    },
+    "A1": {
+      "rank_improvement": {
+        "estimate": 0.7395833333333334,
+        "paired_ci95": [
+          0.5885416666666666,
+          0.8932291666666666
+        ]
+      },
+      "by_threshold": [
+        {
+          "rank_at_most": 1,
+          "reference_count": 0,
+          "candidate_count": 0,
+          "places": 0.0,
+          "paired_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "rank_at_most": 2,
+          "reference_count": 0,
+          "candidate_count": 1,
+          "places": 0.0026041666666666665,
+          "paired_ci95": [
+            0.0,
+            0.0078125
+          ]
+        },
+        {
+          "rank_at_most": 3,
+          "reference_count": 0,
+          "candidate_count": 4,
+          "places": 0.010416666666666666,
+          "paired_ci95": [
+            0.0026041666666666665,
+            0.020833333333333332
+          ]
+        },
+        {
+          "rank_at_most": 4,
+          "reference_count": 6,
+          "candidate_count": 30,
+          "places": 0.0625,
+          "paired_ci95": [
+            0.036458333333333336,
+            0.09114583333333333
+          ]
+        },
+        {
+          "rank_at_most": 5,
+          "reference_count": 27,
+          "candidate_count": 93,
+          "places": 0.171875,
+          "paired_ci95": [
+            0.12239583333333333,
+            0.22135416666666666
+          ]
+        },
+        {
+          "rank_at_most": 6,
+          "reference_count": 83,
+          "candidate_count": 177,
+          "places": 0.24479166666666666,
+          "paired_ci95": [
+            0.18229166666666666,
+            0.3046875
+          ]
+        },
+        {
+          "rank_at_most": 7,
+          "reference_count": 189,
+          "candidate_count": 284,
+          "places": 0.24739583333333334,
+          "paired_ci95": [
+            0.18229166666666666,
+            0.3098958333333333
+          ]
+        }
+      ],
+      "first_place_contribution": {
+        "estimate": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_three_cutoff_contribution": {
+        "estimate": 0.6640625,
+        "paired_ci95": [
+          0.5286458333333334,
+          0.8020833333333334
+        ]
+      },
+      "final_three_cutoff_share": {
+        "estimate": 0.8978873239436619,
+        "paired_ci95": [
+          0.8577231755519136,
+          0.9360006734006734
+        ],
+        "bootstrap_draws_with_positive_total": 10000
+      },
+      "avoid_eighth_contribution": {
+        "estimate": 0.24739583333333334,
+        "paired_ci95": [
+          0.18229166666666666,
+          0.3098958333333333
+        ]
+      },
+      "eighth_reference_escaped": 137,
+      "eighth_candidate_new": 42,
+      "top4": {
+        "estimate": 0.0625,
+        "paired_ci95": [
+          0.036458333333333336,
+          0.09114583333333333
+        ]
+      }
+    }
+  },
+  "native_context": {
+    "G1": {
+      "rank_improvement": {
+        "estimate": 2.6666666666666665,
+        "paired_ci95": [
+          2.4166666666666665,
+          2.9088541666666665
+        ]
+      },
+      "by_threshold": [
+        {
+          "rank_at_most": 1,
+          "reference_count": 3,
+          "candidate_count": 87,
+          "places": 0.21875,
+          "paired_ci95": [
+            0.17708333333333334,
+            0.2630208333333333
+          ]
+        },
+        {
+          "rank_at_most": 2,
+          "reference_count": 16,
+          "candidate_count": 162,
+          "places": 0.3802083333333333,
+          "paired_ci95": [
+            0.328125,
+            0.4322916666666667
+          ]
+        },
+        {
+          "rank_at_most": 3,
+          "reference_count": 34,
+          "candidate_count": 230,
+          "places": 0.5104166666666666,
+          "paired_ci95": [
+            0.453125,
+            0.5651041666666666
+          ]
+        },
+        {
+          "rank_at_most": 4,
+          "reference_count": 70,
+          "candidate_count": 283,
+          "places": 0.5546875,
+          "paired_ci95": [
+            0.4973958333333333,
+            0.6119791666666666
+          ]
+        },
+        {
+          "rank_at_most": 5,
+          "reference_count": 135,
+          "candidate_count": 331,
+          "places": 0.5104166666666666,
+          "paired_ci95": [
+            0.453125,
+            0.5677083333333334
+          ]
+        },
+        {
+          "rank_at_most": 6,
+          "reference_count": 225,
+          "candidate_count": 354,
+          "places": 0.3359375,
+          "paired_ci95": [
+            0.28125,
+            0.390625
+          ]
+        },
+        {
+          "rank_at_most": 7,
+          "reference_count": 311,
+          "candidate_count": 371,
+          "places": 0.15625,
+          "paired_ci95": [
+            0.11458333333333333,
+            0.19791666666666666
+          ]
+        }
+      ],
+      "first_place_contribution": {
+        "estimate": 0.21875,
+        "paired_ci95": [
+          0.17708333333333334,
+          0.2630208333333333
+        ]
+      },
+      "final_three_cutoff_contribution": {
+        "estimate": 1.0026041666666667,
+        "paired_ci95": [
+          0.875,
+          1.1328125
+        ]
+      },
+      "final_three_cutoff_share": {
+        "estimate": 0.37597656250000006,
+        "paired_ci95": [
+          0.34596185156412984,
+          0.4053274428274428
+        ],
+        "bootstrap_draws_with_positive_total": 10000
+      },
+      "avoid_eighth_contribution": {
+        "estimate": 0.15625,
+        "paired_ci95": [
+          0.11458333333333333,
+          0.19791666666666666
+        ]
+      },
+      "eighth_reference_escaped": 69,
+      "eighth_candidate_new": 9,
+      "top4": {
+        "estimate": 0.5546875,
+        "paired_ci95": [
+          0.4973958333333333,
+          0.6119791666666666
+        ]
+      }
+    },
+    "A1": {
+      "rank_improvement": {
+        "estimate": 2.3958333333333335,
+        "paired_ci95": [
+          2.140625,
+          2.6484375
+        ]
+      },
+      "by_threshold": [
+        {
+          "rank_at_most": 1,
+          "reference_count": 7,
+          "candidate_count": 87,
+          "places": 0.20833333333333334,
+          "paired_ci95": [
+            0.1640625,
+            0.2526041666666667
+          ]
+        },
+        {
+          "rank_at_most": 2,
+          "reference_count": 25,
+          "candidate_count": 162,
+          "places": 0.3567708333333333,
+          "paired_ci95": [
+            0.2994791666666667,
+            0.4140625
+          ]
+        },
+        {
+          "rank_at_most": 3,
+          "reference_count": 51,
+          "candidate_count": 230,
+          "places": 0.4661458333333333,
+          "paired_ci95": [
+            0.4088541666666667,
+            0.5234375
+          ]
+        },
+        {
+          "rank_at_most": 4,
+          "reference_count": 95,
+          "candidate_count": 283,
+          "places": 0.4895833333333333,
+          "paired_ci95": [
+            0.4296875,
+            0.5494791666666666
+          ]
+        },
+        {
+          "rank_at_most": 5,
+          "reference_count": 159,
+          "candidate_count": 331,
+          "places": 0.4479166666666667,
+          "paired_ci95": [
+            0.390625,
+            0.5052083333333334
+          ]
+        },
+        {
+          "rank_at_most": 6,
+          "reference_count": 236,
+          "candidate_count": 354,
+          "places": 0.3072916666666667,
+          "paired_ci95": [
+            0.2526041666666667,
+            0.3619791666666667
+          ]
+        },
+        {
+          "rank_at_most": 7,
+          "reference_count": 325,
+          "candidate_count": 371,
+          "places": 0.11979166666666667,
+          "paired_ci95": [
+            0.08072916666666667,
+            0.15885416666666666
+          ]
+        }
+      ],
+      "first_place_contribution": {
+        "estimate": 0.20833333333333334,
+        "paired_ci95": [
+          0.1640625,
+          0.2526041666666667
+        ]
+      },
+      "final_three_cutoff_contribution": {
+        "estimate": 0.875,
+        "paired_ci95": [
+          0.7447916666666666,
+          1.0
+        ]
+      },
+      "final_three_cutoff_share": {
+        "estimate": 0.3652173913043478,
+        "paired_ci95": [
+          0.33148997034821837,
+          0.3983144542688588
+        ],
+        "bootstrap_draws_with_positive_total": 10000
+      },
+      "avoid_eighth_contribution": {
+        "estimate": 0.11979166666666667,
+        "paired_ci95": [
+          0.08072916666666667,
+          0.15885416666666666
+        ]
+      },
+      "eighth_reference_escaped": 56,
+      "eighth_candidate_new": 10,
+      "top4": {
+        "estimate": 0.4895833333333333,
+        "paired_ci95": [
+          0.4296875,
+          0.5494791666666666
+        ]
+      }
+    }
+  },
+  "recorded_midgame": {
+    "G1": {
+      "7": {
+        "candidate_reached": 384,
+        "reference_reached": 383,
+        "paired_reach_gain": {
+          "estimate": 0.0026041666666666665,
+          "paired_ci95": [
+            0.0,
+            0.0078125
+          ]
+        },
+        "candidate_end_recruit_n": 384,
+        "reference_end_recruit_n": 383,
+        "candidate_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 97.0
+        },
+        "reference_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 81.0
+        },
+        "paired_both_end_recruit_n": 383,
+        "paired_conditional_median_difference": {
+          "tier": 0.0,
+          "total_atk_hp": 16.0
+        }
+      },
+      "8": {
+        "candidate_reached": 384,
+        "reference_reached": 383,
+        "paired_reach_gain": {
+          "estimate": 0.0026041666666666665,
+          "paired_ci95": [
+            0.0,
+            0.0078125
+          ]
+        },
+        "candidate_end_recruit_n": 383,
+        "reference_end_recruit_n": 383,
+        "candidate_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 125.0
+        },
+        "reference_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 88.0
+        },
+        "paired_both_end_recruit_n": 382,
+        "paired_conditional_median_difference": {
+          "tier": 0.0,
+          "total_atk_hp": 35.0
+        }
+      },
+      "9": {
+        "candidate_reached": 370,
+        "reference_reached": 350,
+        "paired_reach_gain": {
+          "estimate": 0.052083333333333336,
+          "paired_ci95": [
+            0.020833333333333332,
+            0.0859375
+          ]
+        },
+        "candidate_end_recruit_n": 367,
+        "reference_end_recruit_n": 350,
+        "candidate_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 187.0
+        },
+        "reference_conditional_medians": {
+          "tier": 3.0,
+          "total_atk_hp": 98.0
+        },
+        "paired_both_end_recruit_n": 336,
+        "paired_conditional_median_difference": {
+          "tier": -1.0,
+          "total_atk_hp": 82.0
+        }
+      },
+      "10": {
+        "candidate_reached": 296,
+        "reference_reached": 192,
+        "paired_reach_gain": {
+          "estimate": 0.2708333333333333,
+          "paired_ci95": [
+            0.2109375,
+            0.3307291666666667
+          ]
+        }
+      }
+    },
+    "A1": {
+      "7": {
+        "candidate_reached": 384,
+        "reference_reached": 384,
+        "paired_reach_gain": {
+          "estimate": 0.0,
+          "paired_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "candidate_end_recruit_n": 384,
+        "reference_end_recruit_n": 384,
+        "candidate_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 97.0
+        },
+        "reference_conditional_medians": {
+          "tier": 4.0,
+          "total_atk_hp": 80.5
+        },
+        "paired_both_end_recruit_n": 384,
+        "paired_conditional_median_difference": {
+          "tier": -2.0,
+          "total_atk_hp": 14.0
+        }
+      },
+      "8": {
+        "candidate_reached": 384,
+        "reference_reached": 383,
+        "paired_reach_gain": {
+          "estimate": 0.0026041666666666665,
+          "paired_ci95": [
+            0.0,
+            0.0078125
+          ]
+        },
+        "candidate_end_recruit_n": 383,
+        "reference_end_recruit_n": 383,
+        "candidate_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 125.0
+        },
+        "reference_conditional_medians": {
+          "tier": 4.0,
+          "total_atk_hp": 89.0
+        },
+        "paired_both_end_recruit_n": 382,
+        "paired_conditional_median_difference": {
+          "tier": -2.0,
+          "total_atk_hp": 34.0
+        }
+      },
+      "9": {
+        "candidate_reached": 370,
+        "reference_reached": 327,
+        "paired_reach_gain": {
+          "estimate": 0.11197916666666667,
+          "paired_ci95": [
+            0.07291666666666667,
+            0.15104166666666666
+          ]
+        },
+        "candidate_end_recruit_n": 367,
+        "reference_end_recruit_n": 327,
+        "candidate_conditional_medians": {
+          "tier": 2.0,
+          "total_atk_hp": 187.0
+        },
+        "reference_conditional_medians": {
+          "tier": 5.0,
+          "total_atk_hp": 104.0
+        },
+        "paired_both_end_recruit_n": 315,
+        "paired_conditional_median_difference": {
+          "tier": -3.0,
+          "total_atk_hp": 79.0
+        }
+      },
+      "10": {
+        "candidate_reached": 296,
+        "reference_reached": 169,
+        "paired_reach_gain": {
+          "estimate": 0.3307291666666667,
+          "paired_ci95": [
+            0.2708333333333333,
+            0.390625
+          ]
+        }
+      }
+    }
+  },
+  "matched_opponent_training": {
+    "contrast": "mixed-3000000 minus script-3000000",
+    "interpretation": "Same A1 initialization, 37.2 build, PPO quota, and evaluation schedule. Training opponent regime changes, with one training realization per arm.",
+    "outcomes": {
+      "native": {
+        "mean_placement_a_minus_b": {
+          "estimate": 0.9244791666666666,
+          "paired_ci95": [
+            0.6744791666666666,
+            1.1744791666666667
+          ]
+        },
+        "first_place_rate_a_minus_b": {
+          "estimate": -0.16666666666666666,
+          "paired_ci95": [
+            -0.21354166666666666,
+            -0.11979166666666667
+          ]
+        },
+        "top4_rate_a_minus_b": {
+          "estimate": -0.15364583333333334,
+          "paired_ci95": [
+            -0.21614583333333334,
+            -0.09114583333333333
+          ]
+        }
+      },
+      "recorded": {
+        "mean_placement_a_minus_b": {
+          "estimate": 0.036458333333333336,
+          "paired_ci95": [
+            -0.11979166666666667,
+            0.19277343749999906
+          ]
+        },
+        "first_place_rate_a_minus_b": {
+          "estimate": 0.0,
+          "paired_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top4_rate_a_minus_b": {
+          "estimate": -0.026041666666666668,
+          "paired_ci95": [
+            -0.059895833333333336,
+            0.0078125
+          ]
+        }
+      }
+    }
+  },
+  "terminology": {
+    "promoted_3m": "The released 37.2 cold-start simulator checkpoint trained against seven native-script seats, then tested against both native and recorded opponents.",
+    "native_script": "Built-in bot in tested seat 0, not the policy trained against native scripts.",
+    "G1": "Older training lineage and supervised specialist, transferred to the same 37.2 evaluation. The G1 contrast is historical, with multiple factors changing.",
+    "A1": "Transferred initial weights for the pure-script branch. This comparison measures the realized 37.2 continuation bundle from a common starting policy.",
+    "online": "Recorded boards originate in real matches. All twelve sealed records here are simulator games; the checkpoint was promoted under simulator criteria and this audit does not score live-client matches or compare to the paper agent."
+  },
+  "limitations": [
+    "Frozen checkpoints and one fixed 11-source recorded bank. Resampling evaluation games estimates simulation-seed variability, not between-source or between-training-run variability.",
+    "Board injections use independently sampled seats and turn snapshots, without the original opposing hand, hidden counters, or coherent full-lobby strategy.",
+    "Recruitment medians condition on observed end-recruit snaps. Pairing games where both policies have a snap still conditions on post-policy survival and cannot identify why either policy survived.",
+    "Zero first-place events produce a degenerate empirical bootstrap interval. It is not a population bound of zero on either policy's win probability.",
+    "The threshold decomposition is arithmetic accounting of placements. It does not identify an action-level mechanism or a gain in ability to win outside this recorded exam."
+  ]
+}

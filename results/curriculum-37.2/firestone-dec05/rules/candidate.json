@@ -1,0 +1,225 @@
+{
+  "build": "37.2.0.258741",
+  "native": "9c922eea7412b96a",
+  "seed_range": [
+    772050000,
+    772050127
+  ],
+  "natural_lobby_fixture_seed": 782761,
+  "prior_cards": [
+    "BG29_864t",
+    "BG25_001",
+    "BG28_309",
+    "BG35_883",
+    "BG36_640",
+    "BG25_011",
+    "BG21_015"
+  ],
+  "counts_by_previous_board_size": {
+    "0": {
+      "menus": 1024,
+      "target_offers": {
+        "BG34_Treasure_902": 0,
+        "BG34_Treasure_966": 0
+      }
+    },
+    "1": {
+      "menus": 1024,
+      "target_offers": {
+        "BG34_Treasure_902": 15,
+        "BG34_Treasure_966": 0
+      }
+    },
+    "5": {
+      "menus": 1024,
+      "target_offers": {
+        "BG34_Treasure_902": 15,
+        "BG34_Treasure_966": 0
+      }
+    },
+    "6": {
+      "menus": 1024,
+      "target_offers": {
+        "BG34_Treasure_902": 13,
+        "BG34_Treasure_966": 85
+      }
+    },
+    "7": {
+      "menus": 1024,
+      "target_offers": {
+        "BG34_Treasure_902": 13,
+        "BG34_Treasure_966": 85
+      }
+    }
+  },
+  "postcast": {
+    "live_sources": 4,
+    "cases": [
+      {
+        "source": "fs-37bb641c9bcacc62e23dddad",
+        "recorded_options": [
+          "BG35_883_G",
+          "BG32_330_G",
+          "BG37_Giant_801"
+        ],
+        "recorded_selection": "BG35_883_G",
+        "matches_recorded_multiset": 14,
+        "native_palette_lengths": {
+          "3": 32
+        },
+        "legal_native_branches_with_20_20": 96,
+        "palettes_with_duplicate_ids": 18,
+        "same_card_id_branches_with_exact_entity_in_hand": 36,
+        "matched_example": {
+          "seed": 772060001,
+          "dealt": [
+            "BG32_330_G",
+            "BG35_883_G",
+            "BG37_Giant_801"
+          ],
+          "legal_mask_choose_30_to_32": [
+            true,
+            true,
+            true
+          ],
+          "option_eids": [
+            36,
+            37,
+            38
+          ],
+          "hand_eids_after_separate_picks": [
+            36,
+            37,
+            38
+          ]
+        }
+      },
+      {
+        "source": "fs-658a1909851fef984ffe152b",
+        "recorded_options": [
+          "BG36_204_G",
+          "BG25_354_G",
+          "BG36_208"
+        ],
+        "recorded_selection": "BG25_354_G",
+        "matches_recorded_multiset": 14,
+        "native_palette_lengths": {
+          "3": 32
+        },
+        "legal_native_branches_with_20_20": 96,
+        "palettes_with_duplicate_ids": 18,
+        "same_card_id_branches_with_exact_entity_in_hand": 36,
+        "matched_example": {
+          "seed": 772060001,
+          "dealt": [
+            "BG25_354_G",
+            "BG36_204_G",
+            "BG36_208"
+          ],
+          "legal_mask_choose_30_to_32": [
+            true,
+            true,
+            true
+          ],
+          "option_eids": [
+            36,
+            37,
+            38
+          ],
+          "hand_eids_after_separate_picks": [
+            36,
+            37,
+            38
+          ]
+        }
+      },
+      {
+        "source": "fs-80f6507435705c633db83815",
+        "recorded_options": [
+          "BG30_124",
+          "BG30_124",
+          "BG37_Giant_820"
+        ],
+        "recorded_selection": "BG37_Giant_820",
+        "matches_recorded_multiset": 19,
+        "native_palette_lengths": {
+          "3": 32
+        },
+        "legal_native_branches_with_20_20": 96,
+        "palettes_with_duplicate_ids": 32,
+        "same_card_id_branches_with_exact_entity_in_hand": 69,
+        "matched_example": {
+          "seed": 772060001,
+          "dealt": [
+            "BG30_124",
+            "BG30_124",
+            "BG37_Giant_820"
+          ],
+          "legal_mask_choose_30_to_32": [
+            true,
+            true,
+            true
+          ],
+          "option_eids": [
+            36,
+            37,
+            38
+          ],
+          "hand_eids_after_separate_picks": [
+            36,
+            37,
+            38
+          ]
+        }
+      },
+      {
+        "source": "fs-c64d084e00330fe57a44a98d",
+        "recorded_options": [
+          "BG26_800",
+          "TB_BaconUps_085",
+          "BG26_800"
+        ],
+        "recorded_selection": "TB_BaconUps_085",
+        "matches_recorded_multiset": 20,
+        "native_palette_lengths": {
+          "3": 32
+        },
+        "legal_native_branches_with_20_20": 96,
+        "palettes_with_duplicate_ids": 32,
+        "same_card_id_branches_with_exact_entity_in_hand": 71,
+        "matched_example": {
+          "seed": 772060001,
+          "dealt": [
+            "TB_BaconUps_085",
+            "BG26_800",
+            "BG26_800"
+          ],
+          "legal_mask_choose_30_to_32": [
+            true,
+            true,
+            true
+          ],
+          "option_eids": [
+            36,
+            37,
+            38
+          ],
+          "hand_eids_after_separate_picks": [
+            36,
+            37,
+            38
+          ]
+        }
+      }
+    ],
+    "seed_range": [
+      772060000,
+      772060031
+    ],
+    "scope": "Synthetic six-slot prior warband formed by repeating each live three-option palette twice; these individual prior boards were not recorded. Inject the ordinary spell in hand and use native Play and Choose."
+  },
+  "method": "Fork one scripted eight-player lobby directly before the natural round-eight ending action. Set all prior warbands to the stated prefix, vary only the RNG state and execute the legal action. Count each surviving seat's ordinary scheduled round-nine menu once per fork.",
+  "scope": "Native behavior in this controlled lobby. Recorded players' unknown prior-board sizes and the live conditional offer probability cannot be inferred from this test.",
+  "live_sha256": "208dec67f7585bc0538e64ec77b9d624f3d5a260838cd037826b23f11f7a50e1",
+  "source_sha256": "f5b81d92724023808e0ecc6f58f3fe443d7b8ec40a6f106889a64ea5a83f75cb"
+}

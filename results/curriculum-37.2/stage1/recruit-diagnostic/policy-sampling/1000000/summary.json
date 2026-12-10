@@ -1,0 +1,134 @@
+{
+  "budget": 1000000,
+  "purpose": "descriptive only; independent lobbies; checkpoint selection and promotion unchanged",
+  "paired_initial_states_identical": true,
+  "arms": {
+    "seed-19001-greedy": {
+      "games": 16,
+      "mean_placement": 3.6875,
+      "rank_counts_1_to_8": [
+        0,
+        2,
+        5,
+        6,
+        2,
+        1,
+        0,
+        0
+      ],
+      "reached_recruit_4": 16,
+      "rejected": 0,
+      "buy_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 70,
+        "state_decisions_with_legal_action_in_class": 89,
+        "mean_probability_mass_when_legal": 0.6761357169958716,
+        "greedy_argmax_in_class_when_legal": 70
+      },
+      "play_or_magnetize_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 83,
+        "state_decisions_with_legal_action_in_class": 267,
+        "mean_probability_mass_when_legal": 0.3748803933724034,
+        "greedy_argmax_in_class_when_legal": 83
+      }
+    },
+    "seed-19001-categorical": {
+      "games": 16,
+      "mean_placement": 5,
+      "rank_counts_1_to_8": [
+        0,
+        1,
+        4,
+        2,
+        2,
+        2,
+        4,
+        1
+      ],
+      "reached_recruit_4": 16,
+      "rejected": 0,
+      "buy_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 59,
+        "state_decisions_with_legal_action_in_class": 93,
+        "mean_probability_mass_when_legal": 0.6933401182382861,
+        "greedy_argmax_in_class_when_legal": 70
+      },
+      "play_or_magnetize_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 76,
+        "state_decisions_with_legal_action_in_class": 247,
+        "mean_probability_mass_when_legal": 0.3167972482368648,
+        "greedy_argmax_in_class_when_legal": 81
+      }
+    },
+    "seed-29003-greedy": {
+      "games": 16,
+      "mean_placement": 7.4375,
+      "rank_counts_1_to_8": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        11
+      ],
+      "reached_recruit_4": 16,
+      "rejected": 0,
+      "buy_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 74,
+        "state_decisions_with_legal_action_in_class": 87,
+        "mean_probability_mass_when_legal": 0.6800508667967089,
+        "greedy_argmax_in_class_when_legal": 74
+      },
+      "play_or_magnetize_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 87,
+        "state_decisions_with_legal_action_in_class": 140,
+        "mean_probability_mass_when_legal": 0.42367873059885963,
+        "greedy_argmax_in_class_when_legal": 87
+      }
+    },
+    "seed-29003-categorical": {
+      "games": 16,
+      "mean_placement": 7.3125,
+      "rank_counts_1_to_8": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        2,
+        10
+      ],
+      "reached_recruit_4": 16,
+      "rejected": 0,
+      "buy_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 69,
+        "state_decisions_with_legal_action_in_class": 96,
+        "mean_probability_mass_when_legal": 0.6879340074484813,
+        "greedy_argmax_in_class_when_legal": 83
+      },
+      "play_or_magnetize_minion": {
+        "games_acting_at_least_once_by_turn4": 16,
+        "actions_taken": 75,
+        "state_decisions_with_legal_action_in_class": 191,
+        "mean_probability_mass_when_legal": 0.3976358051152305,
+        "greedy_argmax_in_class_when_legal": 111
+      }
+    }
+  },
+  "definitions": [
+    "Categorical sampling renormalizes exp(logit) over the same filtered native-legal actions as greedy.",
+    "A probability opportunity is a live seat-0 decision during recruitment in turns 1-4 with a legal action of the stated class.",
+    "A Play is a legal button press; a targeted Play may later be canceled. End-recruit board counts also appear in the game records.",
+    "Per-state probability means are conditional on states visited by each mode. Probabilities and placements are kept separate across modes.",
+    "Game placement uses the complete episode; it is not inferred from survival through turn 8."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "iteration": 301,
+  "ppo_decisions": 3000000,
+  "collected_decisions": 4364151,
+  "games": 32960,
+  "active_seconds": 2975.0059776000708,
+  "next_rollout_seed": 403010000,
+  "optimizer_steps": 1200,
+  "last_update": {
+    "seed": 403000000,
+    "games": 64,
+    "collected": 13563,
+    "used": 10000,
+    "rank_counts": [
+      1,
+      14,
+      17,
+      15,
+      7,
+      4,
+      4,
+      2
+    ],
+    "ppo": {
+      "pg": 0.00028904093697201756,
+      "vf": 0.024713844047859312,
+      "ent": 1.6316781580448152,
+      "aux": 1.3901604683399202,
+      "combat": 0.0,
+      "kl": 0.0007600073752730232,
+      "clipfrac": 0.004699999999999999,
+      "anchor_kl": 0.0,
+      "updates": 4,
+      "early_stop": 0.0,
+      "skipped": 0
+    },
+    "sample_seconds": 4.608557799991104,
+    "total_seconds": 8.616791499996907,
+    "projection_max_change": 0.0005205720663070679,
+    "rejected": 0,
+    "forced": 0
+  },
+  "configuration_sha256": "e9e0d1ad171c2f7c097822e2383c0dbffe3d20ccbfaf25a8d356c221fa09465d",
+  "seed": 19001,
+  "trainable_parameters": 17129523,
+  "device": "NVIDIA GeForce RTX 4070 Ti",
+  "optimizer_states": 140,
+  "policy_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+  "state_sha256": "824f083b304cf0798ebc6ef21f4da455902c1552df60c75220413ee3ac06fa21"
+}

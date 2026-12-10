@@ -1,0 +1,4131 @@
+{
+  "protocol_sha256": "7360873ba1e14d954915cdab177b6a526ae255e7419cf98906d3ef2ef75a7a5a",
+  "added_ppo": 500000,
+  "seed_overlap": {
+    "train_root_bank_manifest_sha256": "d38cfcd5efe1ffdd32993c5f86dc8cd87d7dc404061a4a3a34745794ba702c8c",
+    "train_native_seeds": 768,
+    "development_native_seeds": 1040,
+    "overlap": 0,
+    "planned_ppo_source_seed_overlap": 0,
+    "schedule_verifier_sha256": "740b01fa1cb0365ad0a1c88be001603fd782a83fbcf562dfc54d1999b7ed4cb5"
+  },
+  "checkpoints": {
+    "parent-19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "parent-29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+    "A-19001": "55f4af877ff67a99283629ff495797fd51b5f497f6b8ee3369a6aebe731189a5",
+    "A-29003": "73ef116fa964c095963524e5d7e7e0f1efa638d5e6b109ebe8d8f4a571e7164f",
+    "B-19001": "6c86ed9d7787bf4c2c62e6b033b47b12531ec5c90ef82ef6631c1793247f8336",
+    "B-29003": "ae4bcae3cbf672f8c305efeef60c68c0d9ddfca09fcead2cf25bc99fc45a92e3"
+  },
+  "manifests": {
+    "19001-normal": "90212e71f5863cf468b3622db8e7423425c03c6557676a8ab50d830f91533a2b",
+    "19001-focused": "e912ebb987710abdc0f137c523e71c8bd0a28dae9a096253988a05503ecbb46f",
+    "29003-normal": "9aabbe22e8e2c8a41dc71da4a629b88e5d980f7f053b3e81f29ca028636262d4",
+    "29003-focused": "4621a10ac2ed4182f90f2387daa26db0a48498e318bded0a463668e98ee5fa98"
+  },
+  "normal": {
+    "cells": {
+      "19001.normal": 256,
+      "29003.normal": 256
+    },
+    "missing_cells": [],
+    "arms": {
+      "parent": {
+        "19001.normal": {
+          "n": 256,
+          "placement": 5.16015625,
+          "top4": 0.359375,
+          "eighth": 0.078125,
+          "behavior": {
+            "counts": {
+              "games": 256,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 0,
+              "games_verified_third_copy_buy": 214,
+              "games_played_triple_reward": 230,
+              "verified_third_copy_buys": 413,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 1685,
+                "other": 487,
+                "minion_buy": 198,
+                "buy_price_total": 706,
+                "minion_play": 225,
+                "freeze": 247,
+                "end": 256,
+                "spell_buy": 84,
+                "spell_play": 135,
+                "refresh": 51,
+                "magnetize": 2
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 19090,
+                "spell_buy": 1269,
+                "buy_price_total": 4444,
+                "minion_buy": 1044,
+                "other": 4942,
+                "spell_play": 2526,
+                "minion_play": 2260,
+                "magnetize": 119,
+                "refresh": 1632,
+                "freeze": 3157,
+                "sell": 1428,
+                "end": 713
+              },
+              "end_following_turn": {
+                "observed": 256,
+                "board_size": 233,
+                "gold": 0,
+                "board_atk_hp": 1148
+              }
+            }
+          }
+        },
+        "29003.normal": {
+          "n": 256,
+          "placement": 5.05859375,
+          "top4": 0.359375,
+          "eighth": 0.0546875,
+          "behavior": {
+            "counts": {
+              "games": 256,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 0,
+              "games_verified_third_copy_buy": 221,
+              "games_played_triple_reward": 230,
+              "verified_third_copy_buys": 512,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 1479,
+                "other": 504,
+                "spell_buy": 108,
+                "buy_price_total": 710,
+                "spell_play": 127,
+                "refresh": 60,
+                "end": 256,
+                "minion_buy": 190,
+                "minion_play": 222,
+                "freeze": 12
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 16902,
+                "minion_play": 1824,
+                "spell_play": 1939,
+                "other": 5712,
+                "spell_buy": 1123,
+                "buy_price_total": 4949,
+                "minion_buy": 1250,
+                "freeze": 1739,
+                "end": 783,
+                "refresh": 1441,
+                "sell": 940,
+                "magnetize": 151
+              },
+              "end_following_turn": {
+                "observed": 256,
+                "board_size": 236,
+                "gold": 0,
+                "board_atk_hp": 1105
+              }
+            }
+          }
+        }
+      },
+      "A": {
+        "19001.normal": {
+          "n": 256,
+          "placement": 5.23046875,
+          "top4": 0.3046875,
+          "eighth": 0.05078125,
+          "behavior": {
+            "counts": {
+              "games": 256,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 0,
+              "games_verified_third_copy_buy": 210,
+              "games_played_triple_reward": 223,
+              "verified_third_copy_buys": 379,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 1593,
+                "other": 464,
+                "minion_buy": 210,
+                "buy_price_total": 721,
+                "minion_play": 236,
+                "freeze": 219,
+                "end": 256,
+                "spell_buy": 63,
+                "spell_play": 110,
+                "refresh": 33,
+                "magnetize": 2
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 20037,
+                "spell_buy": 1341,
+                "buy_price_total": 4768,
+                "minion_buy": 1136,
+                "other": 4966,
+                "minion_play": 2530,
+                "spell_play": 2656,
+                "refresh": 1585,
+                "freeze": 3240,
+                "sell": 1866,
+                "end": 648,
+                "magnetize": 69
+              },
+              "end_following_turn": {
+                "observed": 256,
+                "board_size": 243,
+                "gold": 0,
+                "board_atk_hp": 1217
+              }
+            }
+          }
+        },
+        "29003.normal": {
+          "n": 256,
+          "placement": 5.16015625,
+          "top4": 0.3046875,
+          "eighth": 0.03125,
+          "behavior": {
+            "counts": {
+              "games": 256,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 0,
+              "games_verified_third_copy_buy": 219,
+              "games_played_triple_reward": 226,
+              "verified_third_copy_buys": 478,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 1457,
+                "other": 488,
+                "spell_buy": 105,
+                "buy_price_total": 705,
+                "spell_play": 131,
+                "refresh": 63,
+                "end": 256,
+                "minion_buy": 192,
+                "minion_play": 222
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 18263,
+                "minion_play": 2306,
+                "spell_play": 2369,
+                "other": 5200,
+                "refresh": 1828,
+                "end": 755,
+                "spell_buy": 1388,
+                "buy_price_total": 5107,
+                "minion_buy": 1198,
+                "sell": 1574,
+                "freeze": 1512,
+                "magnetize": 133
+              },
+              "end_following_turn": {
+                "observed": 256,
+                "board_size": 234,
+                "gold": 0,
+                "board_atk_hp": 1098
+              }
+            }
+          }
+        }
+      },
+      "B": {
+        "19001.normal": {
+          "n": 256,
+          "placement": 5.10546875,
+          "top4": 0.390625,
+          "eighth": 0.07421875,
+          "behavior": {
+            "counts": {
+              "games": 256,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 0,
+              "games_verified_third_copy_buy": 205,
+              "games_played_triple_reward": 225,
+              "verified_third_copy_buys": 362,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 1712,
+                "other": 500,
+                "minion_buy": 194,
+                "buy_price_total": 707,
+                "minion_play": 222,
+                "freeze": 255,
+                "end": 256,
+                "spell_buy": 92,
+                "spell_play": 131,
+                "refresh": 60,
+                "magnetize": 2
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 19339,
+                "minion_play": 2420,
+                "spell_play": 2503,
+                "other": 4500,
+                "freeze": 3875,
+                "refresh": 1431,
+                "end": 623,
+                "spell_buy": 1220,
+                "buy_price_total": 4291,
+                "minion_buy": 1010,
+                "sell": 1640,
+                "magnetize": 117
+              },
+              "end_following_turn": {
+                "observed": 256,
+                "board_size": 230,
+                "gold": 0,
+                "board_atk_hp": 1102
+              }
+            }
+          }
+        },
+        "29003.normal": {
+          "n": 256,
+          "placement": 5.09765625,
+          "top4": 0.3359375,
+          "eighth": 0.0234375,
+          "behavior": {
+            "counts": {
+              "games": 256,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 0,
+              "games_verified_third_copy_buy": 223,
+              "games_played_triple_reward": 228,
+              "verified_third_copy_buys": 544,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 1502,
+                "other": 534,
+                "spell_buy": 114,
+                "buy_price_total": 714,
+                "spell_play": 139,
+                "refresh": 51,
+                "end": 256,
+                "minion_buy": 182,
+                "minion_play": 226
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 17901,
+                "minion_play": 1676,
+                "spell_play": 1899,
+                "other": 6197,
+                "minion_buy": 1369,
+                "buy_price_total": 5286,
+                "freeze": 2710,
+                "end": 849,
+                "spell_buy": 1032,
+                "refresh": 1346,
+                "sell": 696,
+                "magnetize": 127
+              },
+              "end_following_turn": {
+                "observed": 256,
+                "board_size": 239,
+                "gold": 0,
+                "board_atk_hp": 1108
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "B-minus-A": {
+        "place_improvement": {
+          "pooled": {
+            "mean": 0.09375,
+            "ci95": [
+              -0.068359375,
+              0.259765625
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.125,
+              "ci95": [
+                -0.125,
+                0.37109375
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.1485351562499999,
+                0.27734375
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.09375,
+              "ci95": [
+                -0.072265625,
+                0.2578125
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.125,
+              "ci95": [
+                -0.125,
+                0.375
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.15234375,
+                0.2735351562499986
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "top4_rate": {
+          "pooled": {
+            "mean": 0.05859375,
+            "ci95": [
+              0.00390625,
+              0.11328125
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0859375,
+              "ci95": [
+                0.0078125,
+                0.1640625
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.04296875,
+                0.10556640624999858
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.05859375,
+              "ci95": [
+                0.005859375,
+                0.11328125
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.0859375,
+              "ci95": [
+                0.00390625,
+                0.16796875
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.04296875,
+                0.10546875
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "eighth_rate": {
+          "pooled": {
+            "mean": 0.0078125,
+            "ci95": [
+              -0.017578125,
+              0.033203125
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0234375,
+              "ci95": [
+                -0.015625,
+                0.06640625
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.0078125,
+              "ci95": [
+                -0.03515625,
+                0.01953125
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.0078125,
+              "ci95": [
+                -0.017578125,
+                0.033203125
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.0234375,
+              "ci95": [
+                -0.015625,
+                0.06640625
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.0078125,
+              "ci95": [
+                -0.03515625,
+                0.01953125
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "autonomous_upgrade_game_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "verified_triple_buy_game_rate": {
+          "pooled": {
+            "mean": -0.001953125,
+            "ci95": [
+              -0.04296875,
+              0.0390625
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.01953125,
+              "ci95": [
+                -0.08203125,
+                0.04306640624999858
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.015625,
+              "ci95": [
+                -0.0390625,
+                0.0703125
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.001953125,
+              "ci95": [
+                -0.04296875,
+                0.0390625
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.01953125,
+              "ci95": [
+                -0.08203125,
+                0.04296875
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.015625,
+              "ci95": [
+                -0.0390625,
+                0.0703125
+              ],
+              "independent_roots": 256
+            }
+          }
+        }
+      },
+      "B-minus-parent": {
+        "place_improvement": {
+          "pooled": {
+            "mean": 0.0078125,
+            "ci95": [
+              -0.15234375,
+              0.166015625
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0546875,
+              "ci95": [
+                -0.1875,
+                0.29296875
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.0390625,
+              "ci95": [
+                -0.25,
+                0.1640625
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.0078125,
+              "ci95": [
+                -0.150390625,
+                0.16796875
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.0546875,
+              "ci95": [
+                -0.18359375,
+                0.296875
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.0390625,
+              "ci95": [
+                -0.25,
+                0.1640625
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "top4_rate": {
+          "pooled": {
+            "mean": 0.00390625,
+            "ci95": [
+              -0.05078125,
+              0.05859375
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.04296875,
+                0.10546875
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.0234375,
+              "ci95": [
+                -0.1015625,
+                0.05859375
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.00390625,
+              "ci95": [
+                -0.052734375,
+                0.05859375
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.04296875,
+                0.10546875
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.0234375,
+              "ci95": [
+                -0.1015625,
+                0.0546875
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "eighth_rate": {
+          "pooled": {
+            "mean": -0.017578125,
+            "ci95": [
+              -0.04296875,
+              0.0078125
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.00390625,
+              "ci95": [
+                -0.04296875,
+                0.03515625
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.0625,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.017578125,
+              "ci95": [
+                -0.04296875,
+                0.0078125
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.00390625,
+              "ci95": [
+                -0.04296875,
+                0.03515625
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.0625,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "autonomous_upgrade_game_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "verified_triple_buy_game_rate": {
+          "pooled": {
+            "mean": -0.013671875,
+            "ci95": [
+              -0.052734375,
+              0.025390625
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.03515625,
+              "ci95": [
+                -0.09375,
+                0.0234375
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.0078125,
+              "ci95": [
+                -0.04296875,
+                0.05859375
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.013671875,
+              "ci95": [
+                -0.052734375,
+                0.025390625
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.03515625,
+              "ci95": [
+                -0.09375,
+                0.0234375
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.0078125,
+              "ci95": [
+                -0.04296875,
+                0.05859375
+              ],
+              "independent_roots": 256
+            }
+          }
+        }
+      },
+      "A-minus-parent": {
+        "place_improvement": {
+          "pooled": {
+            "mean": -0.0859375,
+            "ci95": [
+              -0.24609375,
+              0.072265625
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.0703125,
+              "ci95": [
+                -0.30078125,
+                0.15625
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.1015625,
+              "ci95": [
+                -0.31640625,
+                0.1171875
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.0859375,
+              "ci95": [
+                -0.244140625,
+                0.0703125
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.0703125,
+              "ci95": [
+                -0.29296875,
+                0.15625
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.1015625,
+              "ci95": [
+                -0.32421875,
+                0.11337890624999858
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "top4_rate": {
+          "pooled": {
+            "mean": -0.0546875,
+            "ci95": [
+              -0.107421875,
+              -0.001953125
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.0546875,
+              "ci95": [
+                -0.12890625,
+                0.015625
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.0546875,
+              "ci95": [
+                -0.12890625,
+                0.01953125
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.0546875,
+              "ci95": [
+                -0.107421875,
+                0.0
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.0546875,
+              "ci95": [
+                -0.12890625,
+                0.01953125
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.0546875,
+              "ci95": [
+                -0.12890625,
+                0.01953125
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "eighth_rate": {
+          "pooled": {
+            "mean": -0.025390625,
+            "ci95": [
+              -0.052734375,
+              0.001953125
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.02734375,
+              "ci95": [
+                -0.0703125,
+                0.01171875
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.0234375,
+              "ci95": [
+                -0.05859375,
+                0.01171875
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.025390625,
+              "ci95": [
+                -0.052734375,
+                0.001953125
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.02734375,
+              "ci95": [
+                -0.0703125,
+                0.01171875
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.0234375,
+              "ci95": [
+                -0.05859375,
+                0.01171875
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "autonomous_upgrade_game_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 256
+            }
+          }
+        },
+        "verified_triple_buy_game_rate": {
+          "pooled": {
+            "mean": -0.01171875,
+            "ci95": [
+              -0.052734375,
+              0.02734375
+            ],
+            "independent_roots": 512
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.015625,
+              "ci95": [
+                -0.07421875,
+                0.04296875
+              ],
+              "independent_roots": 256
+            },
+            "29003": {
+              "mean": -0.0078125,
+              "ci95": [
+                -0.05859375,
+                0.04296875
+              ],
+              "independent_roots": 256
+            }
+          },
+          "by_family": {
+            "normal": {
+              "mean": -0.01171875,
+              "ci95": [
+                -0.05078125,
+                0.02734375
+              ],
+              "independent_roots": 512
+            }
+          },
+          "by_seed_family": {
+            "19001.normal": {
+              "mean": -0.015625,
+              "ci95": [
+                -0.07421875,
+                0.04296875
+              ],
+              "independent_roots": 256
+            },
+            "29003.normal": {
+              "mean": -0.0078125,
+              "ci95": [
+                -0.05859375,
+                0.04296875
+              ],
+              "independent_roots": 256
+            }
+          }
+        }
+      }
+    }
+  },
+  "focused": {
+    "cells": {
+      "19001.post_upgrade": 16,
+      "19001.post_triple": 16,
+      "19001.protected_transition": 16,
+      "29003.post_upgrade": 16,
+      "29003.post_triple": 16,
+      "29003.protected_transition": 16
+    },
+    "missing_cells": [],
+    "arms": {
+      "parent": {
+        "19001.post_upgrade": {
+          "n": 16,
+          "placement": 6.3125,
+          "top4": 0.0,
+          "eighth": 0.25,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 8,
+              "games_verified_third_copy_buy": 3,
+              "games_played_triple_reward": 8,
+              "verified_third_copy_buys": 3,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 12,
+              "games_original_offer_fielded": 12,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 742,
+                "other": 286,
+                "spell_buy": 48,
+                "buy_price_total": 219,
+                "minion_buy": 49,
+                "spell_play": 69,
+                "minion_play": 85,
+                "freeze": 69,
+                "sell": 51,
+                "refresh": 53,
+                "end": 32
+              },
+              "post_upgrade": {
+                "decisions": 355,
+                "other": 139,
+                "spell_buy": 22,
+                "buy_price_total": 100,
+                "minion_buy": 23,
+                "spell_play": 30,
+                "minion_play": 42,
+                "freeze": 34,
+                "sell": 25,
+                "refresh": 24,
+                "end": 16
+              },
+              "post_triple": {
+                "decisions": 174,
+                "spell_buy": 11,
+                "buy_price_total": 36,
+                "minion_buy": 6,
+                "minion_play": 25,
+                "spell_play": 25,
+                "other": 43,
+                "freeze": 20,
+                "sell": 18,
+                "refresh": 20,
+                "end": 6
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 68,
+                "gold": 0,
+                "board_atk_hp": 636
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 85,
+                "gold": 0,
+                "board_atk_hp": 918
+              }
+            }
+          }
+        },
+        "19001.post_triple": {
+          "n": 16,
+          "placement": 5.125,
+          "top4": 0.375,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 14,
+              "games_verified_third_copy_buy": 13,
+              "games_played_triple_reward": 16,
+              "verified_third_copy_buys": 16,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 16
+            },
+            "totals": {
+              "opening": {
+                "decisions": 753,
+                "other": 266,
+                "spell_buy": 46,
+                "buy_price_total": 156,
+                "minion_buy": 35,
+                "minion_play": 96,
+                "spell_play": 88,
+                "refresh": 53,
+                "freeze": 91,
+                "sell": 42,
+                "end": 32,
+                "magnetize": 4
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1567,
+                "other": 474,
+                "spell_buy": 107,
+                "buy_price_total": 351,
+                "minion_buy": 79,
+                "minion_play": 187,
+                "spell_play": 187,
+                "refresh": 128,
+                "freeze": 231,
+                "sell": 108,
+                "end": 59,
+                "magnetize": 7
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 86,
+                "gold": 0,
+                "board_atk_hp": 1187
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 94,
+                "gold": 0,
+                "board_atk_hp": 1649
+              }
+            }
+          }
+        },
+        "19001.protected_transition": {
+          "n": 16,
+          "placement": 5.3125,
+          "top4": 0.3125,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 16,
+              "games_verified_third_copy_buy": 14,
+              "games_played_triple_reward": 15,
+              "verified_third_copy_buys": 28,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 930,
+                "other": 286,
+                "spell_buy": 49,
+                "buy_price_total": 235,
+                "minion_buy": 59,
+                "minion_play": 105,
+                "spell_play": 122,
+                "refresh": 64,
+                "freeze": 137,
+                "sell": 65,
+                "end": 32,
+                "magnetize": 11
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1319,
+                "minion_play": 153,
+                "spell_play": 172,
+                "other": 348,
+                "refresh": 107,
+                "freeze": 224,
+                "sell": 102,
+                "spell_buy": 78,
+                "buy_price_total": 307,
+                "end": 49,
+                "minion_buy": 76,
+                "magnetize": 10
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 95,
+                "gold": 0,
+                "board_atk_hp": 1014
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 95,
+                "gold": 1,
+                "board_atk_hp": 1275
+              }
+            }
+          }
+        },
+        "29003.post_upgrade": {
+          "n": 16,
+          "placement": 5.9375,
+          "top4": 0.0625,
+          "eighth": 0.125,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 9,
+              "games_verified_third_copy_buy": 5,
+              "games_played_triple_reward": 8,
+              "verified_third_copy_buys": 6,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 10,
+              "games_original_offer_fielded": 7,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 623,
+                "spell_play": 63,
+                "other": 272,
+                "minion_buy": 53,
+                "buy_price_total": 212,
+                "minion_play": 65,
+                "freeze": 11,
+                "end": 32,
+                "spell_buy": 40,
+                "refresh": 52,
+                "sell": 31,
+                "magnetize": 4
+              },
+              "post_upgrade": {
+                "decisions": 327,
+                "spell_play": 33,
+                "other": 136,
+                "minion_buy": 27,
+                "buy_price_total": 105,
+                "minion_play": 38,
+                "freeze": 6,
+                "end": 16,
+                "spell_buy": 21,
+                "refresh": 26,
+                "sell": 21,
+                "magnetize": 3
+              },
+              "post_triple": {
+                "decisions": 261,
+                "minion_play": 26,
+                "spell_play": 33,
+                "other": 82,
+                "spell_buy": 23,
+                "buy_price_total": 76,
+                "refresh": 46,
+                "end": 10,
+                "minion_buy": 14,
+                "freeze": 5,
+                "sell": 19,
+                "magnetize": 3
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 70,
+                "gold": 0,
+                "board_atk_hp": 628
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 87,
+                "gold": 0,
+                "board_atk_hp": 872
+              }
+            }
+          }
+        },
+        "29003.post_triple": {
+          "n": 16,
+          "placement": 5.375,
+          "top4": 0.1875,
+          "eighth": 0.0,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 15,
+              "games_verified_third_copy_buy": 13,
+              "games_played_triple_reward": 15,
+              "verified_third_copy_buys": 18,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 14
+            },
+            "totals": {
+              "opening": {
+                "decisions": 756,
+                "minion_play": 93,
+                "spell_play": 78,
+                "other": 298,
+                "minion_buy": 44,
+                "buy_price_total": 188,
+                "end": 32,
+                "spell_buy": 45,
+                "refresh": 70,
+                "sell": 45,
+                "magnetize": 2,
+                "freeze": 49
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1417,
+                "minion_play": 163,
+                "spell_play": 148,
+                "other": 541,
+                "minion_buy": 79,
+                "buy_price_total": 340,
+                "end": 56,
+                "spell_buy": 90,
+                "refresh": 148,
+                "sell": 96,
+                "magnetize": 5,
+                "freeze": 91
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 94,
+                "gold": 0,
+                "board_atk_hp": 1478
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 99,
+                "gold": 0,
+                "board_atk_hp": 2095
+              }
+            }
+          }
+        },
+        "29003.protected_transition": {
+          "n": 16,
+          "placement": 5.125,
+          "top4": 0.4375,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 16,
+              "games_verified_third_copy_buy": 10,
+              "games_played_triple_reward": 9,
+              "verified_third_copy_buys": 24,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 675,
+                "minion_buy": 51,
+                "buy_price_total": 215,
+                "minion_play": 73,
+                "end": 32,
+                "other": 258,
+                "spell_buy": 53,
+                "spell_play": 69,
+                "refresh": 40,
+                "freeze": 56,
+                "sell": 33,
+                "magnetize": 10
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 777,
+                "minion_play": 72,
+                "spell_play": 86,
+                "other": 272,
+                "magnetize": 6,
+                "minion_buy": 50,
+                "buy_price_total": 207,
+                "spell_buy": 42,
+                "freeze": 95,
+                "end": 36,
+                "refresh": 83,
+                "sell": 35
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 96,
+                "gold": 0,
+                "board_atk_hp": 923
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 105,
+                "gold": 0,
+                "board_atk_hp": 1414
+              }
+            }
+          }
+        }
+      },
+      "A": {
+        "19001.post_upgrade": {
+          "n": 16,
+          "placement": 6.75,
+          "top4": 0.0,
+          "eighth": 0.375,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 8,
+              "games_verified_third_copy_buy": 4,
+              "games_played_triple_reward": 7,
+              "verified_third_copy_buys": 6,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 13,
+              "games_original_offer_fielded": 12,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 720,
+                "other": 284,
+                "spell_buy": 42,
+                "buy_price_total": 228,
+                "minion_buy": 55,
+                "minion_play": 79,
+                "spell_play": 65,
+                "freeze": 65,
+                "sell": 47,
+                "refresh": 50,
+                "end": 32,
+                "magnetize": 1
+              },
+              "post_upgrade": {
+                "decisions": 352,
+                "other": 147,
+                "spell_buy": 22,
+                "buy_price_total": 103,
+                "minion_buy": 24,
+                "minion_play": 36,
+                "spell_play": 37,
+                "freeze": 30,
+                "sell": 20,
+                "refresh": 20,
+                "end": 16
+              },
+              "post_triple": {
+                "decisions": 220,
+                "minion_buy": 12,
+                "buy_price_total": 55,
+                "spell_buy": 13,
+                "minion_play": 29,
+                "spell_play": 31,
+                "refresh": 17,
+                "freeze": 20,
+                "sell": 19,
+                "other": 71,
+                "end": 8
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 67,
+                "gold": 0,
+                "board_atk_hp": 583
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 83,
+                "gold": 0,
+                "board_atk_hp": 774
+              }
+            }
+          }
+        },
+        "19001.post_triple": {
+          "n": 16,
+          "placement": 4.75,
+          "top4": 0.375,
+          "eighth": 0.0,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 14,
+              "games_verified_third_copy_buy": 12,
+              "games_played_triple_reward": 16,
+              "verified_third_copy_buys": 16,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 16
+            },
+            "totals": {
+              "opening": {
+                "decisions": 759,
+                "other": 253,
+                "spell_buy": 46,
+                "buy_price_total": 185,
+                "minion_buy": 45,
+                "minion_play": 103,
+                "spell_play": 89,
+                "refresh": 48,
+                "freeze": 92,
+                "sell": 49,
+                "end": 32,
+                "magnetize": 2
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1719,
+                "other": 470,
+                "spell_buy": 120,
+                "buy_price_total": 427,
+                "minion_buy": 99,
+                "minion_play": 222,
+                "spell_play": 206,
+                "refresh": 133,
+                "freeze": 251,
+                "sell": 155,
+                "end": 59,
+                "magnetize": 4
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 86,
+                "gold": 0,
+                "board_atk_hp": 1142
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 95,
+                "gold": 0,
+                "board_atk_hp": 1580
+              }
+            }
+          }
+        },
+        "19001.protected_transition": {
+          "n": 16,
+          "placement": 5.4375,
+          "top4": 0.125,
+          "eighth": 0.0,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 16,
+              "games_verified_third_copy_buy": 15,
+              "games_played_triple_reward": 15,
+              "verified_third_copy_buys": 31,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 945,
+                "other": 283,
+                "spell_buy": 52,
+                "buy_price_total": 241,
+                "minion_buy": 60,
+                "minion_play": 109,
+                "spell_play": 123,
+                "refresh": 65,
+                "freeze": 147,
+                "sell": 70,
+                "end": 32,
+                "magnetize": 4
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1779,
+                "minion_play": 236,
+                "spell_play": 236,
+                "other": 412,
+                "refresh": 128,
+                "freeze": 301,
+                "sell": 188,
+                "spell_buy": 116,
+                "buy_price_total": 410,
+                "end": 52,
+                "minion_buy": 107,
+                "magnetize": 3
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 95,
+                "gold": 0,
+                "board_atk_hp": 1037
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 95,
+                "gold": 1,
+                "board_atk_hp": 1303
+              }
+            }
+          }
+        },
+        "29003.post_upgrade": {
+          "n": 16,
+          "placement": 5.5,
+          "top4": 0.25,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 9,
+              "games_verified_third_copy_buy": 6,
+              "games_played_triple_reward": 8,
+              "verified_third_copy_buys": 8,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 9,
+              "games_original_offer_fielded": 5,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 576,
+                "spell_play": 52,
+                "other": 259,
+                "spell_buy": 36,
+                "buy_price_total": 210,
+                "minion_buy": 57,
+                "minion_play": 58,
+                "refresh": 50,
+                "end": 32,
+                "sell": 24,
+                "magnetize": 5,
+                "freeze": 3
+              },
+              "post_upgrade": {
+                "decisions": 289,
+                "spell_play": 27,
+                "other": 132,
+                "spell_buy": 19,
+                "buy_price_total": 95,
+                "minion_buy": 24,
+                "minion_play": 31,
+                "refresh": 23,
+                "end": 16,
+                "sell": 12,
+                "magnetize": 3,
+                "freeze": 2
+              },
+              "post_triple": {
+                "decisions": 297,
+                "minion_play": 34,
+                "spell_play": 38,
+                "other": 78,
+                "minion_buy": 24,
+                "buy_price_total": 98,
+                "refresh": 41,
+                "freeze": 24,
+                "end": 14,
+                "spell_buy": 19,
+                "sell": 20,
+                "magnetize": 5
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 72,
+                "gold": 0,
+                "board_atk_hp": 588
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 87,
+                "gold": 0,
+                "board_atk_hp": 865
+              }
+            }
+          }
+        },
+        "29003.post_triple": {
+          "n": 16,
+          "placement": 5.0625,
+          "top4": 0.4375,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 15,
+              "games_verified_third_copy_buy": 9,
+              "games_played_triple_reward": 15,
+              "verified_third_copy_buys": 11,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 14
+            },
+            "totals": {
+              "opening": {
+                "decisions": 761,
+                "minion_play": 90,
+                "spell_play": 82,
+                "other": 293,
+                "minion_buy": 46,
+                "buy_price_total": 195,
+                "end": 32,
+                "spell_buy": 52,
+                "refresh": 66,
+                "sell": 43,
+                "freeze": 55,
+                "magnetize": 2
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1118,
+                "minion_play": 141,
+                "spell_play": 127,
+                "other": 383,
+                "minion_buy": 71,
+                "buy_price_total": 303,
+                "end": 46,
+                "spell_buy": 85,
+                "refresh": 116,
+                "sell": 86,
+                "freeze": 59,
+                "magnetize": 4
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 95,
+                "gold": 0,
+                "board_atk_hp": 1496
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 104,
+                "gold": 1,
+                "board_atk_hp": 1989
+              }
+            }
+          }
+        },
+        "29003.protected_transition": {
+          "n": 16,
+          "placement": 5.3125,
+          "top4": 0.3125,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 16,
+              "games_verified_third_copy_buy": 14,
+              "games_played_triple_reward": 14,
+              "verified_third_copy_buys": 32,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 597,
+                "minion_buy": 51,
+                "buy_price_total": 205,
+                "minion_play": 63,
+                "end": 32,
+                "other": 245,
+                "spell_buy": 45,
+                "spell_play": 59,
+                "refresh": 39,
+                "sell": 20,
+                "magnetize": 8,
+                "freeze": 35
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1335,
+                "minion_play": 153,
+                "other": 415,
+                "spell_play": 198,
+                "freeze": 104,
+                "end": 53,
+                "spell_buy": 101,
+                "buy_price_total": 375,
+                "minion_buy": 85,
+                "magnetize": 7,
+                "refresh": 114,
+                "sell": 105
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 96,
+                "gold": 0,
+                "board_atk_hp": 943
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 108,
+                "gold": 0,
+                "board_atk_hp": 1444
+              }
+            }
+          }
+        }
+      },
+      "B": {
+        "19001.post_upgrade": {
+          "n": 16,
+          "placement": 6.375,
+          "top4": 0.125,
+          "eighth": 0.1875,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 8,
+              "games_verified_third_copy_buy": 1,
+              "games_played_triple_reward": 6,
+              "verified_third_copy_buys": 1,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 14,
+              "games_original_offer_fielded": 13,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 720,
+                "other": 284,
+                "spell_buy": 42,
+                "buy_price_total": 217,
+                "minion_buy": 53,
+                "spell_play": 66,
+                "minion_play": 75,
+                "freeze": 77,
+                "sell": 42,
+                "refresh": 49,
+                "end": 32
+              },
+              "post_upgrade": {
+                "decisions": 302,
+                "other": 137,
+                "spell_buy": 17,
+                "buy_price_total": 96,
+                "minion_buy": 23,
+                "spell_play": 29,
+                "minion_play": 29,
+                "freeze": 27,
+                "sell": 10,
+                "refresh": 14,
+                "end": 16
+              },
+              "post_triple": {
+                "decisions": 60,
+                "minion_buy": 3,
+                "buy_price_total": 15,
+                "spell_buy": 3,
+                "minion_play": 8,
+                "spell_play": 5,
+                "other": 15,
+                "freeze": 10,
+                "refresh": 8,
+                "sell": 6,
+                "end": 2
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 72,
+                "gold": 0,
+                "board_atk_hp": 614
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 84,
+                "gold": 0,
+                "board_atk_hp": 851
+              }
+            }
+          }
+        },
+        "19001.post_triple": {
+          "n": 16,
+          "placement": 4.4375,
+          "top4": 0.625,
+          "eighth": 0.0,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 14,
+              "games_verified_third_copy_buy": 9,
+              "games_played_triple_reward": 16,
+              "verified_third_copy_buys": 14,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 16
+            },
+            "totals": {
+              "opening": {
+                "decisions": 775,
+                "other": 263,
+                "spell_buy": 45,
+                "buy_price_total": 168,
+                "minion_buy": 38,
+                "minion_play": 95,
+                "spell_play": 87,
+                "freeze": 130,
+                "refresh": 42,
+                "sell": 39,
+                "end": 32,
+                "magnetize": 4
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1511,
+                "other": 431,
+                "spell_buy": 96,
+                "buy_price_total": 335,
+                "minion_buy": 77,
+                "minion_play": 180,
+                "spell_play": 173,
+                "freeze": 290,
+                "refresh": 100,
+                "sell": 103,
+                "end": 55,
+                "magnetize": 6
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 88,
+                "gold": 0,
+                "board_atk_hp": 1230
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 97,
+                "gold": 0,
+                "board_atk_hp": 1691
+              }
+            }
+          }
+        },
+        "19001.protected_transition": {
+          "n": 16,
+          "placement": 5.875,
+          "top4": 0.0,
+          "eighth": 0.0,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 16,
+              "games_verified_third_copy_buy": 15,
+              "games_played_triple_reward": 15,
+              "verified_third_copy_buys": 28,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 943,
+                "other": 295,
+                "spell_buy": 49,
+                "buy_price_total": 230,
+                "minion_buy": 58,
+                "spell_play": 133,
+                "minion_play": 98,
+                "freeze": 158,
+                "refresh": 56,
+                "end": 32,
+                "sell": 57,
+                "magnetize": 7
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1631,
+                "spell_buy": 90,
+                "buy_price_total": 331,
+                "minion_play": 196,
+                "spell_play": 232,
+                "refresh": 111,
+                "freeze": 328,
+                "sell": 144,
+                "other": 387,
+                "end": 48,
+                "minion_buy": 83,
+                "magnetize": 12
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 98,
+                "gold": 0,
+                "board_atk_hp": 1013
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 98,
+                "gold": 2,
+                "board_atk_hp": 1368
+              }
+            }
+          }
+        },
+        "29003.post_upgrade": {
+          "n": 16,
+          "placement": 5.875,
+          "top4": 0.1875,
+          "eighth": 0.125,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 9,
+              "games_verified_third_copy_buy": 6,
+              "games_played_triple_reward": 9,
+              "verified_third_copy_buys": 10,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 10,
+              "games_original_offer_fielded": 5,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 557,
+                "spell_play": 48,
+                "other": 248,
+                "minion_buy": 62,
+                "buy_price_total": 229,
+                "minion_play": 51,
+                "spell_buy": 35,
+                "refresh": 28,
+                "freeze": 33,
+                "end": 32,
+                "sell": 12,
+                "magnetize": 8
+              },
+              "post_upgrade": {
+                "decisions": 285,
+                "spell_play": 26,
+                "other": 127,
+                "minion_buy": 29,
+                "buy_price_total": 109,
+                "minion_play": 27,
+                "spell_buy": 18,
+                "refresh": 14,
+                "freeze": 16,
+                "end": 16,
+                "sell": 8,
+                "magnetize": 4
+              },
+              "post_triple": {
+                "decisions": 297,
+                "minion_play": 25,
+                "spell_play": 30,
+                "other": 111,
+                "minion_buy": 26,
+                "buy_price_total": 99,
+                "refresh": 34,
+                "spell_buy": 13,
+                "freeze": 31,
+                "end": 16,
+                "sell": 8,
+                "magnetize": 3
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 72,
+                "gold": 0,
+                "board_atk_hp": 619
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 90,
+                "gold": 0,
+                "board_atk_hp": 950
+              }
+            }
+          }
+        },
+        "29003.post_triple": {
+          "n": 16,
+          "placement": 5.4375,
+          "top4": 0.25,
+          "eighth": 0.0625,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 15,
+              "games_verified_third_copy_buy": 11,
+              "games_played_triple_reward": 16,
+              "verified_third_copy_buys": 13,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 13
+            },
+            "totals": {
+              "opening": {
+                "decisions": 680,
+                "minion_play": 67,
+                "spell_play": 70,
+                "other": 277,
+                "minion_buy": 53,
+                "buy_price_total": 207,
+                "spell_buy": 41,
+                "refresh": 34,
+                "freeze": 86,
+                "end": 32,
+                "magnetize": 3,
+                "sell": 17
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 1156,
+                "minion_play": 108,
+                "spell_play": 117,
+                "other": 432,
+                "minion_buy": 85,
+                "buy_price_total": 329,
+                "spell_buy": 70,
+                "refresh": 88,
+                "freeze": 154,
+                "end": 51,
+                "magnetize": 4,
+                "sell": 47
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 98,
+                "gold": 1,
+                "board_atk_hp": 1547
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 105,
+                "gold": 0,
+                "board_atk_hp": 2038
+              }
+            }
+          }
+        },
+        "29003.protected_transition": {
+          "n": 16,
+          "placement": 5.5625,
+          "top4": 0.125,
+          "eighth": 0.0,
+          "behavior": {
+            "counts": {
+              "games": 16,
+              "games_autonomous_upgrade": 0,
+              "autonomous_upgrades": 0,
+              "games_paid_upgrade": 0,
+              "games_free_upgrade": 0,
+              "games_tier3_upgrade": 0,
+              "games_first_action_upgrade": 0,
+              "games_first_action_upgrade_legal": 16,
+              "games_verified_third_copy_buy": 14,
+              "games_played_triple_reward": 14,
+              "verified_third_copy_buys": 29,
+              "games_upgraded_and_verified_third_buy": 0,
+              "games_original_offer_bought": 0,
+              "games_original_offer_fielded": 0,
+              "games_original_golden_fielded": 0
+            },
+            "totals": {
+              "opening": {
+                "decisions": 613,
+                "minion_buy": 54,
+                "buy_price_total": 215,
+                "minion_play": 59,
+                "end": 32,
+                "other": 246,
+                "spell_buy": 42,
+                "spell_play": 55,
+                "refresh": 23,
+                "freeze": 73,
+                "magnetize": 13,
+                "sell": 16
+              },
+              "post_upgrade": {},
+              "post_triple": {
+                "decisions": 889,
+                "minion_play": 76,
+                "spell_play": 86,
+                "other": 319,
+                "spell_buy": 45,
+                "buy_price_total": 246,
+                "refresh": 71,
+                "freeze": 148,
+                "end": 42,
+                "minion_buy": 64,
+                "sell": 30,
+                "magnetize": 8
+              },
+              "end_root_turn": {
+                "observed": 16,
+                "board_size": 98,
+                "gold": 0,
+                "board_atk_hp": 913
+              },
+              "end_following_turn": {
+                "observed": 16,
+                "board_size": 106,
+                "gold": 0,
+                "board_atk_hp": 1355
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "B-minus-A": {
+        "place_improvement": {
+          "pooled": {
+            "mean": -0.125,
+            "ci95": [
+              -0.4166666666666667,
+              0.16666666666666666
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.08333333333333333,
+              "ci95": [
+                -0.2916666666666667,
+                0.4583333333333333
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": -0.3333333333333333,
+              "ci95": [
+                -0.7916666666666666,
+                0.125
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                -0.53125,
+                0.53125
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.5625,
+                0.46875
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.34375,
+              "ci95": [
+                -0.8125,
+                0.125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.375,
+              "ci95": [
+                -0.3125,
+                1.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.3125,
+              "ci95": [
+                -0.3125,
+                0.9375
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.4375,
+              "ci95": [
+                -1.125,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": -0.375,
+              "ci95": [
+                -1.1875,
+                0.4375
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": -0.375,
+              "ci95": [
+                -1.25,
+                0.375
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.25,
+              "ci95": [
+                -0.9375,
+                0.5
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "top4_rate": {
+          "pooled": {
+            "mean": -0.03125,
+            "ci95": [
+              -0.125,
+              0.0625
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.08333333333333333,
+              "ci95": [
+                -0.041666666666666664,
+                0.20833333333333334
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": -0.14583333333333334,
+              "ci95": [
+                -0.2916666666666667,
+                0.0
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.125,
+                0.1875
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.125,
+                0.1875
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.15625,
+              "ci95": [
+                -0.3125,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.125,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.25,
+              "ci95": [
+                0.0,
+                0.5
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.125,
+              "ci95": [
+                -0.3125,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.3125,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.375,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.4375,
+                0.0625
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "eighth_rate": {
+          "pooled": {
+            "mean": -0.03125,
+            "ci95": [
+              -0.09375,
+              0.03125
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.14583333333333334,
+                0.020833333333333332
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                -0.10416666666666667,
+                0.10416666666666667
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.21875,
+                0.09375
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                -0.09375,
+                0.09375
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.09375,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.4375,
+                0.0625
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.125,
+                0.25
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                -0.1875,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "autonomous_upgrade_game_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "verified_triple_buy_game_rate": {
+          "pooled": {
+            "mean": -0.041666666666666664,
+            "ci95": [
+              -0.14583333333333334,
+              0.0625
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.125,
+              "ci95": [
+                -0.25,
+                0.0
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.041666666666666664,
+              "ci95": [
+                -0.125,
+                0.20833333333333334
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": -0.09375,
+              "ci95": [
+                -0.28125,
+                0.0625
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.25,
+                0.1875
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                -0.125,
+                0.125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.375,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.5,
+                0.125
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                -0.3125,
+                0.3125
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.125,
+              "ci95": [
+                -0.1875,
+                0.4375
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                -0.25,
+                0.25
+              ],
+              "independent_roots": 16
+            }
+          }
+        }
+      },
+      "B-minus-parent": {
+        "place_improvement": {
+          "pooled": {
+            "mean": -0.0625,
+            "ci95": [
+              -0.34375,
+              0.21875
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.020833333333333332,
+              "ci95": [
+                -0.3958333333333333,
+                0.4375
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": -0.14583333333333334,
+              "ci95": [
+                -0.5208333333333334,
+                0.22916666666666666
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                -0.53125,
+                0.5
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.3125,
+              "ci95": [
+                -0.15625,
+                0.8125
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.5,
+              "ci95": [
+                -1.0,
+                -0.03125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.75,
+                0.625
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.6875,
+              "ci95": [
+                -0.125,
+                1.5
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.5625,
+              "ci95": [
+                -1.25,
+                0.125
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.6875,
+                0.75
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.5625,
+                0.5
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.4375,
+              "ci95": [
+                -1.0625,
+                0.1875
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "top4_rate": {
+          "pooled": {
+            "mean": -0.010416666666666666,
+            "ci95": [
+              -0.10416666666666667,
+              0.08333333333333333
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.020833333333333332,
+              "ci95": [
+                -0.10416666666666667,
+                0.14583333333333334
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": -0.041666666666666664,
+              "ci95": [
+                -0.16666666666666666,
+                0.08333333333333333
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.125,
+              "ci95": [
+                0.0,
+                0.28125
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.15625,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.3125,
+              "ci95": [
+                -0.5,
+                -0.125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.125,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.25,
+              "ci95": [
+                0.0,
+                0.5
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.3125,
+              "ci95": [
+                -0.5625,
+                -0.125
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.125,
+              "ci95": [
+                -0.125,
+                0.375
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.3125,
+              "ci95": [
+                -0.5625,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "eighth_rate": {
+          "pooled": {
+            "mean": -0.03125,
+            "ci95": [
+              -0.10416666666666667,
+              0.041666666666666664
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.16666666666666666,
+                0.041666666666666664
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                -0.10416666666666667,
+                0.10416666666666667
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.21875,
+                0.15625
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                -0.09375,
+                0.09375
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.15625,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.3125,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                -0.25,
+                0.25
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "autonomous_upgrade_game_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "verified_triple_buy_game_rate": {
+          "pooled": {
+            "mean": -0.020833333333333332,
+            "ci95": [
+              -0.11458333333333333,
+              0.07291666666666667
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.10416666666666667,
+              "ci95": [
+                -0.20833333333333334,
+                0.0
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.08333333333333333,
+                0.20833333333333334
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.1875,
+                0.125
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.375,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": 0.15625,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": -0.125,
+              "ci95": [
+                -0.3125,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": -0.25,
+              "ci95": [
+                -0.5,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.1875,
+                0.3125
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": -0.125,
+              "ci95": [
+                -0.375,
+                0.125
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.25,
+              "ci95": [
+                0.0,
+                0.5
+              ],
+              "independent_roots": 16
+            }
+          }
+        }
+      },
+      "A-minus-parent": {
+        "place_improvement": {
+          "pooled": {
+            "mean": 0.0625,
+            "ci95": [
+              -0.23958333333333334,
+              0.3648437499999962
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.4791666666666667,
+                0.3541666666666667
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.1875,
+              "ci95": [
+                -0.25052083333333286,
+                0.625
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                -0.5625,
+                0.5
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.34375,
+              "ci95": [
+                -0.21875,
+                0.875
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.15625,
+              "ci95": [
+                -0.65625,
+                0.34375
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": -0.4375,
+              "ci95": [
+                -1.125,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.375,
+              "ci95": [
+                -0.5625,
+                1.25
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.125,
+              "ci95": [
+                -0.75,
+                0.4375
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.4375,
+              "ci95": [
+                -0.5,
+                1.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.3125,
+              "ci95": [
+                -0.25,
+                0.875
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.1875,
+              "ci95": [
+                -1.0,
+                0.625
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "top4_rate": {
+          "pooled": {
+            "mean": 0.020833333333333332,
+            "ci95": [
+              -0.08333333333333333,
+              0.125
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.20833333333333334,
+                0.08333333333333333
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.10416666666666667,
+              "ci95": [
+                -0.041666666666666664,
+                0.2708333333333333
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.09375,
+              "ci95": [
+                -0.03125,
+                0.21875
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.125,
+              "ci95": [
+                -0.09375,
+                0.34375
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.15625,
+              "ci95": [
+                -0.375,
+                0.0625
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                -0.375,
+                0.375
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.1875,
+              "ci95": [
+                -0.4375,
+                0.0625
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.1875,
+              "ci95": [
+                -0.0625,
+                0.4375
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.25,
+              "ci95": [
+                0.0625,
+                0.5
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": -0.125,
+              "ci95": [
+                -0.4375,
+                0.1875
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "eighth_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              -0.07291666666666667,
+              0.07291666666666667
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                -0.125,
+                0.10416666666666667
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.03125,
+              "ci95": [
+                -0.15625,
+                0.21875
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                -0.09375,
+                0.09375
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.09375,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.125,
+              "ci95": [
+                -0.1875,
+                0.4375
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.25,
+                0.125
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "autonomous_upgrade_game_rate": {
+          "pooled": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "independent_roots": 16
+            }
+          }
+        },
+        "verified_triple_buy_game_rate": {
+          "pooled": {
+            "mean": 0.020833333333333332,
+            "ci95": [
+              -0.07291666666666667,
+              0.11458333333333333
+            ],
+            "independent_roots": 96
+          },
+          "by_seed": {
+            "19001": {
+              "mean": 0.020833333333333332,
+              "ci95": [
+                -0.0625,
+                0.10416666666666667
+              ],
+              "independent_roots": 48
+            },
+            "29003": {
+              "mean": 0.020833333333333332,
+              "ci95": [
+                -0.125,
+                0.1875
+              ],
+              "independent_roots": 48
+            }
+          },
+          "by_family": {
+            "post_upgrade": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.09375,
+                0.21875
+              ],
+              "independent_roots": 32
+            },
+            "post_triple": {
+              "mean": -0.15625,
+              "ci95": [
+                -0.34375,
+                0.03125
+              ],
+              "independent_roots": 32
+            },
+            "protected_transition": {
+              "mean": 0.15625,
+              "ci95": [
+                0.03125,
+                0.28125
+              ],
+              "independent_roots": 32
+            }
+          },
+          "by_seed_family": {
+            "19001.post_upgrade": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "19001.post_triple": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.25,
+                0.125
+              ],
+              "independent_roots": 16
+            },
+            "19001.protected_transition": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.1875
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_upgrade": {
+              "mean": 0.0625,
+              "ci95": [
+                -0.1875,
+                0.3125
+              ],
+              "independent_roots": 16
+            },
+            "29003.post_triple": {
+              "mean": -0.25,
+              "ci95": [
+                -0.5625,
+                0.0625
+              ],
+              "independent_roots": 16
+            },
+            "29003.protected_transition": {
+              "mean": 0.25,
+              "ci95": [
+                0.0625,
+                0.5
+              ],
+              "independent_roots": 16
+            }
+          }
+        }
+      }
+    }
+  }
+}

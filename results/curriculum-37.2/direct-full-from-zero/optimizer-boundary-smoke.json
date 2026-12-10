@@ -1,0 +1,20 @@
+{
+  "scope": "CPU test of the actual optimizer/sampler transition and restore code on original seed weights. Shrunk the split and endpoint to 10000 and 20000, replaced environment sampling and PPO loss with four deterministic projection-only AdamW steps per synthetic update. No study checkpoints or trajectories affected.",
+  "restored_boundary_adamw_steps": 4,
+  "reset_phase_starts_at_seed": 600000000,
+  "first_update_of_each_block": [
+    {
+      "rollout_seed": 400000000,
+      "optimizer_states_before_step": 0,
+      "lr": 0.00015
+    },
+    {
+      "rollout_seed": 600000000,
+      "optimizer_states_before_step": 0,
+      "lr": 0.00015
+    }
+  ],
+  "restored_second_block_steps": 4,
+  "restored_total_steps": 8,
+  "next_rollout_seed": 600010000
+}

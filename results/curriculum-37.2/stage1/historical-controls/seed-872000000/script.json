@@ -1,0 +1,96 @@
+{
+  "identity": {
+    "engine": "6c2afe6701810e7c",
+    "build": "37.2.0.258741",
+    "mode": "CPU float32, greedy, no autocast",
+    "threads": 3,
+    "slot0_only": true,
+    "native_opponent_seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "batch_size": 32,
+    "first_game_only": true,
+    "games": 128,
+    "rules": {
+      "turn_action_caps": [
+        50
+      ],
+      "experimental_mode": false,
+      "timewarp_enabled": false,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "dark_gift_unlock_turn": 4294967295,
+      "lobby_races": 3,
+      "lobby_types": [
+        "BEAST",
+        "MECHANICAL",
+        "MURLOC"
+      ],
+      "aberration_forced": false,
+      "hero_pool": [
+        "BG20_HERO_301",
+        "BG21_HERO_000",
+        "BG22_HERO_000",
+        "BG22_HERO_305",
+        "TB_BaconShop_HERO_01",
+        "TB_BaconShop_HERO_11",
+        "TB_BaconShop_HERO_12",
+        "TB_BaconShop_HERO_14",
+        "TB_BaconShop_HERO_22",
+        "TB_BaconShop_HERO_34",
+        "TB_BaconShop_HERO_35",
+        "TB_BaconShop_HERO_36",
+        "TB_BaconShop_HERO_38",
+        "TB_BaconShop_HERO_39",
+        "TB_BaconShop_HERO_52",
+        "TB_BaconShop_HERO_60"
+      ],
+      "excluded_cards": [
+        "EBG_Spell_037"
+      ]
+    },
+    "provenance": {
+      "stage1_simulator_driver": "e83cadc99a671c85bd16d260e489b2b4194cc3380597eeb99b327dbd786040ed",
+      "historical_transfer": "3c35ac4cc932d501a4856e0a05d5d9bb07d6331b59866b3fbdcad7a8b2fc3361",
+      "historical_action_filter": "6af4f510713f99f89372cb7cba3d7bb8dfa1a3a80a9f276b7e709a4e241b461d",
+      "action_selection": "66aa308fd09a86b674d67d0b5a3e494cc2d30b6208572bbaa10f07ee4f705a2b",
+      "simple_rules": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67"
+    },
+    "seed": 872000000,
+    "policy": "script",
+    "source_sha256": "native-bot_action",
+    "model_tensor_sha256": null,
+    "filter": null
+  },
+  "raw_sha256": "b786f4cff23e9c07f9dab7a04107d4d98a8ebd0fd7f50ad3b5e0b376ad896371",
+  "summary": {
+    "games": 128,
+    "mean": 4.3515625,
+    "mean_ci95": [
+      3.9375,
+      4.765625
+    ],
+    "top4": 66,
+    "eighth": 18,
+    "rank_counts": {
+      "1": 20,
+      "2": 18,
+      "3": 14,
+      "4": 14,
+      "5": 19,
+      "6": 11,
+      "7": 14,
+      "8": 18
+    },
+    "actions": 16812,
+    "rejected": 0,
+    "outside_mask": 0
+  },
+  "active_seconds": 4.059337400001823
+}

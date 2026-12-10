@@ -1,0 +1,234 @@
+{
+  "protocol_sha256": "fe13a3e61cff4b4d80a1aba874d09899093379c271f53d6eda11d89c9cacdb8b",
+  "roots": 48,
+  "terminal_games": 768,
+  "raw_receipts": {
+    "confirm/raw/19001-00.json.receipt.json": "2afc1af6e4bfa9e2a47b02ef3e25f4c57d8bafe4285b1f2c03b469828afb07fc",
+    "confirm/raw/19001-02.json.receipt.json": "f4af199175877f3e9c9b29020a62a3a501cee70aa9846cde8e80878aa0ed6955",
+    "confirm/raw/19001-04.json.receipt.json": "f82dbb7fdc460762c9ca5403dfc0022e5f6e64241a0f6938b19afd1fa3df98c7",
+    "confirm/raw/19001-06.json.receipt.json": "e382d4b579bb5c0be1c17acc65a7682ce03aa2fc9da089376032f7ea9b70694d",
+    "confirm/raw/19001-08.json.receipt.json": "2bf6dc91a95a5b913ba6aa44c0d8dcddcd527af692c8e9f71161cbe0d4264e1e",
+    "confirm/raw/19001-10.json.receipt.json": "e7874e500b1bcac5ae43623c141245b9e9d56ac1fded1be7a3b3e736e1279693",
+    "confirm/raw/19001-12.json.receipt.json": "3524969bf2ed8be7db13d5b36160fafbd1db63fc22729cb69cfe554b4baa4116",
+    "confirm/raw/19001-14.json.receipt.json": "713f4810a2f70017dd810ff0d9302cedcff7623a1dc7f5214ea956c08edb1d23",
+    "confirm/raw/19001-16.json.receipt.json": "f8850f2713e475961b89b23a7dce2eb941af6ba3e2dd6b602b0e23febe3118d7",
+    "confirm/raw/19001-18.json.receipt.json": "9d554557f03e1146497c32f46834e8eb21c0c1cfdbea472adab43f41ccf7ea90",
+    "confirm/raw/19001-20.json.receipt.json": "12ca176cf7da66f527164b8f8bc080151c0dd71818962c8bfccef8424f99036f",
+    "confirm/raw/19001-22.json.receipt.json": "e0e2b09140cd582320a3565e2bbc53599081963a2f27e537c2fe6c80f7562282",
+    "confirm/raw/29003-00.json.receipt.json": "db84f67e01a31a9ca610408da95ad9cbc2ffd1c7bb8908caa14197bcafada126",
+    "confirm/raw/29003-02.json.receipt.json": "419b7d8ebf80a17e2f84ea696e35dc41c889192bcfb67470fdda97bb410fe09f",
+    "confirm/raw/29003-04.json.receipt.json": "2fb6d0640e7eaab75977eaf517ec64ef82c873c1e7869bb97f18a9efff505991",
+    "confirm/raw/29003-06.json.receipt.json": "1e160658f018f585c454cf34dcdb49b3d58eff8a80810c26ac087166116a72bf",
+    "confirm/raw/29003-08.json.receipt.json": "1c08e1790456e33523a41269390ad0d4e1eec25ce1836674f666d824c0b76d7e",
+    "confirm/raw/29003-10.json.receipt.json": "e804c88e90d9f14063f5a525744b7631c0f3ac31c532f24e0988acaafc81e395",
+    "confirm/raw/29003-12.json.receipt.json": "7876dcd30f58866a5ed3ae946a540e21a4ad343ac2926699dc47b5fa2386dd52",
+    "confirm/raw/29003-14.json.receipt.json": "2d631805f4347a7352e6541d29dae7df336d4a32988f52627ae029751d2b39b7",
+    "confirm/raw/29003-16.json.receipt.json": "d4fc518870ac345a502396b295cf47b425b293e0e7c91cb0e028767106dcbbf2",
+    "confirm/raw/29003-18.json.receipt.json": "b2f8c04736817bd89a0096ac9d4d51fb850e25f1169239be677c17e531dbc984",
+    "confirm/raw/29003-20.json.receipt.json": "14ad8713bf383a0791e0f5f42a615f11038939d9d5f3bb82f9c03839a4e40cd9",
+    "confirm/raw/29003-22.json.receipt.json": "6707cb69e9bc1bc20124b0ec73395ecade7d534ac31c4033bdb1e4802ae973e9"
+  },
+  "results": {
+    "pooled": {
+      "roots": 48,
+      "by_price": {
+        "paid": 24,
+        "free": 24
+      },
+      "by_target": {
+        "shop": 28,
+        "hand": 20
+      },
+      "effects": {
+        "rank_improvement": {
+          "mean": -0.47656249999999994,
+          "ci95": [
+            -0.6640625,
+            -0.2890625
+          ],
+          "independent_roots": 48
+        },
+        "top4": {
+          "mean": -0.1171875,
+          "ci95": [
+            -0.17708333333333331,
+            -0.0546875
+          ],
+          "independent_roots": 48
+        },
+        "first": {
+          "mean": 0.0026041666666666665,
+          "ci95": [
+            0.0,
+            0.0078125
+          ],
+          "independent_roots": 48
+        },
+        "avoid_eighth": {
+          "mean": -0.05729166666666668,
+          "ci95": [
+            -0.09114583333333333,
+            -0.026041666666666668
+          ],
+          "independent_roots": 48
+        }
+      },
+      "arms": {
+        "upgrade-now": {
+          "games": 384,
+          "mean_rank": 5.510416666666666,
+          "top4": 100,
+          "first": 1,
+          "eighth": 44,
+          "completed_prefix": 384,
+          "failure": {},
+          "upgrades_next_turn": 0
+        },
+        "stabilize-wait": {
+          "games": 384,
+          "mean_rank": 5.033854166666667,
+          "top4": 145,
+          "first": 0,
+          "eighth": 22,
+          "completed_prefix": 384,
+          "failure": {},
+          "upgrades_next_turn": 0
+        }
+      }
+    },
+    "19001": {
+      "roots": 24,
+      "by_price": {
+        "paid": 12,
+        "free": 12
+      },
+      "by_target": {
+        "shop": 15,
+        "hand": 9
+      },
+      "effects": {
+        "rank_improvement": {
+          "mean": -0.5677083333333333,
+          "ci95": [
+            -0.8020833333333334,
+            -0.328125
+          ],
+          "independent_roots": 24
+        },
+        "top4": {
+          "mean": -0.15625,
+          "ci95": [
+            -0.23958333333333334,
+            -0.0625
+          ],
+          "independent_roots": 24
+        },
+        "first": {
+          "mean": 0.005208333333333333,
+          "ci95": [
+            0.0,
+            0.015625
+          ],
+          "independent_roots": 24
+        },
+        "avoid_eighth": {
+          "mean": -0.06770833333333334,
+          "ci95": [
+            -0.109375,
+            -0.03125
+          ],
+          "independent_roots": 24
+        }
+      },
+      "arms": {
+        "upgrade-now": {
+          "games": 192,
+          "mean_rank": 5.432291666666666,
+          "top4": 53,
+          "first": 1,
+          "eighth": 19,
+          "completed_prefix": 192,
+          "failure": {},
+          "upgrades_next_turn": 0
+        },
+        "stabilize-wait": {
+          "games": 192,
+          "mean_rank": 4.864583333333334,
+          "top4": 83,
+          "first": 0,
+          "eighth": 6,
+          "completed_prefix": 192,
+          "failure": {},
+          "upgrades_next_turn": 0
+        }
+      }
+    },
+    "29003": {
+      "roots": 24,
+      "by_price": {
+        "paid": 12,
+        "free": 12
+      },
+      "by_target": {
+        "shop": 13,
+        "hand": 11
+      },
+      "effects": {
+        "rank_improvement": {
+          "mean": -0.38541666666666663,
+          "ci95": [
+            -0.6615885416666666,
+            -0.09895833333333333
+          ],
+          "independent_roots": 24
+        },
+        "top4": {
+          "mean": -0.078125,
+          "ci95": [
+            -0.15625,
+            0.005208333333333336
+          ],
+          "independent_roots": 24
+        },
+        "first": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "independent_roots": 24
+        },
+        "avoid_eighth": {
+          "mean": -0.046875,
+          "ci95": [
+            -0.09895833333333334,
+            0.0
+          ],
+          "independent_roots": 24
+        }
+      },
+      "arms": {
+        "upgrade-now": {
+          "games": 192,
+          "mean_rank": 5.588541666666666,
+          "top4": 47,
+          "first": 0,
+          "eighth": 25,
+          "completed_prefix": 192,
+          "failure": {},
+          "upgrades_next_turn": 0
+        },
+        "stabilize-wait": {
+          "games": 192,
+          "mean_rank": 5.203125,
+          "top4": 62,
+          "first": 0,
+          "eighth": 16,
+          "completed_prefix": 192,
+          "failure": {},
+          "upgrades_next_turn": 0
+        }
+      }
+    }
+  }
+}

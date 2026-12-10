@@ -1,0 +1,73 @@
+{
+  "original_protocol_sha256": "6449003408b730ae54db289c36ea1f7d8a02bd9391889ca1c95fc474e4ba81cd",
+  "archived_roots": {
+    "19001": {
+      "manifest": "5d15ec2f10ee8f9d3763e49ec1236bd7dc3a4d75087658a16593a07d54469eef",
+      "archive": "e49668b1acf19ba5c8ff4cb24b2bca7075dda73c91eeebecb5a00f79dda6c775"
+    },
+    "29003": {
+      "manifest": "7a92811233a3018c342a3923c1f4d0c8ef09126a1135ceb2fbf9505a8a3908a2",
+      "archive": "9a980370c3a5ceb527232038db23a3c7264f0ccb8b7846738a024da37c79e024"
+    }
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "native": "6c2afe6701810e7c",
+  "source_sha256": {
+    "evaluate_triple_reward_followup37.py": "e18f48894fe5bab398263c7880300bb0acb0418d44ba33700d64bc65ff78b078",
+    "evaluate_triple_controller37.py": "c8750f9a7f5f066729050691bd6fb9ef6b02be1b6f1f6b611f0cc11f1043e1e3",
+    "evaluate_triple_upgrade37.py": "eee8fa9b827761156e22a4eca3b8a1c76896829db9d5f059840ca05cadeffafa",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb"
+  },
+  "supporting_reports": {
+    "triple-controller-bridge-v1": "6e13166c69c4ad6ade7fa8a5693327d1a3bee5fc508be6c8b9e6aedb587e5185",
+    "post-triple-upgrade-v1": "3dfbd52cc1ed200d7243e6db502f67f1c926645b84fd3cda419bc500532ca6f6"
+  },
+  "scan_futures": [
+    401,
+    402,
+    403,
+    404
+  ],
+  "exact_futures": [
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812
+  ],
+  "route_futures": [
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908
+  ],
+  "families": [
+    "field_discovery",
+    "buy_before_search",
+    "clear_for_discovery"
+  ],
+  "coverage": "Original frozen upgrade-then-buy trunk, exact generated golden EID, resulting new reward HID and native reward Discover choice; verify unique acquired picked entity. First qualifying ordinary root-turn decision per family per stream. Stop before observing outcomes. Keyed selection up to two unique source lobbies per seed-price cell, per family. Sparse cells stay sparse.",
+  "compare": "Force one action against the exact frozen proposal and immediately resume matched frozen play under the original root-turn upgrade veto. Test (1) field the exact Discover pick vs spend, move, refresh, freeze or end; (2) buy highest visible-scoring affordable non-triple body with room vs move or refresh; (3) on full board, sell weakest non-golden/non-mission/non-growth minion at least three value below the visible pick vs move or refresh. No opponent-hidden features select actions.",
+  "route": "Only test a family end to end if its exact-state effect has at least 6 source lobbies and its paired 95% lower bound above zero. Compare its full route with frozen both and frozen neither on all 32 historical states using separate original-root streams, including all paths where it does not trigger.",
+  "inference": "Positive is better placement, average paired streams within source lobby first, then stratified percentile interval across represented seed-price cells. Diagnostic families and reused source lobbies, no automatic training labels or sealed holdout access."
+}

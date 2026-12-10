@@ -1,0 +1,200 @@
+{
+  "scope": "37.2-cold-start-only",
+  "purpose": "small matched throughput run",
+  "patch": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "trainer": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "source_a1": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+  "initial_weights": "ce19a05bc18052c595284c0f43dc6d689de9696233ea071db66e7f51b2287085",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "medium_turn_rows": {
+    "1": [
+      2,
+      2
+    ],
+    "3": [
+      2,
+      2
+    ],
+    "4": [
+      2,
+      2
+    ],
+    "5": [
+      2,
+      2
+    ],
+    "6": [
+      2,
+      2
+    ],
+    "7": [
+      2,
+      2
+    ],
+    "8": [
+      2,
+      2
+    ],
+    "9": [
+      2,
+      2
+    ],
+    "10": [
+      2,
+      2
+    ],
+    "11": [
+      2,
+      2
+    ],
+    "12": [
+      2,
+      2
+    ],
+    "2": [
+      1,
+      1
+    ],
+    "13": [
+      1,
+      1
+    ],
+    "14": [
+      1,
+      1
+    ]
+  },
+  "inputs": {
+    "train": "8a290542946c16c9895b2c05fe6ebf88afad112177af8f1162e496352c7ee60d",
+    "validation": "5235823a1774c90eb9508ab7e7974a49195a9da945999f1171c1532eb9e75614",
+    "provenance": "37000e7fac5704fc05614dbb323d8a52581dcf3fc8900629cb8e1f843cde1b02",
+    "cold_parity": "6afd8c674c940be20eedf9cafb82a2996947563795dd14529fa477f56506f7ad"
+  },
+  "measurements": {
+    "script": [
+      {
+        "iteration": 1,
+        "seed": 121000000,
+        "admitted": 10000,
+        "finished_decisions": 12550,
+        "completed_episodes": 96,
+        "observed_actions": 12550,
+        "rejected": 0,
+        "dropped": 0,
+        "injected_boards": 0,
+        "cold_cohorts": 3,
+        "verified_empty_players": 768,
+        "learner_minor_games": 96,
+        "learner_major_games": 77,
+        "rollout_and_gae_s": 7.145833499998844,
+        "update_s": 1.3079738000014913,
+        "elapsed_s": 8.453807300000335,
+        "lr": 0.00042073578595317726,
+        "pg": 0.014064754518422031,
+        "vf": 0.0851621450045885,
+        "ent": 1.862709752841685,
+        "aux": 1.8243125130732853,
+        "combat": 0.0,
+        "kl": 0.01676515155947696,
+        "clipfrac": 0.1929928039730826,
+        "anchor_kl": 0.0,
+        "updates": 3,
+        "early_stop": 0.0,
+        "skipped": 0
+      },
+      {
+        "iteration": 2,
+        "seed": 121010000,
+        "admitted": 10000,
+        "finished_decisions": 11710,
+        "completed_episodes": 96,
+        "observed_actions": 11710,
+        "rejected": 0,
+        "dropped": 0,
+        "injected_boards": 0,
+        "cold_cohorts": 3,
+        "verified_empty_players": 768,
+        "learner_minor_games": 96,
+        "learner_major_games": 73,
+        "rollout_and_gae_s": 7.757234200005769,
+        "update_s": 0.8298272999963956,
+        "elapsed_s": 8.587061500002164,
+        "lr": 0.00042073578595317726,
+        "pg": 0.0023645702021465715,
+        "vf": 0.043350454836061834,
+        "ent": 1.9429009854353987,
+        "aux": 1.545739437318833,
+        "combat": 0.0,
+        "kl": 0.0062498531004626994,
+        "clipfrac": 0.08649419823930678,
+        "anchor_kl": 0.0,
+        "updates": 3,
+        "early_stop": 0.0,
+        "skipped": 0
+      }
+    ],
+    "mixed": [
+      {
+        "iteration": 1,
+        "seed": 121000000,
+        "admitted": 10000,
+        "finished_decisions": 11444,
+        "completed_episodes": 96,
+        "observed_actions": 11444,
+        "rejected": 0,
+        "dropped": 0,
+        "injected_boards": 2686,
+        "cold_cohorts": 3,
+        "verified_empty_players": 768,
+        "learner_minor_games": 96,
+        "learner_major_games": 69,
+        "rollout_and_gae_s": 9.028364899997541,
+        "update_s": 1.0999026999998023,
+        "elapsed_s": 10.128267599997343,
+        "lr": 0.00042073578595317726,
+        "pg": 0.00728766931303994,
+        "vf": 0.0892075968612326,
+        "ent": 1.8462538933244075,
+        "aux": 1.823419187404765,
+        "combat": 0.0,
+        "kl": 0.011851282173554967,
+        "clipfrac": 0.11924361057337758,
+        "anchor_kl": 0.0,
+        "updates": 3,
+        "early_stop": 0.0,
+        "skipped": 0
+      },
+      {
+        "iteration": 2,
+        "seed": 121010000,
+        "admitted": 10000,
+        "finished_decisions": 11426,
+        "completed_episodes": 96,
+        "observed_actions": 11426,
+        "rejected": 0,
+        "dropped": 0,
+        "injected_boards": 2618,
+        "cold_cohorts": 3,
+        "verified_empty_players": 768,
+        "learner_minor_games": 96,
+        "learner_major_games": 61,
+        "rollout_and_gae_s": 8.968972599999688,
+        "update_s": 0.9356421999982558,
+        "elapsed_s": 9.904614799997944,
+        "lr": 0.00042073578595317726,
+        "pg": 0.003968107052199587,
+        "vf": 0.02791745104115445,
+        "ent": 1.9380625147910948,
+        "aux": 1.3474909386715705,
+        "combat": 0.0,
+        "kl": 0.004356374836395309,
+        "clipfrac": 0.05714907125737464,
+        "anchor_kl": 0.0,
+        "updates": 3,
+        "early_stop": 0.0,
+        "skipped": 0
+      }
+    ]
+  }
+}

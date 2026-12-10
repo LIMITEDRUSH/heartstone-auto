@@ -1,0 +1,85 @@
+{
+  "native": "6c2afe6701810e7c",
+  "build": "37.2.0.258741",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "prior_protocol_sha256": "417df2055c9adebf99099bad2d2a6ef176bd84d5b5f80fd29fb19520a0b914cc",
+  "scripts": {
+    "evaluate_triple_upgrade37.py": "eee8fa9b827761156e22a4eca3b8a1c76896829db9d5f059840ca05cadeffafa",
+    "evaluate_transition_followup37.py": "48987d50dafe82d7fe3f12319664d49a101c6a3483b688e60a71cf2666550869",
+    "test_upgrade_routes37.py": "1c736e5a34b6db3d02b83d1061aff0b0484f000a97c1f4a94ac6e6cf2d770f15"
+  },
+  "capture_revision": "Identify golden output by its distinct native card ID. The first dry capture compared the base ID, selected zero roots and performed no rollout scoring.",
+  "capture_halls_per_stage_per_seed": 192,
+  "phases": {
+    "pilot": {
+      "starts": {
+        "19001": 1923000000,
+        "29003": 1924000000
+      },
+      "quota": 2,
+      "futures": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "confirm": {
+      "starts": {
+        "19001": 1925000000,
+        "29003": 1926000000
+      },
+      "quota": 8,
+      "futures": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ]
+    }
+  },
+  "arms": {
+    "neither": [
+      false,
+      false
+    ],
+    "triple": [
+      true,
+      false
+    ],
+    "upgrade": [
+      false,
+      true
+    ],
+    "both": [
+      true,
+      true
+    ]
+  },
+  "eligibility": "Tier one ordinary recruit, turn 5-8, combined life >=18, no more than 30 prior actions in turn. Exactly two visible uncombined copies and a legal affordable third copy. Native clone verifies golden creation with and without an upgrade first.",
+  "assignment": "Immediate arms force one upgrade first. Triple arms buy the fixed same shop offer as the first action or immediately after upgrading. Decline arms veto buys of that card for root turn. All arms disallow additional voluntary levels on root turn. Next turn they all re-assess under the same five-turn visible growth assistant, then resume the same frozen policy. Other sources of copies and card effects run normally.",
+  "pairing": "One distinct native source lobby per root, separate pilot and confirm lobby seeds. All four arms share the restored initial bytes and the initial native RNG/opponent draw key per future. Different actions can consume random draws at different rates. Confirm every locked root regardless of pilot direction.",
+  "analysis": "Primary: placement differences (positive = better). Triple main: mean of T-N and B-U in performance = -rank. Upgrade main: mean of U-N and B-T. Interaction: B-T-U+N in performance. Average futures within native root first. Equal weight to two seeds and both price strata. 95% stratified paired bootstrap across roots (10000 draws). Report conditional effects, top-four, first, and eighth. No promotion decision.",
+  "scope": "Frozen original curriculum, 185 training replay sources only. No holdout play or training."
+}

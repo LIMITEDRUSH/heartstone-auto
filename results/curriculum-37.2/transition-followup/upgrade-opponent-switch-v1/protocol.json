@@ -1,0 +1,63 @@
+{
+  "source_protocol_sha256": "0056a2288de78b1ab7b1d69498d963b836218aa343297dad25a833a9b0870981",
+  "manifests": {
+    "19001": {
+      "manifest": "45f4a3afe0ea02ca0bc6a73427be784a80cfa44bee27b2dca3921cb131aaafb3",
+      "states": "7917b34868384492989de0f5d26843943ffd8238bbefc6f54863339dd776e822"
+    },
+    "29003": {
+      "manifest": "847a499f8fbba82df3c08044b56206f48af5b86a0b9733b2a4fffbb18b12470a",
+      "states": "21cdebfd56fd715aa0fddac6f3a4ff4f61e1001ea1f8abac4e5f04ff231d291c"
+    }
+  },
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "native": "6c2afe6701810e7c",
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "sources": {
+    "evaluate_opponent_switch37.py": "10a015b928481a61b99bd842d92c9e7900f1dc0d0caa22649b177d9bb6ac6c60",
+    "evaluate_upgrade_stabilizer37.py": "0f457016eab43b6041253c9a951de909f93a4317449f11bc970f56059010084c",
+    "evaluate_post_triple37.py": "e8212603c09c1a4f967e77d5a6db17a101a2aa6fe0263ed466ff18f67f08a00e",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb",
+    "fork_upgrade37.py": "bc161b7fc004d2beb2b8c41c2fe3700858d829cc55dd648bc41fb44ce7b5425f"
+  },
+  "fields": {
+    "recorded": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "mixed": [
+      0,
+      1
+    ]
+  },
+  "arms": [
+    "upgrade",
+    "alternative"
+  ],
+  "futures": [
+    1501,
+    1502,
+    1503,
+    1504,
+    1505,
+    1506,
+    1507,
+    1508
+  ],
+  "design": "All 32 locked stabilizer confirmation roots. Assign Upgrade or the archived raw non-upgrade action at the same observation. Resume the frozen greedy policy with no later restriction. Keep the seven recorded seats for the rest of the current recruit and first fight. At the first future recruit, copy the identical native game to both fields before replay injection. Mixed retains recorded seat 1 and releases seats 2-7 to native bots; replayed boards and the bots' inherited resources/history persist. Carry early terminals into both fields. This measures switching from these roots, conditional on their recorded history.",
+  "inference": "Positive = mean rank gain from immediate Upgrade. Primary difference of gains, mixed minus recorded. Average futures within native lobby, equally weight the two checkpoint and price strata and bootstrap lobbies. Development diagnostic with fixed weights and bank."
+}

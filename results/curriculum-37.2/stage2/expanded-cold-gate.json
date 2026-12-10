@@ -1,0 +1,592 @@
+{
+  "previous_gate": {
+    "status": "HOLD",
+    "unresolved": [
+      "BG34_Treasure_902"
+    ],
+    "prior_power_log_major_menus": 14,
+    "prior_power_log_funded_investment_menus": 1,
+    "prior_firestone_inputs": "Four population usage summaries only; their constituent games are not exposed, so source overlap with those aggregate usage counts cannot be resolved.",
+    "verified_native_source_overlap_groups": 0,
+    "prior_gate_sha256": "e01f105ff46d2e3aa7105624089de4daf6e2a70a797848d576355bcf5076acaa",
+    "anonymized_source_overlap_sha256": "6cacdb8cc33fa53accf27e6cc8a412b6fdf0761081ba34e5b83f04d3e22f266e"
+  },
+  "scan": {
+    "files": 68,
+    "unique_game_sources": 68,
+    "game_elements": 68,
+    "file_hash_set_sha256": "b854f12a036c5a10658c1dcb7589272894753516cea993d662e5279eea1c2763",
+    "mode_counts": {
+      "23": 67,
+      "24": 1
+    },
+    "strict_solo_sources": 67,
+    "strict_solo_reaching_round_9": 66,
+    "season_marked_sources": 67,
+    "absolute_dates_or_server_hotfix_in_game_headers": false
+  },
+  "criteria": {
+    "mode": "258741 ordinary solo GT_BATTLEGROUNDS, scenario 3459. Friendly excluded.",
+    "menu": "Choice type 2 sourced by an entity resolved to BG34_BlackMarket; raw TURN=11 or 17; five distinct resolved merchandise entities, with an optional explicit exit. This export represents the original five offers without the separate exit option. Deduplicate exact repeats within each source lobby, controller and ordered option cards. Follow-up palettes with fewer options are excluded.",
+    "currency": "BACON_ALT_TAVERN_COIN (4443) is a separate raw mechanic tag, not the number of spendable Chronum or an eligibility marker. Use matched recorder RESOURCES minus RESOURCES_USED at menu onset and same-clock positive used increments with a listed entity entering HAND as purchase corroboration. Later resource reinitialization is ordinary recruitment gold.",
+    "xml_safety": "Streaming lxml target with no network, no DTD loading, and no entity expansion. No source names, account IDs, raw seeds, filenames or player entities retained."
+  },
+  "menu_counts": {
+    "6": {
+      "complete_menu_records": 67,
+      "lobbies": 67,
+      "recorder_menu_records": 67,
+      "complete_menus_with_recorder_raw_bacon_alt_tavern_coin_tag": 67,
+      "recorder_raw_bacon_alt_tavern_coin_tag_distribution": {
+        "2": 61,
+        "4": 6
+      },
+      "complete_menu_records_with_in_progress_positive": 8,
+      "master_spell_offers": 0,
+      "ordinary_spell_offers": 0,
+      "matching_ordered_old_major_option_tuples": null
+    },
+    "9": {
+      "complete_menu_records": 64,
+      "lobbies": 64,
+      "recorder_menu_records": 64,
+      "complete_menus_with_recorder_raw_bacon_alt_tavern_coin_tag": 64,
+      "recorder_raw_bacon_alt_tavern_coin_tag_distribution": {
+        "4": 53,
+        "6": 7,
+        "5": 4
+      },
+      "complete_menu_records_with_in_progress_positive": 8,
+      "master_spell_offers": 0,
+      "ordinary_spell_offers": 3,
+      "matching_ordered_old_major_option_tuples": 0
+    }
+  },
+  "major_currency_audit": {
+    "complete_majors": 64,
+    "recorder_observed_resources_minus_used_distribution": {
+      "2": 60,
+      "3": 4
+    },
+    "transaction_supported_opening_balance_distribution": {
+      "2": 52,
+      "3": 3
+    },
+    "missing_transaction_supported_opening_balance": 9,
+    "recorder_restored_regular_recruit_resources_distribution": {
+      "10": 39,
+      "11": 9,
+      "12": 4,
+      "15": 1,
+      "13": 2
+    },
+    "balance_is_not_offer_eligibility": true,
+    "anonymous_control_examples": {
+      "fs-0cac1de550aea61b4dffcb3e": {
+        "menu_time": "12:24:40.621384",
+        "raw_turn": 17,
+        "initial_recorder_resources": 3,
+        "initial_recorder_resources_used": 0,
+        "initial_recorder_temporary_resources": 0,
+        "initial_raw_bacon_alt_tavern_coin": 5,
+        "initial_raw_bacon_alt_tavern_coin_used": null,
+        "observed_resources_minus_used": 3,
+        "transaction_supported_opening_balance": 3,
+        "matched_purchases": [
+          {
+            "at": "12:24:54.784558",
+            "offered_card": "BG34_Treasure_955",
+            "debit": 2,
+            "resources_used_after": 2
+          },
+          {
+            "at": "12:24:57.816880",
+            "offered_card": "BG34_Giant_035",
+            "debit": 1,
+            "resources_used_after": 3
+          }
+        ],
+        "restored_regular_recruit_resources": 10,
+        "restored_regular_recruit_time": "12:24:57.816880"
+      },
+      "fs-18c22a1c0a06fd5ee8a2e0f1": {
+        "menu_time": "22:12:20.401879",
+        "raw_turn": 17,
+        "initial_recorder_resources": 2,
+        "initial_recorder_resources_used": 0,
+        "initial_recorder_temporary_resources": 0,
+        "initial_raw_bacon_alt_tavern_coin": 4,
+        "initial_raw_bacon_alt_tavern_coin_used": null,
+        "observed_resources_minus_used": 2,
+        "transaction_supported_opening_balance": 2,
+        "matched_purchases": [
+          {
+            "at": "22:12:51.062043",
+            "offered_card": "BG34_Giant_327",
+            "debit": 2,
+            "resources_used_after": 2
+          }
+        ],
+        "restored_regular_recruit_resources": 11,
+        "restored_regular_recruit_time": "22:12:51.062043",
+        "explicit_choice_confirmation_time": "22:12:50.745833",
+        "verification": "Focused trace joined the initial Major menu entity to ChosenEntities, then its HAND arrival, same-clock raw TURN 17 debit and ordinary resource restoration."
+      },
+      "fs-375c5016efb4633bab520817": {
+        "menu_time": "15:39:42.799659",
+        "raw_turn": 17,
+        "initial_recorder_resources": 2,
+        "initial_recorder_resources_used": 0,
+        "initial_recorder_temporary_resources": 0,
+        "initial_raw_bacon_alt_tavern_coin": 6,
+        "initial_raw_bacon_alt_tavern_coin_used": null,
+        "observed_resources_minus_used": 2,
+        "transaction_supported_opening_balance": 2,
+        "matched_purchases": [
+          {
+            "at": "15:40:03.591413",
+            "offered_card": "BG34_Giant_596",
+            "debit": 1,
+            "resources_used_after": 1
+          },
+          {
+            "at": "15:40:10.466364",
+            "offered_card": "BG34_Treasure_933",
+            "debit": 1,
+            "resources_used_after": 2
+          }
+        ],
+        "restored_regular_recruit_resources": 10,
+        "restored_regular_recruit_time": "15:40:10.466364"
+      },
+      "fs-5d131fb82add9e663d863c0d": {
+        "menu_time": "11:15:39.594158",
+        "raw_turn": 17,
+        "initial_recorder_resources": 2,
+        "initial_recorder_resources_used": 0,
+        "initial_recorder_temporary_resources": null,
+        "initial_raw_bacon_alt_tavern_coin": 6,
+        "initial_raw_bacon_alt_tavern_coin_used": null,
+        "observed_resources_minus_used": 2,
+        "transaction_supported_opening_balance": 2,
+        "matched_purchases": [
+          {
+            "at": "11:16:07.643387",
+            "offered_card": "BG37_Giant_885",
+            "debit": 1,
+            "resources_used_after": 1
+          },
+          {
+            "at": "11:16:09.499723",
+            "offered_card": "BG37_Giant_830",
+            "debit": 1,
+            "resources_used_after": 2
+          }
+        ],
+        "restored_regular_recruit_resources": 12,
+        "restored_regular_recruit_time": "11:16:09.499723"
+      },
+      "fs-7a62be7a06f0c84be797030e": {
+        "menu_time": "17:43:32.389404",
+        "raw_turn": 17,
+        "initial_recorder_resources": 2,
+        "initial_recorder_resources_used": 0,
+        "initial_recorder_temporary_resources": 0,
+        "initial_raw_bacon_alt_tavern_coin": 4,
+        "initial_raw_bacon_alt_tavern_coin_used": null,
+        "observed_resources_minus_used": 2,
+        "transaction_supported_opening_balance": 2,
+        "matched_purchases": [
+          {
+            "at": "17:43:38.540439",
+            "offered_card": "BG34_Giant_314",
+            "debit": 1,
+            "resources_used_after": 1
+          },
+          {
+            "at": "17:43:50.207138",
+            "offered_card": "BG34_PreMadeChamp_022",
+            "debit": 1,
+            "resources_used_after": 2
+          }
+        ],
+        "restored_regular_recruit_resources": 10,
+        "restored_regular_recruit_time": "17:43:50.207138"
+      },
+      "fs-e9b72ab6edaa9797d198ace2": {
+        "menu_time": "14:37:20.910081",
+        "raw_turn": 17,
+        "initial_recorder_resources": 2,
+        "initial_recorder_resources_used": 0,
+        "initial_recorder_temporary_resources": null,
+        "initial_raw_bacon_alt_tavern_coin": 4,
+        "initial_raw_bacon_alt_tavern_coin_used": null,
+        "observed_resources_minus_used": 2,
+        "transaction_supported_opening_balance": 2,
+        "matched_purchases": [
+          {
+            "at": "14:37:35.052516",
+            "offered_card": "BG34_Treasure_903",
+            "debit": 2,
+            "resources_used_after": 2
+          }
+        ],
+        "restored_regular_recruit_resources": 11,
+        "restored_regular_recruit_time": "14:37:35.052516"
+      }
+    }
+  },
+  "market_choice_records_by_raw_turn": [
+    {
+      "raw_turn": 5,
+      "recorder": true,
+      "complete": false,
+      "records": 4
+    },
+    {
+      "raw_turn": 8,
+      "recorder": true,
+      "complete": false,
+      "records": 14
+    },
+    {
+      "raw_turn": 11,
+      "recorder": true,
+      "complete": false,
+      "records": 29
+    },
+    {
+      "raw_turn": 11,
+      "recorder": true,
+      "complete": true,
+      "records": 67
+    },
+    {
+      "raw_turn": 17,
+      "recorder": true,
+      "complete": false,
+      "records": 30
+    },
+    {
+      "raw_turn": 17,
+      "recorder": true,
+      "complete": true,
+      "records": 64
+    }
+  ],
+  "market_choice_shapes": [
+    {
+      "raw_turn": 5,
+      "choice_type": "2",
+      "options": 5,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 4
+    },
+    {
+      "raw_turn": 8,
+      "choice_type": "2",
+      "options": 2,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 1
+    },
+    {
+      "raw_turn": 8,
+      "choice_type": "2",
+      "options": 3,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 1
+    },
+    {
+      "raw_turn": 8,
+      "choice_type": "2",
+      "options": 5,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 12
+    },
+    {
+      "raw_turn": 11,
+      "choice_type": "2",
+      "options": 2,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 29
+    },
+    {
+      "raw_turn": 11,
+      "choice_type": "2",
+      "options": 5,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 67
+    },
+    {
+      "raw_turn": 17,
+      "choice_type": "2",
+      "options": 2,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 28
+    },
+    {
+      "raw_turn": 17,
+      "choice_type": "2",
+      "options": 3,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 2
+    },
+    {
+      "raw_turn": 17,
+      "choice_type": "2",
+      "options": 5,
+      "unresolved": 0,
+      "skip": 0,
+      "records": 64
+    }
+  ],
+  "exact_master_spell_literals": {},
+  "exact_master_spell_dbf_126156_literals": {},
+  "ordinary_spell_literal_sources": 6,
+  "related_enchantment_evidence": {
+    "fs-e9b72ab6edaa9797d198ace2": [
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 20,
+        "ts": "14:42:07.887671",
+        "controller_is_recorder": true,
+        "zone": "6",
+        "attached_card": "BG26_802",
+        "creator_card": "BG26_802",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 20,
+        "ts": "14:42:10.603872",
+        "controller_is_recorder": true,
+        "zone": "1",
+        "attached_card": "BG26_802",
+        "creator_card": null,
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 26,
+        "ts": "14:49:53.761884",
+        "controller_is_recorder": true,
+        "zone": "6",
+        "attached_card": "BG26_802_G",
+        "creator_card": "BG26_802_G",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 26,
+        "ts": "14:49:54.379481",
+        "controller_is_recorder": false,
+        "zone": "6",
+        "attached_card": "BG26_802_G",
+        "creator_card": "BG26_802_G",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      }
+    ],
+    "fs-18c22a1c0a06fd5ee8a2e0f1": [
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 22,
+        "ts": "22:20:05.552816",
+        "controller_is_recorder": true,
+        "zone": "6",
+        "attached_card": "BG26_ICC_901",
+        "creator_card": "BG26_ICC_901",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 22,
+        "ts": "22:20:05.977940",
+        "controller_is_recorder": false,
+        "zone": "6",
+        "attached_card": "BG26_ICC_901",
+        "creator_card": "BG26_ICC_901",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      }
+    ],
+    "fs-0cac1de550aea61b4dffcb3e": [
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 22,
+        "ts": "12:31:40.701118",
+        "controller_is_recorder": true,
+        "zone": "6",
+        "attached_card": "BG33_885",
+        "creator_card": "BG33_885",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 22,
+        "ts": "12:31:42.186524",
+        "controller_is_recorder": true,
+        "zone": "1",
+        "attached_card": "BG33_885",
+        "creator_card": null,
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 26,
+        "ts": "12:36:31.869101",
+        "controller_is_recorder": true,
+        "zone": "6",
+        "attached_card": "BG33_885",
+        "creator_card": "BG33_885",
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      },
+      {
+        "card": "BG34_Treasure_902e",
+        "event": "ShowEntity",
+        "raw_turn": 26,
+        "ts": "12:36:33.463692",
+        "controller_is_recorder": true,
+        "zone": "1",
+        "attached_card": "BG33_885",
+        "creator_card": null,
+        "block_type": "5",
+        "block_actor_card": "TB_BaconShop_8P_PlayerE"
+      }
+    ]
+  },
+  "ordinary_thief_menu_and_discover_positive_control": {
+    "fs-99b2f95a3999a20b2e014b69": [
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 8,
+        "at": "19:32:41.602563",
+        "recorder": true,
+        "opts": [
+          "BG34_Giant_042",
+          "BG34_Treasure_912",
+          "BG37_Giant_500",
+          "BG34_Treasure_966",
+          "BG37_Giant_231"
+        ],
+        "in_progress": []
+      }
+    ],
+    "fs-375c5016efb4633bab520817": [
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 17,
+        "at": "15:39:42.799659",
+        "recorder": true,
+        "opts": [
+          "BG37_Giant_831",
+          "BG34_Giant_319",
+          "BG34_Treasure_933",
+          "BG34_Treasure_966",
+          "BG34_Giant_596"
+        ],
+        "in_progress": []
+      },
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 17,
+        "at": "15:40:03.740647",
+        "recorder": true,
+        "opts": [
+          "BG34_Treasure_933",
+          "BG34_Treasure_966"
+        ],
+        "in_progress": []
+      }
+    ],
+    "fs-7a62be7a06f0c84be797030e": [
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 17,
+        "at": "17:43:32.389404",
+        "recorder": true,
+        "opts": [
+          "BG34_Treasure_932",
+          "BG37_Giant_901",
+          "BG34_Giant_314",
+          "BG34_PreMadeChamp_022",
+          "BG34_Treasure_966"
+        ],
+        "in_progress": []
+      },
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 17,
+        "at": "17:43:39.189861",
+        "recorder": true,
+        "opts": [
+          "BG34_PreMadeChamp_022",
+          "BG34_Treasure_966"
+        ],
+        "in_progress": []
+      }
+    ],
+    "fs-5d131fb82add9e663d863c0d": [
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 17,
+        "at": "11:15:39.594158",
+        "recorder": true,
+        "opts": [
+          "BG34_Giant_032",
+          "BG34_Giant_777",
+          "BG37_Giant_830",
+          "BG34_Treasure_966",
+          "BG37_Giant_885"
+        ],
+        "in_progress": []
+      },
+      {
+        "source_card": "BG34_BlackMarket",
+        "raw_turn": 17,
+        "at": "11:16:08.244345",
+        "recorder": true,
+        "opts": [
+          "BG37_Giant_830",
+          "BG34_Treasure_966"
+        ],
+        "in_progress": []
+      }
+    ]
+  },
+  "previous_lobby_state": {
+    "known_recorder_tokens_held_in_memory": 67,
+    "recorder_tokens_occurring_in_multiple_files": 0,
+    "max_recordings_per_recorder": 1,
+    "proven_adjacent_prior_warband_source_pairs": 0,
+    "reason": "Each Firestone document has a current lobby seed and timestamp, with no explicit preceding-lobby link or persisted warband snapshot. Matching owners across a winners-biased upload sample does not establish adjacency. Ordinary Thief options and the shared enchantment do not identify the immediately preceding lobby. No recording contained a direct, resolvable spell-sourced Ordinary Thief Discover choice."
+  },
+  "decision": {
+    "status": "HOLD",
+    "reason": "No proven ordinary Major menu containing BG34_Treasure_902 and no complete proven predecessor state for the requested cross-lobby boundary. The positive enchantment is a different entity; absence in these menus does not settle live availability, eligibility, or the hotfix policy. The frozen engine stays unchanged."
+  }
+}

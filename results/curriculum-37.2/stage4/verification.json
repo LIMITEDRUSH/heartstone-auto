@@ -1,0 +1,61 @@
+{
+  "verified": true,
+  "source_games": 47,
+  "complete_source_rounds": 245,
+  "by_turn": {
+    "6": {
+      "complete_recorder_rounds": 43,
+      "rounds_with_tier_increase": 32,
+      "minion_hand_receipts": 46,
+      "spell_hand_receipts": 27
+    },
+    "7": {
+      "complete_recorder_rounds": 44,
+      "rounds_with_tier_increase": 24,
+      "minion_hand_receipts": 62,
+      "spell_hand_receipts": 44
+    },
+    "8": {
+      "complete_recorder_rounds": 39,
+      "rounds_with_tier_increase": 28,
+      "minion_hand_receipts": 56,
+      "spell_hand_receipts": 31
+    },
+    "9": {
+      "complete_recorder_rounds": 37,
+      "rounds_with_tier_increase": 13,
+      "minion_hand_receipts": 77,
+      "spell_hand_receipts": 44
+    },
+    "10": {
+      "complete_recorder_rounds": 30,
+      "rounds_with_tier_increase": 4,
+      "minion_hand_receipts": 64,
+      "spell_hand_receipts": 46
+    },
+    "11": {
+      "complete_recorder_rounds": 26,
+      "rounds_with_tier_increase": 5,
+      "minion_hand_receipts": 53,
+      "spell_hand_receipts": 39
+    },
+    "12": {
+      "complete_recorder_rounds": 26,
+      "rounds_with_tier_increase": 1,
+      "minion_hand_receipts": 59,
+      "spell_hand_receipts": 39
+    }
+  },
+  "source_round_aggregation": "Each source-turn counted once after complete odd-to-next-even phase and exact boundary tiers. Segment-start snapshots do not create full rounds.",
+  "purchase_verification": "Independent DOM traversal. Resolve source button and target before PLAY, then inspect only descendants of that PLAY for the same target entering recorder HAND. Independently enumerate each option's direct targets and observe tiers at phase boundaries.",
+  "matching_card_turn_type_rows": 1683,
+  "card_row_differences": 0,
+  "differences": {},
+  "reported_sha256": "10bfb0ac175b55d1f72ee6249a5311e1a743d10ebdf5d595604e6a5da0783dee",
+  "audit_sha256": "091d00233fe7de3e5d525046f05fb5084d2878a73e5291f47d83c8846a385c2d",
+  "limitations": [
+    "Per-round offers count each distinct target entity and card once. Multiple observations and exposure duration are not separate opportunities.",
+    "Purchases use ordinary drag-button plays with confirmed transfers. They exclude other ways to acquire cards. Tier changes include effects, so they do not necessarily identify a paid upgrade.",
+    "The source is a winner-selected recorder sample with unverified rank percentiles. Coverage varies by turn and cannot estimate the target player population."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "native": "37.2.0.258741",
+  "native_hash": "6c2afe6701810e7c",
+  "release_sha256": "79ee5ef1a569400fded5c6d912d39766030499a42bf61107516388229018ca4b",
+  "train_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+  "training_raw_selection": "First six SHA-256 in the final released training source set",
+  "raw_xml_sources": 6,
+  "raw_positive_tag_events": {
+    "resilient": 175,
+    "bacon_mission": 875,
+    "bacon_timewarped": 1016,
+    "player_tech_level": 844,
+    "4701_unmapped": 593
+  },
+  "accepted_training_rows_raw_readback": {
+    "checked_opposing_hero_tier_board_and_first_attack_order": 46,
+    "minions": 221,
+    "observed_resilient": 10,
+    "static_mission_card": 8,
+    "static_timewarp_card": 27,
+    "mission_card_with_explicit_script_data_num_1_at_play": 8
+  },
+  "unsupported_native_cards": {
+    "BG25_003": {
+      "name": "Relentless Sentry",
+      "tier": 3,
+      "kind": "minion",
+      "implemented": false,
+      "native_normal_id": null,
+      "native_golden_id": "BG25_003_G",
+      "rows_by_role": {
+        "train": 1,
+        "validation": 0,
+        "holdout": 1
+      },
+      "observed_golden_instances": 0
+    },
+    "BG33_113": {
+      "name": "Campfire Shadow",
+      "tier": 4,
+      "kind": "minion",
+      "implemented": false,
+      "native_normal_id": null,
+      "native_golden_id": "BG33_113_G",
+      "rows_by_role": {
+        "train": 1,
+        "validation": 0,
+        "holdout": 1
+      },
+      "observed_golden_instances": 0
+    },
+    "BG34_697": {
+      "name": "Ghostly Ymirjar",
+      "tier": 2,
+      "kind": "minion",
+      "implemented": false,
+      "native_normal_id": null,
+      "native_golden_id": "BG34_697_G",
+      "rows_by_role": {
+        "train": 1,
+        "validation": 0,
+        "holdout": 0
+      },
+      "observed_golden_instances": 0
+    }
+  },
+  "interpretation": "Printed card tags identify forms. Packet-level positive tags count observations, not unique cards or private progress. Hidden counters and cross-lobby history are not inferred. Unsupported cards are real public forms with a native implementation flag; preserve all versioned banks."
+}

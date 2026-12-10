@@ -1,0 +1,6071 @@
+{
+  "version": "37.2.0.258741",
+  "seed": 2570311451,
+  "seat": 0,
+  "turns": 16,
+  "placement": 8,
+  "placements": [
+    8,
+    5,
+    6,
+    4,
+    7,
+    3,
+    1,
+    2
+  ],
+  "decisions": 133,
+  "turn_limit_end": false,
+  "truncated_combats": 0,
+  "checkpoint_sha256": "7b9b45a74064829da165ca89aa359fff772ed7167140cfd36cb849ec213f6b68",
+  "native_hash": "6c2afe6701810e7c",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "device": "cpu",
+  "episode": 0,
+  "empty_previous_warbands": 8,
+  "opponent": "native-script",
+  "last_model_turn": 10,
+  "actions": [
+    {
+      "turn": 0,
+      "phase": "hero_select",
+      "id": 31,
+      "action": "Choose(1)",
+      "gold": [
+        0,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        30,
+        31
+      ],
+      "pending": "hero"
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 32,
+      "action": "Choose(2)",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        30,
+        31,
+        32
+      ],
+      "pending": "hero_power"
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 32,
+      "action": "Choose(2)",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        30,
+        31,
+        32
+      ],
+      "pending": "discover"
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 46,
+      "action": "Play { hand: 0, pos: 0 }",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        46
+      ],
+      "pending": null
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 46,
+      "action": "Play { hand: 0, pos: 0 }",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        46
+      ],
+      "pending": null
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 46,
+      "action": "Play { hand: 0, pos: 0 }",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        46
+      ],
+      "pending": null
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 32,
+      "action": "Choose(2)",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 10,
+      "action": "Buy(2)",
+      "gold": [
+        3,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        11
+      ],
+      "pending": null
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        54
+      ],
+      "pending": null
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16
+      ],
+      "pending": null
+    },
+    {
+      "turn": 1,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        54
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        54
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        54
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 30,
+      "action": "Choose(0)",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 11,
+      "action": "Buy(3)",
+      "gold": [
+        4,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 55,
+      "action": "Play { hand: 1, pos: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        54,
+        55
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 197,
+      "action": "Move { from: 0, to: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 197,
+      "action": "Move { from: 0, to: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 197,
+      "action": "Move { from: 0, to: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 197,
+      "action": "Move { from: 0, to: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 197,
+      "action": "Move { from: 0, to: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 197,
+      "action": "Move { from: 0, to: 1 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 1,
+      "action": "Refresh",
+      "gold": [
+        1,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 2,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        5,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        54,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        5,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        5,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        54,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        5,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        5,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        54,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 30,
+      "action": "Choose(0)",
+      "gold": [
+        5,
+        5
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 11,
+      "action": "Buy(3)",
+      "gold": [
+        5,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        54,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 30,
+      "action": "Choose(0)",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 9,
+      "action": "Buy(1)",
+      "gold": [
+        4,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        54,
+        55,
+        56,
+        197,
+        203
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        1,
+        1
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 1,
+      "action": "Refresh",
+      "gold": [
+        1,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 211,
+      "action": "Move { from: 2, to: 1 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 211,
+      "action": "Move { from: 2, to: 1 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 211,
+      "action": "Move { from: 2, to: 1 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 211,
+      "action": "Move { from: 2, to: 1 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 211,
+      "action": "Move { from: 2, to: 1 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 211,
+      "action": "Move { from: 2, to: 1 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 3,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        54,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        54,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        54,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 31,
+      "action": "Choose(1)",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        6,
+        6
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 8,
+      "action": "Buy(0)",
+      "gold": [
+        6,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 57,
+      "action": "Play { hand: 1, pos: 3 }",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        54,
+        55,
+        56,
+        57,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 9,
+      "action": "Buy(1)",
+      "gold": [
+        3,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        19,
+        197,
+        198,
+        199,
+        203,
+        205,
+        206,
+        210,
+        211,
+        213,
+        217,
+        218,
+        219
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 58,
+      "action": "Play { hand: 1, pos: 4 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        54,
+        55,
+        56,
+        57,
+        58,
+        197,
+        198,
+        199,
+        203,
+        205,
+        206,
+        210,
+        211,
+        213,
+        217,
+        218,
+        219
+      ],
+      "pending": null
+    },
+    {
+      "turn": 4,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        7,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        54,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        7,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        7,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        54,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        7,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        7,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        54,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 31,
+      "action": "Choose(1)",
+      "gold": [
+        7,
+        7
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 8,
+      "action": "Buy(0)",
+      "gold": [
+        7,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 57,
+      "action": "Play { hand: 1, pos: 3 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        54,
+        55,
+        56,
+        57,
+        197,
+        198,
+        203,
+        205,
+        210,
+        211
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 54,
+      "action": "Play { hand: 1, pos: 0 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        19,
+        54,
+        197,
+        198,
+        199,
+        203,
+        205,
+        206,
+        210,
+        211,
+        213,
+        217,
+        218,
+        219
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 31,
+      "action": "Choose(1)",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        30,
+        31,
+        32
+      ],
+      "pending": "discover"
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 58,
+      "action": "Play { hand: 1, pos: 4 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        19,
+        54,
+        55,
+        56,
+        57,
+        58,
+        197,
+        198,
+        199,
+        203,
+        205,
+        206,
+        210,
+        211,
+        213,
+        217,
+        218,
+        219
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 8,
+      "action": "Buy(0)",
+      "gold": [
+        4,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        19,
+        20,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 62,
+      "action": "Play { hand: 2, pos: 0 }",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        62,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 32,
+      "action": "Choose(2)",
+      "gold": [
+        3,
+        3
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 8,
+      "action": "Buy(0)",
+      "gold": [
+        3,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 66,
+      "action": "Play { hand: 2, pos: 4 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        197,
+        198,
+        199,
+        200,
+        203,
+        205,
+        206,
+        207,
+        210,
+        211,
+        213,
+        214,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        226,
+        227
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 5,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 30,
+      "action": "Choose(0)",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pending": "timewarp"
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 62,
+      "action": "Play { hand: 2, pos: 0 }",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        62,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 62,
+      "action": "Play { hand: 2, pos: 0 }",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        62,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 62,
+      "action": "Play { hand: 2, pos: 0 }",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        62,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 35,
+      "action": "Choose(5)",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        1
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 3,
+      "action": "Upgrade",
+      "gold": [
+        8,
+        8
+      ],
+      "tier": [
+        1,
+        2
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 3,
+      "action": "Upgrade",
+      "gold": [
+        8,
+        1
+      ],
+      "tier": [
+        2,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 11,
+      "action": "Buy(3)",
+      "gold": [
+        1,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 70,
+      "action": "Play { hand: 3, pos: 0 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        70,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 35,
+      "action": "Choose(5)",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 6,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        9
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 70,
+      "action": "Play { hand: 3, pos: 0 }",
+      "gold": [
+        9,
+        9
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        70,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 40,
+      "action": "Choose(10)",
+      "gold": [
+        9,
+        9
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        9,
+        9
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 11,
+      "action": "Buy(3)",
+      "gold": [
+        9,
+        6
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 11,
+      "action": "Buy(3)",
+      "gold": [
+        6,
+        4
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 78,
+      "action": "Play { hand: 4, pos: 0 }",
+      "gold": [
+        4,
+        4
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        78,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 9,
+      "action": "Buy(1)",
+      "gold": [
+        4,
+        2
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 1,
+      "action": "Refresh",
+      "gold": [
+        2,
+        1
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 12,
+      "action": "Buy(4)",
+      "gold": [
+        1,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 94,
+      "action": "Play { hand: 6, pos: 0 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        94,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 38,
+      "action": "Choose(8)",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 7,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 94,
+      "action": "Play { hand: 6, pos: 0 }",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        94,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 94,
+      "action": "Play { hand: 6, pos: 0 }",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        94,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 7,
+      "action": "Cancel",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 94,
+      "action": "Play { hand: 6, pos: 0 }",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        94,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 39,
+      "action": "Choose(9)",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        3,
+        3
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 3,
+      "action": "Upgrade",
+      "gold": [
+        10,
+        4
+      ],
+      "tier": [
+        3,
+        4
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 10,
+      "action": "Buy(2)",
+      "gold": [
+        4,
+        1
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 11,
+      "action": "Buy(3)",
+      "gold": [
+        1,
+        0
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 102,
+      "action": "Play { hand: 7, pos: 0 }",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        102,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 31,
+      "action": "Choose(1)",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 8,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        10
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 9,
+      "phase": "recruit",
+      "id": 30,
+      "action": "Choose(0)",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pending": "timewarp"
+    },
+    {
+      "turn": 9,
+      "phase": "recruit",
+      "id": 102,
+      "action": "Play { hand: 7, pos: 0 }",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        102,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 9,
+      "phase": "recruit",
+      "id": 35,
+      "action": "Choose(5)",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 9,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        4,
+        4
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 9,
+      "phase": "recruit",
+      "id": 3,
+      "action": "Upgrade",
+      "gold": [
+        10,
+        0
+      ],
+      "tier": [
+        4,
+        5
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 9,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        10
+      ],
+      "tier": [
+        5,
+        5
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 10,
+      "phase": "recruit",
+      "id": 110,
+      "action": "Play { hand: 8, pos: 0 }",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        5,
+        5
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        110,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 10,
+      "phase": "recruit",
+      "id": 35,
+      "action": "Choose(5)",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        5,
+        5
+      ],
+      "legal_ids": [
+        7,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "pending": "target"
+    },
+    {
+      "turn": 10,
+      "phase": "recruit",
+      "id": 2,
+      "action": "Freeze",
+      "gold": [
+        10,
+        10
+      ],
+      "tier": [
+        5,
+        5
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 10,
+      "phase": "recruit",
+      "id": 3,
+      "action": "Upgrade",
+      "gold": [
+        10,
+        0
+      ],
+      "tier": [
+        5,
+        6
+      ],
+      "legal_ids": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    },
+    {
+      "turn": 10,
+      "phase": "recruit",
+      "id": 0,
+      "action": "EndTurn",
+      "gold": [
+        0,
+        0
+      ],
+      "tier": [
+        6,
+        6
+      ],
+      "legal_ids": [
+        0,
+        2,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "pending": null
+    }
+  ],
+  "recruit_turns": [
+    {
+      "turn": 1,
+      "decisions": 12,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "hand_size": 1,
+        "board_size": 1,
+        "total_atk_hp": 6,
+        "board": [
+          {
+            "id": "BG29_611",
+            "atk": 3,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "decisions": 18,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "hand_size": 1,
+        "board_size": 2,
+        "total_atk_hp": 12,
+        "board": [
+          {
+            "id": "BG29_611",
+            "atk": 5,
+            "hp": 5,
+            "golden": false
+          },
+          {
+            "id": "BG29_611",
+            "atk": 1,
+            "hp": 1,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "decisions": 21,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "hand_size": 1,
+        "board_size": 3,
+        "total_atk_hp": 26,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 3,
+            "hp": 3,
+            "golden": false
+          },
+          {
+            "id": "BG29_611",
+            "atk": 11,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611",
+            "atk": 1,
+            "hp": 1,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "decisions": 12,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "hand_size": 1,
+        "board_size": 5,
+        "total_atk_hp": 39,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 3,
+            "hp": 3,
+            "golden": false
+          },
+          {
+            "id": "BG29_611",
+            "atk": 13,
+            "hp": 9,
+            "golden": false
+          },
+          {
+            "id": "BG29_611",
+            "atk": 1,
+            "hp": 1,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 2,
+            "hp": 2,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 2,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "decisions": 18,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 1,
+        "health": 30,
+        "armor": 14,
+        "hand_size": 2,
+        "board_size": 7,
+        "total_atk_hp": 76,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 5,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 4,
+            "hp": 3,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 4,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611_G",
+            "atk": 18,
+            "hp": 13,
+            "golden": true
+          },
+          {
+            "id": "BG_CFM_315",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG_CFM_315t",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG36_520",
+            "atk": 5,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "decisions": 14,
+      "timewarp": "minor",
+      "end_recruit": {
+        "gold": 0,
+        "tier": 3,
+        "health": 30,
+        "armor": 14,
+        "hand_size": 3,
+        "board_size": 7,
+        "total_atk_hp": 84,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 5,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 4,
+            "hp": 3,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 4,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611_G",
+            "atk": 18,
+            "hp": 13,
+            "golden": true
+          },
+          {
+            "id": "BG_CFM_315",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG_CFM_315t",
+            "atk": 9,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG36_520",
+            "atk": 5,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 7,
+      "decisions": 13,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 3,
+        "health": 30,
+        "armor": 4,
+        "hand_size": 6,
+        "board_size": 7,
+        "total_atk_hp": 84,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 5,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 4,
+            "hp": 3,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 4,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611_G",
+            "atk": 18,
+            "hp": 13,
+            "golden": true
+          },
+          {
+            "id": "BG_CFM_315",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG_CFM_315t",
+            "atk": 9,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG36_520",
+            "atk": 5,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 8,
+      "decisions": 13,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 4,
+        "health": 30,
+        "armor": 4,
+        "hand_size": 7,
+        "board_size": 7,
+        "total_atk_hp": 84,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 5,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 4,
+            "hp": 3,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 4,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611_G",
+            "atk": 18,
+            "hp": 13,
+            "golden": true
+          },
+          {
+            "id": "BG_CFM_315",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG_CFM_315t",
+            "atk": 9,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG36_520",
+            "atk": 5,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 9,
+      "decisions": 6,
+      "timewarp": "major",
+      "end_recruit": {
+        "gold": 0,
+        "tier": 5,
+        "health": 19,
+        "armor": 0,
+        "hand_size": 8,
+        "board_size": 7,
+        "total_atk_hp": 88,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 5,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 4,
+            "hp": 3,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 4,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611_G",
+            "atk": 18,
+            "hp": 13,
+            "golden": true
+          },
+          {
+            "id": "BG_CFM_315",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG_CFM_315t",
+            "atk": 11,
+            "hp": 6,
+            "golden": false
+          },
+          {
+            "id": "BG36_520",
+            "atk": 5,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    },
+    {
+      "turn": 10,
+      "decisions": 5,
+      "timewarp": null,
+      "end_recruit": {
+        "gold": 0,
+        "tier": 6,
+        "health": 4,
+        "armor": 0,
+        "hand_size": 8,
+        "board_size": 7,
+        "total_atk_hp": 92,
+        "board": [
+          {
+            "id": "BG35_814",
+            "atk": 5,
+            "hp": 4,
+            "golden": false
+          },
+          {
+            "id": "BG32_236_G",
+            "atk": 4,
+            "hp": 3,
+            "golden": true
+          },
+          {
+            "id": "BG37_400",
+            "atk": 4,
+            "hp": 7,
+            "golden": false
+          },
+          {
+            "id": "BG29_611_G",
+            "atk": 18,
+            "hp": 13,
+            "golden": true
+          },
+          {
+            "id": "BG_CFM_315",
+            "atk": 3,
+            "hp": 2,
+            "golden": false
+          },
+          {
+            "id": "BG_CFM_315t",
+            "atk": 13,
+            "hp": 8,
+            "golden": false
+          },
+          {
+            "id": "BG36_520",
+            "atk": 5,
+            "hp": 3,
+            "golden": false
+          }
+        ]
+      }
+    }
+  ]
+}

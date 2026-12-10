@@ -1,0 +1,35 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "first_episode_all_previous_empty": true,
+  "field": "seven native bots",
+  "seed": 968320000,
+  "lobbies": 16,
+  "inference": "greedy CPU FP32, four intra-op threads",
+  "weights": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "arms": [
+    "script",
+    "19001-baseline",
+    "19001-reduced",
+    "29003-baseline",
+    "29003-reduced"
+  ],
+  "reduced": "Prior-opponent max HP replaced with current HP; exact attachment count, remaining shield hits, open Mission and progress zeroed. Card IDs, keyword bits, own view and native legal mask are unchanged.",
+  "purpose": "Matched input-sensitivity diagnostic; no weights updated, no promotion threshold.",
+  "sources": {
+    "check_stage3_common_view.py": "f340c5a6d74778b887438f2b9d3c4febaa0e586702708858fecf8c2927506bb8",
+    "evaluate_curriculum37_stage1.py": "e83cadc99a671c85bd16d260e489b2b4194cc3380597eeb99b327dbd786040ed",
+    "obs.rs": "99f165a027668ebbeee2f57d953fc694e9d5308f46d5dd6380dbe863bbee8dbd",
+    "flow.rs": "7c6a5208a36142af83a9c981d4bf09e5897d357dcab2b4d3f219d5c4e93c1d66",
+    "actions.rs": "09779dca123df0bbf4dbb636939f7e67db7c9118d2080e5c1eba9f4f28172425"
+  }
+}

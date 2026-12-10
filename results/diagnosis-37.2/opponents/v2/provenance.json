@@ -1,0 +1,127 @@
+{
+  "build": 258741,
+  "frozen_sha256": "8e479bf0dc5f260e319786315873f78c19a8ee6e8d010d4bb5a1dbfc5d5434d9",
+  "recovered_frozen_boards": 116,
+  "frozen_game_ids": [
+    "606be26b014fe92d12ec-1",
+    "be36eab6dcd1d0f9f6c1-1",
+    "db0da433e7224b73c760-1",
+    "db0da433e7224b73c760-2",
+    "db0da433e7224b73c760-3",
+    "db0da433e7224b73c760-4",
+    "db0da433e7224b73c760-5",
+    "db0da433e7224b73c760-6",
+    "db0da433e7224b73c760-7",
+    "db0da433e7224b73c760-8",
+    "db0da433e7224b73c760-9"
+  ],
+  "complete_frozen_sources": true,
+  "sources": {
+    "38c384a09a332d944e98-1": {
+      "role": "validation",
+      "reason": "subsequent native game with a recorded fresh hero selection",
+      "boards": 9,
+      "frozen_boards": 0
+    },
+    "606be26b014fe92d12ec-1": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 9,
+      "frozen_boards": 9
+    },
+    "759c6ad3a0d75746a4ff-1": {
+      "role": "train",
+      "reason": "distinct original server game and verified pre-attack setup",
+      "boards": 2,
+      "frozen_boards": 0,
+      "capture": "local_spectator_partial"
+    },
+    "be36eab6dcd1d0f9f6c1-1": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 13,
+      "frozen_boards": 13
+    },
+    "db0da433e7224b73c760-1": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 8,
+      "frozen_boards": 8
+    },
+    "db0da433e7224b73c760-10": {
+      "role": "train",
+      "reason": "all eligible setups and observed tiers agree with a distinct binary replay",
+      "boards": 11,
+      "frozen_boards": 0
+    },
+    "db0da433e7224b73c760-11": {
+      "role": "train",
+      "reason": "all eligible setups and observed tiers agree with a distinct binary replay",
+      "boards": 14,
+      "frozen_boards": 0
+    },
+    "db0da433e7224b73c760-12": {
+      "role": "train",
+      "reason": "distinct original server game and verified pre-attack setup",
+      "boards": 1,
+      "frozen_boards": 0,
+      "capture": "local_spectator_partial"
+    },
+    "db0da433e7224b73c760-2": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 11,
+      "frozen_boards": 11
+    },
+    "db0da433e7224b73c760-3": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 12,
+      "frozen_boards": 12
+    },
+    "db0da433e7224b73c760-4": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 12,
+      "frozen_boards": 12
+    },
+    "db0da433e7224b73c760-5": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 13,
+      "frozen_boards": 13
+    },
+    "db0da433e7224b73c760-6": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 14,
+      "frozen_boards": 14
+    },
+    "db0da433e7224b73c760-7": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 13,
+      "frozen_boards": 13
+    },
+    "db0da433e7224b73c760-8": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 8,
+      "frozen_boards": 8
+    },
+    "db0da433e7224b73c760-9": {
+      "role": "frozen",
+      "reason": "entire source group reserved on any frozen board overlap",
+      "boards": 10,
+      "frozen_boards": 3
+    }
+  },
+  "cutoff_session": "Hearthstone_2026_12_02_00_19_17",
+  "split_unit": "original server game; one-to-one with native source group IDs across all roles",
+  "train_sha256": "cd0db6fa16949a6d6a964409009ad7c2ad4a569bb1cce36ebbd1b5210b8e859a",
+  "validation_sha256": "5235823a1774c90eb9508ab7e7974a49195a9da945999f1171c1532eb9e75614",
+  "release": "v2",
+  "parent_train_sha256": "8a290542946c16c9895b2c05fe6ebf88afad112177af8f1162e496352c7ee60d",
+  "source_identity_sha256": "51ea75a16cf4254a3ecf212bc65b283c34cb326ea045f418ddd2ca7aa2331000",
+  "previous_quarantine_released_as": "training-only partial spectator setups"
+}

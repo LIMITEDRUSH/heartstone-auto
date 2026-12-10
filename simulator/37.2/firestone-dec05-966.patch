@@ -1,0 +1,100 @@
+--- a/crates/taverngym/src/content/release372.rs
++++ b/crates/taverngym/src/content/release372.rs
+@@ -22,7 +22,10 @@
+     c.g.rng.shuffle(&mut candidates);
+     let mut options = Vec::new();
+     for (card, atk, hp, keywords) in candidates {
+-        if options.iter().any(|m: &Item| m.card() == card) { continue }
++        // Ordinary Thief samples board slots. Two previous minions can share a card ID.
++        if me.card == cid("BG34_Treasure_902") && options.iter().any(|m: &Item| m.card() == card) {
++            continue;
++        }
+         let mut m = c.new_minion(me.side, card);
+         if me.card == cid("BG34_Treasure_902") {
+             m.set_stats(atk,hp);
+--- a/crates/taverngym/tests/season15_release.rs
++++ b/crates/taverngym/tests/season15_release.rs
+@@ -163,3 +163,83 @@
+     assert!(db().get(cid("BGS_121")).pools.minion);
+     assert!(db().get(cid("BG34_320")).pools.tier7);
+ }
++
++#[test]
++fn ordinary_thief_samples_three_distinct_instances_even_when_all_cards_match() {
++    let ordinary = cid("BG34_Treasure_966");
++    for pick in 0..3 {
++        let mut previous = game(243);
++        set_board(&mut previous, 0, &["BG30_124"; 6]);
++        previous.players[0].alive = false;
++        let mut g = game(244);
++        g.inherit_warbands(&previous);
++        give(&mut g, 0, "BG34_Treasure_966");
++        play_last(&mut g, 0);
++        let Some(Pending::Discover { source, options }) = g.players[0].pending.last() else {
++            panic!("Expected ordinary Thief Discover");
++        };
++        assert_eq!(*source, ordinary);
++        assert_eq!(options.len(), 3);
++        let mut entities = std::collections::HashSet::new();
++        for option in options {
++            let m = option.as_minion().unwrap();
++            assert_eq!(m.card, cid("BG30_124"));
++            assert_eq!((m.atk, m.hp, m.golden), (20, 20, false));
++            assert!(entities.insert(m.eid));
++        }
++        let chosen = options[pick].as_minion().unwrap().eid;
++        assert!(g.legal_mask(0)[Action::Choose(pick).encode()]);
++        g.apply(0, Action::Choose(pick)).unwrap();
++        let kept = g.players[0].hand.last().unwrap().item.as_minion().unwrap();
++        assert_eq!((kept.eid, kept.card, kept.atk, kept.hp), (chosen, cid("BG30_124"), 20, 20));
++    }
++}
++
++#[test]
++fn ordinary_thief_keeps_the_golden_or_timewarped_form_and_respects_slot_multiplicity() {
++    for (repeated, singleton, golden) in [
++        ("BG26_800", "TB_BaconUps_085", true),
++        ("BG30_124", "BG37_Giant_820", false),
++    ] {
++        let mut observed_singleton = false;
++        let mut observed_without = false;
++        for seed in 300..332 {
++            let mut previous = game(299);
++            set_board(&mut previous, 0, &[repeated, repeated, repeated, repeated, repeated, singleton]);
++            previous.players[0].alive = false;
++            let mut g = game(seed);
++            g.inherit_warbands(&previous);
++            give(&mut g, 0, "BG34_Treasure_966");
++            play_last(&mut g, 0);
++            let Some(Pending::Discover { options, .. }) = g.players[0].pending.last() else { panic!() };
++            assert_eq!(options.len(), 3);
++            assert!(options.iter().all(|opt| opt.card() == cid(repeated) || opt.card() == cid(singleton)));
++            assert!(options.iter().filter(|opt| opt.card() == cid(singleton)).count() <= 1);
++            let Some(index) = options.iter().position(|opt| opt.card() == cid(singleton)) else {
++                observed_without = true;
++                continue;
++            };
++            observed_singleton = true;
++            let selected = options[index].as_minion().unwrap().eid;
++            g.apply(0, Action::Choose(index)).unwrap();
++            let kept = g.players[0].hand.last().unwrap().item.as_minion().unwrap();
++            assert_eq!((kept.eid, kept.card, kept.golden, kept.atk, kept.hp),
++                       (selected, cid(singleton), golden, 20, 20));
++        }
++        assert!(observed_singleton && observed_without);
++    }
++}
++
++#[test]
++fn master_thief_still_deduplicates_by_card_id() {
++    let mut g = game(440);
++    g.players[0].previous_warband = vec![(cid("BG30_124"), 37, 41, Kw::TAUNT); 6];
++    give(&mut g, 0, "BG34_Treasure_902");
++    play_last(&mut g, 0);
++    let Some(Pending::Discover { options, .. }) = g.players[0].pending.last() else { panic!() };
++    assert_eq!(options.len(), 1);
++    g.apply(0, Action::Choose(0)).unwrap();
++    let kept = g.players[0].hand.last().unwrap().item.as_minion().unwrap();
++    assert_eq!((kept.card, kept.atk, kept.hp), (cid("BG30_124"), 37, 41));
++    assert!(kept.has(Kw::TAUNT));
++}

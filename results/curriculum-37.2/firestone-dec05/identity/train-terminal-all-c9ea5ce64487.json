@@ -1,0 +1,46 @@
+{
+  "final_segments_with_packed_recorder_hero": 109,
+  "heldout_and_validation_sources_opened": 0,
+  "missing_terminal_evidence": {
+    "complete_game_state": 14,
+    "final_gameover_step": 14
+  },
+  "paired_result": {
+    "independent=1, profile=1": 171,
+    "independent=unverified, profile=unverified": 14
+  },
+  "profile_script_sha256": "c9ea5ce64487832afc49c431e31c4544cdbf05a2e89ead05f26b25387b295707",
+  "recorder_terminal_playstates": {
+    "CONCEDED": 14,
+    "WON": 171
+  },
+  "role": "train",
+  "sample_size": 185,
+  "selected_source_set_sha256": "8f8e1fb45f8c74166fc17ba527680d49175be6d2b255ff4e665a802f2fcc6335",
+  "source_hash_order_salt": "firestone-dec05/terminal-identity-check/v1/",
+  "source_segments_histogram": {
+    "1": 76,
+    "2": 15,
+    "3": 15,
+    "4": 11,
+    "5": 10,
+    "6": 20,
+    "7": 10,
+    "8": 9,
+    "9": 13,
+    "10": 5,
+    "11": 1
+  },
+  "training_bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+  "validations": [
+    "Direct isMainPlayer Player entity and playerID",
+    "Last GameEntity opening and later sibling events only; embedded Player snapshots separated by CARDTYPE and ENTITY_ID",
+    "Recorder HERO_ENTITY pointer; target is HERO controlled by recorder playerID",
+    "Terminal game STEP FINAL_GAMEOVER, STATE COMPLETE, terminal recorder PLAYSTATE",
+    "Final PLAYER_LEADERBOARD_PLACE on matched recorder hero"
+  ],
+  "verified_terminal_recorder_placements": {
+    "1": 171,
+    "unverified": 14
+  }
+}

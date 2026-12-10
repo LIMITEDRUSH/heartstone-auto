@@ -1,0 +1,207 @@
+{
+  "build": "37.2.0.258741",
+  "engine": "6c2afe6701810e7c",
+  "upstream": "e7a747f3b997ca88fa02670a591339ff91904f9d",
+  "policy_paths_relative_to": "~/.local/share/heartstone-37.2/runs",
+  "comparison": "match cumulative effective PPO decisions within each initialization",
+  "ledger": "1,201 original committed updates checked against published milestones",
+  "reward": "one terminal 1 - 2 * (place - 1) / 7; no intermediate reward",
+  "sampling": "seat 0 samples categorically from filtered legal actions; seven native bots; 64 fresh lanes; completed trajectories for GAE, independent uniform subsample without replacement",
+  "random_schedule": "base + 10000 * zero-based update ordinal; Python, NumPy and Torch reseeded each update",
+  "optimizer": "fresh AdamW for each 3M block, constant lr 0.00015, eps 1e-5, no weight decay; four 2500-decision minibatches per full 10000-decision update; target KL 0.05",
+  "inference_limits": [
+    "Rules affect card pool, tribes, heroes and Timewarp together.",
+    "Identical seed schedules and effective budgets do not fix the realized trajectory count.",
+    "KL early stopping can change how many seed windows precede a milestone.",
+    "Only cold first lobbies with eight empty previous warbands enter training."
+  ],
+  "seeds": {
+    "19001": {
+      "random_initial_tensors_reproduced_on_cpu": true,
+      "checked_policy_files": {
+        "0": {
+          "path": "curriculum-stage1-2seed-v1/seed-19001/policy-0.pt",
+          "sha256": "a0d3be615ceab78016fc18b6f73b5528979b27436f19d4d7b9b6f2abe1de1062"
+        },
+        "300000": {
+          "path": "curriculum-stage1-2seed-v1/seed-19001/policy-300000.pt",
+          "sha256": "3c9f53957810d7a13290ed39b442c977edef9aea362e6d6bae91d6ceffc02687"
+        },
+        "1000000": {
+          "path": "curriculum-stage1-2seed-v1/seed-19001/policy-1000000.pt",
+          "sha256": "54f8229dbcef1a88bbf1220b22695110c5e3c7277b3f572a44e3670b65da4c1c"
+        },
+        "3000000": {
+          "path": "curriculum-stage1-2seed-v1/seed-19001/policy-3000000.pt",
+          "sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921"
+        },
+        "6000000": {
+          "path": "stage2-cold-budget-3m-v1/seed-19001/policy-3000000.pt",
+          "sha256": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7"
+        }
+      },
+      "original_stage1": {
+        "training_seed_base": 400000000,
+        "milestones": {
+          "300000": {
+            "rounds": 31,
+            "effective": 300000,
+            "collected": 329208,
+            "games": 12608,
+            "adamw_steps": 120,
+            "next_rollout_seed": 400310000
+          },
+          "1000000": {
+            "rounds": 101,
+            "effective": 1000000,
+            "collected": 1211588,
+            "games": 20160,
+            "adamw_steps": 400,
+            "next_rollout_seed": 401010000
+          },
+          "3000000": {
+            "rounds": 301,
+            "effective": 3000000,
+            "collected": 4364151,
+            "games": 32960,
+            "adamw_steps": 1200,
+            "next_rollout_seed": 403010000
+          }
+        },
+        "partial_rounds": [
+          {
+            "round": 1,
+            "rollout_seed": 400000000,
+            "effective": 5000,
+            "kl_early_stop": true
+          },
+          {
+            "round": 2,
+            "rollout_seed": 400010000,
+            "effective": 5000,
+            "kl_early_stop": false
+          }
+        ]
+      },
+      "original_stage2": {
+        "training_seed_base": 600000000,
+        "milestones": {
+          "300000": {
+            "rounds": 30,
+            "effective": 300000,
+            "collected": 373517,
+            "games": 2304,
+            "adamw_steps": 120,
+            "next_rollout_seed": 600300000
+          },
+          "1000000": {
+            "rounds": 100,
+            "effective": 1000000,
+            "collected": 1219803,
+            "games": 6784,
+            "adamw_steps": 400,
+            "next_rollout_seed": 601000000
+          },
+          "3000000": {
+            "rounds": 300,
+            "effective": 3000000,
+            "collected": 4610660,
+            "games": 19584,
+            "adamw_steps": 1200,
+            "next_rollout_seed": 603000000
+          }
+        },
+        "partial_rounds": [],
+        "inherited_exact_stage1_3m_weights": true,
+        "initial_adamw_states": 0
+      }
+    },
+    "29003": {
+      "random_initial_tensors_reproduced_on_cpu": true,
+      "checked_policy_files": {
+        "0": {
+          "path": "curriculum-stage1-2seed-v1/seed-29003/policy-0.pt",
+          "sha256": "0560f37c9e53a3d2744a8bd30c6d7b92934779bb1cbe07b6a548ebf314cf6d34"
+        },
+        "300000": {
+          "path": "curriculum-stage1-2seed-v1/seed-29003/policy-300000.pt",
+          "sha256": "b159e373b78523a71d8904c02c32e08e46807ad110d6d87d5962b72647f7cab1"
+        },
+        "1000000": {
+          "path": "curriculum-stage1-2seed-v1/seed-29003/policy-1000000.pt",
+          "sha256": "2832859acbcf05fa2be5b95fe1e2242bbfa32629e6a2c4fada0a24fd4770cea8"
+        },
+        "3000000": {
+          "path": "curriculum-stage1-2seed-v1/seed-29003/policy-3000000.pt",
+          "sha256": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e"
+        },
+        "6000000": {
+          "path": "stage2-cold-budget-3m-v1/seed-29003/policy-3000000.pt",
+          "sha256": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+        }
+      },
+      "original_stage1": {
+        "training_seed_base": 500000000,
+        "milestones": {
+          "300000": {
+            "rounds": 30,
+            "effective": 300000,
+            "collected": 332990,
+            "games": 10048,
+            "adamw_steps": 120,
+            "next_rollout_seed": 500300000
+          },
+          "1000000": {
+            "rounds": 100,
+            "effective": 1000000,
+            "collected": 1130162,
+            "games": 28736,
+            "adamw_steps": 400,
+            "next_rollout_seed": 501000000
+          },
+          "3000000": {
+            "rounds": 300,
+            "effective": 3000000,
+            "collected": 3725389,
+            "games": 43456,
+            "adamw_steps": 1200,
+            "next_rollout_seed": 503000000
+          }
+        },
+        "partial_rounds": []
+      },
+      "original_stage2": {
+        "training_seed_base": 700000000,
+        "milestones": {
+          "300000": {
+            "rounds": 30,
+            "effective": 300000,
+            "collected": 535498,
+            "games": 3840,
+            "adamw_steps": 120,
+            "next_rollout_seed": 700300000
+          },
+          "1000000": {
+            "rounds": 100,
+            "effective": 1000000,
+            "collected": 1537104,
+            "games": 10432,
+            "adamw_steps": 400,
+            "next_rollout_seed": 701000000
+          },
+          "3000000": {
+            "rounds": 300,
+            "effective": 3000000,
+            "collected": 4380537,
+            "games": 23232,
+            "adamw_steps": 1200,
+            "next_rollout_seed": 703000000
+          }
+        },
+        "partial_rounds": [],
+        "inherited_exact_stage1_3m_weights": true,
+        "initial_adamw_states": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "identity": {
+    "seed": 910100000,
+    "games": 128,
+    "rules": {
+      "num_players": 8,
+      "content": "Implemented",
+      "start_gold": 3,
+      "gold_increment": 1,
+      "gold_refill_cap": 10,
+      "buy_cost": 3,
+      "sell_value": 1,
+      "refresh_cost": 1,
+      "upgrade_costs": [
+        5,
+        7,
+        8,
+        11,
+        11,
+        10
+      ],
+      "upgrade_discount_per_turn": 1,
+      "max_regular_tier": 6,
+      "shop_minion_slots": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "shop_spell_slots": 1,
+      "shop_max_cards": 7,
+      "board_size": 7,
+      "hand_size": 10,
+      "pool_copies_by_tier": [
+        15,
+        15,
+        13,
+        11,
+        9,
+        7,
+        5
+      ],
+      "spell_copies_by_tier": [
+        5,
+        7,
+        9,
+        11,
+        9,
+        7
+      ],
+      "strict_pool_tag": true,
+      "excluded_cards": [],
+      "hero_power_discover_excluded": [
+        "TB_BaconShop_HP_001",
+        "BG21_HERO_000p",
+        "TB_BaconShop_HP_056"
+      ],
+      "silas_ticket_pct": 30,
+      "lobby_races": 5,
+      "aberration_forced": false,
+      "lobby_types": [],
+      "hero_choices": 2,
+      "hero_type_filter": true,
+      "guaranteed_heroes": [
+        "BG36_HERO_000",
+        "BG36_HERO_002"
+      ],
+      "hero_pool": [],
+      "damage_caps": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "damage_cap_until_alive": 4,
+      "max_combat_attacks": 400,
+      "max_effect_depth": 64,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "trinket_choices": 4,
+      "trinket_type_min": [
+        2,
+        3
+      ],
+      "trinket_pivot_discount": 2,
+      "trinket_likely_pct": 200,
+      "effect_casts_count": false,
+      "dark_gift_unlock_turn": 4294967295,
+      "dark_gift_rare_pct": 50,
+      "harpy_rally_mult": 2,
+      "dark_gift_cost": 3,
+      "dark_gift_uses": 3,
+      "dark_gift_choices": 3,
+      "dark_gift_t9_first_t5_pct": 50,
+      "dark_gift_late_t6_pct": 50,
+      "volumizer_attached_grow": false,
+      "timewarp_enabled": true,
+      "timewarp_turns": [
+        6,
+        9
+      ],
+      "timewarp_chronum": 2,
+      "timewarp_type_min": [
+        2,
+        3
+      ],
+      "triple_copies": 3,
+      "deity_threshold": 4,
+      "max_turns": 100,
+      "max_actions_per_turn": 200,
+      "turn_action_caps": [
+        50
+      ],
+      "record_log": false,
+      "experimental_mode": false
+    },
+    "native": "6c2afe6701810e7c",
+    "evaluator_sha256": "967e4269322d6674a43b012a96749169c428935b7c932cf52520073465b1fd4f",
+    "rule_source_sha256": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "model_source_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "parent_sha256": "b8d89997da4aab84b3683c071ba12899bd9b00aca043c1f0976922968b76a14e",
+    "role": "candidate",
+    "policy_sha256": "772ae1fb511ed97c0aacf6beca12ade76d58090afe05797d1bf5e719403b802a"
+  },
+  "raw_sha256": "8f7ec70e126c5881575ca37d56b794075329b1d75a1d3e2c2ff75c6a987ed3f1"
+}

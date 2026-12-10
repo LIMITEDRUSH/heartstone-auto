@@ -1,0 +1,436 @@
+{
+  "phase": "confirmation",
+  "budget": 1000000,
+  "train_seed": 19001,
+  "parent_budget": 3000000,
+  "parent_acceptance_sha256": "8b2c71121e9d5f50fc28a61b34d56579660c1393b46c7225f66de300a3948d23",
+  "identity": {
+    "seed": 910600000,
+    "games": 256,
+    "rules": {
+      "num_players": 8,
+      "content": "Implemented",
+      "start_gold": 3,
+      "gold_increment": 1,
+      "gold_refill_cap": 10,
+      "buy_cost": 3,
+      "sell_value": 1,
+      "refresh_cost": 1,
+      "upgrade_costs": [
+        5,
+        7,
+        8,
+        11,
+        11,
+        10
+      ],
+      "upgrade_discount_per_turn": 1,
+      "max_regular_tier": 6,
+      "shop_minion_slots": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "shop_spell_slots": 1,
+      "shop_max_cards": 7,
+      "board_size": 7,
+      "hand_size": 10,
+      "pool_copies_by_tier": [
+        15,
+        15,
+        13,
+        11,
+        9,
+        7,
+        5
+      ],
+      "spell_copies_by_tier": [
+        5,
+        7,
+        9,
+        11,
+        9,
+        7
+      ],
+      "strict_pool_tag": true,
+      "excluded_cards": [],
+      "hero_power_discover_excluded": [
+        "TB_BaconShop_HP_001",
+        "BG21_HERO_000p",
+        "TB_BaconShop_HP_056"
+      ],
+      "silas_ticket_pct": 30,
+      "lobby_races": 5,
+      "aberration_forced": false,
+      "lobby_types": [],
+      "hero_choices": 2,
+      "hero_type_filter": true,
+      "guaranteed_heroes": [
+        "BG36_HERO_000",
+        "BG36_HERO_002"
+      ],
+      "hero_pool": [],
+      "damage_caps": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "damage_cap_until_alive": 4,
+      "max_combat_attacks": 400,
+      "max_effect_depth": 64,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "trinket_choices": 4,
+      "trinket_type_min": [
+        2,
+        3
+      ],
+      "trinket_pivot_discount": 2,
+      "trinket_likely_pct": 200,
+      "effect_casts_count": false,
+      "dark_gift_unlock_turn": 4294967295,
+      "dark_gift_rare_pct": 50,
+      "harpy_rally_mult": 2,
+      "dark_gift_cost": 3,
+      "dark_gift_uses": 3,
+      "dark_gift_choices": 3,
+      "dark_gift_t9_first_t5_pct": 50,
+      "dark_gift_late_t6_pct": 50,
+      "volumizer_attached_grow": false,
+      "timewarp_enabled": true,
+      "timewarp_turns": [
+        6,
+        9
+      ],
+      "timewarp_chronum": 2,
+      "timewarp_type_min": [
+        2,
+        3
+      ],
+      "triple_copies": 3,
+      "deity_threshold": 4,
+      "max_turns": 100,
+      "max_actions_per_turn": 200,
+      "turn_action_caps": [
+        50
+      ],
+      "record_log": false,
+      "experimental_mode": false
+    },
+    "native": "6c2afe6701810e7c",
+    "evaluator_sha256": "967e4269322d6674a43b012a96749169c428935b7c932cf52520073465b1fd4f",
+    "rule_source_sha256": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "model_source_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "parent_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921"
+  },
+  "policy_sha256": "87a611323fc504a15cacbaff5f4767de694d0369439919a5227b4a1262b6b806",
+  "state_sha256": "e4db4bb91b6dc306497a0bb24d06b593f38bf7e973a74ba1bcf7d70a3e854502",
+  "raw_sha256": {
+    "script": "4c6f1a0f0eb60979d0469e6b0372bb8ade9730a268f293f8ff305f13d07a000c",
+    "parent": "ca866615198d562bcc0fe486604c0fc53690515ed83d456b796a9bf384252c81",
+    "candidate": "6ea503851f0f472984c95650b7247f25018cd02e721aa3957166a9e48aa46923"
+  },
+  "summary": {
+    "script": {
+      "games": 256,
+      "mean": 4.76171875,
+      "mean_ci95": [
+        4.49609375,
+        5.02734375
+      ],
+      "top4": 110,
+      "eighth": 29,
+      "rank_counts": {
+        "1": 20,
+        "2": 31,
+        "3": 35,
+        "4": 24,
+        "5": 42,
+        "6": 31,
+        "7": 44,
+        "8": 29
+      },
+      "actions": 33510,
+      "rejected": 0,
+      "outside_mask": 0,
+      "middle": {
+        "7": {
+          "reached": 256,
+          "reached_next": 253,
+          "snapshot_count": 256,
+          "median": {
+            "tier": 4.0,
+            "board_size": 7.0,
+            "total_atk_hp": 76.5
+          }
+        },
+        "8": {
+          "reached": 253,
+          "reached_next": 241,
+          "snapshot_count": 253,
+          "median": {
+            "tier": 4.0,
+            "board_size": 7.0,
+            "total_atk_hp": 109.0
+          }
+        },
+        "9": {
+          "reached": 241,
+          "reached_next": 207,
+          "snapshot_count": 241,
+          "median": {
+            "tier": 5.0,
+            "board_size": 7.0,
+            "total_atk_hp": 126.0
+          }
+        }
+      }
+    },
+    "parent": {
+      "games": 256,
+      "mean": 5.5078125,
+      "mean_ci95": [
+        5.30859375,
+        5.703125
+      ],
+      "top4": 64,
+      "eighth": 24,
+      "rank_counts": {
+        "1": 4,
+        "2": 5,
+        "3": 22,
+        "4": 33,
+        "5": 57,
+        "6": 56,
+        "7": 55,
+        "8": 24
+      },
+      "actions": 47760,
+      "rejected": 0,
+      "outside_mask": 0,
+      "middle": {
+        "7": {
+          "reached": 256,
+          "reached_next": 256,
+          "snapshot_count": 256,
+          "median": {
+            "tier": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 95.5
+          }
+        },
+        "8": {
+          "reached": 256,
+          "reached_next": 250,
+          "snapshot_count": 256,
+          "median": {
+            "tier": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 114.5
+          }
+        },
+        "9": {
+          "reached": 250,
+          "reached_next": 225,
+          "snapshot_count": 250,
+          "median": {
+            "tier": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 128.0
+          }
+        }
+      }
+    },
+    "candidate": {
+      "games": 256,
+      "mean": 4.94921875,
+      "mean_ci95": [
+        4.71875,
+        5.1796875
+      ],
+      "top4": 97,
+      "eighth": 20,
+      "rank_counts": {
+        "1": 16,
+        "2": 14,
+        "3": 27,
+        "4": 40,
+        "5": 56,
+        "6": 39,
+        "7": 44,
+        "8": 20
+      },
+      "actions": 55856,
+      "rejected": 0,
+      "outside_mask": 0,
+      "middle": {
+        "7": {
+          "reached": 256,
+          "reached_next": 256,
+          "snapshot_count": 256,
+          "median": {
+            "tier": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 94.0
+          }
+        },
+        "8": {
+          "reached": 256,
+          "reached_next": 253,
+          "snapshot_count": 256,
+          "median": {
+            "tier": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 110.5
+          }
+        },
+        "9": {
+          "reached": 253,
+          "reached_next": 237,
+          "snapshot_count": 253,
+          "median": {
+            "tier": 1.0,
+            "board_size": 7.0,
+            "total_atk_hp": 140.0
+          }
+        }
+      }
+    }
+  },
+  "vs": {
+    "parent": {
+      "mean_placement_difference": -0.55859375,
+      "ci95": [
+        -0.83203125,
+        -0.28125
+      ],
+      "top4_rate_difference": 0.12890625,
+      "eighth_rate_difference": -0.015625,
+      "better_equal_worse": [
+        126,
+        53,
+        77
+      ],
+      "first_rate_difference": {
+        "estimate": 0.046875,
+        "ci95": [
+          0.015625,
+          0.08203125
+        ]
+      },
+      "middle": {
+        "7": {
+          "reached_rate_difference": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 256,
+          "conditional_median_delta": {
+            "tier": 0.0,
+            "total_atk_hp": 0.0
+          }
+        },
+        "8": {
+          "reached_rate_difference": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 256,
+          "conditional_median_delta": {
+            "tier": 0.0,
+            "total_atk_hp": -2.5
+          }
+        },
+        "9": {
+          "reached_rate_difference": 0.01171875,
+          "reached_rate_ci95": [
+            -0.01171875,
+            0.03515625
+          ],
+          "both_snapshots": 247,
+          "conditional_median_delta": {
+            "tier": 0.0,
+            "total_atk_hp": 10.0
+          }
+        }
+      }
+    },
+    "script": {
+      "mean_placement_difference": 0.1875,
+      "ci95": [
+        -0.15234375,
+        0.53515625
+      ],
+      "top4_rate_difference": -0.05078125,
+      "eighth_rate_difference": -0.03515625,
+      "better_equal_worse": [
+        107,
+        31,
+        118
+      ],
+      "first_rate_difference": {
+        "estimate": -0.015625,
+        "ci95": [
+          -0.0625,
+          0.03125
+        ]
+      },
+      "middle": {
+        "7": {
+          "reached_rate_difference": 0.0,
+          "reached_rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_snapshots": 256,
+          "conditional_median_delta": {
+            "tier": -3.0,
+            "total_atk_hp": 17.5
+          }
+        },
+        "8": {
+          "reached_rate_difference": 0.01171875,
+          "reached_rate_ci95": [
+            0.0,
+            0.02734375
+          ],
+          "both_snapshots": 253,
+          "conditional_median_delta": {
+            "tier": -3.0,
+            "total_atk_hp": -1.0
+          }
+        },
+        "9": {
+          "reached_rate_difference": 0.046875,
+          "reached_rate_ci95": [
+            0.015625,
+            0.078125
+          ],
+          "both_snapshots": 238,
+          "conditional_median_delta": {
+            "tier": -4.0,
+            "total_atk_hp": 8.0
+          }
+        }
+      }
+    }
+  },
+  "action_gate": true,
+  "qualifies": true,
+  "scope": "Fixed simulator conditions. Recruitment medians condition on surviving to the snapshot."
+}

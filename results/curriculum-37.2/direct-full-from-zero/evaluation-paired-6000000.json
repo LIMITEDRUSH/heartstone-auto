@@ -1,0 +1,5613 @@
+{
+  "cumulative_decisions": 6000000,
+  "protocol_sha256": "2f9637310b338597ae38f6ee2901de01c432b069fac67d77e3f7f6455dacc501",
+  "implementation_sha256": "11c1d1bd463f5a51db9f8f80282cefb660c9f85017bc7f7e05e223cb46a7fbc1",
+  "checkpoint_sha256": {
+    "script": "native bot",
+    "19001-original-6000000": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "19001-direct-6000000": "ddfae202ebc4849df14a2d048d4d9da546e18406877304c54e0f343fe92dbdc4",
+    "29003-original-6000000": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+    "29003-direct-6000000": "0d97305d75b9442a013f3a0e81d8f9db0291412c6fe4be497bc469d86011fea3"
+  },
+  "fields": {
+    "script": {
+      "policies": {
+        "script": {
+          "games": 256,
+          "mean": 4.52734375,
+          "mean_ci95": [
+            4.2421875,
+            4.80859375
+          ],
+          "top4": 128,
+          "eighth": 34,
+          "rank_counts": {
+            "1": 31,
+            "2": 30,
+            "3": 39,
+            "4": 28,
+            "5": 29,
+            "6": 33,
+            "7": 32,
+            "8": 34
+          },
+          "actions": 33475,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 31,
+          "rates": {
+            "first": 0.12109375,
+            "top4": 0.5,
+            "eighth": 0.1328125
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 252,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 4.0,
+                "board_size": 7.0,
+                "total_atk_hp": 78.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 256,
+              "entry_tier_counts": {
+                "3": 256
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "4": 256
+              },
+              "end_board_size_counts": {
+                "6": 12,
+                "7": 244
+              }
+            },
+            "8": {
+              "reached": 252,
+              "reached_next": 239,
+              "snapshot_count": 252,
+              "median": {
+                "tier": 4.0,
+                "board_size": 7.0,
+                "total_atk_hp": 114.5
+              },
+              "reached_rate": 0.984375,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 252,
+              "entry_tier_counts": {
+                "4": 252
+              },
+              "entry_alive_counts": {
+                "7": 6,
+                "8": 246
+              },
+              "end_tier_counts": {
+                "4": 252
+              },
+              "end_board_size_counts": {
+                "6": 2,
+                "7": 250
+              }
+            },
+            "9": {
+              "reached": 239,
+              "reached_next": 210,
+              "snapshot_count": 239,
+              "median": {
+                "tier": 5.0,
+                "board_size": 7.0,
+                "total_atk_hp": 134.0
+              },
+              "reached_rate": 0.93359375,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 239,
+              "entry_tier_counts": {
+                "4": 239
+              },
+              "entry_alive_counts": {
+                "5": 1,
+                "6": 11,
+                "7": 76,
+                "8": 151
+              },
+              "end_tier_counts": {
+                "5": 239
+              },
+              "end_board_size_counts": {
+                "7": 239
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 256,
+            "by_t9": 256,
+            "all_lobbies": 256,
+            "first_turn_counts": {
+              "3": 256
+            },
+            "never_eliminated": 0,
+            "never_won": 0
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 0,
+              "adoptions": 0,
+              "fraction": null
+            },
+            "turn": {
+              "opportunities": 0,
+              "adoptions": 0,
+              "fraction": null
+            },
+            "game": {
+              "opportunities": 0,
+              "adoptions": 0,
+              "fraction": null
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "8": {
+              "reached": 252,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "9": {
+              "reached": 239,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "10": {
+              "reached": 210,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "11": {
+              "reached": 179,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "12": {
+              "reached": 145,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "13": {
+              "reached": 116,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "14": {
+              "reached": 83,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "15": {
+              "reached": 42,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "16": {
+              "reached": 19,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "17": {
+              "reached": 12,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "18": {
+              "reached": 9,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "19": {
+              "reached": 5,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "20": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "21": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "22": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            }
+          }
+        },
+        "19001-original-6000000": {
+          "games": 256,
+          "mean": 2.90625,
+          "mean_ci95": [
+            2.69921875,
+            3.11328125
+          ],
+          "top4": 208,
+          "eighth": 3,
+          "rank_counts": {
+            "1": 59,
+            "2": 68,
+            "3": 49,
+            "4": 32,
+            "5": 26,
+            "6": 13,
+            "7": 6,
+            "8": 3
+          },
+          "actions": 97661,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 59,
+          "rates": {
+            "first": 0.23046875,
+            "top4": 0.8125,
+            "eighth": 0.01171875
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 101.5
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 1,
+                "8": 255
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "6": 237,
+                "7": 19
+              }
+            },
+            "8": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 135.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 8,
+                "8": 248
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "6": 229,
+                "7": 27
+              }
+            },
+            "9": {
+              "reached": 256,
+              "reached_next": 252,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 186.5
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "6": 5,
+                "7": 71,
+                "8": 180
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "6": 180,
+                "7": 76
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 0,
+            "by_t9": 0,
+            "all_lobbies": 256,
+            "first_turn_counts": {},
+            "never_eliminated": 197,
+            "never_won": 59
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 71123,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "turn": {
+              "opportunities": 2557,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "game": {
+              "opportunities": 253,
+              "adoptions": 0,
+              "fraction": 0.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7134,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7265,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "8": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7603,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "9": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 8586,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "10": {
+              "reached": 252,
+              "decision": {
+                "opportunities": 7272,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 249,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 249,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "11": {
+              "reached": 244,
+              "decision": {
+                "opportunities": 6685,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 241,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 241,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "12": {
+              "reached": 229,
+              "decision": {
+                "opportunities": 6085,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 226,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 226,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "13": {
+              "reached": 210,
+              "decision": {
+                "opportunities": 5351,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 207,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 207,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "14": {
+              "reached": 174,
+              "decision": {
+                "opportunities": 4119,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 171,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 171,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "15": {
+              "reached": 143,
+              "decision": {
+                "opportunities": 3299,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 140,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 140,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "16": {
+              "reached": 112,
+              "decision": {
+                "opportunities": 2580,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 109,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 109,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "17": {
+              "reached": 75,
+              "decision": {
+                "opportunities": 1829,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 73,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 73,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "18": {
+              "reached": 54,
+              "decision": {
+                "opportunities": 1388,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 54,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 54,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "19": {
+              "reached": 30,
+              "decision": {
+                "opportunities": 758,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 30,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 30,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "20": {
+              "reached": 19,
+              "decision": {
+                "opportunities": 480,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 19,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 19,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "21": {
+              "reached": 10,
+              "decision": {
+                "opportunities": 262,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 10,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 10,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "22": {
+              "reached": 4,
+              "decision": {
+                "opportunities": 97,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 4,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 4,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "23": {
+              "reached": 3,
+              "decision": {
+                "opportunities": 78,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 3,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 3,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "24": {
+              "reached": 3,
+              "decision": {
+                "opportunities": 78,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 3,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 3,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "25": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "26": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "27": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "28": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "29": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "30": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            }
+          }
+        },
+        "19001-direct-6000000": {
+          "games": 256,
+          "mean": 2.64453125,
+          "mean_ci95": [
+            2.44140625,
+            2.8515625
+          ],
+          "top4": 223,
+          "eighth": 2,
+          "rank_counts": {
+            "1": 91,
+            "2": 47,
+            "3": 42,
+            "4": 43,
+            "5": 14,
+            "6": 11,
+            "7": 6,
+            "8": 2
+          },
+          "actions": 115701,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 91,
+          "rates": {
+            "first": 0.35546875,
+            "top4": 0.87109375,
+            "eighth": 0.0078125
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 107.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "5": 1,
+                "6": 253,
+                "7": 2
+              }
+            },
+            "8": {
+              "reached": 256,
+              "reached_next": 254,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 138.5
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 9,
+                "8": 247
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "6": 252,
+                "7": 4
+              }
+            },
+            "9": {
+              "reached": 254,
+              "reached_next": 253,
+              "snapshot_count": 254,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 206.0
+              },
+              "reached_rate": 0.9921875,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 254
+              },
+              "entry_alive_counts": {
+                "6": 4,
+                "7": 64,
+                "8": 186
+              },
+              "end_tier_counts": {
+                "1": 254
+              },
+              "end_board_size_counts": {
+                "6": 183,
+                "7": 71
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 0,
+            "by_t9": 0,
+            "all_lobbies": 256,
+            "first_turn_counts": {},
+            "never_eliminated": 165,
+            "never_won": 91
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 85871,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "turn": {
+              "opportunities": 2588,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "game": {
+              "opportunities": 253,
+              "adoptions": 0,
+              "fraction": 0.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7643,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7428,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "8": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 8121,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 253,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "9": {
+              "reached": 254,
+              "decision": {
+                "opportunities": 9532,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 251,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 251,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "10": {
+              "reached": 253,
+              "decision": {
+                "opportunities": 8696,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 250,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 250,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "11": {
+              "reached": 248,
+              "decision": {
+                "opportunities": 8199,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 245,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 245,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "12": {
+              "reached": 237,
+              "decision": {
+                "opportunities": 7984,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 234,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 234,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "13": {
+              "reached": 220,
+              "decision": {
+                "opportunities": 7391,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 217,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 217,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "14": {
+              "reached": 193,
+              "decision": {
+                "opportunities": 6382,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 190,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 190,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "15": {
+              "reached": 155,
+              "decision": {
+                "opportunities": 5022,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 152,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 152,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "16": {
+              "reached": 103,
+              "decision": {
+                "opportunities": 3304,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 100,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 100,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "17": {
+              "reached": 70,
+              "decision": {
+                "opportunities": 2158,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 67,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 67,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "18": {
+              "reached": 45,
+              "decision": {
+                "opportunities": 1447,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 43,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 43,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "19": {
+              "reached": 31,
+              "decision": {
+                "opportunities": 963,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 29,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "20": {
+              "reached": 20,
+              "decision": {
+                "opportunities": 557,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 19,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 19,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "21": {
+              "reached": 12,
+              "decision": {
+                "opportunities": 387,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 12,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 12,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "22": {
+              "reached": 8,
+              "decision": {
+                "opportunities": 273,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 8,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 8,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "23": {
+              "reached": 5,
+              "decision": {
+                "opportunities": 165,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 5,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 5,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "24": {
+              "reached": 3,
+              "decision": {
+                "opportunities": 90,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 3,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 3,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "25": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 35,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "26": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 35,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "27": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 31,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "28": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 28,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            }
+          }
+        },
+        "29003-original-6000000": {
+          "games": 256,
+          "mean": 3.34375,
+          "mean_ci95": [
+            3.140625,
+            3.5546875
+          ],
+          "top4": 196,
+          "eighth": 5,
+          "rank_counts": {
+            "1": 36,
+            "2": 56,
+            "3": 52,
+            "4": 52,
+            "5": 30,
+            "6": 21,
+            "7": 4,
+            "8": 5
+          },
+          "actions": 76128,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 36,
+          "rates": {
+            "first": 0.140625,
+            "top4": 0.765625,
+            "eighth": 0.01953125
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 7.0,
+                "total_atk_hp": 107.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "4": 1,
+                "5": 4,
+                "6": 59,
+                "7": 192
+              }
+            },
+            "8": {
+              "reached": 256,
+              "reached_next": 255,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 7.0,
+                "total_atk_hp": 134.5
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 8,
+                "8": 248
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "4": 1,
+                "5": 5,
+                "6": 56,
+                "7": 194
+              }
+            },
+            "9": {
+              "reached": 255,
+              "reached_next": 253,
+              "snapshot_count": 255,
+              "median": {
+                "tier": 1.0,
+                "board_size": 7.0,
+                "total_atk_hp": 179.0
+              },
+              "reached_rate": 0.99609375,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 255
+              },
+              "entry_alive_counts": {
+                "6": 9,
+                "7": 82,
+                "8": 164
+              },
+              "end_tier_counts": {
+                "1": 255
+              },
+              "end_board_size_counts": {
+                "5": 6,
+                "6": 33,
+                "7": 216
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 0,
+            "by_t9": 0,
+            "all_lobbies": 256,
+            "first_turn_counts": {},
+            "never_eliminated": 220,
+            "never_won": 36
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 53681,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "turn": {
+              "opportunities": 2425,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "game": {
+              "opportunities": 254,
+              "adoptions": 0,
+              "fraction": 0.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 5887,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 254,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 254,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 5669,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 254,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 254,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "8": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 6108,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 254,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 254,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "9": {
+              "reached": 255,
+              "decision": {
+                "opportunities": 6484,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 252,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 252,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "10": {
+              "reached": 253,
+              "decision": {
+                "opportunities": 5530,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 251,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 251,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "11": {
+              "reached": 248,
+              "decision": {
+                "opportunities": 5253,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 246,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 246,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "12": {
+              "reached": 230,
+              "decision": {
+                "opportunities": 4541,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 228,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 228,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "13": {
+              "reached": 193,
+              "decision": {
+                "opportunities": 3750,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 191,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 191,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "14": {
+              "reached": 156,
+              "decision": {
+                "opportunities": 3043,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 156,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 156,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "15": {
+              "reached": 107,
+              "decision": {
+                "opportunities": 2171,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 107,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 107,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "16": {
+              "reached": 79,
+              "decision": {
+                "opportunities": 1683,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 79,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 79,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "17": {
+              "reached": 51,
+              "decision": {
+                "opportunities": 1112,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 51,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 51,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "18": {
+              "reached": 36,
+              "decision": {
+                "opportunities": 829,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 36,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 36,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "19": {
+              "reached": 24,
+              "decision": {
+                "opportunities": 576,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 24,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 24,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "20": {
+              "reached": 15,
+              "decision": {
+                "opportunities": 367,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 15,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 15,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "21": {
+              "reached": 10,
+              "decision": {
+                "opportunities": 259,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 10,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 10,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "22": {
+              "reached": 6,
+              "decision": {
+                "opportunities": 162,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 6,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 6,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "23": {
+              "reached": 5,
+              "decision": {
+                "opportunities": 134,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 5,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 5,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "24": {
+              "reached": 4,
+              "decision": {
+                "opportunities": 85,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 4,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 4,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "25": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 38,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            }
+          }
+        },
+        "29003-direct-6000000": {
+          "games": 256,
+          "mean": 5.13671875,
+          "mean_ci95": [
+            4.8828125,
+            5.390625
+          ],
+          "top4": 85,
+          "eighth": 35,
+          "rank_counts": {
+            "1": 22,
+            "2": 18,
+            "3": 10,
+            "4": 35,
+            "5": 50,
+            "6": 45,
+            "7": 41,
+            "8": 35
+          },
+          "actions": 72944,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 22,
+          "rates": {
+            "first": 0.0859375,
+            "top4": 0.33203125,
+            "eighth": 0.13671875
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 253,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 2.0,
+                "board_size": 7.0,
+                "total_atk_hp": 74.5
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 256,
+              "entry_tier_counts": {
+                "1": 1,
+                "2": 255
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "2": 256
+              },
+              "end_board_size_counts": {
+                "2": 3,
+                "3": 11,
+                "4": 20,
+                "5": 34,
+                "6": 26,
+                "7": 162
+              }
+            },
+            "8": {
+              "reached": 253,
+              "reached_next": 235,
+              "snapshot_count": 253,
+              "median": {
+                "tier": 2.0,
+                "board_size": 7.0,
+                "total_atk_hp": 93.0
+              },
+              "reached_rate": 0.98828125,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 253,
+              "entry_tier_counts": {
+                "2": 253
+              },
+              "entry_alive_counts": {
+                "7": 6,
+                "8": 247
+              },
+              "end_tier_counts": {
+                "2": 253
+              },
+              "end_board_size_counts": {
+                "2": 5,
+                "3": 9,
+                "4": 17,
+                "5": 24,
+                "6": 23,
+                "7": 175
+              }
+            },
+            "9": {
+              "reached": 235,
+              "reached_next": 221,
+              "snapshot_count": 234,
+              "median": {
+                "tier": 2.0,
+                "board_size": 7.0,
+                "total_atk_hp": 145.0
+              },
+              "reached_rate": 0.91796875,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 235,
+              "entry_tier_counts": {
+                "2": 235
+              },
+              "entry_alive_counts": {
+                "6": 8,
+                "7": 66,
+                "8": 161
+              },
+              "end_tier_counts": {
+                "2": 234
+              },
+              "end_board_size_counts": {
+                "2": 2,
+                "3": 2,
+                "4": 10,
+                "5": 6,
+                "6": 14,
+                "7": 200
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 256,
+            "by_t9": 256,
+            "all_lobbies": 256,
+            "first_turn_counts": {
+              "6": 255,
+              "7": 1
+            },
+            "never_eliminated": 0,
+            "never_won": 0
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 7315,
+              "adoptions": 338,
+              "fraction": 0.04620642515379358
+            },
+            "turn": {
+              "opportunities": 339,
+              "adoptions": 338,
+              "fraction": 0.9970501474926253
+            },
+            "game": {
+              "opportunities": 255,
+              "adoptions": 255,
+              "fraction": 1.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 5726,
+                "adoptions": 255,
+                "fraction": 0.044533705902899054
+              },
+              "turn": {
+                "opportunities": 255,
+                "adoptions": 255,
+                "fraction": 1.0
+              },
+              "game": {
+                "opportunities": 255,
+                "adoptions": 255,
+                "fraction": 1.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "8": {
+              "reached": 253,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "9": {
+              "reached": 235,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "10": {
+              "reached": 221,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "11": {
+              "reached": 179,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "12": {
+              "reached": 123,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "13": {
+              "reached": 82,
+              "decision": {
+                "opportunities": 1559,
+                "adoptions": 81,
+                "fraction": 0.05195638229634381
+              },
+              "turn": {
+                "opportunities": 82,
+                "adoptions": 81,
+                "fraction": 0.9878048780487805
+              },
+              "game": {
+                "opportunities": 82,
+                "adoptions": 81,
+                "fraction": 0.9878048780487805
+              }
+            },
+            "14": {
+              "reached": 54,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "15": {
+              "reached": 43,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "16": {
+              "reached": 31,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "17": {
+              "reached": 25,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "18": {
+              "reached": 15,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "19": {
+              "reached": 10,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "20": {
+              "reached": 6,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "21": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 30,
+                "adoptions": 2,
+                "fraction": 0.06666666666666667
+              },
+              "turn": {
+                "opportunities": 2,
+                "adoptions": 2,
+                "fraction": 1.0
+              },
+              "game": {
+                "opportunities": 2,
+                "adoptions": 2,
+                "fraction": 1.0
+              }
+            },
+            "22": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "23": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "24": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            }
+          }
+        }
+      },
+      "direct_minus_original": {
+        "19001": {
+          "mean_placement_difference": -0.26171875,
+          "ci95": [
+            -0.5078125,
+            -0.015625
+          ],
+          "top4_rate_difference": 0.05859375,
+          "eighth_rate_difference": -0.00390625,
+          "better_equal_worse": [
+            119,
+            53,
+            84
+          ],
+          "first_rate_difference": {
+            "estimate": 0.125,
+            "ci95": [
+              0.05078125,
+              0.19921875
+            ]
+          },
+          "middle": {
+            "7": {
+              "reached_rate_difference": 0.0,
+              "reached_rate_ci95": [
+                0.0,
+                0.0
+              ],
+              "both_snapshots": 256,
+              "conditional_median_delta": {
+                "tier": 0.0,
+                "total_atk_hp": 2.5
+              }
+            },
+            "8": {
+              "reached_rate_difference": 0.0,
+              "reached_rate_ci95": [
+                0.0,
+                0.0
+              ],
+              "both_snapshots": 256,
+              "conditional_median_delta": {
+                "tier": 0.0,
+                "total_atk_hp": 9.0
+              }
+            },
+            "9": {
+              "reached_rate_difference": -0.0078125,
+              "reached_rate_ci95": [
+                -0.01953125,
+                0.0
+              ],
+              "both_snapshots": 254,
+              "conditional_median_delta": {
+                "tier": 0.0,
+                "total_atk_hp": 20.0
+              }
+            }
+          },
+          "rate_differences": {
+            "first": {
+              "estimate": 0.125,
+              "ci95": [
+                0.05078125,
+                0.19921875
+              ]
+            },
+            "top4": {
+              "estimate": 0.05859375,
+              "ci95": [
+                0.0,
+                0.1171875
+              ]
+            },
+            "eighth": {
+              "estimate": -0.00390625,
+              "ci95": [
+                -0.01953125,
+                0.01171875
+              ]
+            }
+          },
+          "upgrade_rate_differences": {
+            "voluntary_upgrade_ever": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            },
+            "voluntary_upgrade_by_t9": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_reached": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_end_snapshots": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            }
+          }
+        },
+        "29003": {
+          "mean_placement_difference": 1.79296875,
+          "ci95": [
+            1.47265625,
+            2.11328125
+          ],
+          "top4_rate_difference": -0.43359375,
+          "eighth_rate_difference": 0.1171875,
+          "better_equal_worse": [
+            53,
+            27,
+            176
+          ],
+          "first_rate_difference": {
+            "estimate": -0.0546875,
+            "ci95": [
+              -0.10556640624999991,
+              0.0
+            ]
+          },
+          "middle": {
+            "7": {
+              "reached_rate_difference": 0.0,
+              "reached_rate_ci95": [
+                0.0,
+                0.0
+              ],
+              "both_snapshots": 256,
+              "conditional_median_delta": {
+                "tier": 1.0,
+                "total_atk_hp": -32.0
+              }
+            },
+            "8": {
+              "reached_rate_difference": -0.01171875,
+              "reached_rate_ci95": [
+                -0.02734375,
+                0.0
+              ],
+              "both_snapshots": 253,
+              "conditional_median_delta": {
+                "tier": 1.0,
+                "total_atk_hp": -40.0
+              }
+            },
+            "9": {
+              "reached_rate_difference": -0.078125,
+              "reached_rate_ci95": [
+                -0.11328125,
+                -0.046875
+              ],
+              "both_snapshots": 233,
+              "conditional_median_delta": {
+                "tier": 1.0,
+                "total_atk_hp": -32.0
+              }
+            }
+          },
+          "rate_differences": {
+            "first": {
+              "estimate": -0.0546875,
+              "ci95": [
+                -0.10556640624999991,
+                0.0
+              ]
+            },
+            "top4": {
+              "estimate": -0.43359375,
+              "ci95": [
+                -0.5078125,
+                -0.35546875
+              ]
+            },
+            "eighth": {
+              "estimate": 0.1171875,
+              "ci95": [
+                0.0703125,
+                0.1640625
+              ]
+            }
+          },
+          "upgrade_rate_differences": {
+            "voluntary_upgrade_ever": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_draws": 10000
+            },
+            "voluntary_upgrade_by_t9": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_reached": {
+              "estimate": -1.0,
+              "ci95": [
+                -1.0,
+                -1.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_end_snapshots": {
+              "estimate": -1.0,
+              "ci95": [
+                -1.0,
+                -1.0
+              ],
+              "valid_draws": 10000
+            }
+          }
+        }
+      },
+      "ordered_lobby_sha256": "bb7b7e9c095f4c22f2fb3b81c2cefa9ba90cb493e4eb345b178e62ee9c054d09"
+    },
+    "validation": {
+      "policies": {
+        "script": {
+          "games": 256,
+          "mean": 6.4453125,
+          "mean_ci95": [
+            6.2734375,
+            6.61328125
+          ],
+          "top4": 24,
+          "eighth": 67,
+          "rank_counts": {
+            "1": 0,
+            "2": 4,
+            "3": 4,
+            "4": 16,
+            "5": 35,
+            "6": 55,
+            "7": 75,
+            "8": 67
+          },
+          "actions": 25509,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 0,
+          "rates": {
+            "first": 0.0,
+            "top4": 0.09375,
+            "eighth": 0.26171875
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 253,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 4.0,
+                "board_size": 7.0,
+                "total_atk_hp": 79.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 256,
+              "entry_tier_counts": {
+                "3": 256
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "4": 256
+              },
+              "end_board_size_counts": {
+                "5": 1,
+                "6": 13,
+                "7": 242
+              }
+            },
+            "8": {
+              "reached": 253,
+              "reached_next": 232,
+              "snapshot_count": 253,
+              "median": {
+                "tier": 4.0,
+                "board_size": 7.0,
+                "total_atk_hp": 113.0
+              },
+              "reached_rate": 0.98828125,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 253,
+              "entry_tier_counts": {
+                "4": 253
+              },
+              "entry_alive_counts": {
+                "7": 12,
+                "8": 241
+              },
+              "end_tier_counts": {
+                "4": 253
+              },
+              "end_board_size_counts": {
+                "6": 10,
+                "7": 243
+              }
+            },
+            "9": {
+              "reached": 232,
+              "reached_next": 158,
+              "snapshot_count": 231,
+              "median": {
+                "tier": 5.0,
+                "board_size": 7.0,
+                "total_atk_hp": 144.0
+              },
+              "reached_rate": 0.90625,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 232,
+              "entry_tier_counts": {
+                "4": 232
+              },
+              "entry_alive_counts": {
+                "6": 4,
+                "7": 74,
+                "8": 154
+              },
+              "end_tier_counts": {
+                "5": 231
+              },
+              "end_board_size_counts": {
+                "6": 4,
+                "7": 227
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 256,
+            "by_t9": 256,
+            "all_lobbies": 256,
+            "first_turn_counts": {
+              "3": 256
+            },
+            "never_eliminated": 0,
+            "never_won": 0
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 2,
+              "adoptions": 1,
+              "fraction": 0.5
+            },
+            "turn": {
+              "opportunities": 1,
+              "adoptions": 1,
+              "fraction": 1.0
+            },
+            "game": {
+              "opportunities": 1,
+              "adoptions": 1,
+              "fraction": 1.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 2,
+                "adoptions": 1,
+                "fraction": 0.5
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 1,
+                "fraction": 1.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 1,
+                "fraction": 1.0
+              }
+            },
+            "8": {
+              "reached": 253,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "9": {
+              "reached": 232,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "10": {
+              "reached": 158,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "11": {
+              "reached": 87,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "12": {
+              "reached": 31,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "13": {
+              "reached": 12,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "14": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            }
+          }
+        },
+        "19001-original-6000000": {
+          "games": 256,
+          "mean": 5.6640625,
+          "mean_ci95": [
+            5.4921875,
+            5.839941406249999
+          ],
+          "top4": 53,
+          "eighth": 29,
+          "rank_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 14,
+            "4": 37,
+            "5": 70,
+            "6": 54,
+            "7": 50,
+            "8": 29
+          },
+          "actions": 71920,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 0,
+          "rates": {
+            "first": 0.0,
+            "top4": 0.20703125,
+            "eighth": 0.11328125
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 96.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "5": 1,
+                "6": 242,
+                "7": 13
+              }
+            },
+            "8": {
+              "reached": 256,
+              "reached_next": 255,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 128.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 4,
+                "8": 252
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "5": 1,
+                "6": 237,
+                "7": 18
+              }
+            },
+            "9": {
+              "reached": 255,
+              "reached_next": 229,
+              "snapshot_count": 255,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 196.0
+              },
+              "reached_rate": 0.99609375,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 255
+              },
+              "entry_alive_counts": {
+                "6": 6,
+                "7": 49,
+                "8": 200
+              },
+              "end_tier_counts": {
+                "1": 255
+              },
+              "end_board_size_counts": {
+                "5": 8,
+                "6": 184,
+                "7": 63
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 0,
+            "by_t9": 0,
+            "all_lobbies": 256,
+            "first_turn_counts": {},
+            "never_eliminated": 256,
+            "never_won": 0
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 47438,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "turn": {
+              "opportunities": 1563,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "game": {
+              "opportunities": 256,
+              "adoptions": 0,
+              "fraction": 0.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7302,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7144,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "8": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7822,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "9": {
+              "reached": 255,
+              "decision": {
+                "opportunities": 9079,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 255,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 255,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "10": {
+              "reached": 229,
+              "decision": {
+                "opportunities": 7192,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 229,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 229,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "11": {
+              "reached": 176,
+              "decision": {
+                "opportunities": 5277,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 176,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 176,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "12": {
+              "reached": 93,
+              "decision": {
+                "opportunities": 2575,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 93,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 93,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "13": {
+              "reached": 31,
+              "decision": {
+                "opportunities": 760,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 31,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 31,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "14": {
+              "reached": 9,
+              "decision": {
+                "opportunities": 233,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 9,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 9,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "15": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 54,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            }
+          }
+        },
+        "19001-direct-6000000": {
+          "games": 256,
+          "mean": 5.4765625,
+          "mean_ci95": [
+            5.28125,
+            5.671875
+          ],
+          "top4": 70,
+          "eighth": 27,
+          "rank_counts": {
+            "1": 4,
+            "2": 5,
+            "3": 21,
+            "4": 40,
+            "5": 46,
+            "6": 72,
+            "7": 41,
+            "8": 27
+          },
+          "actions": 77762,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 4,
+          "rates": {
+            "first": 0.015625,
+            "top4": 0.2734375,
+            "eighth": 0.10546875
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 102.5
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "8": 256
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "5": 1,
+                "6": 254,
+                "7": 1
+              }
+            },
+            "8": {
+              "reached": 256,
+              "reached_next": 251,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 130.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 3,
+                "8": 253
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "5": 1,
+                "6": 252,
+                "7": 3
+              }
+            },
+            "9": {
+              "reached": 251,
+              "reached_next": 230,
+              "snapshot_count": 250,
+              "median": {
+                "tier": 1.0,
+                "board_size": 6.0,
+                "total_atk_hp": 201.0
+              },
+              "reached_rate": 0.98046875,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 251
+              },
+              "entry_alive_counts": {
+                "6": 8,
+                "7": 63,
+                "8": 180
+              },
+              "end_tier_counts": {
+                "1": 250
+              },
+              "end_board_size_counts": {
+                "6": 182,
+                "7": 68
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 0,
+            "by_t9": 0,
+            "all_lobbies": 256,
+            "first_turn_counts": {},
+            "never_eliminated": 252,
+            "never_won": 4
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 52465,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "turn": {
+              "opportunities": 1614,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "game": {
+              "opportunities": 256,
+              "adoptions": 0,
+              "fraction": 0.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7548,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 7381,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "8": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 8112,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "9": {
+              "reached": 251,
+              "decision": {
+                "opportunities": 9430,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 251,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 251,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "10": {
+              "reached": 230,
+              "decision": {
+                "opportunities": 8108,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 230,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 230,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "11": {
+              "reached": 174,
+              "decision": {
+                "opportunities": 5710,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 174,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 174,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "12": {
+              "reached": 110,
+              "decision": {
+                "opportunities": 3591,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 110,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 110,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "13": {
+              "reached": 53,
+              "decision": {
+                "opportunities": 1703,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 53,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 53,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "14": {
+              "reached": 19,
+              "decision": {
+                "opportunities": 660,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 19,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 19,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "15": {
+              "reached": 5,
+              "decision": {
+                "opportunities": 117,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 5,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 5,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "16": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 53,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "17": {
+              "reached": 2,
+              "decision": {
+                "opportunities": 52,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 2,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            }
+          }
+        },
+        "29003-original-6000000": {
+          "games": 256,
+          "mean": 5.5078125,
+          "mean_ci95": [
+            5.3515625,
+            5.66015625
+          ],
+          "top4": 54,
+          "eighth": 12,
+          "rank_counts": {
+            "1": 0,
+            "2": 3,
+            "3": 13,
+            "4": 38,
+            "5": 71,
+            "6": 71,
+            "7": 48,
+            "8": 12
+          },
+          "actions": 58061,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 0,
+          "rates": {
+            "first": 0.0,
+            "top4": 0.2109375,
+            "eighth": 0.046875
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 256,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 7.0,
+                "total_atk_hp": 107.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 1,
+                "8": 255
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "5": 16,
+                "6": 69,
+                "7": 171
+              }
+            },
+            "8": {
+              "reached": 256,
+              "reached_next": 255,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 1.0,
+                "board_size": 7.0,
+                "total_atk_hp": 135.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 256
+              },
+              "entry_alive_counts": {
+                "7": 8,
+                "8": 248
+              },
+              "end_tier_counts": {
+                "1": 256
+              },
+              "end_board_size_counts": {
+                "3": 1,
+                "4": 2,
+                "5": 22,
+                "6": 57,
+                "7": 174
+              }
+            },
+            "9": {
+              "reached": 255,
+              "reached_next": 239,
+              "snapshot_count": 255,
+              "median": {
+                "tier": 1.0,
+                "board_size": 7.0,
+                "total_atk_hp": 189.0
+              },
+              "reached_rate": 0.99609375,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 0,
+              "entry_tier_counts": {
+                "1": 255
+              },
+              "entry_alive_counts": {
+                "6": 6,
+                "7": 70,
+                "8": 179
+              },
+              "end_tier_counts": {
+                "1": 255
+              },
+              "end_board_size_counts": {
+                "2": 1,
+                "3": 1,
+                "4": 3,
+                "5": 15,
+                "6": 24,
+                "7": 211
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 0,
+            "by_t9": 0,
+            "all_lobbies": 256,
+            "first_turn_counts": {},
+            "never_eliminated": 256,
+            "never_won": 0
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 36729,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "turn": {
+              "opportunities": 1587,
+              "adoptions": 0,
+              "fraction": 0.0
+            },
+            "game": {
+              "opportunities": 256,
+              "adoptions": 0,
+              "fraction": 0.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 5938,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 5677,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "8": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 6418,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "9": {
+              "reached": 255,
+              "decision": {
+                "opportunities": 6556,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 255,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 255,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "10": {
+              "reached": 239,
+              "decision": {
+                "opportunities": 5704,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 239,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 239,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "11": {
+              "reached": 184,
+              "decision": {
+                "opportunities": 3848,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 184,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 184,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "12": {
+              "reached": 98,
+              "decision": {
+                "opportunities": 1819,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 98,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 98,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "13": {
+              "reached": 35,
+              "decision": {
+                "opportunities": 617,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 35,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 35,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "14": {
+              "reached": 7,
+              "decision": {
+                "opportunities": 137,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 7,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 7,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            },
+            "15": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 15,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "turn": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              },
+              "game": {
+                "opportunities": 1,
+                "adoptions": 0,
+                "fraction": 0.0
+              }
+            }
+          }
+        },
+        "29003-direct-6000000": {
+          "games": 256,
+          "mean": 6.73046875,
+          "mean_ci95": [
+            6.578125,
+            6.87890625
+          ],
+          "top4": 13,
+          "eighth": 79,
+          "rank_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 3,
+            "4": 9,
+            "5": 28,
+            "6": 48,
+            "7": 88,
+            "8": 79
+          },
+          "actions": 58915,
+          "outside_mask": 0,
+          "rejected": 0,
+          "first": 0,
+          "rates": {
+            "first": 0.0,
+            "top4": 0.05078125,
+            "eighth": 0.30859375
+          },
+          "middle": {
+            "7": {
+              "reached": 256,
+              "reached_next": 254,
+              "snapshot_count": 256,
+              "median": {
+                "tier": 2.0,
+                "board_size": 7.0,
+                "total_atk_hp": 76.0
+              },
+              "reached_rate": 1.0,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 256,
+              "entry_tier_counts": {
+                "2": 256
+              },
+              "entry_alive_counts": {
+                "7": 1,
+                "8": 255
+              },
+              "end_tier_counts": {
+                "2": 256
+              },
+              "end_board_size_counts": {
+                "1": 3,
+                "2": 1,
+                "3": 16,
+                "4": 27,
+                "5": 31,
+                "6": 35,
+                "7": 143
+              }
+            },
+            "8": {
+              "reached": 254,
+              "reached_next": 229,
+              "snapshot_count": 254,
+              "median": {
+                "tier": 2.0,
+                "board_size": 7.0,
+                "total_atk_hp": 94.5
+              },
+              "reached_rate": 0.9921875,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 254,
+              "entry_tier_counts": {
+                "2": 254
+              },
+              "entry_alive_counts": {
+                "7": 5,
+                "8": 249
+              },
+              "end_tier_counts": {
+                "2": 254
+              },
+              "end_board_size_counts": {
+                "1": 3,
+                "2": 1,
+                "3": 14,
+                "4": 20,
+                "5": 20,
+                "6": 20,
+                "7": 176
+              }
+            },
+            "9": {
+              "reached": 229,
+              "reached_next": 158,
+              "snapshot_count": 229,
+              "median": {
+                "tier": 2.0,
+                "board_size": 7.0,
+                "total_atk_hp": 149.0
+              },
+              "reached_rate": 0.89453125,
+              "all_lobbies": 256,
+              "first_upgrade_by_turn_in_reached": 229,
+              "entry_tier_counts": {
+                "2": 229
+              },
+              "entry_alive_counts": {
+                "6": 3,
+                "7": 48,
+                "8": 178
+              },
+              "end_tier_counts": {
+                "2": 229
+              },
+              "end_board_size_counts": {
+                "1": 2,
+                "3": 3,
+                "4": 6,
+                "5": 10,
+                "6": 18,
+                "7": 190
+              }
+            }
+          },
+          "upgrade": {
+            "ever": 256,
+            "by_t9": 256,
+            "all_lobbies": 256,
+            "first_turn_counts": {
+              "6": 256
+            },
+            "never_eliminated": 0,
+            "never_won": 0
+          },
+          "free_upgrade": {
+            "decision": {
+              "opportunities": 5905,
+              "adoptions": 265,
+              "fraction": 0.04487722269263336
+            },
+            "turn": {
+              "opportunities": 265,
+              "adoptions": 265,
+              "fraction": 1.0
+            },
+            "game": {
+              "opportunities": 256,
+              "adoptions": 256,
+              "fraction": 1.0
+            }
+          },
+          "free_by_turn": {
+            "1": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "2": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "3": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "4": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "5": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "6": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 5759,
+                "adoptions": 256,
+                "fraction": 0.04445216183365167
+              },
+              "turn": {
+                "opportunities": 256,
+                "adoptions": 256,
+                "fraction": 1.0
+              },
+              "game": {
+                "opportunities": 256,
+                "adoptions": 256,
+                "fraction": 1.0
+              }
+            },
+            "7": {
+              "reached": 256,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "8": {
+              "reached": 254,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "9": {
+              "reached": 229,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "10": {
+              "reached": 158,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "11": {
+              "reached": 74,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "12": {
+              "reached": 23,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            },
+            "13": {
+              "reached": 9,
+              "decision": {
+                "opportunities": 146,
+                "adoptions": 9,
+                "fraction": 0.06164383561643835
+              },
+              "turn": {
+                "opportunities": 9,
+                "adoptions": 9,
+                "fraction": 1.0
+              },
+              "game": {
+                "opportunities": 9,
+                "adoptions": 9,
+                "fraction": 1.0
+              }
+            },
+            "14": {
+              "reached": 1,
+              "decision": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "turn": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              },
+              "game": {
+                "opportunities": 0,
+                "adoptions": 0,
+                "fraction": null
+              }
+            }
+          }
+        }
+      },
+      "direct_minus_original": {
+        "19001": {
+          "mean_placement_difference": -0.1875,
+          "ci95": [
+            -0.41796875,
+            0.0390625
+          ],
+          "top4_rate_difference": 0.06640625,
+          "eighth_rate_difference": -0.0078125,
+          "better_equal_worse": [
+            112,
+            56,
+            88
+          ],
+          "first_rate_difference": {
+            "estimate": 0.015625,
+            "ci95": [
+              0.00390625,
+              0.03125
+            ]
+          },
+          "middle": {
+            "7": {
+              "reached_rate_difference": 0.0,
+              "reached_rate_ci95": [
+                0.0,
+                0.0
+              ],
+              "both_snapshots": 256,
+              "conditional_median_delta": {
+                "tier": 0.0,
+                "total_atk_hp": 1.0
+              }
+            },
+            "8": {
+              "reached_rate_difference": 0.0,
+              "reached_rate_ci95": [
+                0.0,
+                0.0
+              ],
+              "both_snapshots": 256,
+              "conditional_median_delta": {
+                "tier": 0.0,
+                "total_atk_hp": 0.0
+              }
+            },
+            "9": {
+              "reached_rate_difference": -0.015625,
+              "reached_rate_ci95": [
+                -0.03515625,
+                0.0
+              ],
+              "both_snapshots": 249,
+              "conditional_median_delta": {
+                "tier": 0.0,
+                "total_atk_hp": 4.0
+              }
+            }
+          },
+          "rate_differences": {
+            "first": {
+              "estimate": 0.015625,
+              "ci95": [
+                0.00390625,
+                0.03125
+              ]
+            },
+            "top4": {
+              "estimate": 0.06640625,
+              "ci95": [
+                -0.00390625,
+                0.13671875
+              ]
+            },
+            "eighth": {
+              "estimate": -0.0078125,
+              "ci95": [
+                -0.05859375,
+                0.04296875
+              ]
+            }
+          },
+          "upgrade_rate_differences": {
+            "voluntary_upgrade_ever": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            },
+            "voluntary_upgrade_by_t9": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_reached": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_end_snapshots": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 10000
+            }
+          }
+        },
+        "29003": {
+          "mean_placement_difference": 1.22265625,
+          "ci95": [
+            1.02734375,
+            1.41796875
+          ],
+          "top4_rate_difference": -0.16015625,
+          "eighth_rate_difference": 0.26171875,
+          "better_equal_worse": [
+            36,
+            43,
+            177
+          ],
+          "first_rate_difference": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "middle": {
+            "7": {
+              "reached_rate_difference": 0.0,
+              "reached_rate_ci95": [
+                0.0,
+                0.0
+              ],
+              "both_snapshots": 256,
+              "conditional_median_delta": {
+                "tier": 1.0,
+                "total_atk_hp": -32.0
+              }
+            },
+            "8": {
+              "reached_rate_difference": -0.0078125,
+              "reached_rate_ci95": [
+                -0.01953125,
+                0.0
+              ],
+              "both_snapshots": 254,
+              "conditional_median_delta": {
+                "tier": 1.0,
+                "total_atk_hp": -36.0
+              }
+            },
+            "9": {
+              "reached_rate_difference": -0.1015625,
+              "reached_rate_ci95": [
+                -0.140625,
+                -0.06640625
+              ],
+              "both_snapshots": 229,
+              "conditional_median_delta": {
+                "tier": 1.0,
+                "total_atk_hp": -46.0
+              }
+            }
+          },
+          "rate_differences": {
+            "first": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "top4": {
+              "estimate": -0.16015625,
+              "ci95": [
+                -0.21484375,
+                -0.1015625
+              ]
+            },
+            "eighth": {
+              "estimate": 0.26171875,
+              "ci95": [
+                0.203125,
+                0.32421875
+              ]
+            }
+          },
+          "upgrade_rate_differences": {
+            "voluntary_upgrade_ever": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_draws": 10000
+            },
+            "voluntary_upgrade_by_t9": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_reached": {
+              "estimate": -1.0,
+              "ci95": [
+                -1.0,
+                -1.0
+              ],
+              "valid_draws": 10000
+            },
+            "r9_tier1_among_end_snapshots": {
+              "estimate": -1.0,
+              "ci95": [
+                -1.0,
+                -1.0
+              ],
+              "valid_draws": 10000
+            }
+          }
+        }
+      },
+      "ordered_lobby_sha256": "7cf350e15e9b7de5e4588de85fea3417d28b6fa7ef06b2b326355e5148f4a6fc"
+    }
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "scope": "Historical reference only. Excluded from Stage 1 validation selection and promotion.",
+  "rule_scope": "Same simplified Stage 1 seat-0 vs seven native scripts.",
+  "stage1_discovery_seeds": {
+    "initial": 872000000,
+    "extension": 873000000
+  },
+  "comparison_scope": "Paired first full simulator lobbies, 128 per discovery batch. No confirmation records read.",
+  "precision": "Historical models use CPU FP32 without autocast; formal curriculum evaluation uses CUDA BF16 autocast. Near ties can choose different actions and propagate to differing placements.",
+  "input_hashes": {
+    "A1": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+    "G1": "c8167b18628c7bce01e87a6d92aeb795fc5e7a575f5725e9234d3ff7cb48ac1f",
+    "script-3M": "e0357195415eb95c5c8dc6c645d876e762b81b13011f2ddc7e3ee1ddc1f4d958"
+  },
+  "cohorts": {
+    "initial": {
+      "script": {
+        "summary": {
+          "games": 128,
+          "mean": 4.3515625,
+          "mean_ci95": [
+            3.9375,
+            4.765625
+          ],
+          "top4": 66,
+          "eighth": 18,
+          "rank_counts": {
+            "1": 20,
+            "2": 18,
+            "3": 14,
+            "4": 14,
+            "5": 19,
+            "6": 11,
+            "7": 14,
+            "8": 18
+          },
+          "actions": 16812,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "b786f4cff23e9c07f9dab7a04107d4d98a8ebd0fd7f50ad3b5e0b376ad896371",
+        "active_seconds": 4.059337400001823
+      },
+      "A1": {
+        "summary": {
+          "games": 128,
+          "mean": 5.7578125,
+          "mean_ci95": [
+            5.4609375,
+            6.039257812499997
+          ],
+          "top4": 35,
+          "eighth": 26,
+          "rank_counts": {
+            "1": 0,
+            "2": 3,
+            "3": 13,
+            "4": 19,
+            "5": 17,
+            "6": 27,
+            "7": 23,
+            "8": 26
+          },
+          "actions": 19270,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "a384103fea58c5aea1d71c54f5f33d393b58b40d61e88bf3ae3ebc572d6492e2",
+        "active_seconds": 26.18460549999145,
+        "paired_vs_script": {
+          "mean_placement_difference": 1.40625,
+          "ci95": [
+            0.9296875,
+            1.890625
+          ],
+          "top4_rate_difference": -0.2421875,
+          "eighth_rate_difference": 0.0625,
+          "better_equal_worse": [
+            31,
+            19,
+            78
+          ]
+        }
+      },
+      "G1": {
+        "summary": {
+          "games": 128,
+          "mean": 5.0859375,
+          "mean_ci95": [
+            4.7890625,
+            5.390625
+          ],
+          "top4": 52,
+          "eighth": 15,
+          "rank_counts": {
+            "1": 0,
+            "2": 7,
+            "3": 21,
+            "4": 24,
+            "5": 23,
+            "6": 23,
+            "7": 15,
+            "8": 15
+          },
+          "actions": 25484,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "3e08e480545d173d52c39111e454c949c911cdbdfea61afcfd28b352da851ae3",
+        "active_seconds": 32.86521370000264,
+        "paired_vs_script": {
+          "mean_placement_difference": 0.734375,
+          "ci95": [
+            0.2265625,
+            1.2578125
+          ],
+          "top4_rate_difference": -0.109375,
+          "eighth_rate_difference": -0.0234375,
+          "better_equal_worse": [
+            43,
+            19,
+            66
+          ]
+        }
+      },
+      "script-3M": {
+        "summary": {
+          "games": 128,
+          "mean": 3.546875,
+          "mean_ci95": [
+            3.21875,
+            3.890625
+          ],
+          "top4": 96,
+          "eighth": 9,
+          "rank_counts": {
+            "1": 16,
+            "2": 27,
+            "3": 32,
+            "4": 21,
+            "5": 10,
+            "6": 9,
+            "7": 4,
+            "8": 9
+          },
+          "actions": 53223,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "7677b1e238aaf2558974b3e41eb68abd927c4e417ee8051cc040ddf2a789f96e",
+        "active_seconds": 60.42228109999269,
+        "paired_vs_script": {
+          "mean_placement_difference": -0.8046875,
+          "ci95": [
+            -1.3359375,
+            -0.265625
+          ],
+          "top4_rate_difference": 0.234375,
+          "eighth_rate_difference": -0.0703125,
+          "better_equal_worse": [
+            65,
+            18,
+            45
+          ]
+        }
+      },
+      "native_script_exact_stage1_reference": true,
+      "script-3M_vs_A1": {
+        "mean_placement_difference": -2.2109375,
+        "ci95": [
+          -2.6171875,
+          -1.78125
+        ],
+        "top4_rate_difference": 0.4765625,
+        "eighth_rate_difference": -0.1328125,
+        "better_equal_worse": [
+          98,
+          17,
+          13
+        ]
+      },
+      "script-3M_vs_G1": {
+        "mean_placement_difference": -1.5390625,
+        "ci95": [
+          -1.8828125,
+          -1.1951171875000028
+        ],
+        "top4_rate_difference": 0.34375,
+        "eighth_rate_difference": -0.046875,
+        "better_equal_worse": [
+          94,
+          18,
+          16
+        ]
+      }
+    },
+    "extension": {
+      "script": {
+        "summary": {
+          "games": 128,
+          "mean": 4.4921875,
+          "mean_ci95": [
+            4.1171875,
+            4.867382812499997
+          ],
+          "top4": 64,
+          "eighth": 13,
+          "rank_counts": {
+            "1": 13,
+            "2": 17,
+            "3": 18,
+            "4": 16,
+            "5": 15,
+            "6": 21,
+            "7": 15,
+            "8": 13
+          },
+          "actions": 17188,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "16f8e52425f0221f8ef0627fdb96051336bded32c0e1c62b73da4c23fd433fce",
+        "active_seconds": 3.2562501999927917
+      },
+      "A1": {
+        "summary": {
+          "games": 128,
+          "mean": 5.8359375,
+          "mean_ci95": [
+            5.5390625,
+            6.140625
+          ],
+          "top4": 31,
+          "eighth": 30,
+          "rank_counts": {
+            "1": 0,
+            "2": 5,
+            "3": 10,
+            "4": 16,
+            "5": 25,
+            "6": 16,
+            "7": 26,
+            "8": 30
+          },
+          "actions": 20092,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "7640e8f7c1afaf06c18c2bf0fd943d66532aa489e0cc6bd79508047c156d66fc",
+        "active_seconds": 23.87625560000015,
+        "paired_vs_script": {
+          "mean_placement_difference": 1.34375,
+          "ci95": [
+            0.875,
+            1.8125
+          ],
+          "top4_rate_difference": -0.2578125,
+          "eighth_rate_difference": 0.1328125,
+          "better_equal_worse": [
+            29,
+            17,
+            82
+          ]
+        }
+      },
+      "G1": {
+        "summary": {
+          "games": 128,
+          "mean": 5.2890625,
+          "mean_ci95": [
+            4.9453125,
+            5.6328125
+          ],
+          "top4": 49,
+          "eighth": 23,
+          "rank_counts": {
+            "1": 1,
+            "2": 11,
+            "3": 17,
+            "4": 20,
+            "5": 18,
+            "6": 17,
+            "7": 21,
+            "8": 23
+          },
+          "actions": 25512,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "64e95ae446bab0edbb6a95acedadb9a50b08f22c97057030f45b0b2190104950",
+        "active_seconds": 27.809864499999094,
+        "paired_vs_script": {
+          "mean_placement_difference": 0.796875,
+          "ci95": [
+            0.28125,
+            1.328125
+          ],
+          "top4_rate_difference": -0.1171875,
+          "eighth_rate_difference": 0.078125,
+          "better_equal_worse": [
+            44,
+            18,
+            66
+          ]
+        }
+      },
+      "script-3M": {
+        "summary": {
+          "games": 128,
+          "mean": 3.546875,
+          "mean_ci95": [
+            3.234375,
+            3.8671875
+          ],
+          "top4": 91,
+          "eighth": 6,
+          "rank_counts": {
+            "1": 16,
+            "2": 26,
+            "3": 29,
+            "4": 20,
+            "5": 20,
+            "6": 6,
+            "7": 5,
+            "8": 6
+          },
+          "actions": 53444,
+          "rejected": 0,
+          "outside_mask": 0
+        },
+        "raw_sha256": "4452c6f3629b66cb91e60468c76020ed129e15236e0ff85870f9ce3dd5f41f98",
+        "active_seconds": 84.54432359999919,
+        "paired_vs_script": {
+          "mean_placement_difference": -0.9453125,
+          "ci95": [
+            -1.4140625,
+            -0.46875
+          ],
+          "top4_rate_difference": 0.2109375,
+          "eighth_rate_difference": -0.0546875,
+          "better_equal_worse": [
+            73,
+            16,
+            39
+          ]
+        }
+      },
+      "script-3M_vs_A1": {
+        "mean_placement_difference": -2.2890625,
+        "ci95": [
+          -2.6953125,
+          -1.8984375
+        ],
+        "top4_rate_difference": 0.46875,
+        "eighth_rate_difference": -0.1875,
+        "better_equal_worse": [
+          100,
+          15,
+          13
+        ]
+      },
+      "script-3M_vs_G1": {
+        "mean_placement_difference": -1.7421875,
+        "ci95": [
+          -2.125,
+          -1.3515625
+        ],
+        "top4_rate_difference": 0.328125,
+        "eighth_rate_difference": -0.1328125,
+        "better_equal_worse": [
+          90,
+          23,
+          15
+        ]
+      }
+    }
+  },
+  "cross_backend_test": {
+    "training_seed": 19001,
+    "training_decisions": 1000000,
+    "discovery_seed": 872000000,
+    "cpu": {
+      "games": 128,
+      "mean": 3.625,
+      "mean_ci95": [
+        3.3828125,
+        3.875
+      ],
+      "top4": 97,
+      "eighth": 2,
+      "rank_counts": {
+        "1": 4,
+        "2": 24,
+        "3": 39,
+        "4": 30,
+        "5": 20,
+        "6": 4,
+        "7": 5,
+        "8": 2
+      },
+      "actions": 40724,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "gpu": {
+      "games": 128,
+      "mean": 3.7421875,
+      "mean_ci95": [
+        3.4921875,
+        4.0078125
+      ],
+      "top4": 94,
+      "eighth": 2,
+      "rank_counts": {
+        "1": 3,
+        "2": 27,
+        "3": 29,
+        "4": 35,
+        "5": 19,
+        "6": 7,
+        "7": 6,
+        "8": 2
+      },
+      "actions": 40549,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "matches": 94,
+    "full_record_matches": 75,
+    "paired_cpu_minus_gpu": {
+      "mean_placement_difference": -0.1171875,
+      "ci95": [
+        -0.2734375,
+        0.0390625
+      ],
+      "top4_rate_difference": 0.0234375,
+      "eighth_rate_difference": 0.0,
+      "better_equal_worse": [
+        19,
+        94,
+        15
+      ]
+    },
+    "cpu_raw_sha256": "842a353351e17fce1f2125a375e8a603dadd351b52329ab417c314350239fb45",
+    "gpu_raw_sha256": "82937fcbecf0756b316d1648c6ba9a873df00b0999ed1a4c3bfb3f02d7689964",
+    "scope": "This checkpoint and this discovery batch. Greedy trajectory divergence is backend-specific; a one-checkpoint retest neither establishes nor invalidates agreement elsewhere."
+  }
+}

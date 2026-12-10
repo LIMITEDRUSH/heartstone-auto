@@ -1,0 +1,4639 @@
+{
+  "archive_version": "37.2.0.0",
+  "scope": "solo streams containing Season 15 content",
+  "deduplication": "SHA-256 of the framed packet stream",
+  "overlap_key": "turn, opponent hero and ordered visible card ID, attack, HP and Golden flag",
+  "games": 8,
+  "boards": 91,
+  "games_with_exam_overlap": 8,
+  "matched_boards": 91,
+  "tier_disagreements": 0,
+  "matched_minions": 435,
+  "resilient_minions": 17,
+  "resilient_disagreements": 0,
+  "master_thief_streams": 0,
+  "ordinary_thief_streams": 1,
+  "role": "independent decoder cross-check; overlapping games are never additional training data",
+  "replays": {
+    "59e1a8419e4b6b9a44e33b467fde711a653fcad57470d9d484bbfc2e7fd2d39b": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "TB_BaconShop_HERO_39_SKIN_F",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_400",
+              "atk": 2,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "BG21_HERO_030_SKIN_G",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG21_HERO_030t",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "BG37_HERO_301",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG33_886",
+              "atk": 6,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG29_611",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 4,
+          "hero": "BG32_HERO_002",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_432",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG26_146",
+              "atk": 2,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG36_354",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG26_159",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG26_159",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 6,
+          "hero": "BG20_HERO_202_SKIN_D",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG33_821",
+              "atk": 8,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG34_Giant_589",
+              "atk": 15,
+              "hp": 12,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG25_032",
+              "atk": 4,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG36_520",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG27_005",
+              "atk": 18,
+              "hp": 26,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_238_G",
+              "atk": 17,
+              "hp": 10,
+              "golden": true,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BGS_121",
+              "atk": 7,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 7,
+          "hero": "BG34_HERO_004",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_016",
+              "atk": 13,
+              "hp": 13,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG29_611",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG29_503",
+              "atk": 5,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG34_Giant_604",
+              "atk": 6,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG_TTN_401",
+              "atk": 22,
+              "hp": 30,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 8,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_521",
+              "atk": 42,
+              "hp": 39,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG31_818",
+              "atk": 40,
+              "hp": 41,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG31_818",
+              "atk": 31,
+              "hp": 32,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG31_330",
+              "atk": 29,
+              "hp": 28,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_516",
+              "atk": 6,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG_LOE_077",
+              "atk": 5,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG_BOT_911",
+              "atk": 27,
+              "hp": 33,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 9,
+          "hero": "BG21_HERO_030_SKIN_G",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG33_809",
+              "atk": 47,
+              "hp": 10,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG21_HERO_030t",
+              "atk": 55,
+              "hp": 23,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_Giant_911",
+              "atk": 49,
+              "hp": 19,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_018",
+              "atk": 53,
+              "hp": 23,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_019_G",
+              "atk": 8,
+              "hp": 8,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_178",
+              "atk": 6,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_171",
+              "atk": 10,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        }
+      ],
+      "matches_frozen_boards": 8,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    },
+    "dbff3bc0dbb93b9c6e713ff1cd2f075db77f5a01e1a2cf646caf400b561fcf7a": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_001",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "TB_BaconShop_HERO_43",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_814",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "BG22_HERO_002",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGFYM_002t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 4,
+          "hero": "BG37_HERO_301",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_432",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG21_015",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "BG24_HERO_204_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_814",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG31_149",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "VENOMOUS",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG29_611",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG29_300_G",
+              "atk": 6,
+              "hp": 13,
+              "golden": true,
+              "keywords": [
+                "TAUNT",
+                "VENOMOUS",
+                "RESILIENT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 6,
+          "hero": "TB_BaconShop_HERO_12",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_620",
+              "atk": 5,
+              "hp": 10,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG31_149",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_009_G",
+              "atk": 4,
+              "hp": 4,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_Giant_805",
+              "atk": 5,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG29_300",
+              "atk": 3,
+              "hp": 7,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_862",
+              "atk": 5,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 7,
+          "hero": "BG26_HERO_102",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_814",
+              "atk": 24,
+              "hp": 16,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG35_814",
+              "atk": 25,
+              "hp": 7,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG29_611",
+              "atk": 18,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_Giant_805",
+              "atk": 15,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG33_890t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG33_890t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG_BOT_911",
+              "atk": 30,
+              "hp": 14,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 8,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_304",
+              "atk": 4,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_Giant_306",
+              "atk": 22,
+              "hp": 22,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG31_177",
+              "atk": 3,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_001",
+              "atk": 5,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_001",
+              "atk": 5,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG_TTN_401",
+              "atk": 14,
+              "hp": 11,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG37_019",
+              "atk": 83,
+              "hp": 82,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 9,
+          "hero": "TB_BaconShop_HERO_43",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG32_822",
+              "atk": 162,
+              "hp": 152,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_Giant_307",
+              "atk": 38,
+              "hp": 38,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG34_634_Gt",
+              "atk": 46,
+              "hp": 42,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_Giant_826",
+              "atk": 21,
+              "hp": 17,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG_LOE_077",
+              "atk": 14,
+              "hp": 12,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG35_883",
+              "atk": 24,
+              "hp": 16,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 10,
+          "hero": "BG37_HERO_301",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_Giant_401",
+              "atk": 32,
+              "hp": 43,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_012",
+              "atk": 59,
+              "hp": 100,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_012",
+              "atk": 169,
+              "hp": 304,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_011",
+              "atk": 105,
+              "hp": 166,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_Giant_306",
+              "atk": 153,
+              "hp": 260,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG31_301",
+              "atk": 81,
+              "hp": 141,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 11,
+          "hero": "BG26_HERO_102",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_071",
+              "atk": 174,
+              "hp": 102,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_176",
+              "atk": 94,
+              "hp": 85,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN",
+                "VENOMOUS",
+                "RESILIENT",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_Giant_805_G",
+              "atk": 91,
+              "hp": 80,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG33_809",
+              "atk": 74,
+              "hp": 58,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG33_809",
+              "atk": 34,
+              "hp": 27,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_019",
+              "atk": 71,
+              "hp": 63,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BGS_012",
+              "atk": 48,
+              "hp": 31,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        }
+      ],
+      "matches_frozen_boards": 11,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    },
+    "ca71e5f84245fc0d585c4d0cacf0c5eace2646d361f96b4648b47999165def1f": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG28_590",
+              "atk": 1,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "BG21_HERO_010_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_098",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "BG36_HERO_101",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_098",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG36_354",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_400",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 4,
+          "hero": "BG34_HERO_000",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG33_924",
+              "atk": 1,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG26_963",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_400",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "TB_BaconShop_HERO_23_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_521",
+              "atk": 6,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_009",
+              "atk": 14,
+              "hp": 10,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG27_000",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_325",
+              "atk": 5,
+              "hp": 11,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 6,
+          "hero": "TB_BaconShop_HERO_43",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG34_Giant_585",
+              "atk": 8,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG35_814",
+              "atk": 11,
+              "hp": 15,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG32_236",
+              "atk": 2,
+              "hp": 2,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG27_000",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_009",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG26_963",
+              "atk": 4,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG28_590",
+              "atk": 6,
+              "hp": 13,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 7,
+          "hero": "BG36_HERO_000",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_512",
+              "atk": 5,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_512",
+              "atk": 5,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG36_116",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG36_116",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG36_110",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_050",
+              "atk": 5,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_525",
+              "atk": 4,
+              "hp": 10,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 8,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG32_821",
+              "atk": 42,
+              "hp": 41,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG29_813",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_Giant_306",
+              "atk": 38,
+              "hp": 38,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG35_814",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_324",
+              "atk": 10,
+              "hp": 10,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG36_245",
+              "atk": 2,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_314",
+              "atk": 1,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 9,
+          "hero": "BG21_HERO_010_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_514",
+              "atk": 34,
+              "hp": 21,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_515",
+              "atk": 12,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_521",
+              "atk": 146,
+              "hp": 82,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG36_311_G",
+              "atk": 244,
+              "hp": 130,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG32_821",
+              "atk": 114,
+              "hp": 62,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_Giant_524",
+              "atk": 181,
+              "hp": 132,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG37_510",
+              "atk": 34,
+              "hp": 29,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 10,
+          "hero": "TB_BaconShop_HERO_43",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG34_Giant_585",
+              "atk": 199,
+              "hp": 218,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_304",
+              "atk": 30,
+              "hp": 28,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG34_Giant_064",
+              "atk": 13,
+              "hp": 28,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG36_245",
+              "atk": 31,
+              "hp": 26,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG_LOE_077",
+              "atk": 25,
+              "hp": 19,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 13,
+          "hero": "BG34_HERO_000",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG32_821",
+              "atk": 563,
+              "hp": 1390,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_Giant_400",
+              "atk": 658,
+              "hp": 1901,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_Giant_400",
+              "atk": 686,
+              "hp": 2025,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_304",
+              "atk": 633,
+              "hp": 1919,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG33_924",
+              "atk": 666,
+              "hp": 1841,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG26_ICC_901_G",
+              "atk": 12,
+              "hp": 34,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_306",
+              "atk": 832,
+              "hp": 2314,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 14,
+          "hero": "BG21_HERO_010_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_521_G",
+              "atk": 480,
+              "hp": 264,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_514",
+              "atk": 322,
+              "hp": 175,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_515",
+              "atk": 306,
+              "hp": 163,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG36_311_G",
+              "atk": 528,
+              "hp": 279,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_Giant_524",
+              "atk": 557,
+              "hp": 385,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_054",
+              "atk": 185,
+              "hp": 101,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_510",
+              "atk": 318,
+              "hp": 178,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        }
+      ],
+      "matches_frozen_boards": 12,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    },
+    "58ffeac465198a8084aa38c6b659fbdbb2a6d81a5353be834d15e75b7c6c1cda": {
+      "boards": [
+        {
+          "turn": 2,
+          "hero": "BG28_HERO_400_SKIN_B",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_432",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG36_354",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "TB_BaconShop_HERO_15",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_001",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG_CFM_315",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG26_800",
+              "atk": 4,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 4,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_004",
+              "atk": 9,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BGS_004",
+              "atk": 7,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_005",
+              "atk": 1,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "TB_BaconShop_HERO_34",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG20_104",
+              "atk": 2,
+              "hp": 7,
+              "golden": false,
+              "keywords": [
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG32_891",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 6,
+          "hero": "TB_BaconShop_HERO_10",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_078",
+              "atk": 10,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG36_730",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG26_800",
+              "atk": 6,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG27_084",
+              "atk": 5,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BGS_004",
+              "atk": 5,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG29_300",
+              "atk": 8,
+              "hp": 11,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 7,
+          "hero": "BG23_HERO_306",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_078",
+              "atk": 15,
+              "hp": 22,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_005",
+              "atk": 22,
+              "hp": 29,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG36_730",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG36_730",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG32_873",
+              "atk": 16,
+              "hp": 18,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG36_854",
+              "atk": 8,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG35_432",
+              "atk": 11,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 8,
+          "hero": "BG37_HERO_301",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG31_871_G",
+              "atk": 39,
+              "hp": 16,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BGS_004",
+              "atk": 43,
+              "hp": 51,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG32_873",
+              "atk": 4,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_Giant_805",
+              "atk": 10,
+              "hp": 11,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG34_PreMadeChamp_011",
+              "atk": 23,
+              "hp": 29,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_006",
+              "atk": 33,
+              "hp": 32,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "RESILIENT"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 9,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_006",
+              "atk": 20,
+              "hp": 27,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "TB_BaconUps_079",
+              "atk": 80,
+              "hp": 78,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG26_174",
+              "atk": 21,
+              "hp": 81,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_006",
+              "atk": 7,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG32_892",
+              "atk": 8,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_007",
+              "atk": 81,
+              "hp": 134,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_892",
+              "atk": 10,
+              "hp": 10,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 10,
+          "hero": "TB_BaconShop_HERO_15",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG_TTN_401",
+              "atk": 30,
+              "hp": 23,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG_TTN_401",
+              "atk": 57,
+              "hp": 34,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_019",
+              "atk": 41,
+              "hp": 31,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_018",
+              "atk": 58,
+              "hp": 56,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_Giant_533",
+              "atk": 24,
+              "hp": 16,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG33_809",
+              "atk": 35,
+              "hp": 16,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG37_323",
+              "atk": 17,
+              "hp": 15,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 12,
+          "hero": "BG23_HERO_306",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_Giant_502",
+              "atk": 255,
+              "hp": 284,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG32_873",
+              "atk": 280,
+              "hp": 346,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG26_524",
+              "atk": 9,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG26_524_G",
+              "atk": 299,
+              "hp": 331,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG31_871",
+              "atk": 194,
+              "hp": 195,
+              "golden": false,
+              "keywords": [
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG26_523",
+              "atk": 237,
+              "hp": 263,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_503",
+              "atk": 177,
+              "hp": 205,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 13,
+          "hero": "TB_BaconShop_HERO_15",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_071",
+              "atk": 43,
+              "hp": 22,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG_TTN_401",
+              "atk": 135,
+              "hp": 78,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_Giant_533",
+              "atk": 74,
+              "hp": 42,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_019_G",
+              "atk": 100,
+              "hp": 64,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_018_G",
+              "atk": 123,
+              "hp": 97,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG33_809_G",
+              "atk": 91,
+              "hp": 45,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG37_178_G",
+              "atk": 46,
+              "hp": 28,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 14,
+          "hero": "BG28_HERO_400_SKIN_B",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_Giant_901",
+              "atk": 3233,
+              "hp": 1268,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG32_821",
+              "atk": 1099,
+              "hp": 1092,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG34_Giant_072_G",
+              "atk": 1054,
+              "hp": 1081,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG36_640",
+              "atk": 842,
+              "hp": 872,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG35_883_G",
+              "atk": 3289,
+              "hp": 1321,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG36_640",
+              "atk": 3259,
+              "hp": 1989,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            }
+          ],
+          "tier": 6
+        }
+      ],
+      "matches_frozen_boards": 12,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": true
+    },
+    "1a4de3fcd387aa14cdda64bb2f9bc796ff4a559c4e1e28152acceb301ac0fd1b": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "BG36_HERO_002",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG_CFM_315",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG_CFM_315t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "TB_BaconShop_HERO_33",
+          "minions": [
+            {
+              "position": 1,
+              "card": "TB_BaconShop_HP_033t",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "VENOMOUS"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG_CFM_315",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG_CFM_315t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "TB_BaconShop_HERO_16",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG33_822",
+              "atk": 4,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_015",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG_CFM_315t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 4,
+          "hero": "BG34_HERO_002",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_119",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG31_818",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG36_520",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_031",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "BG24_HERO_204_SKIN_E",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_116",
+              "atk": 2,
+              "hp": 5,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG36_110",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG27_000",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG_CFM_315",
+              "atk": 1,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "RESILIENT"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG32_236",
+              "atk": 2,
+              "hp": 2,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG24_715",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 6,
+          "hero": "BG26_HERO_104",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_016",
+              "atk": 12,
+              "hp": 13,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_001",
+              "atk": 6,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BGS_115t_G",
+              "atk": 6,
+              "hp": 6,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_322",
+              "atk": 5,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG35_432",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 7,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_204",
+              "atk": 3,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_031_G",
+              "atk": 61,
+              "hp": 61,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG25_032",
+              "atk": 24,
+              "hp": 22,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG25_032",
+              "atk": 18,
+              "hp": 16,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_015",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG34_Giant_067",
+              "atk": 10,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_888",
+              "atk": 8,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 8,
+          "hero": "BG36_HERO_002",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_521",
+              "atk": 4,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BGS_078",
+              "atk": 9,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_Giant_524",
+              "atk": 13,
+              "hp": 14,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_050",
+              "atk": 1,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG36_113",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG36_113",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG37_326",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 9,
+          "hero": "BG24_HERO_204_SKIN_E",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_Giant_531",
+              "atk": 7,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_514",
+              "atk": 5,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG36_113",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG36_113",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG22_402",
+              "atk": 10,
+              "hp": 10,
+              "golden": false,
+              "keywords": [
+                "VENOMOUS"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_054",
+              "atk": 2,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_521",
+              "atk": 27,
+              "hp": 29,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 10,
+          "hero": "TB_BaconShop_HERO_16",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_324",
+              "atk": 38,
+              "hp": 34,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG33_822",
+              "atk": 89,
+              "hp": 70,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_324",
+              "atk": 76,
+              "hp": 64,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG33_826",
+              "atk": 169,
+              "hp": 140,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG33_825",
+              "atk": 52,
+              "hp": 32,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG33_823",
+              "atk": 69,
+              "hp": 45,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "WINDFURY"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 11,
+          "hero": "TB_BaconShop_HERO_33",
+          "minions": [
+            {
+              "position": 1,
+              "card": "TB_BaconShop_HP_033t",
+              "atk": 60,
+              "hp": 54,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN",
+                "VENOMOUS",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG36_352",
+              "atk": 636,
+              "hp": 643,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG34_858",
+              "atk": 71,
+              "hp": 76,
+              "golden": false,
+              "keywords": [
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG23_318",
+              "atk": 6,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG_LOE_077",
+              "atk": 38,
+              "hp": 38,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_888",
+              "atk": 47,
+              "hp": 49,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_888",
+              "atk": 211,
+              "hp": 211,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 12,
+          "hero": "BG34_HERO_002",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG26_817_G",
+              "atk": 1669,
+              "hp": 3917,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_Giant_891",
+              "atk": 320,
+              "hp": 384,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 13,
+          "hero": "BG26_HERO_104",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_014",
+              "atk": 82,
+              "hp": 77,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "TB_BaconUps_165",
+              "atk": 1002,
+              "hp": 1004,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_016_G",
+              "atk": 933,
+              "hp": 937,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_888",
+              "atk": 992,
+              "hp": 992,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_888",
+              "atk": 1009,
+              "hp": 1009,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_Giant_835_G",
+              "atk": 870,
+              "hp": 871,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_835_G",
+              "atk": 859,
+              "hp": 860,
+              "golden": true,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        }
+      ],
+      "matches_frozen_boards": 13,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    },
+    "569550cb7086f24b4e4dc1ba65d3ed1499ba097622d3f34659b893f4a4df7534": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "BG31_HERO_005",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_238",
+              "atk": 6,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "TB_BaconShop_HERO_36",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG25_001",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "TB_BaconShop_HERO_94",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_031",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG31_149",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_238",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 4,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_238",
+              "atk": 6,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_041",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG36_520",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "BG34_HERO_000",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG28_309",
+              "atk": 6,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG28_590",
+              "atk": 9,
+              "hp": 12,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_041",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG25_011",
+              "atk": 2,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 6,
+          "hero": "BG20_HERO_242_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG31_149",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG21_015",
+              "atk": 11,
+              "hp": 10,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG21_015",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG26_963",
+              "atk": 5,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_Giant_306",
+              "atk": 7,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG_CFM_315t",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_238",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 7,
+          "hero": "TB_BaconShop_HERO_35",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG25_010",
+              "atk": 6,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG34_Giant_208",
+              "atk": 9,
+              "hp": 10,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG33_924",
+              "atk": 4,
+              "hp": 12,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG26_805",
+              "atk": 7,
+              "hp": 15,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_039",
+              "atk": 6,
+              "hp": 11,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG25_354",
+              "atk": 2,
+              "hp": 11,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG25_001",
+              "atk": 2,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 8,
+          "hero": "BG31_HERO_005",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_008",
+              "atk": 7,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_870",
+              "atk": 6,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG34_Giant_001",
+              "atk": 6,
+              "hp": 8,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG25_001",
+              "atk": 3,
+              "hp": 5,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG33_823",
+              "atk": 4,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_871",
+              "atk": 6,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_876",
+              "atk": 5,
+              "hp": 12,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 9,
+          "hero": "TB_BaconShop_HERO_36",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG34_694",
+              "atk": 6,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "REBORN",
+                "VENOMOUS",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_871_G",
+              "atk": 16,
+              "hp": 14,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_312_G",
+              "atk": 15,
+              "hp": 20,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG34_Giant_035",
+              "atk": 9,
+              "hp": 16,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG25_001",
+              "atk": 7,
+              "hp": 5,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG25_354",
+              "atk": 7,
+              "hp": 14,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "VENOMOUS",
+                "RESILIENT",
+                "WINDFURY"
+              ]
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 10,
+          "hero": "TB_BaconShop_HERO_94",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG21_015",
+              "atk": 155,
+              "hp": 187,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_304",
+              "atk": 54,
+              "hp": 58,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_304",
+              "atk": 65,
+              "hp": 71,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG34_633",
+              "atk": 8,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BGS_008",
+              "atk": 9,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG26_ICC_901",
+              "atk": 50,
+              "hp": 54,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_Giant_892",
+              "atk": 10,
+              "hp": 10,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 11,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "TB_BaconUps_135",
+              "atk": 211,
+              "hp": 243,
+              "golden": true,
+              "keywords": [
+                "REBORN",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG_LOE_077",
+              "atk": 18,
+              "hp": 51,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG33_825",
+              "atk": 12,
+              "hp": 20,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG37_330_G",
+              "atk": 43,
+              "hp": 87,
+              "golden": true,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG33_823_G",
+              "atk": 39,
+              "hp": 73,
+              "golden": true,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG25_354",
+              "atk": 13,
+              "hp": 48,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN",
+                "VENOMOUS",
+                "RESILIENT",
+                "WINDFURY"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 12,
+          "hero": "BG20_HERO_242_SKIN_C",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_Giant_400",
+              "atk": 273,
+              "hp": 371,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG32_821",
+              "atk": 193,
+              "hp": 274,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG21_015_G",
+              "atk": 244,
+              "hp": 289,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_Giant_306",
+              "atk": 403,
+              "hp": 477,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG26_ICC_901",
+              "atk": 20,
+              "hp": 34,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG_LOE_077",
+              "atk": 23,
+              "hp": 35,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG24_500",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 13,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "TB_BaconUps_135",
+              "atk": 227,
+              "hp": 291,
+              "golden": true,
+              "keywords": [
+                "REBORN",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_330_G",
+              "atk": 93,
+              "hp": 246,
+              "golden": true,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG33_823_G",
+              "atk": 47,
+              "hp": 113,
+              "golden": true,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG25_354",
+              "atk": 31,
+              "hp": 90,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN",
+                "VENOMOUS",
+                "RESILIENT",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG25_354",
+              "atk": 3,
+              "hp": 17,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 14,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "TB_BaconUps_135",
+              "atk": 227,
+              "hp": 297,
+              "golden": true,
+              "keywords": [
+                "REBORN",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_330_G",
+              "atk": 101,
+              "hp": 265,
+              "golden": true,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG25_354",
+              "atk": 3,
+              "hp": 17,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG25_354",
+              "atk": 31,
+              "hp": 96,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN",
+                "VENOMOUS",
+                "RESILIENT",
+                "WINDFURY"
+              ]
+            }
+          ],
+          "tier": 6
+        }
+      ],
+      "matches_frozen_boards": 14,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    },
+    "cc0fc929ca40dfe39541682fbf451be16fc55916c59ab81874e9d3ea1cfe361a": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "BG23_HERO_303_SKIN_D",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG35_814",
+              "atk": 3,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "TB_BaconShop_HERO_15",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG29_611",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "TB_BaconShop_HERO_16",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_763",
+              "atk": 5,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_051",
+              "atk": 6,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BGFYM_002t",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 4,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG34_856",
+              "atk": 5,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG_TTN_401",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG28_590",
+              "atk": 4,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "BG36_HERO_105",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_521",
+              "atk": 2,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG36_116",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG36_110",
+              "atk": 2,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_031",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_031",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG30_103",
+              "atk": 2,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 6,
+          "hero": "TB_BaconShop_HERO_92",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_521",
+              "atk": 6,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG36_521",
+              "atk": 6,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_314",
+              "atk": 11,
+              "hp": 17,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG34_Giant_589",
+              "atk": 5,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG26_963",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_238",
+              "atk": 3,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG_BOT_911",
+              "atk": 2,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 7,
+          "hero": "TB_BaconShop_HERO_15",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_Giant_230",
+              "atk": 8,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_886",
+              "atk": 8,
+              "hp": 7,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_001",
+              "atk": 5,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_312",
+              "atk": 4,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG27_005",
+              "atk": 4,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG31_177",
+              "atk": 6,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 7,
+              "card": "BG37_887",
+              "atk": 31,
+              "hp": 35,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "VENOMOUS",
+                "RESILIENT"
+              ]
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 8,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_182",
+              "atk": 15,
+              "hp": 22,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG32_172",
+              "atk": 4,
+              "hp": 6,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_018",
+              "atk": 34,
+              "hp": 34,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_018",
+              "atk": 1,
+              "hp": 1,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_Giant_306",
+              "atk": 22,
+              "hp": 22,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BGS_012",
+              "atk": 3,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 9,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_304",
+              "atk": 93,
+              "hp": 64,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG34_Giant_580",
+              "atk": 91,
+              "hp": 46,
+              "golden": false,
+              "keywords": [
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG32_821",
+              "atk": 44,
+              "hp": 23,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG34_PreMadeChamp_022",
+              "atk": 44,
+              "hp": 28,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_Giant_306",
+              "atk": 50,
+              "hp": 27,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_Giant_307",
+              "atk": 68,
+              "hp": 54,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG32_821",
+              "atk": 77,
+              "hp": 44,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 10,
+          "hero": "TB_BaconShop_HERO_92",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_109",
+              "atk": 35,
+              "hp": 36,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_052",
+              "atk": 35,
+              "hp": 36,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_052",
+              "atk": 29,
+              "hp": 12,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_049",
+              "atk": 32,
+              "hp": 37,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG36_109",
+              "atk": 65,
+              "hp": 66,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG36_097",
+              "atk": 3,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG37_054",
+              "atk": 31,
+              "hp": 27,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 5
+        },
+        {
+          "turn": 11,
+          "hero": "TB_BaconShop_HERO_15",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_014",
+              "atk": 11,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_887",
+              "atk": 228,
+              "hp": 252,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_015",
+              "atk": 46,
+              "hp": 46,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN",
+                "VENOMOUS",
+                "RESILIENT",
+                "WINDFURY"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG26_175",
+              "atk": 18,
+              "hp": 18,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_016_G",
+              "atk": 42,
+              "hp": 34,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG34_Giant_066",
+              "atk": 7,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG35_883",
+              "atk": 20,
+              "hp": 12,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 12,
+          "hero": "BG30_HERO_304",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG32_821_G",
+              "atk": 806,
+              "hp": 484,
+              "golden": true,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG34_Giant_580",
+              "atk": 1119,
+              "hp": 659,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG34_PreMadeChamp_022",
+              "atk": 506,
+              "hp": 336,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_Giant_306_G",
+              "atk": 825,
+              "hp": 526,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG26_ICC_901_G",
+              "atk": 281,
+              "hp": 224,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_Giant_307",
+              "atk": 560,
+              "hp": 392,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG32_820",
+              "atk": 312,
+              "hp": 243,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 6
+        },
+        {
+          "turn": 13,
+          "hero": "BG36_HERO_105",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_521_G",
+              "atk": 1233,
+              "hp": 618,
+              "golden": true,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_052_G",
+              "atk": 857,
+              "hp": 476,
+              "golden": true,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_514",
+              "atk": 785,
+              "hp": 396,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "VENOMOUS"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG36_620",
+              "atk": 5,
+              "hp": 10,
+              "golden": false,
+              "keywords": [
+                "TAUNT"
+              ]
+            },
+            {
+              "position": 5,
+              "card": "BG37_051_G",
+              "atk": 643,
+              "hp": 328,
+              "golden": true,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 6,
+              "card": "BG37_510",
+              "atk": 273,
+              "hp": 139,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG25_354",
+              "atk": 209,
+              "hp": 111,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 6
+        }
+      ],
+      "matches_frozen_boards": 13,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    },
+    "7d05c04e1f3d250eb6f494cf8ef45feff77adfb02958aaebe367ef4a6d81838e": {
+      "boards": [
+        {
+          "turn": 1,
+          "hero": "BG34_HERO_001",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG26_146",
+              "atk": 6,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 1
+        },
+        {
+          "turn": 2,
+          "hero": "TB_BaconShop_HERO_68_SKIN_A",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG20_100",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 3,
+          "hero": "BG25_HERO_105_SKIN_E",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG32_236",
+              "atk": 12,
+              "hp": 2,
+              "golden": true,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG22_HERO_002_Buddy",
+              "atk": 7,
+              "hp": 4,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 2
+        },
+        {
+          "turn": 4,
+          "hero": "BG22_HERO_201_SKIN_E",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG36_520",
+              "atk": 3,
+              "hp": 2,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 2,
+              "card": "BG37_314",
+              "atk": 5,
+              "hp": 7,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG_BOT_911",
+              "atk": 2,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT"
+              ]
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 5,
+          "hero": "BG37_HERO_300",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG25_001",
+              "atk": 3,
+              "hp": 1,
+              "golden": false,
+              "keywords": [
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_322",
+              "atk": 5,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_326",
+              "atk": 5,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_041",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_041",
+              "atk": 4,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 6,
+          "hero": "BG37_HERO_301",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BGS_071",
+              "atk": 7,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG_DEEP_015",
+              "atk": 7,
+              "hp": 3,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG34_Giant_038",
+              "atk": 10,
+              "hp": 9,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_001",
+              "atk": 8,
+              "hp": 6,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 5,
+              "card": "BG37_400",
+              "atk": 6,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 6,
+              "card": "BG37_400",
+              "atk": 6,
+              "hp": 5,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 7,
+              "card": "BG24_715",
+              "atk": 5,
+              "hp": 3,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 3
+        },
+        {
+          "turn": 7,
+          "hero": "BG23_HERO_306",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG37_018",
+              "atk": 13,
+              "hp": 5,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG37_Giant_533",
+              "atk": 15,
+              "hp": 15,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 3,
+              "card": "BG37_018",
+              "atk": 8,
+              "hp": 4,
+              "golden": false,
+              "keywords": [
+                "REBORN"
+              ]
+            },
+            {
+              "position": 4,
+              "card": "BG_TTN_401",
+              "atk": 24,
+              "hp": 18,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 4
+        },
+        {
+          "turn": 8,
+          "hero": "BG34_HERO_001",
+          "minions": [
+            {
+              "position": 1,
+              "card": "BG_TTN_401",
+              "atk": 33,
+              "hp": 19,
+              "golden": false,
+              "keywords": [
+                "DIVINE_SHIELD",
+                "TAUNT",
+                "REBORN"
+              ]
+            },
+            {
+              "position": 2,
+              "card": "BG26_146",
+              "atk": 18,
+              "hp": 13,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 3,
+              "card": "BG37_178",
+              "atk": 55,
+              "hp": 33,
+              "golden": false,
+              "keywords": []
+            },
+            {
+              "position": 4,
+              "card": "BG37_178",
+              "atk": 37,
+              "hp": 24,
+              "golden": false,
+              "keywords": []
+            }
+          ],
+          "tier": 4
+        }
+      ],
+      "matches_frozen_boards": 8,
+      "master_thief_id_in_stream": false,
+      "ordinary_thief_id_in_stream": false
+    }
+  }
+}

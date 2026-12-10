@@ -1,0 +1,60 @@
+{
+  "original_evidence_sha256": "861b4c1ea66d16192db28c5d69c525ade85dc4da97a11f92781800688dd1e8d3",
+  "original_roots": {
+    "19001": {
+      "manifest": "45f4a3afe0ea02ca0bc6a73427be784a80cfa44bee27b2dca3921cb131aaafb3",
+      "state_archive": "7917b34868384492989de0f5d26843943ffd8238bbefc6f54863339dd776e822"
+    },
+    "29003": {
+      "manifest": "847a499f8fbba82df3c08044b56206f48af5b86a0b9733b2a4fffbb18b12470a",
+      "state_archive": "21cdebfd56fd715aa0fddac6f3a4ff4f61e1001ea1f8abac4e5f04ff231d291c"
+    }
+  },
+  "source_sha256": {
+    "replicate_stabilizer_upgrade37.py": "c58f2d9b1f1760a756f5cff9e2498741c8708f667648d0a90bf82ae55dddf8d4",
+    "evaluate_upgrade_stabilizer37.py": "0f457016eab43b6041253c9a951de909f93a4317449f11bc970f56059010084c",
+    "fork_upgrade37_capture.py": "6f5383bc97c705908d371bbeb38947804dd5f18fe60b81915d4f25b62a719dfb"
+  },
+  "futures": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432
+  ],
+  "arms": [
+    "model",
+    "upgrade"
+  ],
+  "training_scope": "Same frozen two checkpoint training fields and 185 replay opponents.",
+  "selection": "From 32 previous source lobbies, take two strongest mean advantages per direction on the original 12 held-future pairs; prefer strictly agreeing direction in both halves, then mean, then root ID. Lock selection before fresh outcomes. No fresh native roots and no training labels.",
+  "assignment": "Compare raw frozen greedy to immediate Upgrade then the same unrestricted frozen policy from the exact archived starting state, with a shared new RNG namespace for native and opponent draws.",
+  "verification": "Require 32 native terminal paired futures per root. Preassigned direction must lead by at least 0.50 placements, have positive means in both 16-future halves and a paired 95% percentile lower bound above zero. One-sided exact binomial sign tests among non-ties, Holm familywise adjustment across all four directions, alpha 0.05. Any success describes a single reused archived root."
+}

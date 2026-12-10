@@ -1,0 +1,60 @@
+{
+  "build": "37.2.0.258741",
+  "native": "6c2afe6701810e7c",
+  "policies": {
+    "19001": {
+      "sha256": "ddfae202ebc4849df14a2d048d4d9da546e18406877304c54e0f343fe92dbdc4",
+      "filename": "policy-6000000.pt"
+    },
+    "29003": {
+      "sha256": "0d97305d75b9442a013f3a0e81d8f9db0291412c6fe4be497bc469d86011fea3",
+      "filename": "policy-6000000.pt"
+    }
+  },
+  "previous_primary_verification_sha256": "44aa0d09f6b083d02c678e05face9418d001455b9cc2ed3fa071d749d00002d4",
+  "native_hall_count": 48,
+  "batch_width": 48,
+  "initial_batch_seed": 1791000000,
+  "initial_episode_ids_sha256": "754016cab3b6dbc4b74fd430221ded8c17a309904a2ccaa8370d26d92909e345",
+  "training_overlap_audit": {
+    "fields": {
+      "diagnostic": 48
+    },
+    "train": {
+      "original-simple/19001": {
+        "effective_decisions": 3000000,
+        "distinct_training_halls": 32960
+      },
+      "original-full/19001": {
+        "effective_decisions": 3000000,
+        "distinct_training_halls": 19584
+      },
+      "direct/19001": {
+        "effective_decisions": 6000000,
+        "distinct_training_halls": 52032
+      },
+      "original-simple/29003": {
+        "effective_decisions": 3000000,
+        "distinct_training_halls": 43456
+      },
+      "original-full/29003": {
+        "effective_decisions": 3000000,
+        "distinct_training_halls": 23232
+      },
+      "direct/29003": {
+        "effective_decisions": 6000000,
+        "distinct_training_halls": 100160
+      }
+    },
+    "overlaps": 0
+  },
+  "old_exam_native_id_overlaps": 0,
+  "earlier_exam_fields": {
+    "direct": 2,
+    "pilot": 2,
+    "original_evaluations": 16
+  },
+  "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+  "validation_source_games": 40,
+  "validation_boards": 336
+}

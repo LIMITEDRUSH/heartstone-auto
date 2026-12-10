@@ -105,6 +105,9 @@ def minion(card, state):
     if hp <= 0:
         raise ValueError("nonpositive_health")
     words = [tag.name for tag in KEYWORDS if state.get(tag)]
+    # KEYWORD_RESILIENT is tag 4983 in the 37.2 release XML. Text logs use its name.
+    if state.get(4983) or state.get("KEYWORD_RESILIENT"):
+        words.append("RESILIENT")
     windfury = state.get(T.WINDFURY, 0)
     if windfury:
         words.append("MEGA_WINDFURY" if windfury >= 3 else "WINDFURY")

@@ -1,0 +1,2173 @@
+{
+  "protocol_sha256": "a201ab385c46c63ae8ca5d4407fda1b016df6b4a76de41766cd36c2a96f76d7f",
+  "raw_receipt_sha256": {
+    "19001-00.json.gz": "4aa386eb14b64ef8570b7e15dca5687139cc5603542d2f9f235073c0d478c200",
+    "19001-02.json.gz": "79e7406aa5ac64615eadeacd77a720a8ff215c715f7fd88515adbab86860e253",
+    "19001-04.json.gz": "0abb7a4c4abe60465aec6edad4b69e8cb6f5825806c83433786d6d6f37e478fb",
+    "19001-06.json.gz": "a1e48ed3214cbc04c450fb5ea0510cfc51e8c637c2258b6a0c1c36d31687273d",
+    "19001-08.json.gz": "8414b79bdbbd0e67303980601befafa88bbe870bfa07744af1dfbff244b98c71",
+    "19001-10.json.gz": "6709662d08671d70ba542dd1ea51d99c9d482acaed573780c0c7a9bafdebcd67",
+    "19001-12.json.gz": "003f5d83fdcefdbeab87689183700e1fedb81803802f26417d2f305e80588f17",
+    "19001-14.json.gz": "bbe1ed080b0f391638bf2b6de4e81fa1f496fc46249fbfcb9cf2b375f33192e9",
+    "29003-00.json.gz": "b664b73b611f3640062dc38d0e569a20de6f3ec5faaaae9d4a139714231e8cb5",
+    "29003-02.json.gz": "df512c0579668b288e9f0426d3db30b9fd611168d28e16f81c6030c03c2aa177",
+    "29003-04.json.gz": "07f627fc8b4ea217a3c4ff31751385841d6f71d40c1fd84b379080124c1808da",
+    "29003-06.json.gz": "233bb53207b9e799bcff871ec7b0140f6b04d768ffc541f540b879764b001f72",
+    "29003-08.json.gz": "0c6bf1ecb8ca52df9e2f201526bd231da69b0497e2cb8ff7ac158ba9ee8e181b",
+    "29003-10.json.gz": "a91dd81a7b3cb660d49aa4d6811e7266c8619fea2951be5fa2f0ce702753c513",
+    "29003-12.json.gz": "3d07a411df14d702160baee2b7bd63a8bbde484a362bd2295d2cf05912e0f1c9"
+  },
+  "terminal_rows": 720,
+  "source_manifests": {
+    "19001": "fcee339cb117336a35e437902844650c9d2d6287a859715d6c4a5f4a0e6985c9",
+    "29003": "d6f19355843615b81bf6f745af16d5a25708343b8c43bd825583f5eecb2684b7"
+  },
+  "availability": {
+    "19001": {
+      "paid.model-declines": 24,
+      "paid.model-buys": 3,
+      "free.model-declines": 86,
+      "free.model-buys": 13
+    },
+    "29003": {
+      "paid.model-declines": 31,
+      "paid.model-buys": 0,
+      "free.model-declines": 92,
+      "free.model-buys": 12
+    }
+  },
+  "model_declines": {
+    "roots": 24,
+    "matched_pairs": 288,
+    "represented_cells": 4,
+    "outcomes": {
+      "placement": {
+        "mean": 0.06944444444444443,
+        "ci95": [
+          -0.10416666666666666,
+          0.2638888888888889
+        ],
+        "independent_roots": 24
+      },
+      "top_four": {
+        "mean": 0.034722222222222224,
+        "ci95": [
+          -0.020833333333333336,
+          0.09375
+        ],
+        "independent_roots": 24
+      },
+      "first": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "independent_roots": 24
+      },
+      "avoid_eighth": {
+        "mean": 0.02083333333333333,
+        "ci95": [
+          -0.006944444444444444,
+          0.05208333333333333
+        ],
+        "independent_roots": 24
+      }
+    },
+    "sources_by_seed_price": {
+      "19001.paid": 6,
+      "19001.free": 6,
+      "29003.paid": 6,
+      "29003.free": 6
+    },
+    "control_original_same_turn": 210,
+    "control_same_type_first": 0
+  },
+  "model_already_buys": {
+    "roots": 6,
+    "matched_pairs": 72,
+    "represented_cells": 3,
+    "outcomes": {
+      "placement": {
+        "mean": 0.08333333333333333,
+        "ci95": [
+          -0.27777777777777773,
+          0.4444444444444444
+        ],
+        "independent_roots": 6
+      },
+      "top_four": {
+        "mean": 0.027777777777777776,
+        "ci95": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "independent_roots": 6
+      },
+      "first": {
+        "mean": -0.013888888888888888,
+        "ci95": [
+          -0.027777777777777776,
+          0.0
+        ],
+        "independent_roots": 6
+      },
+      "avoid_eighth": {
+        "mean": 0.013888888888888888,
+        "ci95": [
+          -0.08333333333333333,
+          0.1111111111111111
+        ],
+        "independent_roots": 6
+      }
+    },
+    "sources_by_seed_price": {
+      "19001.paid": 2,
+      "19001.free": 2,
+      "29003.paid": 0,
+      "29003.free": 2
+    },
+    "control_original_same_turn": 41,
+    "control_same_type_first": 12
+  },
+  "primary_subgroups": {
+    "seed_price": {
+      "19001.paid": {
+        "roots": 6,
+        "matched_pairs": 72,
+        "represented_cells": 1,
+        "outcomes": {
+          "placement": {
+            "mean": 0.4444444444444444,
+            "ci95": [
+              0.0,
+              1.111111111111111
+            ],
+            "independent_roots": 6
+          },
+          "top_four": {
+            "mean": 0.08333333333333333,
+            "ci95": [
+              0.0,
+              0.25
+            ],
+            "independent_roots": 6
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 6
+          },
+          "avoid_eighth": {
+            "mean": 0.09722222222222221,
+            "ci95": [
+              0.0,
+              0.20833333333333334
+            ],
+            "independent_roots": 6
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 6,
+          "19001.free": 0,
+          "29003.paid": 0,
+          "29003.free": 0
+        },
+        "control_original_same_turn": 60,
+        "control_same_type_first": 0
+      },
+      "19001.free": {
+        "roots": 6,
+        "matched_pairs": 72,
+        "represented_cells": 1,
+        "outcomes": {
+          "placement": {
+            "mean": -0.11111111111111112,
+            "ci95": [
+              -0.2916666666666667,
+              0.041666666666666664
+            ],
+            "independent_roots": 6
+          },
+          "top_four": {
+            "mean": -0.01388888888888889,
+            "ci95": [
+              -0.125,
+              0.08333333333333333
+            ],
+            "independent_roots": 6
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 6
+          },
+          "avoid_eighth": {
+            "mean": 0.0,
+            "ci95": [
+              -0.041666666666666664,
+              0.041666666666666664
+            ],
+            "independent_roots": 6
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 6,
+          "29003.paid": 0,
+          "29003.free": 0
+        },
+        "control_original_same_turn": 24,
+        "control_same_type_first": 0
+      },
+      "29003.paid": {
+        "roots": 6,
+        "matched_pairs": 72,
+        "represented_cells": 1,
+        "outcomes": {
+          "placement": {
+            "mean": -0.05555555555555556,
+            "ci95": [
+              -0.375,
+              0.20833333333333334
+            ],
+            "independent_roots": 6
+          },
+          "top_four": {
+            "mean": 0.041666666666666664,
+            "ci95": [
+              -0.08333333333333333,
+              0.15277777777777776
+            ],
+            "independent_roots": 6
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 6
+          },
+          "avoid_eighth": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 6
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 0,
+          "29003.paid": 6,
+          "29003.free": 0
+        },
+        "control_original_same_turn": 72,
+        "control_same_type_first": 0
+      },
+      "29003.free": {
+        "roots": 6,
+        "matched_pairs": 72,
+        "represented_cells": 1,
+        "outcomes": {
+          "placement": {
+            "mean": 9.25185853854297e-18,
+            "ci95": [
+              -0.29166666666666663,
+              0.2638888888888889
+            ],
+            "independent_roots": 6
+          },
+          "top_four": {
+            "mean": 0.02777777777777778,
+            "ci95": [
+              -0.041666666666666664,
+              0.09722222222222222
+            ],
+            "independent_roots": 6
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 6
+          },
+          "avoid_eighth": {
+            "mean": -0.013888888888888888,
+            "ci95": [
+              -0.041666666666666664,
+              0.0
+            ],
+            "independent_roots": 6
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 0,
+          "29003.paid": 0,
+          "29003.free": 6
+        },
+        "control_original_same_turn": 54,
+        "control_same_type_first": 0
+      }
+    },
+    "turn": {
+      "5": {
+        "roots": 11,
+        "matched_pairs": 132,
+        "represented_cells": 2,
+        "outcomes": {
+          "placement": {
+            "mean": 0.2638888888888889,
+            "ci95": [
+              0.008333333333333331,
+              0.6083333333333333
+            ],
+            "independent_roots": 11
+          },
+          "top_four": {
+            "mean": 0.09166666666666667,
+            "ci95": [
+              0.016666666666666666,
+              0.19166666666666665
+            ],
+            "independent_roots": 11
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 11
+          },
+          "avoid_eighth": {
+            "mean": 0.048611111111111105,
+            "ci95": [
+              0.0,
+              0.10416666666666667
+            ],
+            "independent_roots": 11
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 6,
+          "19001.free": 0,
+          "29003.paid": 5,
+          "29003.free": 0
+        },
+        "control_original_same_turn": 120,
+        "control_same_type_first": 0
+      },
+      "6": {
+        "roots": 8,
+        "matched_pairs": 96,
+        "represented_cells": 2,
+        "outcomes": {
+          "placement": {
+            "mean": -0.07291666666666667,
+            "ci95": [
+              -0.2916666666666667,
+              0.125
+            ],
+            "independent_roots": 8
+          },
+          "top_four": {
+            "mean": 0.020833333333333332,
+            "ci95": [
+              -0.04166666666666667,
+              0.09375
+            ],
+            "independent_roots": 8
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 8
+          },
+          "avoid_eighth": {
+            "mean": 0.0,
+            "ci95": [
+              -0.020833333333333336,
+              0.020833333333333336
+            ],
+            "independent_roots": 8
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 4,
+          "29003.paid": 0,
+          "29003.free": 4
+        },
+        "control_original_same_turn": 60,
+        "control_same_type_first": 0
+      },
+      "7": {
+        "roots": 4,
+        "matched_pairs": 48,
+        "represented_cells": 3,
+        "outcomes": {
+          "placement": {
+            "mean": -0.19444444444444445,
+            "ci95": [
+              -0.3055555555555556,
+              -0.08333333333333336
+            ],
+            "independent_roots": 4
+          },
+          "top_four": {
+            "mean": -0.04166666666666668,
+            "ci95": [
+              -0.05555555555555556,
+              -0.027777777777777787
+            ],
+            "independent_roots": 4
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 4
+          },
+          "avoid_eighth": {
+            "mean": -0.027777777777777776,
+            "ci95": [
+              -0.027777777777777776,
+              -0.027777777777777776
+            ],
+            "independent_roots": 4
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 1,
+          "29003.paid": 1,
+          "29003.free": 2
+        },
+        "control_original_same_turn": 30,
+        "control_same_type_first": 0
+      },
+      "8": {
+        "roots": 1,
+        "matched_pairs": 12,
+        "represented_cells": 1,
+        "outcomes": {
+          "placement": {
+            "mean": -0.25,
+            "ci95": [
+              -0.25,
+              -0.25
+            ],
+            "independent_roots": 1
+          },
+          "top_four": {
+            "mean": -0.25,
+            "ci95": [
+              -0.25,
+              -0.25
+            ],
+            "independent_roots": 1
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 1
+          },
+          "avoid_eighth": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 1
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 1,
+          "29003.paid": 0,
+          "29003.free": 0
+        },
+        "control_original_same_turn": 0,
+        "control_same_type_first": 0
+      }
+    },
+    "alternative": {
+      "other": {
+        "roots": 21,
+        "matched_pairs": 252,
+        "represented_cells": 4,
+        "outcomes": {
+          "placement": {
+            "mean": 0.07708333333333332,
+            "ci95": [
+              -0.1048611111111111,
+              0.2795138888888889
+            ],
+            "independent_roots": 21
+          },
+          "top_four": {
+            "mean": 0.04027777777777777,
+            "ci95": [
+              -0.021180555555555553,
+              0.1048611111111111
+            ],
+            "independent_roots": 21
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 21
+          },
+          "avoid_eighth": {
+            "mean": 0.01909722222222222,
+            "ci95": [
+              -0.008680555555555556,
+              0.05208333333333333
+            ],
+            "independent_roots": 21
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 6,
+          "19001.free": 6,
+          "29003.paid": 5,
+          "29003.free": 4
+        },
+        "control_original_same_turn": 180,
+        "control_same_type_first": 0
+      },
+      "play": {
+        "roots": 3,
+        "matched_pairs": 36,
+        "represented_cells": 2,
+        "outcomes": {
+          "placement": {
+            "mean": -0.04166666666666667,
+            "ci95": [
+              -0.25,
+              0.16666666666666666
+            ],
+            "independent_roots": 3
+          },
+          "top_four": {
+            "mean": 0.0,
+            "ci95": [
+              -0.041666666666666664,
+              0.041666666666666664
+            ],
+            "independent_roots": 3
+          },
+          "first": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 3
+          },
+          "avoid_eighth": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "independent_roots": 3
+          }
+        },
+        "sources_by_seed_price": {
+          "19001.paid": 0,
+          "19001.free": 0,
+          "29003.paid": 1,
+          "29003.free": 2
+        },
+        "control_original_same_turn": 30,
+        "control_same_type_first": 0
+      }
+    }
+  },
+  "roots": [
+    {
+      "root_id": "19001.130.t5",
+      "native_seed": 6601298882119973779,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 7.818498768052256e-05,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 197
+      },
+      "placements": {
+        "buy-now": [
+          8,
+          7,
+          5,
+          5,
+          7,
+          4,
+          5,
+          7,
+          4,
+          5,
+          7,
+          4
+        ],
+        "alternative-now": [
+          8,
+          7,
+          5,
+          5,
+          7,
+          4,
+          5,
+          7,
+          4,
+          5,
+          7,
+          4
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.187.t5",
+      "native_seed": 12815399603129249202,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 5.2250317309209896e-05,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 208
+      },
+      "placements": {
+        "buy-now": [
+          5,
+          8,
+          6,
+          5,
+          6,
+          7,
+          6,
+          6,
+          8,
+          5,
+          6,
+          7
+        ],
+        "alternative-now": [
+          6,
+          8,
+          8,
+          7,
+          6,
+          8,
+          8,
+          5,
+          8,
+          5,
+          6,
+          8
+        ]
+      },
+      "effect": {
+        "placement": 0.6666666666666666,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.3333333333333333
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.167.t5",
+      "native_seed": 20904941225067491,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 3.26142845303714e-05,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 218
+      },
+      "placements": {
+        "buy-now": [
+          8,
+          8,
+          5,
+          8,
+          5,
+          8,
+          8,
+          7,
+          4,
+          6,
+          5,
+          4
+        ],
+        "alternative-now": [
+          8,
+          8,
+          5,
+          8,
+          5,
+          8,
+          8,
+          7,
+          4,
+          6,
+          5,
+          4
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.109.t5",
+      "native_seed": 4412173522867292038,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 0.002396462192447425,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 197
+      },
+      "placements": {
+        "buy-now": [
+          3,
+          7,
+          6,
+          5,
+          6,
+          8,
+          5,
+          7,
+          6,
+          5,
+          2,
+          4
+        ],
+        "alternative-now": [
+          3,
+          7,
+          6,
+          5,
+          6,
+          8,
+          5,
+          7,
+          6,
+          5,
+          2,
+          4
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.116.t5",
+      "native_seed": 10882682043316483163,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 3.263193644351787e-07,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 225
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          4,
+          5,
+          7,
+          4,
+          4,
+          4,
+          3,
+          7,
+          3,
+          6,
+          7
+        ],
+        "alternative-now": [
+          7,
+          7,
+          4,
+          7,
+          7,
+          8,
+          8,
+          7,
+          8,
+          7,
+          7,
+          5
+        ]
+      },
+      "effect": {
+        "placement": 2.0,
+        "top_four": 0.5,
+        "first": 0.0,
+        "avoid_eighth": 0.25
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.039.t5",
+      "native_seed": 16518585397685497291,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 9.101855824277431e-10,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 218
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          8,
+          6,
+          5,
+          7,
+          7,
+          8,
+          8,
+          7,
+          7,
+          7,
+          5
+        ],
+        "alternative-now": [
+          7,
+          8,
+          6,
+          5,
+          7,
+          7,
+          8,
+          8,
+          7,
+          7,
+          7,
+          5
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.126.t5",
+      "native_seed": 5313816621402268232,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-buys",
+      "turn": 5,
+      "raw_buy_probability": 0.6600990414188347,
+      "alternative": {
+        "kind": "play",
+        "card": "BG35_814",
+        "index": 49
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          4,
+          5,
+          2,
+          7,
+          6,
+          2,
+          7,
+          5,
+          3,
+          4,
+          6
+        ],
+        "alternative-now": [
+          4,
+          4,
+          5,
+          2,
+          7,
+          6,
+          2,
+          7,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.183.t5",
+      "native_seed": 9266386890253121018,
+      "seed": 19001,
+      "price_group": "paid",
+      "choice": "model-buys",
+      "turn": 5,
+      "raw_buy_probability": 0.42152787073101217,
+      "alternative": {
+        "kind": "buy",
+        "card": "BG28_590",
+        "index": 9
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          7,
+          4,
+          5,
+          4,
+          6,
+          8,
+          4,
+          5,
+          5,
+          8,
+          6
+        ],
+        "alternative-now": [
+          7,
+          7,
+          4,
+          5,
+          4,
+          6,
+          8,
+          4,
+          5,
+          5,
+          8,
+          6
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 12
+    },
+    {
+      "root_id": "19001.093.t8",
+      "native_seed": 16155937572103814977,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 8,
+      "raw_buy_probability": 0.0005665363089193743,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 197
+      },
+      "placements": {
+        "buy-now": [
+          3,
+          4,
+          2,
+          5,
+          5,
+          5,
+          6,
+          6,
+          4,
+          5,
+          3,
+          4
+        ],
+        "alternative-now": [
+          4,
+          5,
+          7,
+          4,
+          5,
+          4,
+          3,
+          4,
+          4,
+          3,
+          2,
+          4
+        ]
+      },
+      "effect": {
+        "placement": -0.25,
+        "top_four": -0.25,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.047.t7",
+      "native_seed": 17700749377473532804,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 7,
+      "raw_buy_probability": 3.179663438434798e-10,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 225
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          6,
+          7,
+          6,
+          3,
+          7,
+          5,
+          8,
+          6,
+          7,
+          4,
+          5
+        ],
+        "alternative-now": [
+          6,
+          4,
+          7,
+          7,
+          4,
+          7,
+          5,
+          7,
+          5,
+          5,
+          6,
+          7
+        ]
+      },
+      "effect": {
+        "placement": 0.16666666666666666,
+        "top_four": 0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": -0.08333333333333333
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.045.t6",
+      "native_seed": 15333357150915589966,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 0.0015905551380993447,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 208
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          4,
+          4,
+          2,
+          5,
+          3,
+          4,
+          4,
+          5,
+          4,
+          4,
+          3
+        ],
+        "alternative-now": [
+          3,
+          2,
+          4,
+          4,
+          5,
+          5,
+          4,
+          2,
+          4,
+          3,
+          3,
+          4
+        ]
+      },
+      "effect": {
+        "placement": -0.5,
+        "top_four": -0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.118.t6",
+      "native_seed": 2172770923024207731,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 1.8440643527962291e-09,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 197
+      },
+      "placements": {
+        "buy-now": [
+          6,
+          6,
+          5,
+          4,
+          4,
+          4,
+          4,
+          2,
+          6,
+          7,
+          5,
+          4
+        ],
+        "alternative-now": [
+          5,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          3,
+          7,
+          5,
+          3,
+          4
+        ]
+      },
+      "effect": {
+        "placement": -0.08333333333333333,
+        "top_four": 0.16666666666666666,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.160.t6",
+      "native_seed": 11848971353586959379,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 1.31945896330606e-08,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 197
+      },
+      "placements": {
+        "buy-now": [
+          6,
+          6,
+          6,
+          7,
+          5,
+          8,
+          5,
+          4,
+          4,
+          5,
+          6,
+          7
+        ],
+        "alternative-now": [
+          3,
+          7,
+          5,
+          7,
+          7,
+          8,
+          5,
+          5,
+          5,
+          5,
+          4,
+          8
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.08333333333333333
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.185.t6",
+      "native_seed": 18230166047736110192,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 0.0012027334416732944,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 225
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          5,
+          6,
+          6,
+          4,
+          7,
+          5,
+          5,
+          7,
+          6,
+          4,
+          7
+        ],
+        "alternative-now": [
+          7,
+          5,
+          6,
+          6,
+          4,
+          7,
+          5,
+          5,
+          7,
+          6,
+          4,
+          7
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.097.t7",
+      "native_seed": 9658076711938647747,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-buys",
+      "turn": 7,
+      "raw_buy_probability": 0.3974723782615219,
+      "alternative": {
+        "kind": "magnetize",
+        "card": "BG26_146",
+        "index": 131
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          6,
+          4,
+          3,
+          4,
+          6,
+          7,
+          6,
+          6,
+          5,
+          6,
+          5
+        ],
+        "alternative-now": [
+          7,
+          7,
+          8,
+          5,
+          4,
+          8,
+          6,
+          6,
+          6,
+          5,
+          8,
+          8
+        ]
+      },
+      "effect": {
+        "placement": 1.0833333333333333,
+        "top_four": 0.16666666666666666,
+        "first": 0.0,
+        "avoid_eighth": 0.3333333333333333
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "19001.145.t6",
+      "native_seed": 4771266006952416995,
+      "seed": 19001,
+      "price_group": "free",
+      "choice": "model-buys",
+      "turn": 6,
+      "raw_buy_probability": 0.5059896551924504,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 4
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          8,
+          7,
+          7,
+          6,
+          8,
+          8,
+          7,
+          8,
+          7,
+          8,
+          7
+        ],
+        "alternative-now": [
+          6,
+          7,
+          7,
+          8,
+          8,
+          7,
+          5,
+          7,
+          8,
+          7,
+          1,
+          4
+        ]
+      },
+      "effect": {
+        "placement": -1.0833333333333333,
+        "top_four": -0.16666666666666666,
+        "first": -0.08333333333333333,
+        "avoid_eighth": -0.16666666666666666
+      },
+      "control_original_same_turn": 5,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.177.t5",
+      "native_seed": 3488608225153662942,
+      "seed": 29003,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 0.021716687186941672,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 205
+      },
+      "placements": {
+        "buy-now": [
+          5,
+          5,
+          2,
+          4,
+          5,
+          4,
+          4,
+          4,
+          6,
+          3,
+          6,
+          5
+        ],
+        "alternative-now": [
+          6,
+          4,
+          6,
+          4,
+          6,
+          2,
+          5,
+          4,
+          4,
+          4,
+          5,
+          6
+        ]
+      },
+      "effect": {
+        "placement": 0.25,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.099.t7",
+      "native_seed": 5877562526033363464,
+      "seed": 29003,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 7,
+      "raw_buy_probability": 0.032724329285612315,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 26
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          5,
+          5,
+          4,
+          5,
+          4,
+          4,
+          5,
+          3,
+          4,
+          6,
+          7
+        ],
+        "alternative-now": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          5,
+          5,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      "effect": {
+        "placement": -0.75,
+        "top_four": -0.25,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.188.t5",
+      "native_seed": 11769461126219251593,
+      "seed": 29003,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 0.00923038886081596,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 226
+      },
+      "placements": {
+        "buy-now": [
+          3,
+          5,
+          4,
+          4,
+          5,
+          4,
+          6,
+          5,
+          5,
+          7,
+          7,
+          4
+        ],
+        "alternative-now": [
+          6,
+          6,
+          5,
+          2,
+          5,
+          3,
+          4,
+          5,
+          6,
+          5,
+          4,
+          5
+        ]
+      },
+      "effect": {
+        "placement": -0.25,
+        "top_four": 0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.135.t5",
+      "native_seed": 7609354975321673748,
+      "seed": 29003,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 0.0008723612069186592,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 205
+      },
+      "placements": {
+        "buy-now": [
+          3,
+          4,
+          7,
+          4,
+          5,
+          7,
+          6,
+          7,
+          7,
+          3,
+          4,
+          4
+        ],
+        "alternative-now": [
+          6,
+          4,
+          5,
+          7,
+          4,
+          7,
+          7,
+          4,
+          5,
+          5,
+          6,
+          5
+        ]
+      },
+      "effect": {
+        "placement": 0.3333333333333333,
+        "top_four": 0.25,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.139.t5",
+      "native_seed": 12759717794935208223,
+      "seed": 29003,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 0.04365908458352269,
+      "alternative": {
+        "kind": "play",
+        "card": "BG28_590",
+        "index": 48
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          6,
+          3,
+          5,
+          6,
+          4,
+          5,
+          3,
+          7,
+          3,
+          2,
+          4
+        ],
+        "alternative-now": [
+          4,
+          6,
+          3,
+          5,
+          6,
+          4,
+          5,
+          3,
+          7,
+          3,
+          2,
+          4
+        ]
+      },
+      "effect": {
+        "placement": 0.0,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.063.t5",
+      "native_seed": 1662129818288719523,
+      "seed": 29003,
+      "price_group": "paid",
+      "choice": "model-declines",
+      "turn": 5,
+      "raw_buy_probability": 0.056653678824837066,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 205
+      },
+      "placements": {
+        "buy-now": [
+          6,
+          4,
+          4,
+          2,
+          4,
+          4,
+          3,
+          3,
+          5,
+          4,
+          7,
+          4
+        ],
+        "alternative-now": [
+          4,
+          3,
+          6,
+          2,
+          4,
+          4,
+          3,
+          5,
+          5,
+          4,
+          5,
+          6
+        ]
+      },
+      "effect": {
+        "placement": 0.08333333333333333,
+        "top_four": 0.16666666666666666,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.090.t7",
+      "native_seed": 17009685667155863016,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 7,
+      "raw_buy_probability": 0.01662473901618218,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 25
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          7,
+          8,
+          7,
+          8,
+          6,
+          8,
+          6,
+          6,
+          7,
+          7,
+          6
+        ],
+        "alternative-now": [
+          8,
+          7,
+          7,
+          5,
+          7,
+          6,
+          8,
+          5,
+          6,
+          6,
+          8,
+          6
+        ]
+      },
+      "effect": {
+        "placement": -0.3333333333333333,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.085.t6",
+      "native_seed": 5504598846689737753,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 0.0019316558773459945,
+      "alternative": {
+        "kind": "play",
+        "card": "BG28_897",
+        "index": 46
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          7,
+          4,
+          5,
+          3,
+          6,
+          3,
+          4,
+          5,
+          4,
+          4,
+          3
+        ],
+        "alternative-now": [
+          4,
+          3,
+          4,
+          6,
+          3,
+          4,
+          4,
+          3,
+          2,
+          5,
+          6,
+          2
+        ]
+      },
+      "effect": {
+        "placement": -0.5,
+        "top_four": -0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.077.t7",
+      "native_seed": 15973024881795088295,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 7,
+      "raw_buy_probability": 0.002605341759707235,
+      "alternative": {
+        "kind": "play",
+        "card": "BG28_512",
+        "index": 86
+      },
+      "placements": {
+        "buy-now": [
+          6,
+          6,
+          6,
+          3,
+          4,
+          6,
+          5,
+          5,
+          4,
+          5,
+          3,
+          6
+        ],
+        "alternative-now": [
+          6,
+          6,
+          6,
+          3,
+          4,
+          6,
+          7,
+          5,
+          5,
+          5,
+          3,
+          7
+        ]
+      },
+      "effect": {
+        "placement": 0.3333333333333333,
+        "top_four": 0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 6,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.184.t6",
+      "native_seed": 7292505374196890584,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 0.0825748888101858,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 205
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          4,
+          4,
+          6,
+          4,
+          3,
+          4,
+          5,
+          6,
+          5,
+          4,
+          3
+        ],
+        "alternative-now": [
+          4,
+          4,
+          4,
+          6,
+          4,
+          4,
+          4,
+          5,
+          6,
+          5,
+          7,
+          3
+        ]
+      },
+      "effect": {
+        "placement": 0.3333333333333333,
+        "top_four": 0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.012.t6",
+      "native_seed": 1152330497571940838,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 4.82818444632892e-06,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 219
+      },
+      "placements": {
+        "buy-now": [
+          8,
+          4,
+          5,
+          4,
+          8,
+          5,
+          7,
+          7,
+          8,
+          7,
+          7,
+          5
+        ],
+        "alternative-now": [
+          7,
+          8,
+          7,
+          8,
+          6,
+          6,
+          6,
+          8,
+          7,
+          7,
+          5,
+          5
+        ]
+      },
+      "effect": {
+        "placement": 0.4166666666666667,
+        "top_four": 0.16666666666666666,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.080.t6",
+      "native_seed": 12229443619018932157,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-declines",
+      "turn": 6,
+      "raw_buy_probability": 0.067566879134173,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 219
+      },
+      "placements": {
+        "buy-now": [
+          7,
+          4,
+          8,
+          5,
+          8,
+          7,
+          5,
+          8,
+          6,
+          7,
+          7,
+          7
+        ],
+        "alternative-now": [
+          6,
+          4,
+          8,
+          3,
+          7,
+          7,
+          7,
+          8,
+          6,
+          7,
+          6,
+          7
+        ]
+      },
+      "effect": {
+        "placement": -0.25,
+        "top_four": -0.08333333333333333,
+        "first": 0.0,
+        "avoid_eighth": -0.08333333333333333
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.046.t8",
+      "native_seed": 4521805791634679242,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-buys",
+      "turn": 8,
+      "raw_buy_probability": 0.9653819985576532,
+      "alternative": {
+        "kind": "refresh",
+        "card": null,
+        "index": 1
+      },
+      "placements": {
+        "buy-now": [
+          4,
+          4,
+          6,
+          5,
+          4,
+          8,
+          5,
+          5,
+          3,
+          3,
+          7,
+          4
+        ],
+        "alternative-now": [
+          4,
+          6,
+          5,
+          4,
+          4,
+          4,
+          7,
+          5,
+          7,
+          5,
+          5,
+          5
+        ]
+      },
+      "effect": {
+        "placement": 0.25,
+        "top_four": 0.16666666666666666,
+        "first": 0.0,
+        "avoid_eighth": -0.08333333333333333
+      },
+      "control_original_same_turn": 0,
+      "control_same_type_first": 0
+    },
+    {
+      "root_id": "29003.158.t6",
+      "native_seed": 14372842864649221402,
+      "seed": 29003,
+      "price_group": "free",
+      "choice": "model-buys",
+      "turn": 6,
+      "raw_buy_probability": 0.07255623801612136,
+      "alternative": {
+        "kind": "other",
+        "card": null,
+        "index": 233
+      },
+      "placements": {
+        "buy-now": [
+          5,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          4,
+          4
+        ],
+        "alternative-now": [
+          4,
+          4,
+          5,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          4
+        ]
+      },
+      "effect": {
+        "placement": 0.25,
+        "top_four": 0.0,
+        "first": 0.0,
+        "avoid_eighth": 0.0
+      },
+      "control_original_same_turn": 12,
+      "control_same_type_first": 0
+    }
+  ]
+}

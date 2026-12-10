@@ -1,0 +1,112 @@
+{
+  "build_mode_scenario": {
+    "258741/23/3459": 264,
+    "258741/24/3459": 1
+  },
+  "exactly_identical_duplicate_files_within_drop": 0,
+  "excluded": {
+    "outside_target_mode_build_scenario": 1
+  },
+  "format": {
+    "0": 16,
+    "1": 249
+  },
+  "games_with_multiple_distinct_payloads": 0,
+  "header_and_gameentity_seed_differ_only_in_signedness": 0,
+  "historical_firestone_files_validated": 68,
+  "historical_firestone_files_with_unknown_recorder": 0,
+  "historical_firestone_games": {
+    "friendly": 1,
+    "holdout": 10,
+    "train": 47,
+    "validation": 10
+  },
+  "historical_hsar_and_native_shared_keys": 11,
+  "historical_native": {
+    "archive_sha256": "86a4b158bbdfb364c1a2bb8793ac58485815dd65b8f1b06a4eca4feaf5248c43",
+    "original_games": 16,
+    "sessions": 5
+  },
+  "input_bytes": 3804395738,
+  "input_files": 265,
+  "input_set_sha256": "67490e5290517efcb4148b1e31750ec16e41a5e699f85fb8bbf455e694d2ae21",
+  "inputs_considered": {
+    "archived_local_hsar": {
+      "HSAR": 84
+    },
+    "authorized_xml": {
+      "files": 68,
+      "registered": 68
+    },
+    "box_replays": {
+      "HSAR": 66
+    },
+    "install_replays": {
+      "HSAR": 30,
+      "version_solo": 11
+    }
+  },
+  "known_recorders_in_drop": 238,
+  "matches_nonexclusive": {},
+  "missing_recorder_files": 0,
+  "observed_game_header_fields": [
+    "buildNumber",
+    "formatType",
+    "gameSeed",
+    "gameType",
+    "scenarioID",
+    "ts",
+    "type"
+  ],
+  "observed_player_header_fields": [
+    "accountHi",
+    "accountLo",
+    "id",
+    "isMainPlayer",
+    "name",
+    "playerID"
+  ],
+  "protocol_sha256": "1c57eeb1452f4d619ca6923064998ebf9c5ff5636fbe0fd131eeb9bf74b2c958",
+  "recent_native_exclusion_universe": {
+    "ambiguous_source_link": 9,
+    "later_reserve": 3,
+    "no_non_spectator_fresh_mulligan_and_turn_one": 3,
+    "promotion_reserve": 7,
+    "rule_development_session": 15
+  },
+  "retained_games": 264,
+  "role_summary": {
+    "holdout": {
+      "games_from_role_pinned_recorders": 0,
+      "historical_recorders": 0,
+      "recorder_groups": 39,
+      "source_games": 39,
+      "source_set_sha256": "1ee50b9cb7891f5a3c104df6da5cc14a171264f1d5b5d4d013f80aedf9eeb7c1",
+      "xml_file_set_sha256": "1d8bc86ea3269fcb8c9ee36cd59646760c0572fb3bfdb2791c949b7d9587bedd"
+    },
+    "train": {
+      "games_from_role_pinned_recorders": 1,
+      "historical_recorders": 1,
+      "recorder_groups": 158,
+      "source_games": 185,
+      "source_set_sha256": "8f8e1fb45f8c74166fc17ba527680d49175be6d2b255ff4e665a802f2fcc6335",
+      "xml_file_set_sha256": "bff0c9d15976e5b1ac508924248892340b52d8bb0c5b6d32a239051240112512"
+    },
+    "validation": {
+      "games_from_role_pinned_recorders": 1,
+      "historical_recorders": 1,
+      "recorder_groups": 40,
+      "source_games": 40,
+      "source_set_sha256": "88a61bb2db6e7f0568a01333c31fdba3f8abe9a9620521d150c64e2a9d654548",
+      "xml_file_set_sha256": "66f922b053d36c4d609e6fecf21aadd1c86d19ca989c7d2bed9b494e0f87f5b3"
+    }
+  },
+  "roles_file_sha256": "198c6a002cd5df336545bcea542ef57525e55233f19b5156445e0c5a7f6ffc0a",
+  "signed_negative_xml_headers": 0,
+  "unique_canonical_game_keys": 265,
+  "unique_hsar_keys_by_class": {
+    "previous_hsar": 11
+  },
+  "unique_input_sha256": 265,
+  "unresolved_provenance": "No sampling frame, per-game inclusion criteria or regional active-player denominator in these headers. No opponent MMR or regional rank inferred. Recorder grouping is based on exact nonzero account tuples, not a unique-human claim."
+}

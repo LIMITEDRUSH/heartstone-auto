@@ -1,0 +1,271 @@
+{
+  "phase": "confirmation",
+  "train_seed": 19001,
+  "budget": 3000000,
+  "policy_sha256": "a1a0c8b1b0fa0e1a4c83526757690adc01d2e7bcc33f05ed723f79fcd308d921",
+  "identity": {
+    "seed": 876000000,
+    "games": 256,
+    "version": "37.2.0.258741",
+    "native_sha": "6c2afe6701810e7c",
+    "rules_file_sha256": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "effective_rules": {
+      "num_players": 8,
+      "content": "Implemented",
+      "start_gold": 3,
+      "gold_increment": 1,
+      "gold_refill_cap": 10,
+      "buy_cost": 3,
+      "sell_value": 1,
+      "refresh_cost": 1,
+      "upgrade_costs": [
+        5,
+        7,
+        8,
+        11,
+        11,
+        10
+      ],
+      "upgrade_discount_per_turn": 1,
+      "max_regular_tier": 6,
+      "shop_minion_slots": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "shop_spell_slots": 1,
+      "shop_max_cards": 7,
+      "board_size": 7,
+      "hand_size": 10,
+      "pool_copies_by_tier": [
+        15,
+        15,
+        13,
+        11,
+        9,
+        7,
+        5
+      ],
+      "spell_copies_by_tier": [
+        5,
+        7,
+        9,
+        11,
+        9,
+        7
+      ],
+      "strict_pool_tag": true,
+      "excluded_cards": [
+        "EBG_Spell_037"
+      ],
+      "hero_power_discover_excluded": [
+        "TB_BaconShop_HP_001",
+        "BG21_HERO_000p",
+        "TB_BaconShop_HP_056"
+      ],
+      "silas_ticket_pct": 30,
+      "lobby_races": 3,
+      "aberration_forced": false,
+      "lobby_types": [
+        "BEAST",
+        "MECHANICAL",
+        "MURLOC"
+      ],
+      "hero_choices": 2,
+      "hero_type_filter": true,
+      "guaranteed_heroes": [
+        "BG36_HERO_000",
+        "BG36_HERO_002"
+      ],
+      "hero_pool": [
+        "BG20_HERO_301",
+        "BG21_HERO_000",
+        "BG22_HERO_000",
+        "BG22_HERO_305",
+        "TB_BaconShop_HERO_01",
+        "TB_BaconShop_HERO_11",
+        "TB_BaconShop_HERO_12",
+        "TB_BaconShop_HERO_14",
+        "TB_BaconShop_HERO_22",
+        "TB_BaconShop_HERO_34",
+        "TB_BaconShop_HERO_35",
+        "TB_BaconShop_HERO_36",
+        "TB_BaconShop_HERO_38",
+        "TB_BaconShop_HERO_39",
+        "TB_BaconShop_HERO_52",
+        "TB_BaconShop_HERO_60"
+      ],
+      "damage_caps": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "damage_cap_until_alive": 4,
+      "max_combat_attacks": 400,
+      "max_effect_depth": 64,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "trinket_choices": 4,
+      "trinket_type_min": [
+        2,
+        3
+      ],
+      "trinket_pivot_discount": 2,
+      "trinket_likely_pct": 200,
+      "effect_casts_count": false,
+      "dark_gift_unlock_turn": 4294967295,
+      "dark_gift_rare_pct": 50,
+      "harpy_rally_mult": 2,
+      "dark_gift_cost": 3,
+      "dark_gift_uses": 3,
+      "dark_gift_choices": 3,
+      "dark_gift_t9_first_t5_pct": 50,
+      "dark_gift_late_t6_pct": 50,
+      "volumizer_attached_grow": false,
+      "timewarp_enabled": false,
+      "timewarp_turns": [
+        6,
+        9
+      ],
+      "timewarp_chronum": 2,
+      "timewarp_type_min": [
+        2,
+        3
+      ],
+      "triple_copies": 3,
+      "deity_threshold": 4,
+      "max_turns": 100,
+      "max_actions_per_turn": 200,
+      "turn_action_caps": [
+        50
+      ],
+      "record_log": false,
+      "experimental_mode": false
+    },
+    "evaluator_sha256": "e83cadc99a671c85bd16d260e489b2b4194cc3380597eeb99b327dbd786040ed",
+    "model_code_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "seats": [
+      0
+    ]
+  },
+  "summary": {
+    "script": {
+      "games": 256,
+      "mean": 4.22265625,
+      "mean_ci95": [
+        3.91796875,
+        4.5234375
+      ],
+      "top4": 149,
+      "eighth": 39,
+      "rank_counts": {
+        "1": 45,
+        "2": 33,
+        "3": 39,
+        "4": 32,
+        "5": 20,
+        "6": 23,
+        "7": 25,
+        "8": 39
+      },
+      "actions": 34874,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "uniform": {
+      "games": 256,
+      "mean": 7.99609375,
+      "mean_ci95": [
+        7.98828125,
+        8.0
+      ],
+      "top4": 0,
+      "eighth": 255,
+      "rank_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 255
+      },
+      "actions": 19301,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "policy": {
+      "games": 256,
+      "mean": 3.26171875,
+      "mean_ci95": [
+        3.07421875,
+        3.44921875
+      ],
+      "top4": 213,
+      "eighth": 7,
+      "rank_counts": {
+        "1": 16,
+        "2": 75,
+        "3": 74,
+        "4": 48,
+        "5": 23,
+        "6": 7,
+        "7": 6,
+        "8": 7
+      },
+      "actions": 63123,
+      "rejected": 0,
+      "outside_mask": 0
+    }
+  },
+  "vs": {
+    "script": {
+      "mean_placement_difference": -0.9609375,
+      "ci95": [
+        -1.30078125,
+        -0.6288085937500014
+      ],
+      "top4_rate_difference": 0.25,
+      "eighth_rate_difference": -0.125,
+      "better_equal_worse": [
+        137,
+        42,
+        77
+      ]
+    },
+    "uniform": {
+      "mean_placement_difference": -4.734375,
+      "ci95": [
+        -4.921875,
+        -4.546875
+      ],
+      "top4_rate_difference": 0.83203125,
+      "eighth_rate_difference": -0.96875,
+      "better_equal_worse": [
+        249,
+        7,
+        0
+      ]
+    }
+  },
+  "qualifies": true,
+  "raw_sha256": {
+    "script": "f88fb72be64f34ba41d7b6811232cb6027e6dd2349b4993b3eeb2cec446c4719",
+    "uniform": "d3e1158fe4085566349621310d74e0949aa344829f8bff7a7297c8f6a0381778",
+    "policy": "30824478224fab8aa2c13f434eb9896e9f344b7b90d291fe200fbac4e1a657fc"
+  }
+}

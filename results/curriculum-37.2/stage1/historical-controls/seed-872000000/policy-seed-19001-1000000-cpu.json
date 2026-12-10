@@ -1,0 +1,95 @@
+{
+  "identity": {
+    "engine": "6c2afe6701810e7c",
+    "build": "37.2.0.258741",
+    "mode": "CPU float32, greedy, no autocast",
+    "threads": 3,
+    "slot0_only": true,
+    "native_opponent_seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "batch_size": 32,
+    "first_game_only": true,
+    "games": 128,
+    "rules": {
+      "turn_action_caps": [
+        50
+      ],
+      "experimental_mode": false,
+      "timewarp_enabled": false,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "dark_gift_unlock_turn": 4294967295,
+      "lobby_races": 3,
+      "lobby_types": [
+        "BEAST",
+        "MECHANICAL",
+        "MURLOC"
+      ],
+      "aberration_forced": false,
+      "hero_pool": [
+        "BG20_HERO_301",
+        "BG21_HERO_000",
+        "BG22_HERO_000",
+        "BG22_HERO_305",
+        "TB_BaconShop_HERO_01",
+        "TB_BaconShop_HERO_11",
+        "TB_BaconShop_HERO_12",
+        "TB_BaconShop_HERO_14",
+        "TB_BaconShop_HERO_22",
+        "TB_BaconShop_HERO_34",
+        "TB_BaconShop_HERO_35",
+        "TB_BaconShop_HERO_36",
+        "TB_BaconShop_HERO_38",
+        "TB_BaconShop_HERO_39",
+        "TB_BaconShop_HERO_52",
+        "TB_BaconShop_HERO_60"
+      ],
+      "excluded_cards": [
+        "EBG_Spell_037"
+      ]
+    },
+    "provenance": {
+      "stage1_simulator_driver": "e83cadc99a671c85bd16d260e489b2b4194cc3380597eeb99b327dbd786040ed",
+      "historical_transfer": "3c35ac4cc932d501a4856e0a05d5d9bb07d6331b59866b3fbdcad7a8b2fc3361",
+      "historical_action_filter": "6af4f510713f99f89372cb7cba3d7bb8dfa1a3a80a9f276b7e709a4e241b461d",
+      "action_selection": "66aa308fd09a86b674d67d0b5a3e494cc2d30b6208572bbaa10f07ee4f705a2b",
+      "simple_rules": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67"
+    },
+    "seed": 872000000,
+    "policy": "policy-seed-19001-1000000",
+    "source_sha256": "54f8229dbcef1a88bbf1220b22695110c5e3c7277b3f572a44e3670b65da4c1c",
+    "filter": "native curriculum PageAwareFilter"
+  },
+  "raw_sha256": "842a353351e17fce1f2125a375e8a603dadd351b52329ab417c314350239fb45",
+  "summary": {
+    "games": 128,
+    "mean": 3.625,
+    "mean_ci95": [
+      3.3828125,
+      3.875
+    ],
+    "top4": 97,
+    "eighth": 2,
+    "rank_counts": {
+      "1": 4,
+      "2": 24,
+      "3": 39,
+      "4": 30,
+      "5": 20,
+      "6": 4,
+      "7": 5,
+      "8": 2
+    },
+    "actions": 40724,
+    "rejected": 0,
+    "outside_mask": 0
+  },
+  "active_seconds": 407.52077249999274
+}

@@ -1,0 +1,271 @@
+{
+  "phase": "validation",
+  "train_seed": 29003,
+  "budget": 1000000,
+  "policy_sha256": "2832859acbcf05fa2be5b95fe1e2242bbfa32629e6a2c4fada0a24fd4770cea8",
+  "identity": {
+    "seed": 872000000,
+    "games": 128,
+    "version": "37.2.0.258741",
+    "native_sha": "6c2afe6701810e7c",
+    "rules_file_sha256": "4b59b6b0261b23fcf6053980d6b6b813002c26299b1bfdc341a6616d897a5e67",
+    "effective_rules": {
+      "num_players": 8,
+      "content": "Implemented",
+      "start_gold": 3,
+      "gold_increment": 1,
+      "gold_refill_cap": 10,
+      "buy_cost": 3,
+      "sell_value": 1,
+      "refresh_cost": 1,
+      "upgrade_costs": [
+        5,
+        7,
+        8,
+        11,
+        11,
+        10
+      ],
+      "upgrade_discount_per_turn": 1,
+      "max_regular_tier": 6,
+      "shop_minion_slots": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "shop_spell_slots": 1,
+      "shop_max_cards": 7,
+      "board_size": 7,
+      "hand_size": 10,
+      "pool_copies_by_tier": [
+        15,
+        15,
+        13,
+        11,
+        9,
+        7,
+        5
+      ],
+      "spell_copies_by_tier": [
+        5,
+        7,
+        9,
+        11,
+        9,
+        7
+      ],
+      "strict_pool_tag": true,
+      "excluded_cards": [
+        "EBG_Spell_037"
+      ],
+      "hero_power_discover_excluded": [
+        "TB_BaconShop_HP_001",
+        "BG21_HERO_000p",
+        "TB_BaconShop_HP_056"
+      ],
+      "silas_ticket_pct": 30,
+      "lobby_races": 3,
+      "aberration_forced": false,
+      "lobby_types": [
+        "BEAST",
+        "MECHANICAL",
+        "MURLOC"
+      ],
+      "hero_choices": 2,
+      "hero_type_filter": true,
+      "guaranteed_heroes": [
+        "BG36_HERO_000",
+        "BG36_HERO_002"
+      ],
+      "hero_pool": [
+        "BG20_HERO_301",
+        "BG21_HERO_000",
+        "BG22_HERO_000",
+        "BG22_HERO_305",
+        "TB_BaconShop_HERO_01",
+        "TB_BaconShop_HERO_11",
+        "TB_BaconShop_HERO_12",
+        "TB_BaconShop_HERO_14",
+        "TB_BaconShop_HERO_22",
+        "TB_BaconShop_HERO_34",
+        "TB_BaconShop_HERO_35",
+        "TB_BaconShop_HERO_36",
+        "TB_BaconShop_HERO_38",
+        "TB_BaconShop_HERO_39",
+        "TB_BaconShop_HERO_52",
+        "TB_BaconShop_HERO_60"
+      ],
+      "damage_caps": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "damage_cap_until_alive": 4,
+      "max_combat_attacks": 400,
+      "max_effect_depth": 64,
+      "lesser_trinket_turn": 4294967295,
+      "greater_trinket_turn": 4294967295,
+      "trinket_choices": 4,
+      "trinket_type_min": [
+        2,
+        3
+      ],
+      "trinket_pivot_discount": 2,
+      "trinket_likely_pct": 200,
+      "effect_casts_count": false,
+      "dark_gift_unlock_turn": 4294967295,
+      "dark_gift_rare_pct": 50,
+      "harpy_rally_mult": 2,
+      "dark_gift_cost": 3,
+      "dark_gift_uses": 3,
+      "dark_gift_choices": 3,
+      "dark_gift_t9_first_t5_pct": 50,
+      "dark_gift_late_t6_pct": 50,
+      "volumizer_attached_grow": false,
+      "timewarp_enabled": false,
+      "timewarp_turns": [
+        6,
+        9
+      ],
+      "timewarp_chronum": 2,
+      "timewarp_type_min": [
+        2,
+        3
+      ],
+      "triple_copies": 3,
+      "deity_threshold": 4,
+      "max_turns": 100,
+      "max_actions_per_turn": 200,
+      "turn_action_caps": [
+        50
+      ],
+      "record_log": false,
+      "experimental_mode": false
+    },
+    "evaluator_sha256": "e83cadc99a671c85bd16d260e489b2b4194cc3380597eeb99b327dbd786040ed",
+    "model_code_sha256": "29f0ee07e8345a29f1b58b67f03995c05285314c031981ab1ff292453ccca8e2",
+    "seats": [
+      0
+    ]
+  },
+  "summary": {
+    "script": {
+      "games": 128,
+      "mean": 4.3515625,
+      "mean_ci95": [
+        3.9375,
+        4.765625
+      ],
+      "top4": 66,
+      "eighth": 18,
+      "rank_counts": {
+        "1": 20,
+        "2": 18,
+        "3": 14,
+        "4": 14,
+        "5": 19,
+        "6": 11,
+        "7": 14,
+        "8": 18
+      },
+      "actions": 16812,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "uniform": {
+      "games": 128,
+      "mean": 8.0,
+      "mean_ci95": [
+        8.0,
+        8.0
+      ],
+      "top4": 0,
+      "eighth": 128,
+      "rank_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 128
+      },
+      "actions": 9083,
+      "rejected": 0,
+      "outside_mask": 0
+    },
+    "policy": {
+      "games": 128,
+      "mean": 6.6796875,
+      "mean_ci95": [
+        6.40625,
+        6.9296875
+      ],
+      "top4": 16,
+      "eighth": 54,
+      "rank_counts": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 12,
+        "5": 10,
+        "6": 20,
+        "7": 28,
+        "8": 54
+      },
+      "actions": 7314,
+      "rejected": 0,
+      "outside_mask": 0
+    }
+  },
+  "vs": {
+    "script": {
+      "mean_placement_difference": 2.328125,
+      "ci95": [
+        1.828125,
+        2.8125
+      ],
+      "top4_rate_difference": -0.390625,
+      "eighth_rate_difference": 0.28125,
+      "better_equal_worse": [
+        25,
+        11,
+        92
+      ]
+    },
+    "uniform": {
+      "mean_placement_difference": -1.3203125,
+      "ci95": [
+        -1.59375,
+        -1.0703125
+      ],
+      "top4_rate_difference": 0.125,
+      "eighth_rate_difference": -0.578125,
+      "better_equal_worse": [
+        74,
+        54,
+        0
+      ]
+    }
+  },
+  "qualifies": false,
+  "raw_sha256": {
+    "script": "b786f4cff23e9c07f9dab7a04107d4d98a8ebd0fd7f50ad3b5e0b376ad896371",
+    "uniform": "818626e43082a36531d82e5b4046a45991967a373ed12c651b61c234aacc84a4",
+    "policy": "ede322127ab1e83e61aeb3c970222d3f072ff226cdf22673f9fec6247b875d5c"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "build": 258741,
+  "mode": "ordinary solo",
+  "training_sources": 47,
+  "counts": {
+    "all_menus": 12160,
+    "both_shop_buttons": 12160,
+    "both_buttons_end_turn_no_error": 12160
+  },
+  "client_root_option_families": {
+    "end_turn": {
+      "present_menus": 12160,
+      "no_error": 12160
+    },
+    "buy_minion": {
+      "present_menus": 11968,
+      "no_error": 7014,
+      "error_present": 5376
+    },
+    "buy_spell": {
+      "present_menus": 9907,
+      "no_error": 6911,
+      "error_present": 3079
+    },
+    "freeze": {
+      "present_menus": 12160,
+      "no_error": 12160
+    },
+    "refresh": {
+      "present_menus": 12160,
+      "no_error": 9562,
+      "error_present": 2598
+    },
+    "sell": {
+      "present_menus": 12160,
+      "error_present": 188,
+      "no_error": 11972
+    },
+    "upgrade": {
+      "present_menus": 5620,
+      "error_present": 4577,
+      "no_error": 1043
+    }
+  },
+  "client_button_ids": {
+    "TB_BaconShop_8p_Reroll_Button": "refresh",
+    "TB_BaconShopLockAll_Button": "freeze",
+    "TB_BaconShop_DragBuy": "buy_minion",
+    "TB_BaconShop_DragBuy_Spell": "buy_spell",
+    "TB_BaconShop_DragSell": "sell",
+    "TB_BaconShopTechUp02_Button": "upgrade",
+    "TB_BaconShopTechUp03_Button": "upgrade",
+    "TB_BaconShopTechUp04_Button": "upgrade",
+    "TB_BaconShopTechUp05_Button": "upgrade",
+    "TB_BaconShopTechUp06_Button": "upgrade",
+    "TB_BaconShopTechUp07_Button": "upgrade"
+  },
+  "train_sha256": "5a38c34018472e5df643fc100f584b7feafc2e71ac8723b9b2e3e606c187fa2f",
+  "source_sha256": "f6e400d99b5b799a9634cae021321066d4f452de739fc8ff8f505a46447c514d",
+  "error_semantics": "no_error counts raw error=-1. An option with targets may require a particular legal target. Several buy rows can coexist in the same menu.",
+  "scope": "Recorder-side client command menus. A direct player edit or replay of the same full decision state and the mapped 245-bit native vector would be needed for exact mask equality. The simulator additionally imposes a 50-action limit and a history filter."
+}

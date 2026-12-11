@@ -1,0 +1,42 @@
+{
+  "code": {
+    "train_recruit_mode37.py": "28a1db3fa5bce31659a9461c7adb2d95e7f8f9c616f67b407f3775e0176dc656",
+    "recruit_mode37.py": "af7a40b79076456b6a5490d55031c639be249de8a044ff57bfb7b99007586f22"
+  },
+  "archive": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "native": "6c2afe6701810e7c",
+  "turns": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "steps_per_turn": 3,
+  "slope": 0.8,
+  "settings": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "init_seeds": [
+    19001,
+    29003
+  ],
+  "normal_keys": [
+    103411000,
+    103411064,
+    103411128,
+    103411192,
+    103411256,
+    103411320,
+    103411384,
+    103411448
+  ],
+  "question": "Independent per-action sampling and earlier switches between entire fixed experts did not establish reliable two-seed improvements. Train a controller that can keep a direction of legal economic exploration across several actual decisions without changing the first-step action distribution relative to its matched independent-switching alternative.",
+  "modes": "At cold start assign one turn uniformly T5..10 via an independent policy RNG. On the first ordinary elective action in that turn with variation on at least one axis, read only owner state to select a route or abstain. One axis contrasts pay/refresh against buy, the other sale/play/magnetize against buying/ending. Null score for other actions. For up to the first three such decisions in each of that turn and the next, let p=original stochastic Gen24 T=.5; u(action)=.80*(axis-mean_p_axis)/(1+abs(mean_p_axis)). Positive and negative modes are p*(1+u), p*(1-u); full support preserved. Persistent draws one sign with probability .20,.50 or .80 and retains it. The independent control averages those same sign distributions separately each decision with the same initial sign probability. Both have identical one-decision marginal probabilities; neutral independent mixture recovers p exactly. No forced upgrades or operator, no hidden features. After the window, use the same stochastic economic policy.",
+  "train": "Use both recorded stochastic siblings on all original windows T5..10 averaged uniformly including skipped turns. Exact realized per-window joint likelihood under each sign, including causal later observations and unchanged steps, without multiplying ratios across separate assignments. Prespecified 36 fit archive blocks/seed. Fourfold root-block-disjoint utility baseline, fit paired contrast (w-1)*(U-baseline), U=-rank+2.1 first. Ridge intercept 3 other columns 28 for own-state menu heads; abstain if largest predicted improvement <=.08. Same features, training data and regularization in both arms. Fit and lock both before reserved assessment.",
+  "held": "12 reserved whole blocks/seed (384 natural roots). Score native raw rank using ordinary (not self-normalized) importance differences, subtract frozen pre-root rank regression as zero-mean control variate. Each root gets equal weight over its two siblings and six possible uniform assignments. Also report uncentered importance difference, eligible-only ESS, support and 95% paired root bootstrap conditional on this library. Require persistent beats behavior AND matched independent in both seeds, equally weighted rank gain vs behavior >=.025, >=32 chosen multi-step roots per seed and eligible ESS fraction >=.5 for both roles. Otherwise stop this recipe. These logged-policy estimates are not fresh normal-play causal confirmation.",
+  "new_games": "If qualified, 256 new ungraded cold starts/role per seed. Original two greedy 6M parents, both true greedy Gen24 starts, ordinary stochastic economic matched control, stepwise and persistent stochastic actor. Reproduce shared stochastic baseline when option disabled. Require persistent improves real rank vs own original, greedy economic, stochastic control and stepwise in both seeds, own-parent average >=.10, actual paid-then-operated, and >=16 games/seed with multi-decision opportunities and an actual changed action. Only then consider 40-source development."
+}

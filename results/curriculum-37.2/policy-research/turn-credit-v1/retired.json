@@ -1,0 +1,13 @@
+{
+  "status": "stop at next committed full gradient block",
+  "decision_after_planned_check": 48,
+  "normal_games_per_seed": 192,
+  "seeds": [19001, 29003],
+  "paid_games": [1, 136],
+  "mean_rank": [5.338541666666667, 5.083333333333333],
+  "gains_against_own_original": [0.041666666666666664, 0.11979166666666667],
+  "gains_against_own_actual_initializer": [-0.026041666666666668, -0.09375],
+  "reason": "Two consecutive scheduled checkpoints missed the +0.10 two-seed screening criterion, and both updated policies scored below their own corresponding initializers at both checks. The first seed still paid in one normal game out of 192, as at initialization. The richer 29003 initializer by itself explains its positive point difference against the original parent.",
+  "next": "Release the second scheduled worker to full-network anchored-recruit training. Keep both partial models, optimizers, the single-turn training rollouts and ordinary development traces.",
+  "holdout_sources": 0
+}

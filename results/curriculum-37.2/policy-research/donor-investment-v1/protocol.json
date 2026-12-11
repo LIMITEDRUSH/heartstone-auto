@@ -1,0 +1,24 @@
+{
+  "start": 1031000000,
+  "blocks": 16,
+  "halls_per_block": 24,
+  "max_roots_per_stratum": 48,
+  "paired_futures": 4,
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "composition": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "native": "6c2afe6701810e7c",
+  "parent_ops": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+  "code": "64ca3a097f853f555b66f8102405de6bb84f1dcd0c0255eee6028e262f100d36",
+  "entry": "Preassign every fresh independent hall to paid upgrade or explicit End Turn with paid upgrade affordable, and a lower-bound turn among 3,5,7,9,11,13. Select the first qualifying actual greedy ordinary decision after that bound. At most one per hall. In ascending block/lane order keep at most 48 per stratum. Finish all roster acquisition before reading suffix ranks.",
+  "arms": "Invest now followed by unrestricted donor. Hold masks paid upgrades until the next turn, otherwise runs donor. On naturally paid roots only a third arm invests now and uses original 29003 for all non-upgrade choices through the following recruit turn, conditional on the donor binary upgrade decision on its own trajectory. Return to donor at T+2. Do not intervene on free/passive tier changes. All future streams separate from acquisition.",
+  "analysis": "Equal-weight independent roots after averaging four paired futures. Report chosen action vs alternate within each stratum (opposite sign for naturally ending). On paid roots compare normal donor operations vs swapped parent operations. Point and percentile 95% fixed training-bank root intervals; exploratory single pretrained donor. No labels, no qualification, no sealed source."
+}

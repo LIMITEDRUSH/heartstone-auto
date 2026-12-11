@@ -1,0 +1,29 @@
+{
+  "code": "fc63a0cc7db7138ccdf8c34103c87b00e77bb58df50b420d6bdf41e82c467378",
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "indices": "b33326c8227477bbb7e125a75aef58af4b59d59f3a21c68dedcbaa497c7320d3",
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "economic": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "keys": {
+    "19001": 141417000,
+    "29003": 144417000
+  },
+  "n": 32,
+  "blocks": 4,
+  "motivation": "Several 7-replay normal screens still show <=1% first. In earlier easier lobbies many firsts were obtained against native scripted or other learning seats, and 3-replay PPO did not transfer. Try seven unscaled real recorded lineups in all grades. Only post-T6 sampling support varies; use earlier source draw and native action parity to identify actual access to top-end outcomes.",
+  "grades": "Same original bank, 7 recorded seats, no change to cards, stats, heroes, recruitment, health or score. Turn 1..6 identical. At T7+ keep original-order rows at/below the ceiling nearest-rank quantile of exact current sum of minion ATK+HP: .40, .70, 1.00, ties included; nearest-turn fallback stays native. Body size only orders the training distribution, it does not measure exact combat odds. Full-strength unrestricted mixed field is the formal reference.",
+  "comparisons": "128 fresh cold starts/seed each get 2 behavior streams x 3 grades, 1536 full games total. Economic actor at T=.5, greedy hero or forced single legal decision; both stream variants identical through END T6. Record complete native acceptance at normal strength, payment, source draws, and top2/first/top4/eighth. Two variants differ in free operating choices after T6; outcome differences include downstream game randomness. No deliberate paying or boosted learning-seat resources.",
+  "gate": "In BOTH seeds require >=6 distinct lower-grade starts with a first after genuine paid investment and post-T6 purchase/sale/play; >=3 differing first outcomes on different operating paths; middle grade >=2 paid-operated winning starts; lower grade has more actual top2 finishes than unrestricted and <60% outright first. If qualified, compare a gradual seven-replay curriculum with same-budget ungraded online PPO, then ordinary new full-strength evaluation. No evaluation settings or final thresholds relaxed."
+}

@@ -45,7 +45,10 @@ def main(previous,through):
         blocks=[gate.c.read_gz(folder/f"block-{i:03d}.json.gz") for i in range(previous+1,through+1)]
         if any(b["stage_parent"]!=previous for b in blocks):
             raise ValueError("Different continuation policy")
-        result[s]=metrics(blocks,params)
+        result[s]=dict(overall=metrics(blocks,params),by_prefix={})
+        for style,name in enumerate(("deferred","previous_gate","exploratory")):
+            subset=[dict(rows=[r for r in b["rows"] if r["acquisition"]==style]) for b in blocks]
+            result[s]["by_prefix"][name]=metrics(subset,params)
     gate.store.freeze(gate.OUT/f"prospective-{previous:03d}-{through:03d}.json",dict(result=result,
         columns=["fraction_invest","H_minus_U_on_invest","H_minus_U_on_defer","policy_gain_over_always_defer_per_enrolled_root"],
         method="new native roots; all three matched future pairs per root; resample entire acquisition blocks, 10000 draws; separate paid and free",

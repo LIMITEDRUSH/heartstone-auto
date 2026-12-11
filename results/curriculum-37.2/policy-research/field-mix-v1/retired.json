@@ -1,0 +1,30 @@
+{
+  "decision": "stop at the next committed complete native PPO update; retain all checkpoints",
+  "reason": "At 300k both normal-start means deteriorated compared with 100k, with gains versus the original parents of -0.266 and -0.380 ranks. The training intervention increased late decision coverage and training wins on the easier roster but did not transfer to the ordinary seven-recorded field.",
+  "evidence": [
+    "dev/100000-19001/metrics.json",
+    "dev/100000-29003/metrics.json",
+    "dev/300000-19001/metrics.json",
+    "dev/300000-29003/metrics.json"
+  ],
+  "not_dispatched": "continuation to 600k under this recipe",
+  "sealed_sources_used": 0,
+  "stopped_at_committed_update": {
+    "19001": {
+      "used": 310000,
+      "iteration": 31,
+      "identity": "5c0f07a9590a2c71f04cf7b7c31fe1d511da29fadd936abb4380926fb67cace7",
+      "next_seed": 1421310000,
+      "resume": "E:\\TavernGym-runs\\policy-research\\field-mix-v1\\19001\\resume-1.pt",
+      "sha": "9b1e0367f7dbc9c165d3d609b1de40a35e89b7016ac4e815ec979472ea6be7de"
+    },
+    "29003": {
+      "used": 310000,
+      "iteration": 31,
+      "identity": "5c0f07a9590a2c71f04cf7b7c31fe1d511da29fadd936abb4380926fb67cace7",
+      "next_seed": 1431310000,
+      "resume": "E:\\TavernGym-runs\\policy-research\\field-mix-v1\\29003\\resume-1.pt",
+      "sha": "281300e0a1101165a7b4af80081dce3ff7c32d0f7c7bd1da2aa82beb639e746a"
+    }
+  }
+}

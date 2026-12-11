@@ -1,0 +1,11 @@
+{
+  "base": "protocol.json contains the inherited PPO configuration before per-cohort overrides",
+  "native_lobbies_per_cohort": 32,
+  "learner_seat": 0,
+  "one_recorded_field": {"controlled_seats": [0, 1], "recorded_seats": [1], "native_script_seats": [2, 3, 4, 5, 6, 7]},
+  "seven_recorded_field": {"controlled_seats": [0, 1, 2, 3, 4, 5, 6, 7], "recorded_seats": [1, 2, 3, 4, 5, 6, 7], "native_script_seats": []},
+  "objective": "native final learner placement; entire episode collected before balanced sampling",
+  "late_decisions": "optimized rows from turn 11 onward, using visible turn/20 > 0.549",
+  "high_tier_purchases": "accepted native purchase action on a minion with visible tavern tier >= 3",
+  "evidence": "per-cohort logged actual source draws and terminal histograms, per-roster optimized decisions and exposures"
+}

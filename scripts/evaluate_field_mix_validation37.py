@@ -8,6 +8,37 @@ import train_recruit_field_mix37 as mix
 
 
 def candidate(kind, level, seed):
+    if kind=="turn-credit":
+        import train_turn_credit37 as credit
+        stats=mix.read(credit.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
+        protocol=mix.read(credit.OUT/"protocol.json")
+        head=protocol["heads"][str(seed)]
+        pair=mix.c.read_gz(credit.OUT/str(seed)/f"block-{level:03d}.json.gz")
+        path=credit.RUN/str(seed)/f"block-{level:03d}.pt"
+        mix.train.old.expect_sha(path,pair["sha256"])
+        mix.train.old.expect_sha(credit.ANCHOR,protocol["anchor_sha"])
+        _,_,catalog,_,_=mix.train.field.inputs()
+        prior=credit.war.Composition(catalog,mix.read(mix.c.direct.pilot.DATA/"banks/train.json"))
+        network=credit.actor.Actor()
+        network.load_state_dict(credit.torch.load(path,weights_only=True,map_location="cpu")["actor"])
+        rule=credit.actor.RecruitPolicy(prior,mix.read(credit.ANCHOR)["weights"],network.eval())
+        return stats,stats["vs_parent"][f"parent-{seed}"]["gain"],head,rule,pair["sha256"]
+    if kind=="shop-target":
+        import train_shop_targets37 as shop
+        stats=mix.read(shop.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
+        meta=mix.read(shop.OUT/"protocol.json")["heads"][str(seed)]
+        path=shop.OUT/str(seed)/f"policy-{level:03d}.json"
+        target=None
+        def score(f,cards,logits,lanes):
+            nonlocal target
+            if target is None:
+                _,_,catalog,_,_=mix.train.field.inputs()
+                prior=shop.war.Composition(catalog,mix.read(mix.c.direct.pilot.DATA/"banks/train.json"))
+                mix.train.old.expect_sha(Path(meta["path"]),meta["sha256"])
+                net=mix.c.load_policy(meta["path"],"cuda")
+                target=shop.TargetRule(mix.read(path),shop.Offers(net,prior))
+            return target(f,cards,logits,lanes)
+        return stats,stats["vs_parent"][f"parent-{seed}"]["gain"],meta,score,mix.train.sha(path)
     if kind=="turn-options":
         import train_recruit_turn_options37 as turn
         stats=mix.read(turn.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
@@ -67,6 +98,6 @@ def main(kind,level):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("level",type=int)
-    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options"),default="field-mix")
+    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options","shop-target","turn-credit"),default="field-mix")
     args=parser.parse_args()
     main(args.kind,args.level)

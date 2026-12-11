@@ -1,0 +1,65 @@
+{
+  "status": "stop at next committed suffix-training block",
+  "latest_evaluated": 36,
+  "checks": [
+    12,
+    36
+  ],
+  "reason": "Normal greedy deployments produced zero first places for both trained seeds at both development checkpoints, including both 40-source fields. In the mixed field, the pooled difference from the shared initializer was +0.00195 ranks at both checks. In disjoint source groups it was -0.00781 at block 12 and approximately zero at block 36. More conditional training wins did not yet deliver a two-seed improvement in real normal openings. End the late-only residual recipe; retain paid-capable donor and all checkpoints.",
+  "increments_vs_donor": {
+    "full_bank": {
+      "estimate": [
+        0.001953125,
+        0.0,
+        0.005859375,
+        0.0
+      ],
+      "interval": [
+        [
+          -0.03515625,
+          0.0390625
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.013671875,
+          0.025390625
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "source_disjoint": {
+      "estimate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "interval": [
+        [
+          -0.021484375,
+          0.0234375
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.015625,
+          0.013671875
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "formal_promotion": false,
+  "holdout_sources": 0
+}

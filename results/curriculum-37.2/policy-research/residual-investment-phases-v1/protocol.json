@@ -1,0 +1,51 @@
+{
+  "driver": "383a2140ca8d654fd7b93f21a572aad485834a43268fe7dda71b16064edf1fdf",
+  "weights": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\economic-residual-v1\\19001\\policy-400000.pt",
+      "sha256": "65a05c6aa8019a6fafaf60bbcbc4eb68722ef498cee51710227bb825fbc2f2e0",
+      "required_economic_protocol": "5dbd35b4f61c0b6ba91b61f0d114404ab396e929023c88738cb70dc2a68bde6c",
+      "seed": 19001,
+      "shared_frozen_head": {
+        "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+        "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+      }
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\economic-residual-v1\\29003\\policy-400000.pt",
+      "sha256": "da51502c06da636ff8cbcbd50363322c41eed09bca7050718131dbcc60122168",
+      "required_economic_protocol": "5dbd35b4f61c0b6ba91b61f0d114404ab396e929023c88738cb70dc2a68bde6c",
+      "seed": 29003,
+      "shared_frozen_head": {
+        "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+        "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+      }
+    }
+  },
+  "original": "5dbd35b4f61c0b6ba91b61f0d114404ab396e929023c88738cb70dc2a68bde6c",
+  "closed_development": "6802a8637556e6435d6b7f724f40bb6c52aa60e0511902b67af4da5656c37e70",
+  "keys": [
+    719810000,
+    719810064,
+    719810128,
+    719810192,
+    719810256,
+    719810320,
+    719810384,
+    719810448
+  ],
+  "version": "6c2afe6701810e7c",
+  "training_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "motivation": "At the locked 400k checkpoint the residual PPO increment was +.250 places for 29003 and -.026 for 19001 on exposed ordinary training-bank starts. This failed the original two-seed 40-source entry gate, which remains closed. Is there reproducible evidence for a phase-specific learned operating benefit?",
+  "intervention": "256 new ordinary training-library openings, same source draws and native opening in all eight arms. For each training seed independently cross original economic vs fully trained residual BEFORE and including first voluntary positive-cost upgrade, and original economic vs trained afterward. On every actual public decision all legal actions are available. Free upgrades never start the post-payment phase. In the no-paid subset paired post arms must remain identical. Reproduce both exact endpoints on 32 known openings before new arms. No new training, no use of 40 or 39.",
+  "analysis": "Report four absolute means and event rates by seed. For each fixed pre policy, actual incremental post effect is pre-matched base-post rank minus learned-post rank, keeping no-pay as zero. Also compare pre changes and interaction. Primary mean of the two post contrasts, paired by native opening with two training seeds reported separately and pooled equally. Do not search over subsets of paid games, or retry the earlier screen. Consider post-only training only if each seed has positive marginal post effect, pooled point >=.10 and its fixed-library 95% lower bound >0, with actual suffix rewrites in both pre arms."
+}

@@ -1,0 +1,30 @@
+{
+  "keys": [
+    728240000,
+    728240064,
+    728240128,
+    728240192,
+    728240256,
+    728240320
+  ],
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "engine": "6c2afe6701810e7c",
+  "train": "3d0a786b95f6b5d8c86410647d3d48b52fe601d6dd023600620192af43d5bf70",
+  "evaluator": "93751cd1e2cd09c4495fae6dd52160221a4d24e648572ead7af8b40260fc4edd",
+  "rollout": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+  "original": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "economic_start": "5dbd35b4f61c0b6ba91b61f0d114404ab396e929023c88738cb70dc2a68bde6c",
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "design": "192 fresh normal openings from the 185-source library. Same openings and indexed opponent streams for eight policies. Raw terminal ranks, all games. Both true heads and equal-data/optimizer-budget sham, both actual Gen24 economic initializations and both historical parents. Fit uses fixed last epoch; no historical 40 or sealed sources used at this stage."
+}

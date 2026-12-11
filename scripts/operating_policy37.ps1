@@ -6,6 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/](prepare_trajectory_preferences37|train_trajectory_preferences37|evaluate_trajectory_preferences37|partition_residual_operations37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37|check_midgame_investment37|qualify_winning_starts37|train_warband_patterns37|evaluate_warband_patterns37|check_mixed_table_coverage37)\.py(\s|$)') {return $true}
     $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_hand_cycle37|train_economic_residual37|train_economic_stages37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py(\s|$)'
 })
@@ -26,6 +27,12 @@ $validation += @($winningJobs | Where-Object { $_.CommandLine -match '\.py\s+eva
 $validation += @($jobs | Where-Object { $_.CommandLine -match 'evaluate_warband_patterns37\.py' })
 $validation += @($jobs | Where-Object { $_.CommandLine -match 'check_mixed_table_coverage37\.py' })
 $mixedTableDir = Join-Path (Split-Path $ledgerDir) 'mixed-table-v1'
+$trajectoryDir = Join-Path (Split-Path $ledgerDir) 'trajectory-preferences-v1'
+$trajectoryData = @($jobs | Where-Object { $_.CommandLine -match 'prepare_trajectory_preferences37\.py' })
+$trajectoryFit = @($jobs | Where-Object { $_.CommandLine -match 'train_trajectory_preferences37\.py' })
+$phaseJobs = @($jobs | Where-Object { $_.CommandLine -match 'partition_residual_operations37\.py' })
+$phaseDir = Join-Path (Split-Path $ledgerDir) 'residual-investment-phases-v1'
+$validation += @($jobs | Where-Object { $_.CommandLine -match '(train_trajectory_preferences37|evaluate_trajectory_preferences37)\.py' })
 $deferredDir = Join-Path (Split-Path $ledgerDir) 'deferred-economy-v1'
 $deferredJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_deferred_economy37\.py' })
 $patternDir = Join-Path (Split-Path $ledgerDir) 'warband-patterns-v1'
@@ -79,6 +86,12 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if (-not $phaseJobs.Count -and (Test-Path "$phaseDir/protocol.json") -and -not (Test-Path "$phaseDir/results.json") -and -not $residualJobs.Count -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/partition_residual_operations37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/residual-phases-$stamp.out" -RedirectStandardError "$runDir/residual-phases-$stamp.err"
+    }
+    if (-not $trajectoryData.Count -and (Test-Path "$trajectoryDir/data-protocol.json") -and -not (Test-Path "$trajectoryDir/data-complete.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 2.75) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/prepare_trajectory_preferences37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/trajectory-fragments-$stamp.out" -RedirectStandardError "$runDir/trajectory-fragments-$stamp.err"
+    }
     if ((Test-Path "$residualDir/dev/400000-29003/starting-policy-and-controls.json") -and -not (Test-Path "$residualDir/retired.json") -and -not (Test-Path "$residualDir/continue-after-400000.json")) {
         & $python -X utf8 scripts/review_economic_residual37.py
         if ($LASTEXITCODE -ne 0) {throw 'Could not apply the registered economic residual continuation rule.'}
@@ -219,6 +232,14 @@ if ($Action -eq 'resume') {
     }
     # Forks and 40-source evaluation share the temporary evaluation slot.
     if ($forkJobs.Count) {return}
+    if (-not $validation.Count -and (Test-Path "$trajectoryDir/data-complete.json") -and (Test-Path "$trajectoryDir/non-tie-gradient-fixture.json") -and -not (Test-Path "$trajectoryDir/trained.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_trajectory_preferences37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/trajectory-fit-$stamp.out" -RedirectStandardError "$runDir/trajectory-fit-$stamp.err"
+        return
+    }
+    if (-not $validation.Count -and (Test-Path "$trajectoryDir/trained.json") -and -not (Test-Path "$trajectoryDir/normal/results.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_trajectory_preferences37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/trajectory-normal-$stamp.out" -RedirectStandardError "$runDir/trajectory-normal-$stamp.err"
+        return
+    }
     if (-not $validation.Count -and (Test-Path "$mixedTableDir/coverage-protocol.json") -and -not (Test-Path "$mixedTableDir/coverage.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/check_mixed_table_coverage37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/mixed-table-$stamp.out" -RedirectStandardError "$runDir/mixed-table-$stamp.err"
         return
@@ -397,6 +418,12 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    $trajectoryState = if (Test-Path "$trajectoryDir/normal/results.json") {'normal evaluation complete'}
+        elseif (Test-Path "$trajectoryDir/trained.json") {'weights locked; normal evaluation pending or active'}
+        elseif ($trajectoryFit.Count) {'offline fitting process present'}
+        elseif (Test-Path "$trajectoryDir/data-complete.json") {'archive ready for fitting'}
+        elseif ($trajectoryData.Count) {'archive recovery process present'} else {'no live collector'}
+    [pscustomobject]@{job='trajectory-preferences'; state=$trajectoryState; recovered_blocks=@(Get-ChildItem "$trajectoryDir/*/block-*.json" -ErrorAction SilentlyContinue).Count; expected_blocks=80; fitted_epochs=@(Get-ChildItem "$trajectoryDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count; expected_epochs=12} | ConvertTo-Json -Compress
     [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); field_mix_pids=@($mix | Select-Object -ExpandProperty ProcessId); investment_gate_pids=@($invest | Select-Object -ExpandProperty ProcessId); turn_option_pids=@($turnJobs | Select-Object -ExpandProperty ProcessId); donor_development_pids=@($donorJobs | Select-Object -ExpandProperty ProcessId); hand_cycle_pids=@($cycleJobs | Select-Object -ExpandProperty ProcessId); economic_residual_pids=@($residualJobs | Select-Object -ExpandProperty ProcessId); high_tier_suffix_pids=@($suffixJobs | Select-Object -ExpandProperty ProcessId); sale_combat_pids=@($saleJobs | Select-Object -ExpandProperty ProcessId); economic_stages_pids=@($stageJobs | Select-Object -ExpandProperty ProcessId); opening_economy_pids=@($economyJobs | Select-Object -ExpandProperty ProcessId); timewarp_choice_pids=@($timewarpJobs | Select-Object -ExpandProperty ProcessId); donor_fork_pids=@($forkJobs | Select-Object -ExpandProperty ProcessId); peer_ppo_pids=@($peerJobs | Select-Object -ExpandProperty ProcessId); anchored_ppo_pids=@($anchoredJobs | Select-Object -ExpandProperty ProcessId); late_conversion_pids=@($lateJobs | Select-Object -ExpandProperty ProcessId); full_board_pids=@($fullBoardJobs | Select-Object -ExpandProperty ProcessId); undo_diagnostic_pids=@($undoJobs | Select-Object -ExpandProperty ProcessId); turn_credit_pids=@($creditJobs | Select-Object -ExpandProperty ProcessId); shop_target_pids=@($shopJobs | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
     $os = Get-CimInstance Win32_OperatingSystem
     [pscustomobject]@{timestamp_utc=[DateTime]::UtcNow.ToString('o'); free_host_GiB=[math]::Round($os.FreePhysicalMemory/1MB,2); worker_RSS_GiB=[math]::Round(($jobs | Measure-Object WorkingSetSize -Sum).Sum/1GB,2); free_run_disk_GiB=[math]::Round((Get-PSDrive E).Free/1GB,2); logs=$runDir} | ConvertTo-Json -Compress

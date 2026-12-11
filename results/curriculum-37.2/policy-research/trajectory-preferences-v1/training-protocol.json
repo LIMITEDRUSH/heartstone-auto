@@ -1,0 +1,25 @@
+{
+  "data": "3bc96e2bd913623f0e964d9a55296715e968c3888928f8317a65a1ed87ddb74b",
+  "driver": "10d8d58991740d10239082f34d472570e099776cd5be2489f0ec191b068b30fb",
+  "seeds": [
+    19001,
+    29003
+  ],
+  "head_names": [
+    "h_type",
+    "h_global",
+    "h_buy",
+    "h_sell",
+    "h_activate",
+    "h_choose",
+    "h_play",
+    "mag_q",
+    "mag_k",
+    "h_move"
+  ],
+  "economic": "5dbd35b4f61c0b6ba91b61f0d114404ab396e929023c88738cb70dc2a68bde6c",
+  "fit_epochs": 3,
+  "batch_pairs": 12,
+  "implementation": "Cache original native encoder tokens and full legal base/economic scores. Invoke the pinned native factored Policy.forward on the cached tokens; only copied action/target heads learn. Scale all scores with original training temperature. Compare per-fragment means of chosen legal log-probability ratios, BCE against paired outcomes plus 0.15 forward KL (new||reference). Retain ties. Each root one term per epoch. Sham uses fixed random within-root label reversal independently of outcomes; identical architecture, initialization, batching and optimizer.",
+  "evaluated": "Fixed final epoch 3. Both true and sham held comparisons always use original ranks. Rank ties target 0.5. Fresh 192 normal starts with 8 fixed policies, no training-roster label or previous rank enters either actor."
+}

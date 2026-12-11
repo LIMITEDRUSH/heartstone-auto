@@ -145,7 +145,8 @@ if ($Action -eq 'resume') {
     $roomForEvaluation = $osFree -ge 4.50 -and $gpuFree -ge 3200
     $economicDone = (Test-Path "$economyDir/completed.json") -or (Test-Path "$economyDir/retired.json")
     $stagedDone = (Test-Path "$stageDir/completed.json") -or (Test-Path "$stageDir/retired.json")
-    if (($economicDone -or $stagedDone) -and -not $cycleJobs.Count -and (Test-Path "$cycleDir/native-smoke.json") -and -not (Test-Path "$cycleDir/completed.json") -and -not (Test-Path "$cycleDir/retired.json") -and ($roomForEvaluation -or -not $validation.Count)) {
+    $shortCycleOverlap = -not $validation.Count -and (Test-Path "$validationDir/high-tier-suffix-100000/paired-controls.json") -and $roomForEvaluation
+    if (($economicDone -or $stagedDone -or $shortCycleOverlap) -and -not $cycleJobs.Count -and (Test-Path "$cycleDir/native-smoke.json") -and -not (Test-Path "$cycleDir/completed.json") -and -not (Test-Path "$cycleDir/retired.json") -and ($roomForEvaluation -or -not $validation.Count)) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_hand_cycle37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/hand-cycle-$stamp.out" -RedirectStandardError "$runDir/hand-cycle-$stamp.err"
         return
     }
@@ -195,7 +196,8 @@ if ($Action -eq 'resume') {
             Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_operating_donor37.py',$next.Name) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-development-$stamp.out" -RedirectStandardError "$runDir/donor-development-$stamp.err"
         }
     }
-    if (([int]($stageJobs.Count -gt 0) + [int]($economyJobs.Count -gt 0) + [int]($cycleJobs.Count -gt 0)) -ge 2 -and ($peerJobs.Count -or $suffixJobs.Count -or $residualJobs.Count -or $launchedSuffix) -and ($launchedSuffix -or -not $roomForEvaluation)) { return }
+    $smallLearners = [int]($stageJobs.Count -gt 0) + [int]($economyJobs.Count -gt 0) + [int]($cycleJobs.Count -gt 0)
+    if ($smallLearners -ge 2 -and ($peerJobs.Count -or $suffixJobs.Count -or $residualJobs.Count -or $launchedSuffix) -and ($smallLearners -ge 3 -or $launchedSuffix -or -not $roomForEvaluation)) { return }
     if (-not $validation.Count -and $postQueued -and -not $peerExamQueued) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/check_postinvestment_policy37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/postpayment-$stamp.out" -RedirectStandardError "$runDir/postpayment-$stamp.err"
         return

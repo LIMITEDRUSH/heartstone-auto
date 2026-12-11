@@ -6,6 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37)\.py(\s|$)') {return $true}
     $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_hand_cycle37|train_economic_residual37|train_economic_stages37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
@@ -16,6 +17,10 @@ $warbandDir = Join-Path (Split-Path $ledgerDir) 'warband-value-v1'
 $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37\.py' })
 $validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
+$fieldCalibration = Join-Path (Split-Path $ledgerDir) 'recorded-close-v1/matched-field'
+$validation += @($jobs | Where-Object { $_.CommandLine -match '(compare_recorded_end37|evaluate_deferred_economy37)\.py' })
+$deferredDir = Join-Path (Split-Path $ledgerDir) 'deferred-economy-v1'
+$deferredJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_deferred_economy37\.py' })
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
 $groupEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_grouped_recruit37\.py' })
@@ -64,6 +69,12 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if (-not $deferredJobs.Count -and (Test-Path "$deferredDir/protocol.json") -and -not (Test-Path "$deferredDir/completed.json") -and -not (Test-Path "$deferredDir/retired.json")) {
+        $free = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
+        if ($free -ge 2.5) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_deferred_economy37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/deferred-economy-$stamp.out" -RedirectStandardError "$runDir/deferred-economy-$stamp.err"
+        }
+    }
     $done = @(19001,29003 | Where-Object {
         $progressFile = Join-Path $runDir "$_/progress.json"
         (Test-Path $progressFile) -and ((Get-Content $progressFile -Raw | ConvertFrom-Json).used -eq 250000)
@@ -181,6 +192,26 @@ if ($Action -eq 'resume') {
     }
     # Forks and 40-source evaluation share the temporary evaluation slot.
     if ($forkJobs.Count) {return}
+    if (-not $validation.Count -and (Test-Path "$fieldCalibration/native-fixture.json") -and -not (Test-Path "$fieldCalibration/results.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/compare_recorded_end37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/field-calibration-$stamp.out" -RedirectStandardError "$runDir/field-calibration-$stamp.err"
+        return
+    }
+    if (-not $validation.Count) {
+        foreach ($level in 16,48) {
+            if (Test-Path "$deferredDir/normal-$level/results.json") {continue}
+            $eligible = @(foreach ($seed in 19001,29003) {
+                $file = Join-Path "$deferredDir/$seed" ('held-{0:000}.json' -f $level)
+                if (Test-Path $file) {
+                    $v = Get-Content $file -Raw | ConvertFrom-Json
+                    if ($v.changed -gt 0 -and $v.gain -ge 0) {$seed}
+                }
+            })
+            if ($eligible.Count -eq 2) {
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_deferred_economy37.py',$level) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/deferred-eval-$stamp.out" -RedirectStandardError "$runDir/deferred-eval-$stamp.err"
+                return
+            }
+        }
+    }
     if (-not $validation.Count -and -not $donorJobs.Count -and (Test-Path "$validationDir/late-conversion-12/shared-donor.json") -and (Test-Path "$forkDir/protocol.json") -and -not (Test-Path "$forkDir/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/measure_donor_investment37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-investment-$stamp.out" -RedirectStandardError "$runDir/donor-investment-$stamp.err"
         return
@@ -307,6 +338,7 @@ if ($Action -eq 'status') {
     }
     foreach ($item in @(
         @{name='opening-economy'; folder=$economyDir; pattern='gen-*.json'; workers=$economyJobs; unit='generations'}
+          @{name='deferred-economy'; folder=$deferredDir; pattern='nodes-*.json.gz'; workers=$deferredJobs; unit='reconstructed four-route blocks'}
         @{name='hand-cycle'; folder=$cycleDir; pattern='block-*.json.gz'; workers=$cycleJobs; unit='three-arm blocks'}
         @{name='economic-stages'; folder=$stageDir; pattern='block-*.json.gz'; workers=$stageJobs; unit='four-arm blocks'}
         @{name='high-tier-suffix'; folder=$suffixDir; pattern='update-*.json'; workers=$suffixJobs; unit='PPO decisions'}

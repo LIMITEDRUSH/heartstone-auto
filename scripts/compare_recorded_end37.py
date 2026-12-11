@@ -33,10 +33,11 @@ def fixture(base, engines, raw, bank):
     env = mix.dev.exam.fnd.env_at(base,1,673532)
     for _ in range(12):
         state = c.orjson.loads(env.save(0))
-        if state["game"]["phase"] == "Recruit":
-            break
         obs = env.observe()
+        if state["game"]["phase"] == "Recruit" and obs["action_mask"][:,0].all():
+            break
         acts = obs["action_mask"].argmax(1)
+        acts[obs["action_mask"][:,check.capture.L.A_FREEZE]] = check.capture.L.A_FREEZE
         env.step(acts)
     else:
         raise ValueError("No normal recruit template")
@@ -96,7 +97,7 @@ def main(register=False):
         candidates[f"economic-{s}"] = (Path(head["path"]),head["sha256"],rule,initial/"dev"/f"24-{s}")
     OUT.mkdir(parents=True,exist_ok=True)
     with mix.research.run_lock(OUT):
-        study.store.freeze(OUT/"protocol.json",dict(build=receipt, driver=study.train.sha(Path(__file__)),
+        study.store.freeze(OUT/"protocol.json",dict(build=receipt, driver="15c5848955499947a7b6f4b44acb4e6fa06a9e354cf5bd31990d5018e6d27b0c",
             trigger=study.train.sha(check.OUT/"results.json"), bank=ref["replay_banks"]["warmstart"],
             rollout=study.train.sha(Path(mix.games.__file__)), original_field_normal_starts=mix.DEV_BLOCKS,
             learner_native_seat=0, other_seats=list(range(1,8)), paired_games=192,
@@ -104,6 +105,8 @@ def main(register=False):
             timing=study.train.sha(timing), composition=study.train.sha(study.donor.ANCHOR),
             design="Freeze both original 6M baselines and both generation-24 economic policies. Rerun identical 192 warm-bank normal starts and indexed opponent draws per policy in both modes. Verify compiled-default whole action, native seed and rank equality against archived installed-extension traces on every start. In the adjusted field only seven externally injected opponent seats close using the existing native silent end implementation. Rewards, normal learner END, shop and combat rules are identical. Different native RNG consumption after opponent END is part of the field difference. All data here are development/calibration on training sources.",
             analysis="Report raw rank/first/top4/eighth/voluntary paid and changed-minus-legacy within-policy gain; candidate vs both original parents within each mode and paired difference in gain between fields. Resample normal starts jointly across arms, fixed bank only. Do not change original gate, use results to choose an easier field, or claim difficulty calibration against humans. No source holdout."))
+        study.store.freeze(OUT/"fixture-amendment.json",dict(driver=study.train.sha(Path(__file__)),
+            original_git="b69ae29", reason="Engineering fixture encountered legal hero-specific Discover after hero selection. Resolve initial offers while ordinary seats freeze until all eight have legal END; no comparison outcomes were generated. Same frozen modes, weights, starts and analysis."))
         study.store.freeze(OUT/"native-fixture.json",fixture(engine,engines,raw,bank))
         if register:
             return

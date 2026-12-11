@@ -8,6 +8,29 @@ import train_recruit_field_mix37 as mix
 
 
 def candidate(kind, level, seed):
+    if kind=="turn-options":
+        import train_recruit_turn_options37 as turn
+        stats=mix.read(turn.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
+        parent,digest=mix.c.direct.get_weight("original",seed,mix.train.START)
+        path=turn.OUT/str(seed)/f"policy-{level:03d}.json"
+        policy=mix.read(path)
+        spec=mix.read(turn.OUT/"protocol.json")
+        models=None
+        router=None
+        def score(f,cards,logits,lanes):
+            nonlocal models,router
+            if models is None:
+                _,_,catalog,_,_=mix.train.field.inputs()
+                prior=turn.expert.Composition(catalog,mix.read(mix.c.direct.pilot.DATA/"banks/train.json"))
+                head=spec["weights"][str(seed)]
+                mix.train.old.expect_sha(Path(head["path"]),head["sha256"])
+                ep=turn.expert.OUT/str(seed)/"gen-048.json"
+                mix.train.old.expect_sha(ep,spec["composition"][str(seed)])
+                models=mix.c.load_policy(head["path"],"cuda"),mix.np.array(mix.read(ep)["weights"]),prior
+            if router is None or (len(lanes)==32 and (f[:,0]==0).all()):
+                router=turn.Controller(32,models,policy)
+            return router(f,cards,logits,lanes)
+        return stats,stats["vs_parent"][f"parent-{seed}"]["gain"],dict(path=str(parent),sha256=digest),score,mix.train.sha(path)
     if kind=="investment-gate":
         import train_investment_gate37 as invest
         stats=mix.read(invest.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
@@ -44,6 +67,6 @@ def main(kind,level):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("level",type=int)
-    parser.add_argument("--kind",choices=("field-mix","investment-gate"),default="field-mix")
+    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options"),default="field-mix")
     args=parser.parse_args()
     main(args.kind,args.level)

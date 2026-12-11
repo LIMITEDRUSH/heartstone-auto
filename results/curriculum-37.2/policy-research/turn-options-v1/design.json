@@ -1,0 +1,15 @@
+{
+  "status_at_registration": "queued before either warband-value generation 48 endpoint",
+  "engine": "37.2.0.258741",
+  "sources": "185 train only; the exposed 40-source development field is reserved for the transfer screen",
+  "seeds": {"19001": 1341000000, "29003": 1351000000},
+  "experts": ["original own 6M parent", "own 50k model with frozen generation 48 warband-value scorer"],
+  "options": ["stay with parent operations", "stay with composition operations", "upgrade with parent operations", "upgrade with composition operations"],
+  "execution": "At first ordinary recruit decision choose one legal option. An upgrade option requires upgrade legal at this decision. The selected operations expert acts through the rest of the turn; at the next recruit the policy chooses again. Pending prompts before the first ordinary decision use the parent. The deployed policy never simulates a future.",
+  "comparison": "One fresh native root per enrolled full-rules lobby. All legal options use three matched independently re-seeded futures; no removal when two controllers actually behave alike. Subsequent turns run the previous frozen option policy, defaulting to stay and parent operations before the first fit.",
+  "fit": "Per-option ridge estimate of raw paired terminal-rank gain over stay with parent. Visible economy, board, shop, hand and static training-source composition features. Out-of-fold selection on training blocks must cover at least 24 proposed roots and show positive mean paired gain before enabling an option. Root-level signals are continuous outcomes.",
+  "sample": "16 candidate lobbies per data block. Capture first ordinary decision from a preassigned turn in 2,3,4,5,6,7,8,10; keep early deaths in denominator. Pre-root behaviour mixes incumbent, parent, and legal exploration. Alternate full train library and rotating disjoint train-source groups.",
+  "milestones": [12, 36, 60],
+  "development": "192 new training-source normal starts in six batches of 32 starting at 1363000000 with stride 64; fixed both original parents. Both candidates must pay autonomously, improve versus their own parents, and have equal-weight gain at least 0.10 to enter exposed 40-source development. Formal promotion unchanged.",
+  "reason": "Crossing frozen components showed that investment by itself loses rank with either continuation. A joint controller can choose which complete operations policy will use the resulting resources. The earlier two-turn search did not learn conditional option values over native training roots and did not reselect across the full game."
+}

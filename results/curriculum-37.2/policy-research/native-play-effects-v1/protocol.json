@@ -1,0 +1,31 @@
+{
+  "code": "d66ce64c8881329a494964136fd342e87eaf5983d4f6f4416a911abed09a5ee8",
+  "archive": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "native": "6c2afe6701810e7c",
+  "catalog": "e1d675cedded90a3d2f66806b764583d981cf727cb08cd49273c49983ccb315d",
+  "words": [
+    "battlecry",
+    "deathrattle",
+    "summon",
+    "after you play",
+    "after you summon",
+    "end of your turn",
+    "gain",
+    "give",
+    "double",
+    "extra",
+    "trigger",
+    "attack",
+    "health",
+    "consume",
+    "permanently",
+    "magnetic",
+    "tavern spell",
+    "different"
+  ],
+  "population": "Both independent native behavior siblings. An actual minion PLAY at tavern tier >=3, regular recruit turns 5..13. Pair its pre-action observation to the first later recorded ordinary decision in that same round. Allow only accepted Choose replies in between. Record denominator and exclusion reason including missing final decision and other intervening actions. Full play effects may include triggered effects from the board, powers, or choices; not unique-entity attribution. Gold, survival and final rank do not enter target.",
+  "evidence": "In four fitting blocks/seed there were 2,438/1,114 eligible minion plays, including 304/187 nonzero extra-body observations at an immediately adjacent decision, 180/117 gains of at least five additional attack-plus-health. Some cards need target resolution; those with only native Choose replies before the next measured ordinary state are included.",
+  "target": "asinh((visible board attack+health after - visible board attack+health before - played hand minion attack+health before)/5). Omit non-minion spells and magnetizations. Actor-side features all public at action time. Estimate gains or losses over the body's own immediate stats, without converting them to preferred actions.",
+  "design": "Per seed fit 36 existing blocks. Fix continuous ridge 20 except intercept .01, per-native-card shrinkage 10. Basic candidate includes printed IDs, stats, race, text flags, tier, turn and board occupancy. Rich adds current own board race and mechanic counts and proposed-card/board interactions. Learn all weights before opening the 12 previously exposed offline development blocks (source groups 2,4,6). Use only card IDs with >=8 training completions and >=80% observed retention at deployment; publish coverage and excluded trajectories.",
+  "gate": "For each seed in the held blocks require >=128 supported roots and >=12 supported card IDs with nonzero measured effects. Basic model must reduce root-equal transformed MSE by >=10% against zero extra effect and its root bootstrap lower bound exceed zero in both seeds. Rich eligible only if it also improves over basic by >=2% with positive lower bounds in both seeds. These criteria lock whether a learned forecast may be tested as a feature for native recruiting. Real rank gain requires subsequent matched ordinary trials; no action receives a reward just for predicted growth."
+}

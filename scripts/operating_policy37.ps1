@@ -6,6 +6,8 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_round_memory_ppo37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_spell_allocation37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_decoding37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](collect|train|evaluate)_goal_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](qualify|train|evaluate)_matched_return37\.py(\s|$)') {return $true}
@@ -107,6 +109,10 @@ $duelFit = @($jobs | Where-Object { $_.CommandLine -match 'train_final_duel37\.p
 $duelEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_final_duel37\.py' })
 $triggerDir = Join-Path (Split-Path $ledgerDir) 'recruit-trigger-cycles-v1'
 $decoderDir = Join-Path (Split-Path $ledgerDir) 'recruit-intent-decoder-v1'
+$spellDir = Join-Path (Split-Path $ledgerDir) 'spell-allocation-v1'
+$memoryDir = Join-Path (Split-Path $ledgerDir) 'round-memory-ppo-v1'
+$memoryJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_round_memory_ppo37\.py' })
+$spellJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_spell_allocation37\.py' })
 $decoderJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_decoding37\.py' })
 $triggerJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_triggers37\.py' })
 $effectDir = Join-Path (Split-Path $ledgerDir) 'recruit-action-effects-v1'
@@ -147,7 +153,7 @@ if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
     # Count one native worker per script; the Windows venv launcher has a second PID.
-    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns)37|train_recruit_(?:triggers|decoding)37)\.py'
+    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns|round_memory_ppo)37|train_recruit_(?:triggers|decoding)37|train_spell_allocation37)\.py'
     $activeWorkers = @($jobs | ForEach-Object { if ($_.CommandLine -match $workerPattern) { $Matches[1] } } | Select-Object -Unique)
     $waveCapacity = @{Available = [Math]::Max(0, 3 - $activeWorkers.Count)}
     function Start-NativeResearchWorker([string[]]$Arguments, [string]$LogName) {
@@ -159,6 +165,22 @@ if ($Action -eq 'resume') {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($freeGpu.Count -and [int]$freeGpu[0] -ge 3000) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_recruit_decoding37.py','train') 'intent-decoder'
+        }
+    }
+    if (-not $spellJobs.Count -and (Test-Path "$spellDir/operating-protocol.json") -and -not (Test-Path "$spellDir/normal/results.json") -and -not (Test-Path "$spellDir/normal/skipped.json") -and -not (Test-Path "$spellDir/retired.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($freeGpu.Count -and [int]$freeGpu[0] -ge 3000) {
+            Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_spell_allocation37.py','train') 'spell-allocation'
+        }
+    }
+    if (-not $memoryJobs.Count -and (Test-Path "$memoryDir/normal-protocol.json") -and (Test-Path "$memoryDir/engineering.json") -and -not (Test-Path "$memoryDir/retired.json") -and -not (Test-Path "$memoryDir/normal/results.json") -and -not (Test-Path "$memoryDir/normal/skipped.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
+        $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($freeGpu.Count -and [int]$freeGpu[0] -ge 3600) {
+            $argsMemory = if ((Test-Path "$memoryDir/lock-032.json") -and -not (Test-Path "$memoryDir/screen-032.json")) {@('scripts/evaluate_round_memory_ppo37.py','32')}
+                elseif ((Test-Path "$memoryDir/lock-096.json") -and -not (Test-Path "$memoryDir/screen-096.json")) {@('scripts/evaluate_round_memory_ppo37.py','96')}
+                elseif (Test-Path "$memoryDir/trained.json") {@('scripts/evaluate_round_memory_ppo37.py','fresh')}
+                else {@('scripts/train_round_memory_ppo37.py','train')}
+            Start-NativeResearchWorker (@('-u','-X','utf8') + $argsMemory) 'round-memory'
         }
     }
     if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/credit-protocol.json") -and -not (Test-Path "$actionReturnDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
@@ -646,6 +668,8 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='round-memory-ppo';worker_pids=@($memoryJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$memoryDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;per_update=8192;milestones=@(32,96);first_screen=(Test-Path "$memoryDir/screen-032.json");fixed_screen=(Test-Path "$memoryDir/screen-096.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='spell-allocation';worker_pids=@($spellJobs|Select-Object -ExpandProperty ProcessId);panels=@(Get-ChildItem "$spellDir/*/panel-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;locked=(Test-Path "$spellDir/regimes-locked.json");held=(Test-Path "$spellDir/operating-held.json");retired=(Test-Path "$spellDir/retired.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recruit-intent-decoder';worker_pids=@($decoderJobs|Select-Object -ExpandProperty ProcessId);generations=@(Get-ChildItem "$decoderDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;locked=(Test-Path "$decoderDir/locked.json");evaluated=(Test-Path "$decoderDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='round-growth';worker_pids=@($growthJobs|Select-Object -ExpandProperty ProcessId);weights_locked=(Test-Path "$growthDir/locked.json");held_complete=(Test-Path "$growthDir/held.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='native-action-returns';worker_pids=@($actionReturnJobs|Select-Object -ExpandProperty ProcessId);return_blocks=@(Get-ChildItem "$actionReturnDir/*/target-*.json" -ErrorAction SilentlyContinue).Count;prepared=(Test-Path "$actionReturnDir/qualification.json");trained=(Test-Path "$actionReturnDir/trained.json")} | ConvertTo-Json -Compress

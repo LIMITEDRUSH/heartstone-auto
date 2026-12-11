@@ -6,6 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]train_recruit_decoding37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](collect|train|evaluate)_goal_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](qualify|train|evaluate)_matched_return37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_inherited_warbands37\.py(\s|$)') {return $true}
@@ -105,6 +106,8 @@ $duelJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_final_duels3
 $duelFit = @($jobs | Where-Object { $_.CommandLine -match 'train_final_duel37\.py' })
 $duelEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_final_duel37\.py' })
 $triggerDir = Join-Path (Split-Path $ledgerDir) 'recruit-trigger-cycles-v1'
+$decoderDir = Join-Path (Split-Path $ledgerDir) 'recruit-intent-decoder-v1'
+$decoderJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_decoding37\.py' })
 $triggerJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_triggers37\.py' })
 $effectDir = Join-Path (Split-Path $ledgerDir) 'recruit-action-effects-v1'
 $effectJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_recruit_advantages37\.py' })
@@ -143,6 +146,21 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    # Count one native worker per script; the Windows venv launcher has a second PID.
+    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns)37|train_recruit_(?:triggers|decoding)37)\.py'
+    $activeWorkers = @($jobs | ForEach-Object { if ($_.CommandLine -match $workerPattern) { $Matches[1] } } | Select-Object -Unique)
+    $waveCapacity = @{Available = [Math]::Max(0, 3 - $activeWorkers.Count)}
+    function Start-NativeResearchWorker([string[]]$Arguments, [string]$LogName) {
+        if ($waveCapacity.Available -le 0) {return}
+        Start-Process -FilePath $python -ArgumentList $Arguments -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/$LogName-$stamp.out" -RedirectStandardError "$runDir/$LogName-$stamp.err"
+        $waveCapacity.Available--
+    }
+    if (-not $decoderJobs.Count -and (Test-Path "$decoderDir/behavior-support.json") -and -not (Test-Path "$decoderDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($freeGpu.Count -and [int]$freeGpu[0] -ge 3000) {
+            Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_recruit_decoding37.py','train') 'intent-decoder'
+        }
+    }
     if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/credit-protocol.json") -and -not (Test-Path "$actionReturnDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
         $savedThreads = $env:OPENBLAS_NUM_THREADS
         try {
@@ -159,7 +177,7 @@ if ($Action -eq 'resume') {
             $command = if (-not (Test-Path "$actionReturnDir/trained.json")) {@('-u','-X','utf8','scripts/train_native_action_returns37.py','train')}
               elseif (-not (Test-Path "$actionReturnDir/normal/results.json")) {@('-u','-X','utf8','scripts/evaluate_native_action_returns37.py')}
             if ($command) {
-                Start-Process -FilePath $python -ArgumentList $command -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/native-action-fit-$stamp.out" -RedirectStandardError "$runDir/native-action-fit-$stamp.err"
+                Start-NativeResearchWorker -Arguments $command -LogName 'native-action-fit'
             }
         }
     }
@@ -179,19 +197,19 @@ if ($Action -eq 'resume') {
         $swapMode = if (-not (Test-Path "$swapDir/engineering.json")) {'smoke'}
           elseif ($slot -and (Test-Path "$swapDir/normal/protocol.json") -and -not (Test-Path "$swapDir/held.json") -and (Get-Content "$swapDir/engineering.json" -Raw|ConvertFrom-Json).eligible) {'train'}
         if ($swapMode -and $freeGPU.Count -and [int]$freeGPU[0] -ge 3200) {
-            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_growth_replacements37.py',$swapMode) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/growth-swap-$stamp.out" -RedirectStandardError "$runDir/growth-swap-$stamp.err"
+            Start-NativeResearchWorker -Arguments @('-u','-X','utf8','scripts/train_growth_replacements37.py',$swapMode) -LogName 'growth-swap'
         } elseif ((Test-Path "$swapDir/held.json") -and -not (Test-Path "$swapDir/normal/results.json") -and -not (Test-Path "$swapDir/normal/skipped.json") -and $freeGPU.Count -and [int]$freeGPU[0] -ge 2800) {
-            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_growth_replacements37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/growth-swap-fresh-$stamp.out" -RedirectStandardError "$runDir/growth-swap-fresh-$stamp.err"
+            Start-NativeResearchWorker -Arguments @('-u','-X','utf8','scripts/evaluate_growth_replacements37.py') -LogName 'growth-swap-fresh'
         }
     }
     if (-not $duelFit.Count -and (Test-Path "$duelDir/optimizer-fixture.json") -and (Test-Path "$duelDir/normal-replication/protocol.json") -and (Test-Path "$goalDir/normal/results.json") -and -not (Test-Path "$duelDir/screen.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.8) {
         $deviceFree = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($deviceFree.Count -and [int]$deviceFree[0] -ge 4800) {
-            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_final_duel37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/final-duel-train-$stamp.out" -RedirectStandardError "$runDir/final-duel-train-$stamp.err"
+            Start-NativeResearchWorker -Arguments @('-u','-X','utf8','scripts/train_final_duel37.py','train') -LogName 'final-duel-train'
         }
     }
     if (-not $duelEval.Count -and (Test-Path "$duelDir/screen.json") -and -not (Test-Path "$duelDir/normal-replication/results.json") -and -not (Test-Path "$duelDir/normal-replication/skipped.json")) {
-        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_final_duel37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/final-duel-fresh-$stamp.out" -RedirectStandardError "$runDir/final-duel-fresh-$stamp.err"
+        Start-NativeResearchWorker -Arguments @('-u','-X','utf8','scripts/evaluate_final_duel37.py') -LogName 'final-duel-fresh'
     }
     $fitLaneFree = (Test-Path "$duelDir/screen.json") -or (Test-Path "$matchedDir/screen.json")
     if (-not $playJobs.Count -and (Test-Path "$playDir/protocol.json") -and -not (Test-Path "$playDir/held.json")) {
@@ -209,19 +227,19 @@ if ($Action -eq 'resume') {
           elseif ((Test-Path "$operDir/fixture.json") -and -not (Test-Path "$operDir/screen.json") -and $rosterReady -and $enough) {@('-u','-X','utf8','scripts/train_effect_operations37.py','train')}
           elseif ((Test-Path "$operDir/screen.json") -and -not (Test-Path "$operDir/normal/results.json") -and -not (Test-Path "$operDir/normal/skipped.json") -and $enough) {@('-u','-X','utf8','scripts/evaluate_effect_operations37.py')}
         if ($operCmd) {
-            Start-Process -FilePath $python -ArgumentList $operCmd -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/effect-operations-$stamp.out" -RedirectStandardError "$runDir/effect-operations-$stamp.err"
+            Start-NativeResearchWorker -Arguments $operCmd -LogName 'effect-operations'
         }
     }
     if (-not $heroJobs.Count -and $fitLaneFree -and (Test-Path "$heroDir/engineering.json") -and (Test-Path "$heroDir/normal/protocol.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.2) {
         $heroCmd = if (-not (Test-Path "$heroDir/held.json")) {@('-u','-X','utf8','scripts/train_hero_operations37.py','train')}
             elseif (-not (Test-Path "$heroDir/normal/skipped.json") -and -not (Test-Path "$heroDir/normal/results.json")) {@('-u','-X','utf8','scripts/evaluate_hero_operations37.py')}
         if ($heroCmd) {
-            Start-Process -FilePath $python -ArgumentList $heroCmd -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/hero-operations-$stamp.out" -RedirectStandardError "$runDir/hero-operations-$stamp.err"
+            Start-NativeResearchWorker -Arguments $heroCmd -LogName 'hero-operations'
         }
     }
     $triggerLane = ((Test-Path "$duelDir/screen.json") -and (Test-Path "$matchedDir/screen.json") -and ((Test-Path "$operDir/screen.json") -or (Test-Path "$heroDir/held.json"))) -or ((Test-Path "$operDir/screen.json") -and (Test-Path "$heroDir/held.json"))
     if (-not $triggerJobs.Count -and (Test-Path "$triggerDir/execution-protocol.json") -and $triggerLane -and -not (Test-Path "$triggerDir/retired.json") -and -not (Test-Path "$triggerDir/screen.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.2) {
-        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_triggers37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/trigger-cycles-$stamp.out" -RedirectStandardError "$runDir/trigger-cycles-$stamp.err"
+        Start-NativeResearchWorker -Arguments @('-u','-X','utf8','scripts/train_recruit_triggers37.py','train') -LogName 'trigger-cycles'
     }
     if (-not $effectJobs.Count -and (Test-Path "$effectDir/protocol.json") -and -not (Test-Path "$effectDir/held.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_advantages37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/action-effects-$stamp.out" -RedirectStandardError "$runDir/action-effects-$stamp.err"
@@ -628,6 +646,7 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='recruit-intent-decoder';worker_pids=@($decoderJobs|Select-Object -ExpandProperty ProcessId);generations=@(Get-ChildItem "$decoderDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;locked=(Test-Path "$decoderDir/locked.json");evaluated=(Test-Path "$decoderDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='round-growth';worker_pids=@($growthJobs|Select-Object -ExpandProperty ProcessId);weights_locked=(Test-Path "$growthDir/locked.json");held_complete=(Test-Path "$growthDir/held.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='native-action-returns';worker_pids=@($actionReturnJobs|Select-Object -ExpandProperty ProcessId);return_blocks=@(Get-ChildItem "$actionReturnDir/*/target-*.json" -ErrorAction SilentlyContinue).Count;prepared=(Test-Path "$actionReturnDir/qualification.json");trained=(Test-Path "$actionReturnDir/trained.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='growth-replacements';worker_pids=@($swapJobs|Select-Object -ExpandProperty ProcessId);engineering=(Test-Path "$swapDir/engineering.json");completed_blocks=@(Get-ChildItem "$swapDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=96;held_complete=(Test-Path "$swapDir/held.json")} | ConvertTo-Json -Compress

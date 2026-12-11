@@ -1,0 +1,28 @@
+{
+  "code": "e218edcb7529114a682cccdf3109e4cf08214789f7bdefd9f9dd3b4538e0d263",
+  "engine": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "seeds": {
+    "19001": 76617000,
+    "29003": 79617000
+  },
+  "blocks": 32,
+  "roots_per_block": 32,
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "economic": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "question": "In earlier ordinary PPO, 12/16 and 14/16 full-field batches by seed contained zero firsts. Earlier synthetic final pairs and selected winning starts changed the state distribution or trained later decisions alone. Can natural survival branching provide better terminal credit per sampled decision while retaining every normal origin and its exact probability mass?",
+  "design": "1024 new independent full-185-field native starts per seed, stochastic Gen24 T=.5 throughout, seven unmodified recorded seats. At the first owned ordinary decision with 3 or 4 live split into 3. At 2 live split each surviving path into 4 exactly once; a direct jump to two skips first split. If the game ends earlier keep its native rank unsplit. All children inherit complete state, preexisting opponent draws, legal filter and history. First child carries original future, policy RNG and source keys unchanged. Others get independently keyed native RNG, source future and policy noise. All children carry parent's mass divided by multiplicity. No survivor selection by rank, clever action or payment. The counterfactual fresh-RNG kernel approximates an independent continuation of the simulation; no true match RNG or hidden data reaches policy.",
+  "decision": "Per original root compare mass-weighted first and rank with the untouched spine. For scalar Y use variance of E_tree[Y] times actual accepted-action cost ratio versus marginal variance from weighted leaves; for Bernoulli p(1-p). Bootstrap whole independent training-field openings 3000 times per seed, retaining all correlated descendants. Report exact native batch calls, physical steps (including padding) and wall time separately. Both seeds require >=8 independent families with observed genuinely paid winner, first relative variance-cost factor <.80 and upper 95% bound <1; raw rank variance-cost <=1.60. A pass qualifies fully weighted policy learning with prefix credit, no promotion. Unweighted leaf win counts must never substitute for a normal-start win rate. Normal evaluation always unsplit.",
+  "reference": "https://research.ibm.com/publications/multilevel-splitting-for-estimating-rare-event-probabilities"
+}

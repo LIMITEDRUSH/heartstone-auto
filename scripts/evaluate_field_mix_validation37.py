@@ -8,6 +8,33 @@ import train_recruit_field_mix37 as mix
 
 
 def candidate(kind, level, seed):
+    if kind=="anchored-recruit":
+        import train_anchored_recruit37 as joint
+        stats=mix.read(joint.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
+        meta=mix.read(joint.OUT/f"weight-{seed}-{level}.json")
+        mix.train.old.expect_sha(joint.donor.ANCHOR,meta["required_composition_sha"])
+        if meta["temperature"]!=joint.TEMPERATURE:
+            raise ValueError("Deployment temperature differs from training")
+        _,_,catalog,_,_=mix.train.field.inputs()
+        prior=joint.donor.war.Composition(catalog,mix.read(mix.c.direct.pilot.DATA/"banks/train.json"))
+        weights=mix.np.asarray(mix.read(joint.donor.ANCHOR)["weights"])
+        def score(f,cards,logits,lanes):
+            return prior.project(f,cards,logits,mix.np.broadcast_to(weights,(len(f),len(weights))))/joint.TEMPERATURE
+        return stats,stats["vs_parent"][f"parent-{seed}"]["gain"],meta,score,meta["required_composition_sha"]
+    if kind=="late-conversion":
+        import train_late_conversion37 as late
+        stats=mix.read(late.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
+        spec=mix.read(late.OUT/"protocol.json")
+        ck=late.RUN/str(seed)/f"block-{level:03d}.pt"
+        rc=mix.c.read_gz(late.OUT/str(seed)/f"block-{level:03d}.json.gz")
+        mix.train.old.expect_sha(ck,rc["sha256"])
+        mix.train.old.expect_sha(late.donor.ANCHOR,spec["composition"])
+        _,_,catalog,_,_=mix.train.field.inputs()
+        prior=late.donor.war.Composition(catalog,mix.read(mix.c.direct.pilot.DATA/"banks/train.json"))
+        net=late.new_actor(seed)
+        net.load_state_dict(late.torch.load(ck,weights_only=True,map_location="cpu")["actor"])
+        rule=late.LatePolicy(prior,mix.read(late.donor.ANCHOR)["weights"],net.eval())
+        return stats,stats["vs_parent"][f"parent-{seed}"]["gain"],spec["head"],rule,rc["sha256"]
     if kind=="full-board":
         import train_full_board37 as board
         stats=mix.read(board.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
@@ -117,6 +144,6 @@ def main(kind,level):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("level",type=int)
-    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options","shop-target","turn-credit","full-board"),default="field-mix")
+    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options","shop-target","turn-credit","full-board","late-conversion","anchored-recruit"),default="field-mix")
     args=parser.parse_args()
     main(args.kind,args.level)

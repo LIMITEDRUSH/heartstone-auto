@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37)\.py(\s|$)'
+    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
 $evaluating = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_policy37\.py' })
@@ -34,6 +34,10 @@ $undoDir = Join-Path (Split-Path $ledgerDir) 'undo-diagnostic-v1'
 $undoJobs = @($jobs | Where-Object { $_.CommandLine -match 'diagnose_recruit_undo37\.py' })
 $fullBoardDir = Join-Path (Split-Path $ledgerDir) 'full-board-v1'
 $fullBoardJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_full_board37\.py' })
+$lateDir = Join-Path (Split-Path $ledgerDir) 'late-conversion-v1'
+$lateJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_late_conversion37\.py' })
+$anchoredDir = Join-Path (Split-Path $ledgerDir) 'anchored-recruit-v1'
+$anchoredJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_anchored_recruit37\.py' })
 if ($Action -eq 'pause') {
     New-Item -Path $pauseFile -ItemType File -Force | Out-Null
     Write-Output 'Pause requested. Training commits the current update and evaluation completes its current block.'
@@ -90,6 +94,15 @@ if ($Action -eq 'resume') {
     if (-not $fullBoardJobs.Count -and (Test-Path "$fullBoardDir/native-smoke.json") -and (Test-Path "$shopDir/retired.json") -and -not (Test-Path "$fullBoardDir/completed.json") -and -not (Test-Path "$fullBoardDir/retired.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_full_board37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/full-board-$stamp.out" -RedirectStandardError "$runDir/full-board-$stamp.err"
     }
+    $releasedSlot = @($turnDir,$creditDir,$fullBoardDir | Where-Object { (Test-Path "$_/retired.json") -or (Test-Path "$_/completed.json") })
+    if (-not $lateJobs.Count -and $releasedSlot.Count -gt 0 -and (Test-Path "$lateDir/native-smoke.json") -and -not (Test-Path "$lateDir/completed.json") -and -not (Test-Path "$lateDir/retired.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_late_conversion37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/late-conversion-$stamp.out" -RedirectStandardError "$runDir/late-conversion-$stamp.err"
+    }
+    # Reserve the first released worker slot for the registered late-game curriculum.
+    $jointSlots = @($turnDir,$creditDir,$fullBoardDir,$lateDir | Where-Object { (Test-Path "$_/retired.json") -or (Test-Path "$_/completed.json") })
+    if (-not $anchoredJobs.Count -and $jointSlots.Count -ge 2 -and (Test-Path "$anchoredDir/native-smoke.json") -and -not (Test-Path "$anchoredDir/completed.json") -and -not (Test-Path "$anchoredDir/retired.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_anchored_recruit37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/anchored-recruit-$stamp.out" -RedirectStandardError "$runDir/anchored-recruit-$stamp.err"
+    }
     if (-not $validation.Count) {
         $nextCheck = $null
         foreach ($protocol in (Get-ChildItem -Path "$validationDir/*/protocol.json" -ErrorAction SilentlyContinue)) {
@@ -106,6 +119,8 @@ if ($Action -eq 'resume') {
                 @{kind='field-mix'; levels=@(100000,300000,600000); dir=$mixDir}
                 @{kind='investment-gate'; levels=@(8,24,48); dir=$investDir}
                 @{kind='turn-options'; levels=@(12,36,60); dir=$turnDir}
+                @{kind='anchored-recruit'; levels=@(100000,400000,1200000); dir=$anchoredDir}
+                @{kind='late-conversion'; levels=@(12,36,96); dir=$lateDir}
                 @{kind='full-board'; levels=@(8,24,64); dir=$fullBoardDir}
                 @{kind='turn-credit'; levels=@(16,48,128); dir=$creditDir}
                 @{kind='shop-target'; levels=@(12,32,64); dir=$shopDir}
@@ -114,7 +129,7 @@ if ($Action -eq 'resume') {
                 foreach ($level in $candidate.levels) {
                     if (Test-Path "$validationDir/$($candidate.kind)-$level/results.json") { continue }
                     $positive = @(foreach ($seed in 19001,29003) {
-                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board')) {
+                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit')) {
                             Join-Path $candidate.dir "dev/$level-$seed/metrics.json"
                         } else {
                             Join-Path $candidate.dir ('{0}/evaluation-{1:000}.json' -f $seed,$level)
@@ -124,7 +139,7 @@ if ($Action -eq 'resume') {
                             if (($candidate.kind -ne 'full-board' -or $stats.learned_candidate) -and $stats.paid_games -gt 0 -and $stats.vs_parent."parent-$seed".gain -gt 0) { $stats.vs_parent."parent-$seed".gain }
                         }
                     })
-                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
+                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
                         $nextCheck = @{kind=$candidate.kind; level=$level}
                         break
                     }
@@ -133,7 +148,7 @@ if ($Action -eq 'resume') {
             }
         }
         if ($nextCheck) {
-            $arguments = if ($nextCheck.kind -in @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board')) {
+            $arguments = if ($nextCheck.kind -in @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit')) {
                 @('-u','-X','utf8','scripts/evaluate_field_mix_validation37.py',$nextCheck.level,'--kind',$nextCheck.kind)
             } else {
                 @('-u','-X','utf8','scripts/evaluate_operating_validation37.py',$nextCheck.kind,$nextCheck.level)
@@ -143,7 +158,7 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
-    [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); field_mix_pids=@($mix | Select-Object -ExpandProperty ProcessId); investment_gate_pids=@($invest | Select-Object -ExpandProperty ProcessId); turn_option_pids=@($turnJobs | Select-Object -ExpandProperty ProcessId); full_board_pids=@($fullBoardJobs | Select-Object -ExpandProperty ProcessId); undo_diagnostic_pids=@($undoJobs | Select-Object -ExpandProperty ProcessId); turn_credit_pids=@($creditJobs | Select-Object -ExpandProperty ProcessId); shop_target_pids=@($shopJobs | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
+    [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); field_mix_pids=@($mix | Select-Object -ExpandProperty ProcessId); investment_gate_pids=@($invest | Select-Object -ExpandProperty ProcessId); turn_option_pids=@($turnJobs | Select-Object -ExpandProperty ProcessId); anchored_ppo_pids=@($anchoredJobs | Select-Object -ExpandProperty ProcessId); late_conversion_pids=@($lateJobs | Select-Object -ExpandProperty ProcessId); full_board_pids=@($fullBoardJobs | Select-Object -ExpandProperty ProcessId); undo_diagnostic_pids=@($undoJobs | Select-Object -ExpandProperty ProcessId); turn_credit_pids=@($creditJobs | Select-Object -ExpandProperty ProcessId); shop_target_pids=@($shopJobs | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
     $os = Get-CimInstance Win32_OperatingSystem
     [pscustomobject]@{timestamp_utc=[DateTime]::UtcNow.ToString('o'); free_host_GiB=[math]::Round($os.FreePhysicalMemory/1MB,2); worker_RSS_GiB=[math]::Round(($jobs | Measure-Object WorkingSetSize -Sum).Sum/1GB,2); free_run_disk_GiB=[math]::Round((Get-PSDrive E).Free/1GB,2); logs=$runDir} | ConvertTo-Json -Compress
     if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {
@@ -168,6 +183,12 @@ if ($Action -eq 'status') {
         }
         if (Test-Path "$turnDir/$seed") {
             Get-ChildItem "$turnDir/$seed/block-*.json.gz" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc
+        }
+        if (Test-Path "$anchoredDir/$seed") {
+            Get-ChildItem "$anchoredDir/$seed/update-*.json" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc
+        }
+        if (Test-Path "$lateDir/$seed") {
+            Get-ChildItem "$lateDir/$seed/block-*.json.gz" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc
         }
         if (Test-Path "$fullBoardDir/$seed") {
             Get-ChildItem "$fullBoardDir/$seed/gen-*.json" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc

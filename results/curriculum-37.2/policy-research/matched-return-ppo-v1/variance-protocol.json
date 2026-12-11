@@ -1,0 +1,24 @@
+{
+  "code": "be8f0e44bfd13645267253e1d11c1a7f579946dba6c6a96eaeb38df3bd998223",
+  "parent": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "blocks": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20
+  ],
+  "criterion": "Only proceed to matched-return on-policy optimization if using the independently sampled sibling from the same ordinary lobby in place of a sibling from a different lobby reduces terminal residual mean square by at least 5% for both training seeds, and no seed has fewer than 25% non-tied paired outcomes. This is a signal-to-noise engineering screen, not a policy performance test.",
+  "analysis": "First 16 eligible fitting blocks per training seed, 32 independent ordinary halls and two independent actions streams per hall. Use normalized first-premium terminal utility and compare mean squared differences across siblings to all cross-lobby pairs within same block, thereby holding field constant. Compute a block-clustered interval for descriptive uncertainty. No held action-prediction blocks, dev, or sealed sources."
+}

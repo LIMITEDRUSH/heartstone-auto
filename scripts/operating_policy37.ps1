@@ -7,6 +7,8 @@ $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-h
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
     if ($_.CommandLine -match 'scripts[\\/](collect|train|evaluate)_goal_recruit37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](qualify|train|evaluate)_matched_return37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]qualify_inherited_warbands37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_combat_equity37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_sequence37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_observed_acquisitions37\.py(\s|$)') {return $true}
@@ -85,6 +87,11 @@ $acquisitionJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_observe
 $reachableDir = Join-Path (Split-Path $ledgerDir) 'reachable-warband-archive-v1'
 $goalDir = Join-Path (Split-Path $ledgerDir) 'goal-conditioned-recruit-v1'
 $goalJobs = @($jobs | Where-Object { $_.CommandLine -match '(collect|train|evaluate)_goal_recruit37\.py' })
+$matchedDir = Join-Path (Split-Path $ledgerDir) 'matched-return-ppo-v1'
+$matchedJobs = @($jobs | Where-Object { $_.CommandLine -match '(qualify|train)_matched_return37\.py' })
+$matchedEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_matched_return37\.py' })
+$inheritedDir = Join-Path (Split-Path $ledgerDir) 'inherited-warband-course-v1'
+$inheritedJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_inherited_warbands37\.py' })
 $reachableJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_reachable_warbands37\.py' })
 $residualJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_economic_residual37\.py' })
 $suffixDir = Join-Path (Split-Path $ledgerDir) 'high-tier-suffix-v1'
@@ -107,6 +114,28 @@ if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
     $laneFreed = (Test-Path "$sequenceDir/results.json") -or (Test-Path "$acquisitionDir/results.json") -or (Test-Path "$threeDir/screen.json")
+    if (-not $matchedEval.Count -and (Test-Path "$matchedDir/normal-replication/protocol.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
+        $readyCurve = @(Get-ChildItem "$matchedDir/*/*/weight-100000.json" -ErrorAction SilentlyContinue).Count -eq 4
+        $evalMode = if ($readyCurve -and -not (Test-Path "$matchedDir/curve-100000.json")) { 'curve' }
+          elseif ((Test-Path "$matchedDir/screen.json") -and -not (Test-Path "$matchedDir/normal-replication/results.json") -and -not (Test-Path "$matchedDir/normal-replication/skipped.json")) { 'fresh' }
+        if ($evalMode) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_matched_return37.py',$evalMode) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/matched-$evalMode-$stamp.out" -RedirectStandardError "$runDir/matched-$evalMode-$stamp.err"
+        }
+    }
+    if (-not $inheritedJobs.Count -and (Test-Path "$inheritedDir/engineering.json") -and -not (Test-Path "$inheritedDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_inherited_warbands37.py','qualify') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/inherited-qualification-$stamp.out" -RedirectStandardError "$runDir/inherited-qualification-$stamp.err"
+    }
+    if (-not $matchedJobs.Count -and (Test-Path "$matchedDir/training-protocol.json") -and -not (Test-Path "$matchedDir/screen.json")) {
+        if (-not (Test-Path "$matchedDir/qualification.json") -and (Test-Path "$goalDir/29003/block-020.json")) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_matched_return37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/matched-qualification-$stamp.out" -RedirectStandardError "$runDir/matched-qualification-$stamp.err"
+        } elseif ((Test-Path "$matchedDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.8) {
+            $eligible = (Get-Content "$matchedDir/qualification.json" -Raw | ConvertFrom-Json).eligible
+            if ($eligible) {
+                $matchedMode = if (Test-Path "$matchedDir/optimizer-fixture.json") { 'train' } else { 'smoke' }
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_matched_return37.py',$matchedMode) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/matched-$matchedMode-$stamp.out" -RedirectStandardError "$runDir/matched-$matchedMode-$stamp.err"
+            }
+        }
+    }
     if (-not $goalJobs.Count -and (Test-Path "$goalDir/data-complete.json") -and (Test-Path "$goalDir/optimizer-fixture.json") -and -not (Test-Path "$goalDir/trained.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.8) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_goal_recruit37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/goal-recruit-fit-$stamp.out" -RedirectStandardError "$runDir/goal-recruit-fit-$stamp.err"
     }
@@ -474,6 +503,8 @@ if ($Action -eq 'resume') {
 }
 if ($Action -eq 'status') {
     [pscustomobject]@{job='goal-conditioned-recruit';worker_pids=@($goalJobs|Select-Object -ExpandProperty ProcessId);completed_native_blocks=@(Get-ChildItem "$goalDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled_native_blocks=96;completed_training_epochs=@(Get-ChildItem "$goalDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;normal_complete=(Test-Path "$goalDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='matched-return-ppo';worker_pids=@($matchedJobs|Select-Object -ExpandProperty ProcessId);qualified=$(if(Test-Path "$matchedDir/qualification.json"){(Get-Content "$matchedDir/qualification.json" -Raw|ConvertFrom-Json).eligible}else{$null});completed_updates=@(Get-ChildItem "$matchedDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;normal_complete=(Test-Path "$matchedDir/screen.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='inherited-warband-course';worker_pids=@($inheritedJobs|Select-Object -ExpandProperty ProcessId);completed_qualification_blocks=@(Get-ChildItem "$inheritedDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;qualification_complete=(Test-Path "$inheritedDir/qualification.json")} | ConvertTo-Json -Compress
     $reachableState = if (Test-Path "$reachableDir/results.json") {'completed'} elseif ($reachableJobs.Count) {'process present; check finished follow-ups'} else {'queued or unregistered'}
     [pscustomobject]@{job='reachable-warband-archive';state=$reachableState;independent_blocks=@(Get-ChildItem "$reachableDir/*/continuations-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=16} | ConvertTo-Json -Compress
     $purchaseState = if (Test-Path "$acquisitionDir/results.json") {'completed'} elseif ($acquisitionJobs.Count) {'process present; check populated blocks'} else {'queued or unregistered'}

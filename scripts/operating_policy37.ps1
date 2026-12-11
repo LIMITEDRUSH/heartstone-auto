@@ -6,6 +6,8 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]qualify_public_standings37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_golden_investment_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_recorded_strength_course37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_shop_carry37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_round_memory_ppo37\.py(\s|$)') {return $true}
@@ -114,6 +116,10 @@ $decoderDir = Join-Path (Split-Path $ledgerDir) 'recruit-intent-decoder-v1'
 $spellDir = Join-Path (Split-Path $ledgerDir) 'spell-allocation-v1'
 $memoryDir = Join-Path (Split-Path $ledgerDir) 'round-memory-ppo-v1'
 $carryDir = Join-Path (Split-Path $ledgerDir) 'shop-carry-iteration-v1'
+$goldenDir = Join-Path (Split-Path $ledgerDir) 'golden-investment-order-v1'
+$standingDir = Join-Path (Split-Path $ledgerDir) 'public-standing-value-v1'
+$standingJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_public_standings37\.py' })
+$goldenJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_golden_investment_order37\.py' })
 $strengthDir = Join-Path (Split-Path $ledgerDir) 'recorded-strength-course-v1'
 $strengthJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_recorded_strength_course37\.py' })
 $carryJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_shop_carry37\.py' })
@@ -158,8 +164,18 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if (-not $standingJobs.Count -and (Test-Path "$standingDir/protocol.json") -and -not (Test-Path "$standingDir/qualified.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
+        # The archive reader replays exact saved actions on one CPU thread.
+        $standingThreads = $env:OPENBLAS_NUM_THREADS
+        try {
+            $env:OPENBLAS_NUM_THREADS = '1'
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_public_standings37.py','run') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/public-standings-$stamp.out" -RedirectStandardError "$runDir/public-standings-$stamp.err"
+        } finally {
+            $env:OPENBLAS_NUM_THREADS = $standingThreads
+        }
+    }
     # Count one native worker per script; the Windows venv launcher has a second PID.
-    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns|round_memory_ppo)37|train_recruit_(?:triggers|decoding)37|train_spell_allocation37|train_shop_carry37|qualify_recorded_strength_course37)\.py'
+    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns|round_memory_ppo)37|train_recruit_(?:triggers|decoding)37|train_spell_allocation37|train_shop_carry37|qualify_recorded_strength_course37|train_golden_investment_order37)\.py'
     $activeWorkers = @($jobs | ForEach-Object { if ($_.CommandLine -match $workerPattern) { $Matches[1] } } | Select-Object -Unique)
     $waveCapacity = @{Available = [Math]::Max(0, 3 - $activeWorkers.Count)}
     function Start-NativeResearchWorker([string[]]$Arguments, [string]$LogName) {
@@ -199,6 +215,12 @@ if ($Action -eq 'resume') {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($freeGpu.Count -and [int]$freeGpu[0] -ge 2500) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/qualify_recorded_strength_course37.py','run') 'recorded-strength'
+        }
+    }
+    if (-not $goldenJobs.Count -and (Test-Path "$goldenDir/training-protocol.json") -and -not (Test-Path "$goldenDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($freeGpu.Count -and [int]$freeGpu[0] -ge 2600) {
+            Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_golden_investment_order37.py','train') 'golden-order'
         }
     }
     if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/credit-protocol.json") -and -not (Test-Path "$actionReturnDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
@@ -686,6 +708,8 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='public-standing-value';worker_pids=@($standingJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$standingDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;complete=(Test-Path "$standingDir/qualified.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='golden-investment-order';worker_pids=@($goldenJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$goldenDir/*/order-[0-9][0-9][0-9].json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;engineered=(Test-Path "$goldenDir/engineering.json");complete=(Test-Path "$goldenDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recorded-strength';worker_pids=@($strengthJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$strengthDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=48;qualified=(Test-Path "$strengthDir/qualified.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='shop-carry';worker_pids=@($carryJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$carryDir/phase-*/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=192;engineered=(Test-Path "$carryDir/engineering.json");complete=(Test-Path "$carryDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='round-memory-ppo';worker_pids=@($memoryJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$memoryDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;per_update=8192;milestones=@(32,96);first_screen=(Test-Path "$memoryDir/screen-032.json");fixed_screen=(Test-Path "$memoryDir/screen-096.json")} | ConvertTo-Json -Compress

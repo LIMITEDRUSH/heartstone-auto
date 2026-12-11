@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37)\.py(\s|$)'
+    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
 $evaluating = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_policy37\.py' })
@@ -14,12 +14,16 @@ $adapter = @($jobs | Where-Object { $_.CommandLine -match 'train_episodic_recrui
 $adapterDir = Join-Path (Split-Path $ledgerDir) 'episodic-adapter-v1'
 $warbandDir = Join-Path (Split-Path $ledgerDir) 'warband-value-v1'
 $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37\.py' })
-$validation = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_validation37\.py' })
+$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
 $groupEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_grouped_recruit37\.py' })
 $components = @($jobs | Where-Object { $_.CommandLine -match 'diagnose_operating_components37\.py' })
+$mixDir = Join-Path (Split-Path $ledgerDir) 'field-mix-v1'
+$mix = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_field_mix37\.py' })
+$investDir = Join-Path (Split-Path $ledgerDir) 'investment-gate-v1'
+$invest = @($jobs | Where-Object { $_.CommandLine -match 'train_investment_gate37\.py' })
 if ($Action -eq 'pause') {
     New-Item -Path $pauseFile -ItemType File -Force | Out-Null
     Write-Output 'Pause requested. Training commits the current update and evaluation completes its current block.'
@@ -55,6 +59,12 @@ if ($Action -eq 'resume') {
     if (-not $components.Count -and (Test-Path "$componentDir/protocol.json") -and -not (Test-Path "$componentDir/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/diagnose_operating_components37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/components-$stamp.out" -RedirectStandardError "$runDir/components-$stamp.err"
     }
+    if (-not $mix.Count -and (Test-Path "$mixDir/protocol.json") -and -not (Test-Path "$mixDir/completed.json") -and -not (Test-Path "$mixDir/retired.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_field_mix37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/mix-$stamp.out" -RedirectStandardError "$runDir/mix-$stamp.err"
+    }
+    if (-not $invest.Count -and (Test-Path "$investDir/protocol.json") -and -not (Test-Path "$investDir/completed.json") -and -not (Test-Path "$investDir/retired.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_investment_gate37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/investment-gate-$stamp.out" -RedirectStandardError "$runDir/investment-gate-$stamp.err"
+    }
     if (-not $validation.Count) {
         $nextCheck = $null
         foreach ($protocol in (Get-ChildItem -Path "$validationDir/*/protocol.json" -ErrorAction SilentlyContinue)) {
@@ -68,22 +78,24 @@ if ($Action -eq 'resume') {
                 @{kind='episodic'; levels=@(8,16); dir=$adapterDir}
                 @{kind='warband'; levels=@(0,8,24,48); dir=$warbandDir}
                 @{kind='grouped'; levels=@(50000,150000,400000); dir=$groupDir}
+                @{kind='field-mix'; levels=@(100000,300000,600000); dir=$mixDir}
+                @{kind='investment-gate'; levels=@(8,24,48); dir=$investDir}
             )
             foreach ($candidate in $candidates) {
                 foreach ($level in $candidate.levels) {
                     if (Test-Path "$validationDir/$($candidate.kind)-$level/results.json") { continue }
                     $positive = @(foreach ($seed in 19001,29003) {
-                        $file = if ($candidate.kind -eq 'grouped') {
+                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate')) {
                             Join-Path $candidate.dir "dev/$level-$seed/metrics.json"
                         } else {
                             Join-Path $candidate.dir ('{0}/evaluation-{1:000}.json' -f $seed,$level)
                         }
                         if (Test-Path $file) {
                             $stats = Get-Content $file -Raw | ConvertFrom-Json
-                            if ($stats.paid_games -gt 0 -and $stats.vs_parent."parent-$seed".gain -gt 0) { $seed }
+                            if ($stats.paid_games -gt 0 -and $stats.vs_parent."parent-$seed".gain -gt 0) { $stats.vs_parent."parent-$seed".gain }
                         }
                     })
-                    if ($positive.Count -eq 2) {
+                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
                         $nextCheck = @{kind=$candidate.kind; level=$level}
                         break
                     }
@@ -92,12 +104,17 @@ if ($Action -eq 'resume') {
             }
         }
         if ($nextCheck) {
-            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_operating_validation37.py',$nextCheck.kind,$nextCheck.level) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/validation-$stamp.out" -RedirectStandardError "$runDir/validation-$stamp.err"
+            $arguments = if ($nextCheck.kind -in @('field-mix','investment-gate')) {
+                @('-u','-X','utf8','scripts/evaluate_field_mix_validation37.py',$nextCheck.level,'--kind',$nextCheck.kind)
+            } else {
+                @('-u','-X','utf8','scripts/evaluate_operating_validation37.py',$nextCheck.kind,$nextCheck.level)
+            }
+            Start-Process -FilePath $python -ArgumentList $arguments -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/validation-$stamp.out" -RedirectStandardError "$runDir/validation-$stamp.err"
         }
     }
 }
 if ($Action -eq 'status') {
-    [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
+    [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); field_mix_pids=@($mix | Select-Object -ExpandProperty ProcessId); investment_gate_pids=@($invest | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
     foreach ($seed in 19001,29003) {
         $file = Join-Path $runDir "$seed/progress.json"
         if (Test-Path $file) {Get-Content -LiteralPath $file -Raw}
@@ -109,6 +126,11 @@ if ($Action -eq 'status') {
         }
         $groupProgress = Join-Path (Split-Path $runDir) "grouped-recruit-v1/$seed/progress.json"
         if (Test-Path $groupProgress) {Get-Content -LiteralPath $groupProgress -Raw}
+        $mixProgress = Join-Path (Split-Path $runDir) "field-mix-v1/$seed/progress.json"
+        if (Test-Path $mixProgress) {Get-Content -LiteralPath $mixProgress -Raw}
+        if (Test-Path "$investDir/$seed") {
+            Get-ChildItem "$investDir/$seed/block-*.json.gz" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc
+        }
     }
     $latest = Get-ChildItem "$runDir/*.err" | Where-Object Length -gt 0 | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
     if ($latest) {Write-Output "Recorded stderr: $($latest.Name)"; Get-Content -LiteralPath $latest.FullName -Tail 4}

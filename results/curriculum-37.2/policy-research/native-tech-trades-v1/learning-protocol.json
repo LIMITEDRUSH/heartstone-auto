@@ -1,0 +1,34 @@
+{
+  "code": "bcba6a9cb47f61f9f304f25fc27185d6460244aee5fc8100492940c9cecc624b",
+  "roots": {
+    "natural-19001-001.json.gz": "491497a073dc71634b20c0c800794ce3e6d31b12f0d10b2f11017a5d3f0a3dbb",
+    "natural-19001-002.json.gz": "c9fb611f6aab9d8327f6682b3bb0b50fc987871ed8ffdd5b6084ea627df7ca1b",
+    "natural-19001-003.json.gz": "9f69e2fd876318372d70c0034f7660522e1c829233f250e3abdb595b4a1a4608",
+    "natural-19001-004.json.gz": "75dd46cadd2c55cefca9ae3da1920793b18f68787fc25ee636bb1a1c68247f7f",
+    "natural-29003-001.json.gz": "b155d32b896177b025f48944a7d61ac77322c8159c311f29a74296dd05506694",
+    "natural-29003-002.json.gz": "69551868b3cb6007eb91607d69745f6976f3fc2890608b65f6cfe6acd5e687c4",
+    "natural-29003-003.json.gz": "e1ad5333f58f2fc53e1bac2166011fa98c18366b46831870c787dc244b923b0d",
+    "natural-29003-004.json.gz": "3f49201c4ffb5596db8f3a06c3d0320ac33182f42f2002444f5228f47d8aee08"
+  },
+  "keys": {
+    "19001": 705000000,
+    "29003": 711000000
+  },
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "fit": "Two independent sets of 768 synthetic own training warbands. Sample same/one/two earlier turns, require printed tech tier <= current tavern level and at least three owned units. All affordable insertions at end if space, otherwise all single-slot replacements. Opponent independently drawn from fitting sources at the current turn. Four opponent draws x four common native battles.",
+  "held": "All qualifying actual shops in 256 prespecified native starts, with actual offered minion stats. Frozen same twelve opposing-roster draws x eight common native battles per root for both fits, from the distinct 27-source partition. Features only from own visible lineup, tier, offer and position. No actual future opponent or outcome in predictor. Whole root retained if at least one complete common trial.",
+  "target": "Change in neutral-roster native win plus half-tie score against keeping the current board. Raw source states projected as in the recorded board environment. Synthetic replacements do not simulate their gold, lost sale abilities, recruit triggers, placement costs, hero or trinket synergies.",
+  "gate": "Both fits must select at least 6 of at least 30 eligible natural held roots, have positive mean gain vs keeping, and trail always taking first offered tech at the weakest-body slot by no more than .01 expected combat points. Prospectively qualify for an actual full-game legal transaction check only. No claim of rank or investment benefit.",
+  "output_columns": [
+    "predicted trade versus no trade",
+    "predicted versus always taking tech",
+    "always taking tech versus no trade"
+  ],
+  "native": "6c2afe6701810e7c",
+  "plain_native_card_hash": "6d912f6ae8bf55e1dd84c88ac778064973ca240a20ba8687315e381eacc88474"
+}

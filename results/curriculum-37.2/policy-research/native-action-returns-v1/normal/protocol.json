@@ -1,0 +1,31 @@
+{
+  "code": "028ffef107825b0f59e4a8200bce71bfc69145669993692964697096c31ed06a",
+  "train": "36898805ec82ae9ddaa992b086e21d7dd392dbb72fad4cea8d041137f6fd31c2",
+  "keys": [
+    591739000,
+    591739064,
+    591739128,
+    591739192,
+    591739256,
+    591739320,
+    591739384,
+    591739448
+  ],
+  "normal_lobbies": 256,
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "decision": "Always test the fixed four endpoints after training, both untouched 6M parents and each economic Gen24 start on the same new ordinary starts. Preserve actual source draws, original rank, top placement rates, paid/free upgrades, post-payment operations and actual changed action families. A role requires own-6M gain positive in each seed, own-6M seed mean >=.10, gain over own Gen24 positive both, >=16 changed lobbies/seed and actual paid-followed-by-operation. BOUNDARY also requires gain over the equal-data TERMINAL arms in each seed. Root intervals conditional on the fixed bank. If both pass, carry BOUNDARY as primary and TERMINAL as matched control to 40-source development; if only TERMINAL passes, carry it alone with BOUNDARY as comparison. Frozen final standards and sealed gate separate."
+}

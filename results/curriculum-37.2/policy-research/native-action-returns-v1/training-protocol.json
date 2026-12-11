@@ -1,0 +1,28 @@
+{
+  "code": "0f5f614958a9251a411cb868d41d61c8912af1ad9c79161a5f7986e26dbf63b8",
+  "encoder": "c0fee399707c9f5f9b8125a0ed4ff8778f13c17a0e0f914aa366691e388e89b4",
+  "prep": "916289ae34c7868bee24949f9c46627b1a480d7e57bb5871753b80b6cf6e9f46",
+  "qualification": "3c8debf72174381d32c9083b75eb7a9f4185ba3a00a28bd77f39fa9002202357",
+  "archive": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "engine": "6c2afe6701810e7c",
+  "roles": [
+    "terminal",
+    "boundary"
+  ],
+  "seeds": [
+    19001,
+    29003
+  ],
+  "epochs": 8,
+  "batch": 512,
+  "model": "Reuse the validated public entity/position/target network architecture, random initialization separately for each seed; action values start at zero. For every recorded T4..14 state with >=2 native choices at true behavior probability >=.04, fit the observed utility residual to A(s,executed) minus sum_a p_behavior(a|s)*A(s,a). Both the executed action and all 245 public reference logits belong to the same recorded decision. Keep actual low-probability draws at qualifying states in the loss to preserve the known randomization moment. Two heads share the state encoder and fit different stochastic siblings. Each head bounded by tanh. This is an action-effect contrast under subsequent behavior, without claiming an optimal Q function.",
+  "targets": "MC control learns actual terminal utility, BOUNDARY learns the fixed cross-fit blend at the next completed round. Both subtract identical out-of-root pre-state value and train eight full passes, AdamW .0004 decay .001, gradient cap 1, probability-weighted contrast ridge .03, inverse decision count per reached turn weights. Same initial tensors, batch schedule, data support. No behavioral hindsight imitation or synthetic preference label.",
+  "deploy": "Only current allowed observations and original Gen24 action logits. Keep every legal option; where alternatives have recorded behavior probability >=.04 under temperature .5, compare both heads' utility differences to the original greedy option. Use the smaller difference, subtract .04 times the behavioral log-probability gap, switch only if >.04. Execute this rule at each eligible recruiting decision with no access to an actual later state. No sampling, privileged information or test-time rollouts. Agreement is a decision heuristic, not a statistical confidence bound.",
+  "evaluation": "Fixed eighth epoch for four policies. No use of running held loss for checkpoint selection. Execute all endpoints on 256 new ordinary training-bank openings per policy versus both original parents, actual economic starts, and the same-data terminal-MC control. Comparisons keep all games, including no policy differences. Only open 40-source development for a role that beats own economic start and own 6M in BOTH seeds, average own-6M gain >=.10, both models alter actions in >=16 games and exhibit voluntary payment followed by operation. BOUNDARY additionally must beat TERMINAL in both seeds. Report actual mean rank, first/top4/eighth and paired uncertainty."
+}

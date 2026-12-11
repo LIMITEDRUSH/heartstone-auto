@@ -1,0 +1,16 @@
+{
+  "code": "346c17319f146af6cf2261cd3046b661f6db936424dd7a507a384b2e378c9292",
+  "input_program": "bd6445efadcc3753d00e83bac417c9820eeff8a1589da319c9d6c6d734f395b2",
+  "data": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "engine": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "evidence": "Across four fitting blocks per seed, 31109/30680 own decisions had two actual legal choices each at >=4% behavior probability; 15703/15577 sampled a non-modal action, including 824/631 supported positive-fee upgrades. Earlier native outcome-conditioned BC tried to reproduce chosen actions and the return-effect model grouped eight broad action families at four rounds. Neither fitted entity-level randomized treatment effects at all supported visits.",
+  "target": "Original normalized terminal utility (4.5-rank+2.1*first)/4. Both fully sampled native siblings. Fit ridge state baselines to the true terminal utility on all reported public decisions, and a second value model on first next-round decisions, proven by consecutive accepted action indices across an ordinary END. For an action at round t whose exact observed next boundary exists, use Y=.35*actual_terminal+.65*next_boundary_value. All unlinked actions, terminations and truncated archival tails keep the true terminal. Compare to Y=actual_terminal. Subtract the same out-of-original-root pre-state estimate from both. No predicted upgrade or strength bonus.",
+  "crossfit": "Four prespecified folds of the 36 fitting blocks by (block//4+block%4)%4; both siblings and all steps remain together. Both rank regressions trained on the other three folds only. The 12 offline development blocks receive predictions from the full fit set. Current own roster/keywords/public global context only; true outcome and future observations used to construct training targets only. Ridge 12, intercept .01; source-root equal within block, each opening has weight eight. Fit both models separately per seed.",
+  "gate": "Verify on training out-of-fold and separately on archival held blocks. For both seeds in each: at least 128 independent openings with exact linked at-least-two-supported decisions, at least 128 linked actually paid actions, relative terminal prediction MSE reduction using the next boundary versus prior decision at least 3% and positive root-bootstrap 95% lower bound. Only then train the multi-action return learner against full terminal MC. This tests availability and precision of future training signal, not policy skill."
+}

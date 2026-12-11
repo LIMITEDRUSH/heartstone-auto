@@ -13,6 +13,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recruit_advantages37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]learn_recruit_round_growth37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_growth_replacements37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_native_action_returns37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_hero_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](learn_native_play_effects37|train_effect_operations37|evaluate_effect_operations37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_timewarp_bundles37\.py(\s|$)') {return $true}
@@ -114,6 +115,8 @@ $growthDir = Join-Path (Split-Path $ledgerDir) 'round-growth-v1'
 $growthJobs = @($jobs | Where-Object { $_.CommandLine -match 'learn_recruit_round_growth37\.py' })
 $swapDir = Join-Path (Split-Path $ledgerDir) 'growth-replacements-v1'
 $swapJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_growth_replacements37\.py' })
+$actionReturnDir = Join-Path (Split-Path $ledgerDir) 'native-action-returns-v1'
+$actionReturnJobs = @($jobs | Where-Object { $_.CommandLine -match '(prepare|train|evaluate)_native_action_returns37\.py' })
 $playJobs = @($jobs | Where-Object { $_.CommandLine -match 'learn_native_play_effects37\.py' })
 $operDir = Join-Path (Split-Path $ledgerDir) 'effect-guided-operations-v1'
 $operJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_effect_operations37\.py' })
@@ -140,6 +143,26 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/credit-protocol.json") -and -not (Test-Path "$actionReturnDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
+        $savedThreads = $env:OPENBLAS_NUM_THREADS
+        try {
+            $env:OPENBLAS_NUM_THREADS = '1'
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/prepare_native_action_returns37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/native-action-returns-$stamp.out" -RedirectStandardError "$runDir/native-action-returns-$stamp.err"
+        } finally {
+            $env:OPENBLAS_NUM_THREADS = $savedThreads
+        }
+    }
+    if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/normal/protocol.json") -and (Test-Path "$actionReturnDir/optimizer-fixture.json")) {
+        $headroom = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        $fitVacant = (Test-Path "$duelDir/screen.json") -or ((Test-Path "$operDir/screen.json") -and (Test-Path "$heroDir/held.json"))
+        if ($fitVacant -and $headroom.Count -and [int]$headroom[0] -ge 4000 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.4) {
+            $command = if (-not (Test-Path "$actionReturnDir/trained.json")) {@('-u','-X','utf8','scripts/train_native_action_returns37.py','train')}
+              elseif (-not (Test-Path "$actionReturnDir/normal/results.json")) {@('-u','-X','utf8','scripts/evaluate_native_action_returns37.py')}
+            if ($command) {
+                Start-Process -FilePath $python -ArgumentList $command -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/native-action-fit-$stamp.out" -RedirectStandardError "$runDir/native-action-fit-$stamp.err"
+            }
+        }
+    }
     if (-not $growthJobs.Count -and (Test-Path "$growthDir/protocol.json") -and -not (Test-Path "$growthDir/held.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.4) {
         $previousThreadCount = $env:OPENBLAS_NUM_THREADS
         try {
@@ -606,6 +629,7 @@ if ($Action -eq 'resume') {
 }
 if ($Action -eq 'status') {
     [pscustomobject]@{job='round-growth';worker_pids=@($growthJobs|Select-Object -ExpandProperty ProcessId);weights_locked=(Test-Path "$growthDir/locked.json");held_complete=(Test-Path "$growthDir/held.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='native-action-returns';worker_pids=@($actionReturnJobs|Select-Object -ExpandProperty ProcessId);return_blocks=@(Get-ChildItem "$actionReturnDir/*/target-*.json" -ErrorAction SilentlyContinue).Count;prepared=(Test-Path "$actionReturnDir/qualification.json");trained=(Test-Path "$actionReturnDir/trained.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='growth-replacements';worker_pids=@($swapJobs|Select-Object -ExpandProperty ProcessId);engineering=(Test-Path "$swapDir/engineering.json");completed_blocks=@(Get-ChildItem "$swapDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=96;held_complete=(Test-Path "$swapDir/held.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='effect-guided-operations';worker_pids=@($operJobs|Select-Object -ExpandProperty ProcessId);effect_forecast_fit=(Test-Path "$playDir/held.json");fixture=(Test-Path "$operDir/fixture.json");completed_generations=@(Get-ChildItem "$operDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;scheduled_generations=80;normal_complete=(Test-Path "$operDir/screen.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='hero-operations';worker_pids=@($heroJobs|Select-Object -ExpandProperty ProcessId);completed_blocks=@(Get-ChildItem "$heroDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=96;weights_locked=(Test-Path "$heroDir/locked.json");held_complete=(Test-Path "$heroDir/held.json");normal_complete=(Test-Path "$heroDir/normal/results.json")} | ConvertTo-Json -Compress

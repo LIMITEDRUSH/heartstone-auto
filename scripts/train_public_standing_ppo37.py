@@ -60,12 +60,19 @@ def update(engine,field,net,expert,controller,model,opt,key,n):
 
 def engineering(engine,field,cat,net,experts,models):
     report={}
+    key=mix.DEV_BLOCKS[0]
+    archive=c.read_gz(r.opening.OUT/"dev"/"24-19001"/f"{key}.json.gz")
+    *_,ref=mix.games.rollout(engine,field[0],net,key,32,experts[19001],trace=True,source_order=field[1])
+    for old,actual in zip(archive,ref,strict=True):
+        if (not actual["sources"] or any(old[k]!=actual[k] for k in old if k!="sources")
+                or (old["sources"] and old["sources"]!=actual["sources"])):
+            raise ValueError("Source-logged economic rerun does not reproduce archived decisions and outcomes")
+    c.gzip_write(OUT/"economic-engineering-reference.json.gz",ref)
     for role in ROLES:
         model,opt=create(cat,19001)
         ctr=factory(models,19001,role)
-        key=mix.DEV_BLOCKS[0];actor=ctr(experts[19001],model,32,key)
+        actor=ctr(experts[19001],model,32,key)
         *_,rows=mix.games.rollout(engine,field[0],net,key,32,actor,trace=True,source_order=field[1])
-        ref=c.read_gz(r.opening.OUT/"dev"/"24-19001"/f"{key}.json.gz")
         if not all((a["actions"],a["native_seed"],a["sources"],a["placement"])==
                    (b["actions"],b["native_seed"],b["sources"],b["placement"]) for a,b in zip(rows,ref,strict=True)):
             raise ValueError("Initial complete policy differs from economic start")
@@ -140,7 +147,11 @@ def main(mode):
         raw=mix.read(c.direct.pilot.DATA/"banks/train.json")
         fields,groups=mix.fields(bank,raw);head=mix.read(r.base.donor.HEAD)
         models=mix.read(study.OUT/"locked.json")
-        store.freeze(OUT/"protocol.json",dict(files={p.name:r.train.sha(p) for p in (
+        original=OUT/"protocol.json"
+        r.train.old.expect_sha(original,"5245cae926546671d58f6ed8e6e19f3c0ea32badaebc974603d547be5a5caa51")
+        store.freeze(OUT/"protocol-v2.json",dict(previous=r.train.sha(original),
+            engineering_amendment="The original economic archive has empty source arrays. Its prior equality check against newly logged source draws stopped the worker before any optimizer update. Re-run unmodified economic policy on the original 32 openings with source recording enabled; require every other archived field to agree, then compare both candidate initializations to this complete reference including source draws. Training, endpoints and outcome gates unchanged.",
+            files={p.name:r.train.sha(p) for p in (
             Path(__file__),Path(risk.__file__),Path(study.__file__),Path(ppo.__file__),Path(risk.mem.__file__),Path(mix.games.__file__))},
             qualification=r.train.sha(study.OUT/"qualified.json"),forecast=r.train.sha(study.OUT/"locked.json"),
             training=ref["replay_banks"]["warmstart"],engine=engine.build_info()["source_hash"],groups=groups,keys=KEYS,

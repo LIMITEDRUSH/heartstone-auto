@@ -1,0 +1,71 @@
+{
+  "code": "0ce374ce67aac25b9dcbd7448f77bf30325ad6598bfb1816f8184644aa720d37",
+  "tracer": "70c21c2c06a9873e282247b64640e7304f69de6058ac59d67f9706d10a542816",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "engine": "6c2afe6701810e7c",
+  "keys": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "tapes": {
+    "19001-economic": [
+      "4619eea12b391e76662ef61f8f95a47a382601fd29acad421b83d8206f06fb36",
+      "f9507fc0344a8ffbd346ab75f64ebce68256e76a3a7f3c9466bad1b0ec379b66",
+      "955ef2244961fd0c57a658821185effdedf987b470ff9b0ea52bca7427dd9256",
+      "a8afd77d1ece7dce8c9fb74b63bec6447f68918b73ccb382cc3964f079eb0d7a",
+      "07fbabb9037284e318dd06c77e0f18f461222ec93c58403d5905735aa870f0c8",
+      "e3269e50de8d4968884e1fbec361415816d497612068b4dfb3eaf0bcfd4c98d2"
+    ],
+    "19001-current": [
+      "7c604573707c71500947b0e203cc6e1d1acbf5dafc3d0481312855a462446ca2",
+      "4e2cf1adb6efd1bd334a0f5a6e6d9a2add839365935f4172bb518edad95a53be",
+      "f5d03a53b577094988b6e3069cb0d9b8613ce6481e8dff12e62a494d1170be58",
+      "646f32747c85e76713318f6e7eda82174ece0cecc8da3757b5955c1edf02968a",
+      "eb750f50c158e5ecfc970dfc4c0bd2d3adbf9b015ee22add4b1cf878f8cc7cd8",
+      "9ce6d2f15930397919eed66943fed5fd07d046f9e16d9b712447aa3f0c6328df"
+    ],
+    "19001-recurrent": [
+      "26b17c86538116dd52623306348649744848013e2da471025a1b528220a9f69b",
+      "27f306c7dfb2624110df73372f12521b8e769e3d290deaed5dc4848af653554c",
+      "c994ee7c53245d458e67dc58191fa1acb70b5cb210b825954ef14e563d2b59ff",
+      "2fdbe838b958bad65a5c9063b8e478d1f2f6444722064ae30d8e0784dc3762ae",
+      "b0226f9e601132c26baa86bd662af46ec415d0813fb12dde0033a56b12107ce0",
+      "c78b85c0e0c227d80ec12760383bd38f4cad9654b7bc8b885649d21850ad9d0b"
+    ],
+    "29003-economic": [
+      "b0253ccfa9ad893a93392381f6164e1b4ab33a59007f920e402c8047ec903c5e",
+      "b2d13107496e4c0ad6a9ec09c3192d2f6812836b9972fb721949671b274243a7",
+      "3d4f331754248bb6d8d912db7032e939732f9b0232a233d65819dae9d46a5f7b",
+      "cfb5a2421a0584ddf16d94d42443a5e0ba0842a487b76a7d663f211e491f843f",
+      "ce574d1ae67a7b75b8c537cd865de4375b551622232905d95c89c1e01841376a",
+      "07161aad62cc00f3c65235a6188eaacc563d7eac7c6b6e6e31a1dc0b7297b2e8"
+    ],
+    "29003-current": [
+      "19eb26330ec0a3dbee1302270b650148d14a0c0c869a9c4c11ae545ac2936ede",
+      "6668209b549db4f13f0ec0441564d065a64c361ddd19fbf07a2119174875fb31",
+      "a6605a4ab34e9cadbebcd4eda9c0007333c4f66a52560032256b19818690fd13",
+      "5f59eb9682d52913bc1a8ebf6eaa7ca48ad4c478ce242c73a1e7e5ca3a3867ca",
+      "6416d8f06c15ad5df609ad9c5e384ef545f2d3d933a6282d785db3ef537bbbb9",
+      "57e339fa3c6915341fe6e60f213f0159d306f542af1b62d46a209290d6d66a58"
+    ],
+    "29003-recurrent": [
+      "8c778cb7ec1781188c2f305c90cfa7facacb8d1837e91b98a0e7c6af3502c2ff",
+      "9b54bac9eaa3717cae96e2b9689f2c27cc7501466d8f7a965cd40887aa67e524",
+      "6b0f7c372e934e0de8f2b383404d2e25e03a805dc5b8fc8cd5dc7585fea8bf48",
+      "cdaa437efd130bbac873634acca479859b09ed0f7f91011ff99430de5a0ce00f",
+      "ede537a90d58fcad98085eb76143e50e718a8528914c8c55258aac90d565b221",
+      "2b920c85ea55c8132d0529e01dd18fd81bef58f6e12c20f3fc38b3bd7a1eee06"
+    ]
+  },
+  "scope": "All six existing 32-hall fixed development blocks per seed and role, original economic versus both fixed 32-update roles. Deterministic replay only, same seed, actions, paid events, final position and draws where originally logged. Original economic source streams were unlogged, now reproduced. No new performance outcomes.",
+  "definitions": "After each autonomous positive-price payment, until the next payment or the following recruit ends, count ordinary pending-none legal BUY options for minions with printed tier above prepayment tier, actual purchases of such offers and separately exact same-entity purchase, play and board observation by T+1. Native legal offers ignore any further trainer filtering, actual submitted actions obey original filter. End-of-turn retention requires two different explicit voluntary END observations of that very instance. Full-board replacement requires native full-board sale followed in same turn by purchase, exact deployment and both absence of old instance and presence of new at END. Transforms, magnetic and instantly consumed entities can remain unconfirmed. Visible high tier does not prove that payment caused that offer; unknown outcomes stay in the full game denominator."
+}

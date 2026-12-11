@@ -6,6 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]trace_recurrent_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_serial_rivals37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_rival_persistence37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_mode37\.py(\s|$)') {return $true}
@@ -124,6 +125,8 @@ $goldenDir = Join-Path (Split-Path $ledgerDir) 'golden-investment-order-v1'
 $standingDir = Join-Path (Split-Path $ledgerDir) 'public-standing-value-v1'
 $modeDir = Join-Path (Split-Path $ledgerDir) 'correlated-recruit-modes-v1'
 $rivalDir = Join-Path (Split-Path $ledgerDir) 'rival-persistence-v1'
+$usageDir = Join-Path (Split-Path $ledgerDir) 'recurrent-payment-utilization-v1'
+$usageJobs = @($jobs | Where-Object { $_.CommandLine -match 'trace_recurrent_operations37\.py' })
 $serialDir = Join-Path (Split-Path $ledgerDir) 'serial-rivals-ppo-v1'
 $serialJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_serial_rivals37\.py' })
 $rivalJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_rival_persistence37\.py' })
@@ -182,8 +185,10 @@ if ($Action -eq 'resume') {
         @{Script='scripts/train_recruit_mode37.py';Mode='train';Log='recruit-mode'}
     } elseif ((Test-Path "$rivalDir/protocol.json") -and -not (Test-Path "$rivalDir/results.json")) {
         @{Script='scripts/qualify_rival_persistence37.py';Mode='run';Log='rival-persistence'}
+    } elseif ((Test-Path "$usageDir/protocol.json") -and -not (Test-Path "$usageDir/results.json")) {
+        @{Script='scripts/trace_recurrent_operations37.py';Mode='run';Log='recurrent-usage'}
     }
-    if ($cpuResearch -and -not ($standingJobs.Count + $modeJobs.Count + $rivalJobs.Count) -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
+    if ($cpuResearch -and -not ($standingJobs.Count + $modeJobs.Count + $rivalJobs.Count + $usageJobs.Count) -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
         # A single CPU position is shared by tasks operating on archived decisions.
         $standingThreads = $env:OPENBLAS_NUM_THREADS
         try {
@@ -749,6 +754,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='round-memory-ppo';worker_pids=@($memoryJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$memoryDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;per_update=8192;milestones=@(32,96);first_screen=(Test-Path "$memoryDir/screen-032.json");fixed_screen=(Test-Path "$memoryDir/screen-096.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='spell-allocation';worker_pids=@($spellJobs|Select-Object -ExpandProperty ProcessId);panels=@(Get-ChildItem "$spellDir/*/panel-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;locked=(Test-Path "$spellDir/regimes-locked.json");held=(Test-Path "$spellDir/operating-held.json");closed=((Test-Path "$spellDir/retired.json") -or (Test-Path "$spellDir/normal/skipped.json") -or (Test-Path "$spellDir/normal/results.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='rival-persistence';worker_pids=@($rivalJobs|Select-Object -ExpandProperty ProcessId);sources=@(Get-ChildItem "$rivalDir/links/*.json" -ErrorAction SilentlyContinue).Count;scheduled=183;complete=(Test-Path "$rivalDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='recurrent-payment-utilization';worker_pids=@($usageJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$usageDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=36;complete=(Test-Path "$usageDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='serial-rivals-ppo';worker_pids=@($serialJobs|Select-Object -ExpandProperty ProcessId);registered=(Test-Path "$serialDir/protocol.json");updates=@(Get-ChildItem "$serialDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=256;engineered=(Test-Path "$serialDir/engineering.json");closed=((Test-Path "$serialDir/normal/results.json") -or (Test-Path "$serialDir/normal/skipped.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recruit-intent-decoder';worker_pids=@($decoderJobs|Select-Object -ExpandProperty ProcessId);generations=@(Get-ChildItem "$decoderDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;locked=(Test-Path "$decoderDir/locked.json");evaluated=(Test-Path "$decoderDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='round-growth';worker_pids=@($growthJobs|Select-Object -ExpandProperty ProcessId);weights_locked=(Test-Path "$growthDir/locked.json");held_complete=(Test-Path "$growthDir/held.json")} | ConvertTo-Json -Compress

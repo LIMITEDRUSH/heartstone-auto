@@ -133,7 +133,8 @@ def main(kind,level):
     if not all(r[0]["paid_games"] and r[1]>0 for r in rows) or sum(r[1] for r in rows)/len(rows)<.10:
         raise ValueError("Field-mix transfer screening gate has not cleared")
     dest=val.OUT/f"{kind}-{level}"
-    protocol=val.dev.research.OUT/f"{kind}-v1"/"protocol.json"
+    filename="training-protocol.json" if kind=="anchored-recruit" else "protocol.json"
+    protocol=val.dev.research.OUT/f"{kind}-v1"/filename
     val.store.freeze(dest/"eligibility.json",dict(gains=[r[1] for r in rows],criterion="both > 0 with paid and mean >= .10",
                     training=mix.train.sha(protocol),evaluation=mix.train.sha(Path(val.__file__)),
                     driver=mix.train.sha(Path(__file__)),status="development reuse of previously exposed source field"))

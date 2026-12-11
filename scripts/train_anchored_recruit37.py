@@ -13,6 +13,7 @@ BASE={19001:1_121_000_000,29003:1_131_000_000}
 CHECK=(100_000,400_000,1_200_000)
 REWARD=(1.60,.72,.43,.14,-.14,-.43,-.72,-1.)
 TEMPERATURE=.5
+PROTOCOL=OUT/"training-protocol.json"
 
 
 class Composed(torch.nn.Module):
@@ -50,7 +51,10 @@ def update(net,anchor,opt,cfg,pools,key,it,quota):
         start=key+len(cohorts)*64
         if start>=key+10000:
             raise ValueError("Exceeded the reserved cold-start namespace")
-        episodes,receipt=mix.cohort(net,cfg,7,pools[idx],start)
+        # Store the same float32 public fields used at action selection. In this
+        # cooler composite policy float16 rounding measurably changed likelihoods.
+        with patch.object(train.ppo,"store_features",lambda f: np.array(f,dtype=np.float32,copy=True)):
+            episodes,receipt=mix.cohort(net,cfg,7,pools[idx],start)
         for steps,rank in episodes:
             # cohort() verifies the original native terminal utility first.
             last=list(steps[-1])
@@ -65,7 +69,7 @@ def update(net,anchor,opt,cfg,pools,key,it,quota):
     ix=np.random.default_rng(key).choice(count,quota,replace=False)
     batch={k:v[ix] for k,v in data.items()}
     del data
-    if not batch["train_pi"].all() or not batch["mask"][np.arange(quota),batch["act"]].all():
+    if batch["feats"].dtype!=np.float32 or not batch["train_pi"].all() or not batch["mask"][np.arange(quota),batch["act"]].all():
         raise ValueError("Non-autonomous or illegal training action")
     # Re-evaluate the exact stored public inputs before touching any weights.
     with torch.inference_mode(), torch.autocast("cuda",dtype=torch.bfloat16):
@@ -143,7 +147,9 @@ def main(smoke=False):
         make=lambda:Composed(c.load_policy(head["path"],"cuda"),prior,weights)
         anchor=make().eval().requires_grad_(False)
         configs={s:config(s) for s in BASE}
-        store.freeze(OUT/"protocol.json",dict(native_seeds=BASE,head=head,composition=train.sha(donor.ANCHOR),
+        store.freeze(PROTOCOL,dict(native_seeds=BASE,head=head,composition=train.sha(donor.ANCHOR),
+             rollout_storage="full original float32 learner features; new before formal training after measured same-cohort likelihood mismatch",
+             earlier_engineering_protocol=train.sha(OUT/"protocol.json"),
              temperature=TEMPERATURE,official_reward=REWARD,utility_scale=1.60,configs={s:asdict(v) for s,v in configs.items()},
              native=engine.build_info()["source_hash"],bank=ref["replay_banks"]["warmstart"],groups=groups,
              original_parents={s:h for s,(_,h) in parents.items()},checkpoints=CHECK,
@@ -151,7 +157,7 @@ def main(smoke=False):
              architecture="full trainable 37.2 neural backbone plus the frozen public learned composition offsets; train/eval use same combined logits divided by .5, raw rank independently observed",
              optimization="complete stochastic on-policy normal games, seven full-strength recorded opponents; KL to frozen combined starting policy .10 for 100 updates, then .03. Both branches start at the measured 29003 donor, independent native/action/optimizer RNG and checkpoints.",
              evaluation="192 matched training-source normal starts compared to both original parents and shared donor; both paid and improve vs own parents, mean >=.10 for 40-source development; raw rank and first/top4/eighth reported regardless of shaped utility"))
-        identity=train.sha(OUT/"protocol.json")
+        identity=train.sha(PROTOCOL)
         if smoke:
             key=mix.DEV_BLOCKS[0]
             _,_,rows=mix.games.rollout(engine,bank,anchor,key,32,trace=True)
@@ -166,7 +172,7 @@ def main(smoke=False):
                      if name==other and not torch.equal(a,b)]
             if not any(".trunk." in k for k in changed) or not any(".h_type." in k for k in changed):
                 raise ValueError("Full transformer and action-type parameters did not update")
-            store.freeze(OUT/"native-smoke.json",dict(donor_parity_games=32,changed_trainable_tensors=len(changed),update=row))
+            store.freeze(OUT/"float32-smoke.json",dict(donor_parity_games=32,changed_trainable_tensors=len(changed),update=row))
             print("Cold greedy parity and full-network PPO verified",row["effective"],len(changed),flush=True)
             return
         branches={}

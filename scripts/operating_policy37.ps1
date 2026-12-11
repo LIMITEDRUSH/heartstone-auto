@@ -224,6 +224,12 @@ if ($Action -eq 'status') {
         if (Test-Path "$anchoredDir/$seed") {
             Get-ChildItem "$anchoredDir/$seed/update-*.json" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc
         }
+        if (Test-Path "$peerDir/$seed") {
+            Get-ChildItem "$peerDir/$seed/update-*.json" | Sort-Object Name -Descending | Select-Object -First 1 FullName,LastWriteTimeUtc
+        }
+        if (Test-Path "$timewarpDir/$seed") {
+            Get-ChildItem "$timewarpDir/$seed/block-*.json.gz" | Sort-Object Name -Descending | Select-Object -First 1 FullName,LastWriteTimeUtc
+        }
         if (Test-Path "$lateDir/$seed") {
             Get-ChildItem "$lateDir/$seed/block-*.json.gz" | Sort-Object Name -Descending | Select-Object -First 1 Name,LastWriteTimeUtc
         }

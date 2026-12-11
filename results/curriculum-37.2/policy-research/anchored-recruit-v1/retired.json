@@ -1,0 +1,62 @@
+{
+  "status": "stop the seven-recorded-opponent PPO recipe after the current complete update",
+  "chosen_milestone": 400000,
+  "development_comparisons": {
+    "full_bank": {
+      "estimate": [
+        0.046875,
+        0.0,
+        0.015625,
+        0.01953125
+      ],
+      "interval": [
+        [
+          -0.123046875,
+          0.22265625
+        ],
+        [
+          -0.005859375,
+          0.005859375
+        ],
+        [
+          -0.03515625,
+          0.06640625
+        ],
+        [
+          -0.01953125,
+          0.05859375
+        ]
+      ]
+    },
+    "source_disjoint": {
+      "estimate": [
+        0.099609375,
+        0.0,
+        0.015625,
+        0.001953125
+      ],
+      "interval": [
+        [
+          0.02734375,
+          0.158203125
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.001953125,
+          0.029296875
+        ],
+        [
+          -0.025390625,
+          0.033203125
+        ]
+      ]
+    }
+  },
+  "reason": "Both ordinary training-bank point estimates improved modestly from 100k, but the 40-source full field averaged only +0.047 vs original parents (down from +0.133 at 100k); the disjoint field improved +0.100, below +0.20. Neither field had first-rate gain over the original controls and neither passed the eighth-place interval protection. The shared donor has better mean rank than these two candidates, averaged in both domains. Stop this recipe and run the registered fraction of actual eight-seat self-play with matched-budget seven-source PPO checkpoints as controls.",
+  "individual_optimizer_checkpoints": "retained, no promotion",
+  "new_recipe": "peer-recruit-v1",
+  "holdout_sources": 0
+}

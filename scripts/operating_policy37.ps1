@@ -6,6 +6,9 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]train_combat_equity37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_recruit_sequence37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](qualify_three_rival_course37|train_three_rival_course37|evaluate_three_rival_course37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare_trajectory_preferences37|train_trajectory_preferences37|evaluate_trajectory_preferences37|partition_residual_operations37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37|check_midgame_investment37|qualify_winning_starts37|train_warband_patterns37|evaluate_warband_patterns37|check_mixed_table_coverage37)\.py(\s|$)') {return $true}
     $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_hand_cycle37|train_economic_residual37|train_economic_stages37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py(\s|$)'
@@ -66,6 +69,14 @@ $cycleJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_hand_cycle37\
 $stageDir = Join-Path (Split-Path $ledgerDir) 'economic-stages-v1'
 $stageJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_economic_stages37\.py' })
 $residualDir = Join-Path (Split-Path $ledgerDir) 'economic-residual-v1'
+$equityDir = Join-Path (Split-Path $ledgerDir) 'combat-equity-ppo-v1'
+$equityJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_combat_equity37\.py' })
+$sequenceDir = Join-Path (Split-Path $ledgerDir) 'operation-sequence-v1'
+$sequenceJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_sequence37\.py' })
+$threeDir = Join-Path (Split-Path $ledgerDir) 'three-rival-course-v1'
+$threeCoverage = @($jobs | Where-Object { $_.CommandLine -match 'qualify_three_rival_course37\.py' })
+$threeJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_three_rival_course37\.py' })
+$threeFresh = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_three_rival_course37\.py' })
 $residualJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_economic_residual37\.py' })
 $suffixDir = Join-Path (Split-Path $ledgerDir) 'high-tier-suffix-v1'
 $suffixJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_high_tier_suffix37\.py' })
@@ -86,6 +97,25 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if (-not $threeFresh.Count -and (Test-Path "$threeDir/screen.json") -and (Test-Path "$threeDir/fresh/protocol.json") -and -not (Test-Path "$threeDir/fresh/results.json") -and -not (Test-Path "$threeDir/fresh/skipped.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.3) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_three_rival_course37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/three-rival-fresh-$stamp.out" -RedirectStandardError "$runDir/three-rival-fresh-$stamp.err"
+    }
+    if (-not $threeCoverage.Count -and (Test-Path "$threeDir/qualification-protocol.json") -and -not (Test-Path "$threeDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.2) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_three_rival_course37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/three-rival-qualification-$stamp.out" -RedirectStandardError "$runDir/three-rival-qualification-$stamp.err"
+    }
+    $equityFinished = (Test-Path "$equityDir/retired.json") -or (Test-Path "$equityDir/completed.json")
+    if ($equityFinished -and -not $equityJobs.Count -and -not $threeJobs.Count -and (Test-Path "$threeDir/qualification.json") -and (Test-Path "$threeDir/training-protocol.json") -and -not (Test-Path "$threeDir/screen.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.2) {
+        if ((Get-Content "$threeDir/qualification.json" -Raw | ConvertFrom-Json).eligible) {
+            $method = if (Test-Path "$threeDir/optimizer-fixture.json") {'train'} else {'smoke'}
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_three_rival_course37.py',$method) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/three-rival-$method-$stamp.out" -RedirectStandardError "$runDir/three-rival-$method-$stamp.err"
+        }
+    }
+    if (-not $sequenceJobs.Count -and (Test-Path "$sequenceDir/sequence-model.json") -and -not (Test-Path "$sequenceDir/retired.json") -and -not (Test-Path "$sequenceDir/results.json") -and (Test-Path "$patternDir/retired.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.5) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_sequence37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/operation-sequence-$stamp.out" -RedirectStandardError "$runDir/operation-sequence-$stamp.err"
+    }
+    if (-not $equityJobs.Count -and (Test-Path "$equityDir/engineering.json") -and -not (Test-Path "$equityDir/completed.json") -and -not (Test-Path "$equityDir/retired.json") -and (Test-Path "$residualDir/retired.json") -and -not $suffixJobs.Count -and -not $residualJobs.Count -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.2) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_combat_equity37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/independent-combat-$stamp.out" -RedirectStandardError "$runDir/independent-combat-$stamp.err"
+    }
     if (-not $phaseJobs.Count -and (Test-Path "$phaseDir/protocol.json") -and -not (Test-Path "$phaseDir/results.json") -and -not $residualJobs.Count -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/partition_residual_operations37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/residual-phases-$stamp.out" -RedirectStandardError "$runDir/residual-phases-$stamp.err"
     }
@@ -418,6 +448,10 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    $threeState = if (Test-Path "$threeDir/screen.json") {'trained and screened'} elseif ($threeJobs.Count) {'optimization or fixture process present'} elseif (-not (Test-Path "$threeDir/qualification.json")) {'qualification pending'} elseif (-not (Get-Content "$threeDir/qualification.json" -Raw | ConvertFrom-Json).eligible) {'qualification failed'} else {'queued for optimizer'}
+    [pscustomobject]@{job='three-rival-course';state=$threeState;measured_coverage_blocks=@(Get-ChildItem "$threeDir/*/coverage-*.json.gz" -ErrorAction SilentlyContinue).Count;completed_updates=@(Get-ChildItem "$threeDir/*/update-*.json" -ErrorAction SilentlyContinue).Count} | ConvertTo-Json -Compress
+    $sequenceState = if (Test-Path "$sequenceDir/results.json") {'completed'} elseif (Test-Path "$sequenceDir/retired.json") {'retired'} elseif ($sequenceJobs.Count) {'process present; check completed generations'} else {'queued or unregistered'}
+    [pscustomobject]@{job='operation-sequence';state=$sequenceState;completed_generations=@(Get-ChildItem "$sequenceDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;expected_generations=48} | ConvertTo-Json -Compress
     $trajectoryState = if (Test-Path "$trajectoryDir/normal/results.json") {'normal evaluation complete'}
         elseif (Test-Path "$trajectoryDir/trained.json") {'weights locked; normal evaluation pending or active'}
         elseif ($trajectoryFit.Count) {'offline fitting process present'}
@@ -438,6 +472,7 @@ if ($Action -eq 'status') {
         @{name='economic-stages'; folder=$stageDir; pattern='block-*.json.gz'; workers=$stageJobs; unit='four-arm blocks'}
         @{name='high-tier-suffix'; folder=$suffixDir; pattern='update-*.json'; workers=$suffixJobs; unit='PPO decisions'}
         @{name='economic-residual'; folder=$residualDir; pattern='update-*.json'; workers=$residualJobs; unit='PPO decisions'}
+        @{name='combat-equity-ppo'; folder=$equityDir; pattern='update-*.json'; workers=$equityJobs; unit='PPO decisions'}
     )) {
         $counts = [ordered]@{}
         $latestWrite = $null

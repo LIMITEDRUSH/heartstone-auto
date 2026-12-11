@@ -1,0 +1,21 @@
+{
+  "driver": "eab2c8f34f067963b8f958c5da6a34fb0921834528104b2f3117234c8142cf0b",
+  "collector": "faafcfcfb405526ed0a87dbf13307098fdc97383220fbf05dcdf061caeb1606c",
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "support_discovery": "580c68231f57d20979cc564d073043dfefc39072d8091a42ddd2de17bd58936e",
+  "earlier_closed": "2fa1d3dc4ed139bf3724b460d4fe6218c097a2b3af4df63888e70301c9617180",
+  "actor": "5dbd35b4f61c0b6ba91b61f0d114404ab396e929023c88738cb70dc2a68bde6c",
+  "keys": {
+    "19001": 674601000,
+    "29003": 676601000
+  },
+  "hypothesis": "The previous combined one/three-recorded curriculum failed: one recorded gave only 5 informative halls for seed 19001. In a separate descriptive read, the three-recorded roster yielded 33/28 informative halls out of 48. Test this narrower source of native training feedback on new tables before learning. The target is the fraction of real recorded rivals each learner outranks, not first places over weak autonomous peers.",
+  "design": "Six new blocks of eight independent full source-linked tables per seed. Exactly three unscaled recorded rivals and five copies of that seed's economic policy acting from their own public observation at its ordinary training temperature. Raw full native order of all eight seats. Never use the old one-rival mix. Require >=12/48 lobbies with differing recorded-rival scores between the five controlled seats and >=12/48 with at least one naturally paid, tier>=3 learner outranking a recorded seat in each seed; verify both recorded wins and losses. Training and final confirmation have separate native streams.",
+  "conditional_training": "If coverage replicates, train two matched curricula with half effective PPO decisions from ordinary seven-recorded openings, half from three-recorded mixed tables. Both start at their actual economic Gen24. RANK keeps original placement utility throughout. RIVAL at three-recorded tables alone mixes the normalized original terminal reward equally with 2*fraction_of_recorded_outranked-1. Same observation, original rank and full normal evaluation. At least two training seeds, regularization, optimizer, sampling temperature and true 100k decision budget matched for both objectives. Do not extend a formula simply for improving its own training payoff."
+}

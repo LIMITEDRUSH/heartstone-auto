@@ -1,0 +1,12 @@
+{
+  "status": "retire after current atomic block",
+  "last_development": 36,
+  "development_games_per_seed": 192,
+  "paid_games": [0, 0],
+  "mean_rank": [5.15625, 5.015625],
+  "paired_gain_vs_corresponding_parent": [-0.11979166666666667, 0.109375],
+  "reason": "At both preset checkpoints 12 and 36 neither seed paid to upgrade in 192 normal games. At 36 both remained tier one in all 384 games. Rank differences versus corresponding parents have opposite signs and both intervals include zero. On fresh third futures after selecting on two training futures, gains were -0.136 and +0.034 ranks. More of this same four-option fitting stage has no two-seed transfer evidence.",
+  "next_training_slot": "late-conversion-v1",
+  "preserve": "all completed training blocks, both fitted policies and matched development traces",
+  "holdout_sources": 0
+}

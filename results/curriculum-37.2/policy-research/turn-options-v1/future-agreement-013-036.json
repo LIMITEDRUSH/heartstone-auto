@@ -1,0 +1,189 @@
+{
+  "kind": "turn-options",
+  "blocks": [
+    13,
+    36
+  ],
+  "columns": [
+    "fraction_switch",
+    "gain_on_two_selection_futures",
+    "gain_on_third_future_vs_original",
+    "gain_on_third_future_vs_leave_block_out_constant"
+  ],
+  "method": "rotate all three holdouts inside root, select minimum mean rank on the other two, ties in original index order; average each root once; bootstrap full acquisition blocks holding out-of-block constant choices fixed",
+  "scope": "exploratory training diagnostic using recorded simulations of a full native root; no additional games, no deployable action, no upgrade preference label, no independent model confirmation",
+  "seeds": {
+    "19001": {
+      "all": {
+        "roots": 376,
+        "blocks": 24,
+        "estimates": [
+          0.5168439716312057,
+          0.5939716312056738,
+          -0.1356382978723404,
+          -0.09219858156028367
+        ],
+        "fixed_block_intervals": [
+          [
+            0.48758865248226946,
+            0.5493333333333333
+          ],
+          [
+            0.5405525846702318,
+            0.6528888888888887
+          ],
+          [
+            -0.21626452189454873,
+            -0.04990982076438308
+          ],
+          [
+            -0.16134751773049644,
+            -0.020390070921985817
+          ]
+        ]
+      },
+      "paid_available": {
+        "roots": 235,
+        "blocks": 24,
+        "estimates": [
+          0.49929078014184414,
+          0.5716312056737589,
+          -0.1574468085106383,
+          -0.1574468085106383
+        ],
+        "fixed_block_intervals": [
+          [
+            0.45833333333333337,
+            0.5416710992907803
+          ],
+          [
+            0.5077667295731851,
+            0.6386554118773946
+          ],
+          [
+            -0.2518526897938662,
+            -0.06267573696145129
+          ],
+          [
+            -0.2518526897938662,
+            -0.06267573696145129
+          ]
+        ]
+      },
+      "investment_unavailable": {
+        "roots": 9,
+        "blocks": 24,
+        "estimates": [
+          0.1111111111111111,
+          0.05555555555555555,
+          -0.037037037037037035,
+          -0.037037037037037035
+        ],
+        "fixed_block_intervals": [
+          [
+            0.0,
+            0.3
+          ],
+          [
+            0.0,
+            0.15
+          ],
+          [
+            -0.1,
+            0.0
+          ],
+          [
+            -0.1,
+            0.0
+          ]
+        ]
+      }
+    },
+    "29003": {
+      "all": {
+        "roots": 377,
+        "blocks": 24,
+        "estimates": [
+          0.5437665782493368,
+          0.653846153846154,
+          0.03448275862068966,
+          -0.1264367816091954
+        ],
+        "fixed_block_intervals": [
+          [
+            0.5054046788724207,
+            0.5819967886144356
+          ],
+          [
+            0.5969298245614036,
+            0.7125984251968502
+          ],
+          [
+            -0.04420866489832004,
+            0.11169284467713786
+          ],
+          [
+            -0.2030141843971631,
+            -0.055111111111111125
+          ]
+        ]
+      },
+      "paid_available": {
+        "roots": 229,
+        "blocks": 24,
+        "estimates": [
+          0.5007278020378456,
+          0.6084425036390103,
+          0.008733624454148482,
+          -0.07569141193595341
+        ],
+        "fixed_block_intervals": [
+          [
+            0.4508055608759497,
+            0.5503562488825318
+          ],
+          [
+            0.5470258360818527,
+            0.6717408063589351
+          ],
+          [
+            -0.08368809677320316,
+            0.1022222222222222
+          ],
+          [
+            -0.18470812302690032,
+            0.03188556763285024
+          ]
+        ]
+      },
+      "investment_unavailable": {
+        "roots": 15,
+        "blocks": 24,
+        "estimates": [
+          0.4444444444444444,
+          0.5222222222222223,
+          0.24444444444444446,
+          -0.1111111111111111
+        ],
+        "fixed_block_intervals": [
+          [
+            0.22222222222222224,
+            0.696969696969697
+          ],
+          [
+            0.22916666666666663,
+            0.9027777777777777
+          ],
+          [
+            -0.09523809523809523,
+            0.7037037037037037
+          ],
+          [
+            -0.38095238095238093,
+            0.16666666666666666
+          ]
+        ]
+      }
+    }
+  }
+}

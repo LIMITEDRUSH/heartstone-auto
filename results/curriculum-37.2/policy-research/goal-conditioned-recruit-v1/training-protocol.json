@@ -1,0 +1,21 @@
+{
+  "data": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "code": "c0fee399707c9f5f9b8125a0ed4ff8778f13c17a0e0f914aa366691e388e89b4",
+  "static_tags": "d0816db2aca18e943a81464e69a839a645964caace4fbae45a0d768c277e4d76",
+  "model": "Public current global/quest/prompt observations, complete own board, hand, shop, options and printed catalog abilities. Shared per-card encoder, pooled context, action-family, source, destination/position and pair heads. Two signed targets with bounded additive legal-logit corrections. Zero commands recover the actual economic policy exactly. No source, outcome or sibling input at deployment.",
+  "conditions": [
+    "real",
+    "shuffled"
+  ],
+  "epochs": 4,
+  "batch": 512,
+  "lr": 0.0005,
+  "weight_decay": 0.001,
+  "grad_clip": 1.0,
+  "seeds": [
+    19001,
+    29003
+  ],
+  "schedule": "Fixed four epochs over all fit blocks, each prespecified action once per epoch with inverse number of eligible actions per turn. No checkpoint tuning. Both conditions share start, batch order and optimizer. Hold every fourth original paired opening block out of optimizer. Sham randomly swaps both goals for an entire sibling pair, preserving their correlation and local temporal structure.",
+  "evaluation": "Always evaluate four final weights on 256 new normal openings against both true parents, both Gen24 initial policies and both matched sham controls. Retain full public action paths and source draws. Require true to improve on both matched sham and own economic initialization and own parent in each seed and mean own-parent gain >=.10 with real paid and postpayment operations before 40-source development. Official final gates separate."
+}

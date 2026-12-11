@@ -1,0 +1,29 @@
+{
+  "controls": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "code": "165abf7d68d0e26d1448809c2fd7287bf000c26cd66a020f7058f9300edccf0f",
+  "fit_code": "deeabbd2251febff48c59c89a9b348dd7ee0cd3ccca35abe5c815e35c40e6514",
+  "donor_composition": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "normal_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "blocks": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "rule": "Turn >=5, at least three minions, donor has selected sale. Compete only sales no more than .75 donor logits below best. Subtract 3 times the fitted individual combat contribution, then retain original sale family. All other actions remain under donor control. No combat previews or actual opponent features at deployment.",
+  "gate": "Both independent fits must qualify in the task-specific held subset. For continuation into 40-source development, both must actually change sales and improve normal mean rank vs the common starting donor, as well as old positive paid/parent and mean .10 screen."
+}

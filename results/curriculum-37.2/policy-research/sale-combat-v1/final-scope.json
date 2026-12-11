@@ -1,0 +1,42 @@
+{
+  "seeds": {
+    "19001": {
+      "fit_roots": 1536,
+      "held": {
+        "roots": 384,
+        "informative": 154,
+        "changed": 158,
+        "own_sources": 27,
+        "source_equal_win_plus_half_tie_gain": -0.0067031747221805715,
+        "fixed_opponent_pool_own_source_95": [
+          -0.013984311220239583,
+          0.0005661755364788942
+        ],
+        "scope": "Held training-bank source partition on both sides; interval groups own source, conditional on fixed opposing sample pool."
+      },
+      "eligible": false,
+      "closed_native_combat_trials": 171372,
+      "truncated_menus": 0
+    },
+    "29003": {
+      "fit_roots": 1536,
+      "held": {
+        "roots": 384,
+        "informative": 141,
+        "changed": 173,
+        "own_sources": 27,
+        "source_equal_win_plus_half_tie_gain": -0.0036095833524886554,
+        "fixed_opponent_pool_own_source_95": [
+          -0.010243272847122575,
+          0.002528490211990933
+        ],
+        "scope": "Held training-bank source partition on both sides; interval groups own source, conditional on fixed opposing sample pool."
+      },
+      "eligible": false,
+      "closed_native_combat_trials": 171180,
+      "truncated_menus": 0
+    }
+  },
+  "native_full_terminal_evaluations": 0,
+  "reason": "Neither final predictor improves held source-equal combat yield over dropping the smallest attack-plus-health minion. Transfer gate was never met by both. No sale policy was promoted."
+}

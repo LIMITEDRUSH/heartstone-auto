@@ -1,0 +1,55 @@
+{
+  "build": {
+    "original": "6c2afe6701810e7c",
+    "modified": "58726a97365479a4",
+    "changed_sources": {
+      "crates\\taverngym\\src\\batch.rs": "d5f03ecee59a039680f7f009c8cf724e1aa3d6f6a3e63133d2d09c837bf8db1e",
+      "crates\\taverngym-py\\src\\lib.rs": "f0c489a7ca1d09ae7029a203da3d6b1ebb0d80f57cebb22eae7ccab0e5137d2f"
+    },
+    "wheel": "875434fbd03c4b7ce5756a56177b5c3dd80afa54003c2957e38730e8329992ba",
+    "library": "088dba005a2e68dd5ccac0a5bc004bae5a8f41d19d5e6a4801a43b3b9f6094b8",
+    "driver": "ec6564bd20c84eed72e789123c9499c5f0210610a47293f2fd0a7cc3ff732653"
+  },
+  "driver": "15c5848955499947a7b6f4b44acb4e6fa06a9e354cf5bd31990d5018e6d27b0c",
+  "trigger": "49c27fbab8e78acd320e2ea8bdad4c9483aca57fa7b4ac3064500507b399427f",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "rollout": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+  "original_field_normal_starts": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "learner_native_seat": 0,
+  "other_seats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "paired_games": 192,
+  "policies": {
+    "parent-19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "economic-19001": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2",
+    "parent-29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+    "economic-29003": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "model_params": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "timing": "0e01b647cf2e84f2f9fa824c28193fbbce1eb9dbcc9d2c56c1f756b135a0bf53",
+  "composition": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "design": "Freeze both original 6M baselines and both generation-24 economic policies. Rerun identical 192 warm-bank normal starts and indexed opponent draws per policy in both modes. Verify compiled-default whole action, native seed and rank equality against archived installed-extension traces on every start. In the adjusted field only seven externally injected opponent seats close using the existing native silent end implementation. Rewards, normal learner END, shop and combat rules are identical. Different native RNG consumption after opponent END is part of the field difference. All data here are development/calibration on training sources.",
+  "analysis": "Report raw rank/first/top4/eighth/voluntary paid and changed-minus-legacy within-policy gain; candidate vs both original parents within each mode and paired difference in gain between fields. Resample normal starts jointly across arms, fixed bank only. Do not change original gate, use results to choose an easier field, or claim difficulty calibration against humans. No source holdout."
+}

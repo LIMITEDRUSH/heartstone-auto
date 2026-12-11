@@ -9,7 +9,9 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](collect|train|evaluate)_goal_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](qualify|train|evaluate)_matched_return37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_inherited_warbands37\.py(\s|$)') {return $true}
-    if ($_.CommandLine -match 'scripts[\\/]qualify_final_duels37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](qualify_final_duels37|train_final_duel37|evaluate_final_duel37|train_recruit_triggers37)\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recruit_advantages37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_hero_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_timewarp_bundles37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_combat_equity37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_sequence37\.py(\s|$)') {return $true}
@@ -96,6 +98,14 @@ $inheritedDir = Join-Path (Split-Path $ledgerDir) 'inherited-warband-course-v1'
 $inheritedJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_inherited_warbands37\.py' })
 $duelDir = Join-Path (Split-Path $ledgerDir) 'final-duel-course-v1'
 $duelJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_final_duels37\.py' })
+$duelFit = @($jobs | Where-Object { $_.CommandLine -match 'train_final_duel37\.py' })
+$duelEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_final_duel37\.py' })
+$triggerDir = Join-Path (Split-Path $ledgerDir) 'recruit-trigger-cycles-v1'
+$triggerJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_triggers37\.py' })
+$effectDir = Join-Path (Split-Path $ledgerDir) 'recruit-action-effects-v1'
+$effectJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_recruit_advantages37\.py' })
+$heroDir = Join-Path (Split-Path $ledgerDir) 'hero-operations-v1'
+$heroJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_hero_operations37\.py' })
 $bundleDir = Join-Path (Split-Path $ledgerDir) 'timewarp-bundle-return-v1'
 $bundleJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_timewarp_bundles37\.py' })
 $reachableJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_reachable_warbands37\.py' })
@@ -120,6 +130,35 @@ if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
     $laneFreed = (Test-Path "$sequenceDir/results.json") -or (Test-Path "$acquisitionDir/results.json") -or (Test-Path "$threeDir/screen.json")
+    if (-not $duelFit.Count -and (Test-Path "$duelDir/optimizer-fixture.json") -and (Test-Path "$duelDir/normal-replication/protocol.json") -and (Test-Path "$goalDir/normal/results.json") -and -not (Test-Path "$duelDir/screen.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.8) {
+        $deviceFree = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($deviceFree.Count -and [int]$deviceFree[0] -ge 4800) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_final_duel37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/final-duel-train-$stamp.out" -RedirectStandardError "$runDir/final-duel-train-$stamp.err"
+        }
+    }
+    if (-not $duelEval.Count -and (Test-Path "$duelDir/screen.json") -and -not (Test-Path "$duelDir/normal-replication/results.json") -and -not (Test-Path "$duelDir/normal-replication/skipped.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_final_duel37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/final-duel-fresh-$stamp.out" -RedirectStandardError "$runDir/final-duel-fresh-$stamp.err"
+    }
+    $fitLaneFree = (Test-Path "$duelDir/screen.json") -or (Test-Path "$matchedDir/screen.json")
+    if (-not $heroJobs.Count -and $fitLaneFree -and (Test-Path "$heroDir/engineering.json") -and (Test-Path "$heroDir/normal/protocol.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.2) {
+        $heroCmd = if (-not (Test-Path "$heroDir/held.json")) {@('-u','-X','utf8','scripts/train_hero_operations37.py','train')}
+            elseif (-not (Test-Path "$heroDir/normal/skipped.json") -and -not (Test-Path "$heroDir/normal/results.json")) {@('-u','-X','utf8','scripts/evaluate_hero_operations37.py')}
+        if ($heroCmd) {
+            Start-Process -FilePath $python -ArgumentList $heroCmd -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/hero-operations-$stamp.out" -RedirectStandardError "$runDir/hero-operations-$stamp.err"
+        }
+    }
+    $triggerLane = ((Test-Path "$duelDir/screen.json") -and (Test-Path "$matchedDir/screen.json")) -or ($fitLaneFree -and (Test-Path "$heroDir/held.json"))
+    if (-not $triggerJobs.Count -and (Test-Path "$triggerDir/execution-protocol.json") -and $triggerLane -and -not (Test-Path "$triggerDir/retired.json") -and -not (Test-Path "$triggerDir/screen.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.2) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_triggers37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/trigger-cycles-$stamp.out" -RedirectStandardError "$runDir/trigger-cycles-$stamp.err"
+    }
+    if (-not $effectJobs.Count -and (Test-Path "$effectDir/protocol.json") -and -not (Test-Path "$effectDir/held.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_advantages37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/action-effects-$stamp.out" -RedirectStandardError "$runDir/action-effects-$stamp.err"
+    } elseif (-not $effectJobs.Count -and (Test-Path "$effectDir/held.json") -and (Test-Path "$effectDir/normal/protocol.json") -and -not (Test-Path "$effectDir/normal/results.json") -and -not (Test-Path "$effectDir/normal/skipped.json")) {
+        $normalEligible=(Get-Content "$effectDir/held.json" -Raw|ConvertFrom-Json).eligible_for_normal
+        if (-not $normalEligible -or (Test-Path "$matchedDir/screen.json")) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_recruit_advantages37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/action-effects-eval-$stamp.out" -RedirectStandardError "$runDir/action-effects-eval-$stamp.err"
+        }
+    }
     if (-not $duelJobs.Count -and (Test-Path "$duelDir/engineering.json") -and (Test-Path "$matchedDir/curve-100000.json") -and -not (Test-Path "$duelDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.8) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_final_duels37.py','qualify') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/final-duel-qualification-$stamp.out" -RedirectStandardError "$runDir/final-duel-qualification-$stamp.err"
     }
@@ -517,6 +556,9 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='hero-operations';worker_pids=@($heroJobs|Select-Object -ExpandProperty ProcessId);completed_blocks=@(Get-ChildItem "$heroDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=96;weights_locked=(Test-Path "$heroDir/locked.json");held_complete=(Test-Path "$heroDir/held.json");normal_complete=(Test-Path "$heroDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='final-duel-ppo';worker_pids=@($duelFit|Select-Object -ExpandProperty ProcessId);completed_updates=@(Get-ChildItem "$duelDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled_updates=120;normal_complete=(Test-Path "$duelDir/screen.json");fresh_complete=(Test-Path "$duelDir/normal-replication/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='trigger-cycles';worker_pids=@($triggerJobs|Select-Object -ExpandProperty ProcessId);support_checked=(Test-Path "$triggerDir/fixture.json");retired=(Test-Path "$triggerDir/retired.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='goal-conditioned-recruit';worker_pids=@($goalJobs|Select-Object -ExpandProperty ProcessId);completed_native_blocks=@(Get-ChildItem "$goalDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled_native_blocks=96;completed_training_epochs=@(Get-ChildItem "$goalDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;normal_complete=(Test-Path "$goalDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='matched-return-ppo';worker_pids=@($matchedJobs|Select-Object -ExpandProperty ProcessId);qualified=$(if(Test-Path "$matchedDir/qualification.json"){(Get-Content "$matchedDir/qualification.json" -Raw|ConvertFrom-Json).eligible}else{$null});completed_updates=@(Get-ChildItem "$matchedDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;normal_complete=(Test-Path "$matchedDir/screen.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='inherited-warband-course';worker_pids=@($inheritedJobs|Select-Object -ExpandProperty ProcessId);completed_qualification_blocks=@(Get-ChildItem "$inheritedDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;qualification_complete=(Test-Path "$inheritedDir/qualification.json")} | ConvertTo-Json -Compress

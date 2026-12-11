@@ -1,0 +1,30 @@
+{
+  "code": "c68438cc72421b42624b1ea618c9b84d9f947c8978df32bbd381b4186e5543c8",
+  "fit": "80117230cb37ef6783744785459ba335676d3b7896d069603ea6c1252661617c",
+  "parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "keys": [
+    489739000,
+    489739064,
+    489739128,
+    489739192,
+    489739256,
+    489739320,
+    489739384,
+    489739448
+  ],
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "policy": "Exactly the fitted stochastic policy: use the fixed economic logits at temperature .5 and independent Gumbel choices at every native learner action. At up to four publicly identified contested decisions, tilt family odds with the fitted coefficients before choosing. Use identical learner noise keys across stochastic arms, separate from all native and opponent draws. Retain every game, even if its actual choices were unmodified. Compare with zero coefficients (original sampled economic policy), context-free intercepts, original greedy economics, and both original greedy six-million parents.",
+  "gate": "On 256 fresh full-bank starts, both context-aware seeds must improve rank vs own greedy parent, greedy economic, stochastic economic and state-blind controls, show at least one changed choice and paid-followed-by-operation, and mean own-parent gain must be >=.10. Only then proceed to 40-source development. Deployment includes explicit policy randomness; each interval conditions on these fixed source opponents."
+}

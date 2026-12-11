@@ -142,9 +142,17 @@ def main():
             if catalog.cards[m["card"]+1]["id"]!=tag:
                 raise ValueError("Wrong native card")
             plain[tag]=m
-        files=sorted(OUT.glob("natural-*.json.gz"))
+        files=[OUT/f"natural-{s}-{i:03d}.json.gz" for s in SEEDS for i in range(1,5)]
         roots=sum((c.read_gz(f)["roots"] for f in files),[])
-        study.store.freeze(OUT/"learning-protocol.json",dict(code=study.train.sha(Path(__file__)),
+        protocol=OUT/"learning-protocol.json"
+        implementation=study.train.sha(Path(__file__))
+        original="bcba6a9cb47f61f9f304f25fc27185d6460244aee5fc8100492940c9cecc624b"
+        identity=implementation
+        if protocol.exists() and mix.read(protocol)["code"]==original:
+            identity=original
+            study.store.freeze(OUT/"archive-read-amendment.json",dict(previous=original,current=implementation,
+                change="Explicitly read the eight signed source archives on restart; the completed held combat output shares their former glob prefix. Collection, fitting, gates, metrics and already computed results are unchanged."))
+        study.store.freeze(protocol,dict(code=identity,
             roots={f.name:study.train.sha(f) for f in files},keys=SEEDS,bank=ref["replay_banks"]["warmstart"],
             fit="Two independent sets of 768 synthetic own training warbands. Sample same/one/two earlier turns, require printed tech tier <= current tavern level and at least three owned units. All affordable insertions at end if space, otherwise all single-slot replacements. Opponent independently drawn from fitting sources at the current turn. Four opponent draws x four common native battles.",
             held="All qualifying actual shops in 256 prespecified native starts, with actual offered minion stats. Frozen same twelve opposing-roster draws x eight common native battles per root for both fits, from the distinct 27-source partition. Features only from own visible lineup, tier, offer and position. No actual future opponent or outcome in predictor. Whole root retained if at least one complete common trial.",

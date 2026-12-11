@@ -1,0 +1,48 @@
+{
+  "trigger": "74a97426db454c6ccf3d5d7b1202790c90cd6ef1d5da88a6dd5eb8dc899226bd",
+  "divergence": "c17145e4eaed4db571b87a0589bd453786ff60312f0c8133c277c6c7a6945577",
+  "starts": [
+    727100000,
+    727100064,
+    727100128,
+    727100192,
+    727100256,
+    727100320
+  ],
+  "halls_per_block": 32,
+  "separate_normal_openings": 192,
+  "total_terminal_games": 1344,
+  "training_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "native": "6c2afe6701810e7c",
+  "parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "anchor": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "timing": "0e01b647cf2e84f2f9fa824c28193fbbce1eb9dbcc9d2c56c1f756b135a0bf53",
+  "economic_weights": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "programs": {
+    "check_postinvestment_policy37.py": "ad09e97fbea868d58766914314ddd89ca80da2d288d776df3c1b88973635a880",
+    "compare_economic_components37.py": "dd3eb5bcdd5bfc2bb02ed3b084e9ec6b0b31834f73636999afab621b1f33efdd",
+    "operating_rollout37.py": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+    "opening_economy37.py": "539171be2f3dd742681057e6f48ac5067b7996ba328df51ab5c0c448d6f961e3",
+    "train_warband_value37.py": "aae16203afc32a7d59bfca890e07e34bf110f11f815388cbb15c14a6ad0a4e5c",
+    "evaluate_operating_donor37.py": "c81ee6f736cb08e0a2474c21aa67995d4c0b7bd179d85f04d4eeb8fb72c60400"
+  },
+  "hypothesis": "An independently trained Gen24 normal recruit policy, enabled only after the first actually executed positive-cost upgrade, improves normal-start terminal placement relative to keeping donor operations for the full game under the same investment model. First payment must be identical, and unpaid games must be identical through terminal.",
+  "deployment": "Before and including the first voluntary positive-price action both arms use the Gen24 decision of whether to pay and the donor's other actions. After payment A keeps this rule; B uses the entire same Gen24 policy. Subsequent investment may differ through altered observations. Native, free and passive tier changes never switch the controller.",
+  "controls": "Both original 6M parents plus shared composition donor. Seven policies on identical native and training opponent draw keys. Primary contrast uses all 192 prescheduled roots including nonpayers. Seed-equal and seed-specific matched fixed-bank lobby bootstrap, positive raw rank benefit, first/top4/eighth deltas.",
+  "decision": "Local post-payment effect supported for future training allocation only if both rank estimates are positive, equal-seed point estimate >=0.10 and its paired 95% lower bound >0. This selected development comparison cannot establish that investment timing is optimal or qualify a policy for sealed sources. No checkpoint or threshold search."
+}

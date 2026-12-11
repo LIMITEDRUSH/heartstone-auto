@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_economic_stages37|evaluate_economic_stages37)\.py(\s|$)'
+    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_economic_stages37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
 $evaluating = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_policy37\.py' })
@@ -14,7 +14,7 @@ $adapter = @($jobs | Where-Object { $_.CommandLine -match 'train_episodic_recrui
 $adapterDir = Join-Path (Split-Path $ledgerDir) 'episodic-adapter-v1'
 $warbandDir = Join-Path (Split-Path $ledgerDir) 'warband-value-v1'
 $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37\.py' })
-$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37|evaluate_economic_stages37)\.py' })
+$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
@@ -118,7 +118,20 @@ if ($Action -eq 'resume') {
     if (-not $anchoredJobs.Count -and $jointSlots.Count -ge 2 -and (Test-Path "$anchoredDir/float32-smoke.json") -and -not (Test-Path "$anchoredDir/completed.json") -and -not (Test-Path "$anchoredDir/retired.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_anchored_recruit37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/anchored-recruit-$stamp.out" -RedirectStandardError "$runDir/anchored-recruit-$stamp.err"
     }
-    if (-not $suffixJobs.Count -and -not $peerJobs.Count -and ((Test-Path "$peerDir/retired.json") -or (Test-Path "$peerDir/completed.json")) -and (Test-Path "$suffixDir/optimizer-smoke.json") -and -not (Test-Path "$suffixDir/completed.json") -and -not (Test-Path "$suffixDir/retired.json")) {
+    $postPayment = Join-Path (Split-Path $ledgerDir) 'economic-postpayment-24'
+    $postQueued = (Test-Path "$postPayment/protocol.json") -and -not (Test-Path "$postPayment/results.json")
+    $peerFinalGains = @(foreach ($s in 19001,29003) {
+        $metric = "$peerDir/dev/1200000-$s/metrics.json"
+        if (Test-Path $metric) {
+            $result = Get-Content $metric -Raw | ConvertFrom-Json
+            if ($result.paid_games -gt 0 -and $result.vs_parent."parent-$s".gain -gt 0) { $result.vs_parent."parent-$s".gain }
+        }
+    })
+    $peerExamQueued = $peerFinalGains.Count -eq 2 -and ($peerFinalGains | Measure-Object -Average).Average -ge 0.10 -and -not (Test-Path "$validationDir/peer-recruit-1200000/results.json")
+    $reserveExam = $stageJobs.Count -and $economyJobs.Count -and ($validation.Count -or $postQueued -or $peerExamQueued)
+    $launchedSuffix = $false
+    if (-not $reserveExam -and -not $suffixJobs.Count -and -not $peerJobs.Count -and ((Test-Path "$peerDir/retired.json") -or (Test-Path "$peerDir/completed.json")) -and (Test-Path "$suffixDir/optimizer-smoke.json") -and -not (Test-Path "$suffixDir/completed.json") -and -not (Test-Path "$suffixDir/retired.json")) {
+        $launchedSuffix = $true
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_high_tier_suffix37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/high-tier-suffix-$stamp.out" -RedirectStandardError "$runDir/high-tier-suffix-$stamp.err"
     }
     if (-not $economyJobs.Count -and -not $timewarpJobs.Count -and ((Test-Path "$timewarpDir/retired.json") -or (Test-Path "$timewarpDir/completed.json")) -and (Test-Path "$economyDir/native-smoke.json") -and -not (Test-Path "$economyDir/completed.json") -and -not (Test-Path "$economyDir/retired.json")) {
@@ -155,9 +168,19 @@ if ($Action -eq 'resume') {
             Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_operating_donor37.py',$next.Name) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-development-$stamp.out" -RedirectStandardError "$runDir/donor-development-$stamp.err"
         }
     }
+    if ($stageJobs.Count -and $economyJobs.Count -and ($peerJobs.Count -or $suffixJobs.Count -or $launchedSuffix)) { return }
+    if (-not $validation.Count -and $postQueued -and -not $peerExamQueued) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/check_postinvestment_policy37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/postpayment-$stamp.out" -RedirectStandardError "$runDir/postpayment-$stamp.err"
+        return
+    }
     $peerFresh = Join-Path $validationDir 'peer-recruit-400000-fresh'
     if (-not $validation.Count -and (Test-Path "$peerFresh/design.json") -and -not (Test-Path "$peerFresh/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/recheck_peer_progress37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/peer-fresh-$stamp.out" -RedirectStandardError "$runDir/peer-fresh-$stamp.err"
+        return
+    }
+    $economicParts = Join-Path (Split-Path $ledgerDir) 'opening-economy-24-components'
+    if (-not $validation.Count -and (Test-Path "$economicParts/protocol.json") -and (Test-Path "$validationDir/opening-economy-24/paired-donor.json") -and -not (Test-Path "$economicParts/results.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/compare_economic_components37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/economic-components-$stamp.out" -RedirectStandardError "$runDir/economic-components-$stamp.err"
         return
     }
     if (-not $validation.Count) {

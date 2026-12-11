@@ -1,0 +1,50 @@
+{
+  "blocks": [
+    718200000,
+    718200064,
+    718200128,
+    718200192
+  ],
+  "normal_lobbies_per_block": 32,
+  "all_policies": 7,
+  "terminal_games": 896,
+  "scope": "Training-side mechanism study, 185 previously seen sources; all native lobby and opponent draws fresh. No ground truth for optimal timing or new human sources.",
+  "preset": "Gen24 dual positive original-parent normal screening already observed. Diagnose its active components; no checkpoint or mixed arm is promoted from this study.",
+  "prior_observed": {
+    "19001": "f783b8ee5a7baba18128f5ee1041368ac7bc5c5efd12166f0aa530cf8bdd7c7a",
+    "29003": "9c659fecdf2e56666b21faf5fc1e0cf52377eae899378c2b03105d88fb6ce746"
+  },
+  "candidates": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "anchor": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "timing": "0e01b647cf2e84f2f9fa824c28193fbbce1eb9dbcc9d2c56c1f756b135a0bf53",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "native": "6c2afe6701810e7c",
+  "code": {
+    "compare_economic_components37.py": "dd3eb5bcdd5bfc2bb02ed3b084e9ec6b0b31834f73636999afab621b1f33efdd",
+    "opening_economy37.py": "539171be2f3dd742681057e6f48ac5067b7996ba328df51ab5c0c448d6f961e3",
+    "operating_rollout37.py": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+    "train_warband_value37.py": "aae16203afc32a7d59bfca890e07e34bf110f11f815388cbb15c14a6ad0a4e5c"
+  },
+  "intervention": "At every ordinary decision with a legal positive-price upgrade, the designated investment expert decides whether to take it versus all its own legal alternatives. When it declines, take the operating expert's highest-scoring legal alternative. Free upgrades and all other actions are entirely the operating expert's responsibility. All action masks, tie breaking, opponents, rewards and full rules are shared.",
+  "contrasts": [
+    "donor minus investment only",
+    "operations only minus both",
+    "donor minus operations only",
+    "investment only minus both",
+    "interaction: timing gain with learned operations minus timing gain with donor operations",
+    "donor minus both"
+  ],
+  "statistics": "Raw terminal placement, positive means benefit of the named addition. Per-seed and equal-seed paired lobby bootstrap 95%, conditional on the fixed training bank; no independent source or formal test. No selection of a winning component or optimality label."
+}

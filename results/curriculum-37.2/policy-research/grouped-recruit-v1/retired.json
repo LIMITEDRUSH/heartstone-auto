@@ -1,0 +1,26 @@
+{
+  "decision": "stop at next completed update; do not dispatch 400k",
+  "utc": "2026-12-11T10:25:20.5439114Z",
+  "evidence": [
+    "validation-development/grouped-50000/results.json",
+    "grouped-recruit-v1/dev/150000-19001/metrics.json",
+    "grouped-recruit-v1/dev/150000-29003/metrics.json"
+  ],
+  "reason": "Both seeds regressed on the standard validation field at 50k; both 150k development points are below their own frozen parents. Preserve checkpoints and switch the investigation to separately measuring the investment and continuation policies.",
+  "stopped_at_committed_update": {
+    "19001": {
+      "used": 170000,
+      "iteration": 17,
+      "resume": "E:\\TavernGym-runs\\policy-research\\grouped-recruit-v1\\19001\\resume-1.pt",
+      "sha": "d080a0068a226c84b06ccdf42590dbfa2c9ba5ed1dbd057724084322c8ab8bf4",
+      "next_seed": 1471170000
+    },
+    "29003": {
+      "used": 170000,
+      "iteration": 17,
+      "resume": "E:\\TavernGym-runs\\policy-research\\grouped-recruit-v1\\29003\\resume-1.pt",
+      "sha": "b817713050caf40612892c748e2bf5b2eabb422dbb45a8181f329dfb2cb66a1c",
+      "next_seed": 1481170000
+    }
+  }
+}

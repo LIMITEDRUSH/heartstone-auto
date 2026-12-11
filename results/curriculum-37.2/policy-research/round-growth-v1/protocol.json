@@ -1,0 +1,27 @@
+{
+  "code": "bd6445efadcc3753d00e83bac417c9820eeff8a1589da319c9d6c6d734f395b2",
+  "public_encoder": "d66ce64c8881329a494964136fd342e87eaf5983d4f6f4416a911abed09a5ee8",
+  "archive": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "engine": "6c2afe6701810e7c",
+  "turns": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "motive": "In the first four fitting blocks per seed, ordinary ends with an adjacent T+1 decision and identical public board card slots showed nonzero persistent body change 1188/1595 and 1172/1569 times. A new body still entering play is not required. The prior immediate play-effect forecast does not estimate these recurring changes.",
+  "sample": "Both native stochastic siblings. First owned action immediately following an accepted regular END, on exactly T+1, before any further learner action. Keep only unchanged ordered board card IDs; this establishes the same public roster, not entity-level provenance. Exclude and count terminal/missing/changed cases. Target asinh((next visible board attack+HP minus pre-END total)/10), including actual combat, end/start effects and negative changes. Conditional on reaching the next observed turn. This is not damage, fight odds, causal slot credit or terminal rank.",
+  "model": "Separate fits per seed. Compare zero change, ridge regression on current turn/HP/armor/gold/tier/live seats, size and body moments, printed board keyword/tribe counts and their common body/occupancy interactions, then add regularized per-card roster counts. Eligible card coefficients require at least 8 slot appearances across 4 fitting roots. Root-equal loss, ridge 16 except intercept .01. No other seats, future, identity of source, exact end result or prior intervention label at inference.",
+  "design": "Fit the pre-existing 36 fit blocks per seed. Lock both before assessing the 12 previously exposed offline hold blocks per seed. Report all adjacent observations and, separately, differences between the two independently played siblings ending the same round under distinct card multisets at the same original opening. Root-equal comparisons cluster both siblings and all their turns. These differences include intervening play/luck, not randomized isolated card swaps.",
+  "gate": "At least 128 held roots with paired roster contrasts per seed. Compared to the public summary, require at least 3% reduction in both ordinary and sibling-difference transformed MSE per seed, with both root bootstrap 95% lower limits positive. Supports new native intervention qualification only. Do not reward predicted stats or assume a rare hero/combination becomes causal from this regression."
+}

@@ -11,6 +11,8 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/]qualify_inherited_warbands37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](qualify_final_duels37|train_final_duel37|evaluate_final_duel37|train_recruit_triggers37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recruit_advantages37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]learn_recruit_round_growth37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_growth_replacements37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_hero_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](learn_native_play_effects37|train_effect_operations37|evaluate_effect_operations37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_timewarp_bundles37\.py(\s|$)') {return $true}
@@ -108,6 +110,10 @@ $effectJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_r
 $heroDir = Join-Path (Split-Path $ledgerDir) 'hero-operations-v1'
 $heroJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_hero_operations37\.py' })
 $playDir = Join-Path (Split-Path $ledgerDir) 'native-play-effects-v1'
+$growthDir = Join-Path (Split-Path $ledgerDir) 'round-growth-v1'
+$growthJobs = @($jobs | Where-Object { $_.CommandLine -match 'learn_recruit_round_growth37\.py' })
+$swapDir = Join-Path (Split-Path $ledgerDir) 'growth-replacements-v1'
+$swapJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_growth_replacements37\.py' })
 $playJobs = @($jobs | Where-Object { $_.CommandLine -match 'learn_native_play_effects37\.py' })
 $operDir = Join-Path (Split-Path $ledgerDir) 'effect-guided-operations-v1'
 $operJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_effect_operations37\.py' })
@@ -134,7 +140,27 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if (-not $growthJobs.Count -and (Test-Path "$growthDir/protocol.json") -and -not (Test-Path "$growthDir/held.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.4) {
+        $previousThreadCount = $env:OPENBLAS_NUM_THREADS
+        try {
+            $env:OPENBLAS_NUM_THREADS = '1'
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/learn_recruit_round_growth37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/round-growth-$stamp.out" -RedirectStandardError "$runDir/round-growth-$stamp.err"
+        } finally {
+            $env:OPENBLAS_NUM_THREADS = $previousThreadCount
+        }
+    }
     $laneFreed = (Test-Path "$sequenceDir/results.json") -or (Test-Path "$acquisitionDir/results.json") -or (Test-Path "$threeDir/screen.json")
+    if (-not $swapJobs.Count -and (Test-Path "$swapDir/protocol.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.2) {
+        $freeGPU = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        $slot = (Test-Path "$heroDir/normal/results.json") -or (Test-Path "$heroDir/normal/skipped.json") -or (Test-Path "$operDir/normal/results.json") -or (Test-Path "$operDir/normal/skipped.json") -or (Test-Path "$duelDir/normal-replication/results.json") -or (Test-Path "$duelDir/normal-replication/skipped.json")
+        $swapMode = if (-not (Test-Path "$swapDir/engineering.json")) {'smoke'}
+          elseif ($slot -and (Test-Path "$swapDir/normal/protocol.json") -and -not (Test-Path "$swapDir/held.json") -and (Get-Content "$swapDir/engineering.json" -Raw|ConvertFrom-Json).eligible) {'train'}
+        if ($swapMode -and $freeGPU.Count -and [int]$freeGPU[0] -ge 3200) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_growth_replacements37.py',$swapMode) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/growth-swap-$stamp.out" -RedirectStandardError "$runDir/growth-swap-$stamp.err"
+        } elseif ((Test-Path "$swapDir/held.json") -and -not (Test-Path "$swapDir/normal/results.json") -and -not (Test-Path "$swapDir/normal/skipped.json") -and $freeGPU.Count -and [int]$freeGPU[0] -ge 2800) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_growth_replacements37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/growth-swap-fresh-$stamp.out" -RedirectStandardError "$runDir/growth-swap-fresh-$stamp.err"
+        }
+    }
     if (-not $duelFit.Count -and (Test-Path "$duelDir/optimizer-fixture.json") -and (Test-Path "$duelDir/normal-replication/protocol.json") -and (Test-Path "$goalDir/normal/results.json") -and -not (Test-Path "$duelDir/screen.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.8) {
         $deviceFree = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($deviceFree.Count -and [int]$deviceFree[0] -ge 4800) {
@@ -579,6 +605,8 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='round-growth';worker_pids=@($growthJobs|Select-Object -ExpandProperty ProcessId);weights_locked=(Test-Path "$growthDir/locked.json");held_complete=(Test-Path "$growthDir/held.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='growth-replacements';worker_pids=@($swapJobs|Select-Object -ExpandProperty ProcessId);engineering=(Test-Path "$swapDir/engineering.json");completed_blocks=@(Get-ChildItem "$swapDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=96;held_complete=(Test-Path "$swapDir/held.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='effect-guided-operations';worker_pids=@($operJobs|Select-Object -ExpandProperty ProcessId);effect_forecast_fit=(Test-Path "$playDir/held.json");fixture=(Test-Path "$operDir/fixture.json");completed_generations=@(Get-ChildItem "$operDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;scheduled_generations=80;normal_complete=(Test-Path "$operDir/screen.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='hero-operations';worker_pids=@($heroJobs|Select-Object -ExpandProperty ProcessId);completed_blocks=@(Get-ChildItem "$heroDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=96;weights_locked=(Test-Path "$heroDir/locked.json");held_complete=(Test-Path "$heroDir/held.json");normal_complete=(Test-Path "$heroDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='final-duel-ppo';worker_pids=@($duelFit|Select-Object -ExpandProperty ProcessId);completed_updates=@(Get-ChildItem "$duelDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled_updates=120;normal_complete=(Test-Path "$duelDir/screen.json");fresh_complete=(Test-Path "$duelDir/normal-replication/results.json")} | ConvertTo-Json -Compress

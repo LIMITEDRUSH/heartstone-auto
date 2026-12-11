@@ -1,0 +1,71 @@
+{
+  "scope": "Training-only, held prospective blocks 13-36. Fixed previous policy used for subsequent actions within every root/future. Counterfactual only for this menu hand. Intervals resample acquisition blocks, conditional on training bank.",
+  "columns": [
+    "gain_frozen_first_menu_vs_donor",
+    "change_fraction",
+    "best_on_other_future_gain",
+    "best_on_selection_future_gain"
+  ],
+  "results": {
+    "19001": {
+      "roots": 384,
+      "registered_comparison": true,
+      "frozen_fit": false,
+      "switched": 0,
+      "point": [
+        0.0,
+        0.0,
+        -0.08203125,
+        0.9466145833333334
+      ],
+      "block_95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.16145833333333334,
+          0.005208333333333333
+        ],
+        [
+          0.8645833333333334,
+          1.0390625
+        ]
+      ]
+    },
+    "29003": {
+      "roots": 382,
+      "registered_comparison": true,
+      "frozen_fit": true,
+      "switched": 51,
+      "point": [
+        -0.015706806282722512,
+        0.13350785340314136,
+        -0.07460732984293193,
+        0.9921465968586387
+      ],
+      "block_95": [
+        [
+          -0.05511811023622047,
+          0.023622047244094488
+        ],
+        [
+          0.09660574412532637,
+          0.17232375979112272
+        ],
+        [
+          -0.1662412739965096,
+          0.017061489846663887
+        ],
+        [
+          0.9201570680628273,
+          1.062992125984252
+        ]
+      ]
+    }
+  }
+}

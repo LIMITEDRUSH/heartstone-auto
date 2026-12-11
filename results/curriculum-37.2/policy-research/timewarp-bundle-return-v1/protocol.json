@@ -1,0 +1,15 @@
+{
+  "code": "c179e852317677ff88ea5e407bb70e4cc0023b6df7b8b71fc85403838bbc5e3e",
+  "data": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "hypothesis": "Original first-choice-only Timewarp outcome fitting did not transfer. In four early fitting blocks of the new native stochastic data per seed, 330/509 and 325/508 recorded visits included at least two non-singleton decisions. Learn the likelihood of the *whole* sequence of purchases in both T6 and T9 markets using every recorded choice and its known sampling distribution. Can explicitly considering an affordable subsequent purchase beat the same full-sequence training without that information?",
+  "support": "Both terminal outcomes from every original training lobby retained, even without an eligible menu. Full return utility -rank+2.1*first; subtract independent sibling return on same opening. Outside the two markets behavior is unchanged. At each visited menu use exact natural sampled economic logits and all legal choices; deterministic singleton choices have likelihood ratio one. No synthetic menu, oracle unoffered card, real future, or mandatory spending.",
+  "training": "Two roles: same architecture and zero-initialized bounded logit residual, identical native data and initialization. BUNDLE additionally receives the visible attainable next purchase, which is the current other offered legal item highest under the economic policy and still affordable after proposed spending. SINGLE zeroes those prospect fields. Both keep all present candidate costs, own context, printed ability and races. Eight fixed CPU epochs, AdamW lr .001 weight_decay .001, one update per whole fitting block, grad norm <=1. Optimize clipped whole-lobby ratio [.33,3] times sibling-centered first-premium terminal utility with .15 KL to logged action policy. No model choice from held or normal results.",
+  "gate": "On the twelve held whole blocks compute UNCLIPPED ordinary importance estimate of raw rank change, independent original-lobby unit, and effective sample size over both siblings (separate from interval). Both BUNDLE seeds need positive raw rank gain vs behavior and SINGLE, ESS at least half of the 768 logged trajectories, and >=20 changed greedy menu choices. Only then test the fixed policies on 256 new greedy normal-start halls against own economic baseline, both historical parents and SINGLE; applying a stochastic estimate to greedy deployment requires this separate native evaluation. No sealed source.",
+  "split": "Same training-only original blocks as the trajectory collector. Inputs at a decision are public current menu plus current own context. Training-only whole-trajectory stochastic ratios multiply across all target decisions in both visits. Held mean uses both siblings per root and paired differences across methods."
+}

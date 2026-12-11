@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37)\.py(\s|$)'
+    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
 $evaluating = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_policy37\.py' })
@@ -14,7 +14,7 @@ $adapter = @($jobs | Where-Object { $_.CommandLine -match 'train_episodic_recrui
 $adapterDir = Join-Path (Split-Path $ledgerDir) 'episodic-adapter-v1'
 $warbandDir = Join-Path (Split-Path $ledgerDir) 'warband-value-v1'
 $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37\.py' })
-$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37)\.py' })
+$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
@@ -149,6 +149,11 @@ if ($Action -eq 'resume') {
         if ($next) {
             Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_operating_donor37.py',$next.Name) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-development-$stamp.out" -RedirectStandardError "$runDir/donor-development-$stamp.err"
         }
+    }
+    $peerFresh = Join-Path $validationDir 'peer-recruit-400000-fresh'
+    if (-not $validation.Count -and (Test-Path "$peerFresh/design.json") -and -not (Test-Path "$peerFresh/results.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/recheck_peer_progress37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/peer-fresh-$stamp.out" -RedirectStandardError "$runDir/peer-fresh-$stamp.err"
+        return
     }
     if (-not $validation.Count) {
         $nextCheck = $null

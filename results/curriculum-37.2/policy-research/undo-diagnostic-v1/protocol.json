@@ -1,0 +1,32 @@
+{
+  "weights": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\19001\\policy-50000.pt",
+      "sha256": "e39fded6bb4ac2b774a3b031da5c9fcdb115043bb1d5086cfdd47c2dde8e8625"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+      "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+    }
+  },
+  "code": "4a8e248e58c19d3f41e0fcf07aa403b73c3f31f05ea7e6d84805fb1b3fae4232",
+  "rollout": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "seeds": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "decision": "fixed paired development test; the same 50k greedy backbones with a -4 score on undoing the immediately preceding move or repeating the freeze button in the same turn. No other action or mask changes.",
+  "comparisons": "192 same cold starts each, against existing unmodified 50k controls and both original parents; if both improve against 50k and mean >= .10 consider learning this history; never a promotion/confirmation",
+  "exposure": "previously used development lobbies from 185 training sources; source sampling and native rules fixed"
+}

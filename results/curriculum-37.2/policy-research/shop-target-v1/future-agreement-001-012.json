@@ -1,0 +1,77 @@
+{
+  "kind": "shop-target",
+  "blocks": [
+    1,
+    12
+  ],
+  "columns": [
+    "fraction_switch",
+    "gain_on_two_selection_futures",
+    "gain_on_third_future_vs_original",
+    "gain_on_third_future_vs_leave_block_out_constant"
+  ],
+  "method": "rotate all three holdouts inside root, select minimum mean rank on the other two, ties in original index order; average each root once; bootstrap full acquisition blocks holding out-of-block constant choices fixed",
+  "scope": "exploratory training diagnostic using recorded simulations of a full native root; no additional games, no deployable action, no upgrade preference label, no independent model confirmation",
+  "seeds": {
+    "19001": {
+      "all": {
+        "roots": 231,
+        "blocks": 12,
+        "estimates": [
+          0.17604617604617603,
+          0.20418470418470422,
+          0.0028860028860028847,
+          0.0028860028860028847
+        ],
+        "fixed_block_intervals": [
+          [
+            0.13564091275955684,
+            0.21800281293952178
+          ],
+          [
+            0.1623183659262072,
+            0.24745269286754001
+          ],
+          [
+            -0.0365501702568658,
+            0.04329474872953127
+          ],
+          [
+            -0.0365501702568658,
+            0.04329474872953127
+          ]
+        ]
+      }
+    },
+    "29003": {
+      "all": {
+        "roots": 216,
+        "blocks": 12,
+        "estimates": [
+          0.23148148148148145,
+          0.22145061728395063,
+          0.006172839506172844,
+          0.03240740740740741
+        ],
+        "fixed_block_intervals": [
+          [
+            0.18586405529953914,
+            0.27932098765432095
+          ],
+          [
+            0.17851500789889416,
+            0.2652582159624413
+          ],
+          [
+            -0.05990783410138248,
+            0.06511715997181114
+          ],
+          [
+            -0.05007824726134584,
+            0.11828208220279367
+          ]
+        ]
+      }
+    }
+  }
+}

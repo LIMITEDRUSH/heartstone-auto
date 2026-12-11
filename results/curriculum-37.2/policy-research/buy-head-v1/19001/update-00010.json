@@ -1,0 +1,50 @@
+{
+  "rollout_seed": 1570090000,
+  "sampling": "stochastic",
+  "collected": {
+    "decisions": 13410,
+    "paid": 153,
+    "free": 4,
+    "paid_legal": 4549,
+    "tier3_plus": 6384
+  },
+  "optimized": {
+    "decisions": 10000,
+    "paid": 111,
+    "free": 3,
+    "paid_legal": 3372,
+    "tier3_plus": 4777
+  },
+  "terminal_games": 60,
+  "rank_hist": [
+    0,
+    0,
+    4,
+    9,
+    16,
+    9,
+    13,
+    9
+  ],
+  "PPO": {
+    "pg": -0.00023869926668703458,
+    "vf": 0.02672604934498668,
+    "ent": 1.1696508516073227,
+    "aux": 1.565044462442398,
+    "combat": 0.0,
+    "kl": 0.0003179873597325606,
+    "clipfrac": 0.0006000000000000001,
+    "anchor_kl": 0.0,
+    "updates": 4,
+    "early_stop": 0.0,
+    "skipped": 0
+  },
+  "opponent_injections": 4297,
+  "trajectory_hashes": [
+    "14cef91272ec40311eab31cb18d23066d12200a6e67c46d38c8d6b10c38f53f5"
+  ],
+  "seconds": 21.883762100012973,
+  "seed": 19001,
+  "iteration": 10,
+  "used": 100000
+}

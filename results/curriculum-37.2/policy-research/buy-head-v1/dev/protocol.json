@@ -1,0 +1,23 @@
+{
+  "block_seeds": [
+    1590000000,
+    1590000064,
+    1590000128
+  ],
+  "games_per_block": 32,
+  "role": "training bank development only",
+  "sha": "da3ed926f294a7359dbbdb8ee99da7b71b4aa62b4f21280375b642f7a08fcd61",
+  "rollout_sha": "baab521139244ed2bb8802fa925357874724bd14c4de028fdaaf6269e6262191",
+  "parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "increments": [
+    0,
+    50000,
+    100000,
+    250000
+  ],
+  "arm": "normal first episode, fixed greedy BF16, trainer filter; no forced actions",
+  "uncertainty": "paired matched lobby percentile 95%, conditional on fixed field"
+}

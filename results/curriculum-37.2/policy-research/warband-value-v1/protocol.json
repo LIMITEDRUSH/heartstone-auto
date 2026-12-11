@@ -1,0 +1,128 @@
+{
+  "modules": {
+    "train_warband_value37.py": "aae16203afc32a7d59bfca890e07e34bf110f11f815388cbb15c14a6ad0a4e5c",
+    "operating_rollout37.py": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66"
+  },
+  "heads": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\19001\\policy-50000.pt",
+      "sha256": "e39fded6bb4ac2b774a3b031da5c9fcdb115043bb1d5086cfdd47c2dde8e8625"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+      "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+    }
+  },
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "features": {
+    "eligible_sources": 176,
+    "observed_base_cards": 415,
+    "cooccurring_pairs": 974,
+    "min_turn": 7,
+    "public_training_source_statistic": "one presence per card/pair per original source"
+  },
+  "parameter_names": [
+    "body",
+    "tier",
+    "printed_growth",
+    "frequent_late",
+    "pair_affinity",
+    "pair_to_triple",
+    "buy",
+    "buy_full",
+    "sell",
+    "sell_full",
+    "replace_shop",
+    "replace_hand",
+    "sell_weak",
+    "deploy",
+    "deploy_fullness",
+    "reroll",
+    "reroll_no_offer",
+    "upgrade",
+    "upgrade_reserve",
+    "upgrade_weak_board",
+    "end",
+    "choose_value"
+  ],
+  "initial": [
+    0.45,
+    0.6,
+    0.35,
+    0.6,
+    0.55,
+    1.0,
+    0.2,
+    -0.6,
+    -0.8,
+    1.0,
+    0.8,
+    0.9,
+    0.55,
+    0.5,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.6,
+    -0.4,
+    0.0,
+    0.5
+  ],
+  "noise": [
+    0.6,
+    0.75,
+    0.65,
+    0.7,
+    0.7,
+    0.9,
+    0.8,
+    0.9,
+    0.9,
+    1.0,
+    0.7,
+    0.7,
+    0.65,
+    0.7,
+    0.7,
+    0.8,
+    0.7,
+    0.8,
+    0.9,
+    0.75,
+    0.7,
+    0.65
+  ],
+  "optimizer": {
+    "lr": 0.15,
+    "betas": [
+      0.9,
+      0.99
+    ]
+  },
+  "generations": 48,
+  "directions": 8,
+  "repeats": 12,
+  "seed_namespace": {
+    "19001": 1501000000,
+    "29003": 1511000000
+  },
+  "checkpoint_generations": [
+    0,
+    8,
+    24,
+    48
+  ],
+  "development_starts": [
+    1590000000,
+    1590000064,
+    1590000128
+  ],
+  "update_target": "paired raw rank difference across the entire natural game, with visible composition features at deployment",
+  "advance": "positive mean rank gain versus own fixed parent and natural paid for both seeds at a common milestone; 40-source development next"
+}

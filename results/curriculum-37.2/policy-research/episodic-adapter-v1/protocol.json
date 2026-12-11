@@ -1,0 +1,45 @@
+{
+  "source_sha": "e263cad9710d2a293123909c45ec0e120c1823ce710680f12ff1650260d30728",
+  "sources": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\19001\\policy-50000.pt",
+      "sha256": "e39fded6bb4ac2b774a3b031da5c9fcdb115043bb1d5086cfdd47c2dde8e8625"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+      "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+    }
+  },
+  "seeds": {
+    "19001": 1530000000,
+    "29003": 1540000000
+  },
+  "noise_sigma": 0.7,
+  "lr": 0.18,
+  "adam_betas": [
+    0.9,
+    0.99
+  ],
+  "directions": 8,
+  "repeats": 8,
+  "generations": 16,
+  "checkpoints": [
+    0,
+    8,
+    16
+  ],
+  "train_bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "inputs": "visible own stats, action/entity features, and the frozen deployable 50k policy",
+  "reward": "native terminal rank difference within an antithetic common-lobby pair",
+  "dev_blocks": [
+    1590000000,
+    1590000064,
+    1590000128
+  ],
+  "dev_gate": "both training seeds have natural paid and positive mean gain vs own parent at the same checkpoint"
+}

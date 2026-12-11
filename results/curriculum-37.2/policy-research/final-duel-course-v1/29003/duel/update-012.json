@@ -1,0 +1,76 @@
+{
+  "effective": 10000,
+  "cohorts": [
+    {
+      "seed": 452849000,
+      "turn": 10,
+      "duel_episodes": 31,
+      "fallback": 1
+    },
+    {
+      "seed": 452849064,
+      "turn": 7,
+      "duel_episodes": 32,
+      "fallback": 0
+    },
+    {
+      "seed": 452849128,
+      "turn": 10,
+      "duel_episodes": 27,
+      "fallback": 5
+    },
+    {
+      "seed": 452849192,
+      "turn": 7,
+      "duel_episodes": 32,
+      "fallback": 0
+    },
+    {
+      "seed": 452849256,
+      "turn": 10,
+      "duel_episodes": 27,
+      "fallback": 5
+    }
+  ],
+  "field": 4,
+  "raw_ranks": [
+    21,
+    128,
+    1,
+    2,
+    1,
+    2,
+    4,
+    1
+  ],
+  "paid": 221,
+  "free": 3,
+  "tier3_plus": 4105,
+  "six_or_fewer": 8045,
+  "ppo": {
+    "pg": -0.00011670179665088619,
+    "vf": 0.17604469284415245,
+    "ent": 1.187479555606842,
+    "aux": 1.3237653344869615,
+    "combat": 0.0,
+    "kl": 0.00036655412307027294,
+    "clipfrac": 0.0014,
+    "anchor_kl": 0.03908077809028328,
+    "updates": 4,
+    "early_stop": 0.0,
+    "skipped": 0
+  },
+  "anchor_coef": 0.1,
+  "preupdate_abs_logp_mean": 0.0028177970089018345,
+  "preupdate_abs_logp_p99": 0.018622741103172302,
+  "warm_requested": true,
+  "source_field": 4,
+  "real_duels": 149,
+  "episodes": 160,
+  "positive_duels": 21,
+  "first_place_decisions_in_sampled_environment": 963,
+  "total": 120000,
+  "category": "alternate",
+  "key": 452849000,
+  "seconds": 108.63626010000007
+}

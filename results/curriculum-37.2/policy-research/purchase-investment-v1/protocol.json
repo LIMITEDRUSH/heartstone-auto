@@ -1,0 +1,26 @@
+{
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "composition": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "start": 1011000000,
+  "block_size": 24,
+  "max_blocks": 12,
+  "max_roots": 64,
+  "independent_futures": 4,
+  "previous_diagnostic": "8084cb44a38dbfae8081185c6d93e2056c5168b71386ba773435cee1e796bf51",
+  "reason": "No explicit voluntary end-turn with an affordable paid upgrade was observed among the 192 halls assigned to that stratum in the previous diagnostic. Spending the remaining cash on a minion is a distinct prospective alternative.",
+  "entry": "For each independent hall, preassign earliest turn among 3,5,7,9,11,13. Keep its first ordinary decision with a legal positive-price upgrade and a naturally selected visible minion purchase whose listed gold price would leave less than the upgrade fee. Freeze all roots before comparing suffixes. Retain gold exceptions in output.",
+  "contrast": "Autonomous purchase versus immediate paid upgrade only on that decision. Every later choice in both arms is unrestricted donor, including later opportunities in that same turn. This comparison estimates spending now versus investing now, distinct from the previous whole-turn withholding intervention.",
+  "analysis": "Primary root-equal alternative upgrade rank minus chosen purchase rank, mean over four paired futures at each root. 95% fixed training-bank root interval, all enrolled roots. Report actual next decision cash and later same-turn paid upgrades. Development diagnosis only, no labels or promotion.",
+  "code": "6f1d881c0d2b3fadc28fb3ebf9705a1cef6a6ff26af613f978bb5c55b6db6388",
+  "helpers": "64ca3a097f853f555b66f8102405de6bb84f1dcd0c0255eee6028e262f100d36"
+}

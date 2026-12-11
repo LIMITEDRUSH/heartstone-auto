@@ -1,0 +1,14 @@
+{
+  "status": "stop at committed generation",
+  "compare_checkpoint": 24,
+  "training_seeds": [62171, 62219],
+  "accepted_changes_to_generation_24": [2, 5],
+  "games_per_seed": 192,
+  "paid_games": [138, 180],
+  "rank": [5.067708333333333, 5.255208333333333],
+  "gain_against_corresponding_original": [0.3125, -0.052083333333333336],
+  "gain_against_common_donor": [-0.078125, -0.265625],
+  "decision": "Stop this whole-transaction optimizer. In slot 62171 the generation-24 parameter vector is exactly the generation-8 vector. In 62219 further accepted changes increased paid and deployed activity but lost normal-start rank to its own original parent and the common donor. Generation 8 also failed to yield additional return over the donor on the 40 development sources. Retain the entire operator and all fixed checkpoints.",
+  "new_40_source_evaluation_for_generation_24": false,
+  "holdout_sources": 0
+}

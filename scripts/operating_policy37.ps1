@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|measure_donor_investment37)\.py(\s|$)'
+    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
 $evaluating = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_policy37\.py' })
@@ -14,7 +14,7 @@ $adapter = @($jobs | Where-Object { $_.CommandLine -match 'train_episodic_recrui
 $adapterDir = Join-Path (Split-Path $ledgerDir) 'episodic-adapter-v1'
 $warbandDir = Join-Path (Split-Path $ledgerDir) 'warband-value-v1'
 $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37\.py' })
-$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37)\.py' })
+$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
@@ -41,7 +41,7 @@ $anchoredJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_anchored_r
 $peerDir = Join-Path (Split-Path $ledgerDir) 'peer-recruit-v1'
 $peerJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_peer_recruit37\.py' })
 $forkDir = Join-Path (Split-Path $ledgerDir) 'donor-investment-v1'
-$forkJobs = @($jobs | Where-Object { $_.CommandLine -match 'measure_donor_investment37\.py' })
+$forkJobs = @($jobs | Where-Object { $_.CommandLine -match 'measure_(donor|purchase)_investment37\.py' })
 $donorJobs = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_donor37\.py' })
 if ($Action -eq 'pause') {
     New-Item -Path $pauseFile -ItemType File -Force | Out-Null
@@ -112,8 +112,16 @@ if ($Action -eq 'resume') {
     if (-not $anchoredJobs.Count -and -not $peerJobs.Count -and ((Test-Path "$anchoredDir/completed.json") -or (Test-Path "$anchoredDir/retired.json")) -and (Test-Path "$peerDir/optimizer-smoke.json") -and -not (Test-Path "$peerDir/completed.json") -and -not (Test-Path "$peerDir/retired.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_peer_recruit37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/peer-recruit-$stamp.out" -RedirectStandardError "$runDir/peer-recruit-$stamp.err"
     }
-    if (-not $forkJobs.Count -and -not $validation.Count -and -not $donorJobs.Count -and (Test-Path "$validationDir/late-conversion-12/shared-donor.json") -and (Test-Path "$forkDir/protocol.json") -and -not (Test-Path "$forkDir/results.json")) {
+    # Forks and 40-source evaluation share the temporary evaluation slot.
+    if ($forkJobs.Count) {return}
+    if (-not $validation.Count -and -not $donorJobs.Count -and (Test-Path "$validationDir/late-conversion-12/shared-donor.json") -and (Test-Path "$forkDir/protocol.json") -and -not (Test-Path "$forkDir/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/measure_donor_investment37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-investment-$stamp.out" -RedirectStandardError "$runDir/donor-investment-$stamp.err"
+        return
+    }
+    $purchaseDir = Join-Path (Split-Path $ledgerDir) 'purchase-investment-v1'
+    if (-not $validation.Count -and -not $donorJobs.Count -and (Test-Path "$validationDir/anchored-recruit-100000/shared-donor.json") -and (Test-Path "$purchaseDir/protocol.json") -and -not (Test-Path "$purchaseDir/results.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/measure_purchase_investment37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/purchase-investment-$stamp.out" -RedirectStandardError "$runDir/purchase-investment-$stamp.err"
+        return
     }
     if (-not $donorJobs.Count -and (Test-Path "$validationDir/controls/composition-29003-generation48/design.json")) {
         $next = Get-ChildItem $validationDir -Directory | Where-Object { $_.Name -match '^(full-board|late-conversion|anchored-recruit)-\d+$' -and (Test-Path (Join-Path $_.FullName 'results.json')) -and -not (Test-Path (Join-Path $_.FullName 'shared-donor.json')) } | Sort-Object Name | Select-Object -First 1
@@ -138,6 +146,7 @@ if ($Action -eq 'resume') {
                 @{kind='investment-gate'; levels=@(8,24,48); dir=$investDir}
                 @{kind='turn-options'; levels=@(12,36,60); dir=$turnDir}
                 @{kind='anchored-recruit'; levels=@(100000,400000,1200000); dir=$anchoredDir}
+                @{kind='peer-recruit'; levels=@(100000,400000,1200000); dir=$peerDir}
                 @{kind='late-conversion'; levels=@(12,36,96); dir=$lateDir}
                 @{kind='full-board'; levels=@(8,24,64); dir=$fullBoardDir}
                 @{kind='turn-credit'; levels=@(16,48,128); dir=$creditDir}
@@ -147,7 +156,7 @@ if ($Action -eq 'resume') {
                 foreach ($level in $candidate.levels) {
                     if (Test-Path "$validationDir/$($candidate.kind)-$level/results.json") { continue }
                     $positive = @(foreach ($seed in 19001,29003) {
-                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit')) {
+                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit','peer-recruit')) {
                             Join-Path $candidate.dir "dev/$level-$seed/metrics.json"
                         } else {
                             Join-Path $candidate.dir ('{0}/evaluation-{1:000}.json' -f $seed,$level)
@@ -157,7 +166,7 @@ if ($Action -eq 'resume') {
                             if (($candidate.kind -ne 'full-board' -or $stats.learned_candidate) -and $stats.paid_games -gt 0 -and $stats.vs_parent."parent-$seed".gain -gt 0) { $stats.vs_parent."parent-$seed".gain }
                         }
                     })
-                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
+                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit','peer-recruit') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
                         $nextCheck = @{kind=$candidate.kind; level=$level}
                         break
                     }
@@ -166,7 +175,9 @@ if ($Action -eq 'resume') {
             }
         }
         if ($nextCheck) {
-            $arguments = if ($nextCheck.kind -in @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit')) {
+            $arguments = if ($nextCheck.kind -eq 'peer-recruit') {
+                @('-u','-X','utf8','scripts/evaluate_peer_recruit37.py',$nextCheck.level)
+            } elseif ($nextCheck.kind -in @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit')) {
                 @('-u','-X','utf8','scripts/evaluate_field_mix_validation37.py',$nextCheck.level,'--kind',$nextCheck.kind)
             } else {
                 @('-u','-X','utf8','scripts/evaluate_operating_validation37.py',$nextCheck.kind,$nextCheck.level)

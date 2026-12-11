@@ -1,0 +1,106 @@
+{
+  "kind": "peer-recruit",
+  "level": 1200000,
+  "train_screen": {
+    "19001": 0.3072916666666667,
+    "29003": 0.13020833333333334
+  },
+  "programs": {
+    "evaluate_operating_validation37.py": "e6d36125240ace9798d6759df374e67ee59dcee1981dfc38f0f880fc9980dbb2",
+    "operating_rollout37.py": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+    "train_episodic_recruit_adapter37.py": "e263cad9710d2a293123909c45ec0e120c1823ce710680f12ff1650260d30728"
+  },
+  "validation_bank": {
+    "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+    "source_games": 40,
+    "recorders": 40,
+    "boards": 336
+  },
+  "groups": [
+    [
+      "fs-e139953a1bada6b5dfe3ff4b",
+      "fs-9dbd0f17b0627a9812be6946",
+      "fs-4fda3b67633148b64a6ed117",
+      "fs-d6355b421d4dfbcf2722de50",
+      "fs-2ded6d41f164020cd41eeb30"
+    ],
+    [
+      "fs-71c9cbc25cdbc479f6423e63",
+      "fs-7b585588d40b0ed2bed060b7",
+      "fs-0119480e6397885ee25b992f",
+      "fs-fd4ec854ca8866d4887bb178",
+      "fs-943c81dc136f2bd8087ab874"
+    ],
+    [
+      "fs-36b69ab253498bee237ada78",
+      "fs-d1e456e550dfc1e8fc302262",
+      "fs-73754800c3c6ca00a3535242",
+      "fs-fc0e1bb8c351dcbe59959f7a",
+      "fs-db57253666d3ba9bd7f4feb5"
+    ],
+    [
+      "fs-42073ad1f55960a34d995569",
+      "fs-64ea72843d1f376a67c564a0",
+      "fs-ec7196e287d764a01dd6c78d",
+      "fs-ff7ef963b8fc0cf72ea5b987",
+      "fs-2231027bcb8944a22bac9343"
+    ],
+    [
+      "fs-a229ab3a9c1bdf58ba1ac1ed",
+      "fs-ee3be438417bb2b3094e633b",
+      "fs-fec40f29c6d27457b9ab9f32",
+      "fs-2d274c485012d84eabbb2e3d",
+      "fs-7a25945ac3214a04faaf162a"
+    ],
+    [
+      "fs-f408faea978fcd0f97b7589c",
+      "fs-656513b4f09d7d61f0949206",
+      "fs-a59ab1347d919c58732238d4",
+      "fs-58f013121cf6ac38ffdd3ab6",
+      "fs-2917a15d5be38e336e76a5eb"
+    ],
+    [
+      "fs-47f77d60eca7739648584baa",
+      "fs-17cfb25e8a814e72cea0deb6",
+      "fs-636b9043bf2ca4a4e956d948",
+      "fs-a52d6a015dc61d70dfaf2957",
+      "fs-7864e64ddd918702d05cdc1b"
+    ],
+    [
+      "fs-c6ed0e4217affbfed758d42c",
+      "fs-127a9ba32fdf2ce7742788f0",
+      "fs-fbdfe9003c10c0c2c2d40d3b",
+      "fs-6d55819debcbab7e960ff2a7",
+      "fs-fd2bb1e195137da85a6a1153"
+    ]
+  ],
+  "start": 1492000000,
+  "block_size": 32,
+  "field_layout": "8 x 32 all-source ordinary games; 8 x 32 source-group games with 5 sources per field; nearest turn by original sampler",
+  "comparisons": [
+    "parent_rank_minus_candidate_rank",
+    "first_candidate_minus_parent",
+    "top4_candidate_minus_parent",
+    "eighth_candidate_minus_parent"
+  ],
+  "ci": "ordinary: matched lobbies conditional on 40; source-disjoint: bootstrap eight groups of five, conditional on fixed partition, distinct changed fields",
+  "exposure": "development only, reused across candidates; no final confirmation; no sealed sources",
+  "policies": {
+    "parent-19001": {
+      "backbone": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+      "scorer": null
+    },
+    "parent-29003": {
+      "backbone": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d",
+      "scorer": null
+    },
+    "candidate-19001": {
+      "backbone": "69aadba0e12f9b59fe130b833a9caf5024de5dc93e8c20feea7b0f6338324410",
+      "scorer": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be"
+    },
+    "candidate-29003": {
+      "backbone": "4731302caac1e5ef4c03c7363ad56cb68bfcce7151eb1b76d2f86ff4794230a2",
+      "scorer": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be"
+    }
+  }
+}

@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37|check_midgame_investment37)\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37|check_midgame_investment37|qualify_winning_starts37|train_warband_patterns37|evaluate_warband_patterns37|check_mixed_table_coverage37)\.py(\s|$)') {return $true}
     $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_hand_cycle37|train_economic_residual37|train_economic_stages37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
@@ -20,8 +20,16 @@ $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $fieldCalibration = Join-Path (Split-Path $ledgerDir) 'recorded-close-v1/matched-field'
 $validation += @($jobs | Where-Object { $_.CommandLine -match '(compare_recorded_end37|evaluate_deferred_economy37|check_midgame_investment37)\.py' })
 $midgameDir = Join-Path (Split-Path $ledgerDir) 'midgame-investment-v1'
+$winningDir = Join-Path (Split-Path $ledgerDir) 'winning-starts-v1'
+$winningJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_winning_starts37\.py' })
+$validation += @($winningJobs | Where-Object { $_.CommandLine -match '\.py\s+evaluate\b' })
+$validation += @($jobs | Where-Object { $_.CommandLine -match 'evaluate_warband_patterns37\.py' })
+$validation += @($jobs | Where-Object { $_.CommandLine -match 'check_mixed_table_coverage37\.py' })
+$mixedTableDir = Join-Path (Split-Path $ledgerDir) 'mixed-table-v1'
 $deferredDir = Join-Path (Split-Path $ledgerDir) 'deferred-economy-v1'
 $deferredJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_deferred_economy37\.py' })
+$patternDir = Join-Path (Split-Path $ledgerDir) 'warband-patterns-v1'
+$patternJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_patterns37\.py' })
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
 $groupEval = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_grouped_recruit37\.py' })
@@ -71,6 +79,19 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if ((Test-Path "$residualDir/dev/400000-29003/starting-policy-and-controls.json") -and -not (Test-Path "$residualDir/retired.json") -and -not (Test-Path "$residualDir/continue-after-400000.json")) {
+        & $python -X utf8 scripts/review_economic_residual37.py
+        if ($LASTEXITCODE -ne 0) {throw 'Could not apply the registered economic residual continuation rule.'}
+    }
+    if (-not $patternJobs.Count -and (Test-Path "$patternDir/prior-identities.json") -and (Test-Path "$cycleDir/retired.json") -and -not (Test-Path "$patternDir/retired.json") -and -not (Test-Path "$patternDir/completed.json")) {
+        if ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.5) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_warband_patterns37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/patterns-$stamp.out" -RedirectStandardError "$runDir/patterns-$stamp.err"
+        }
+    }
+    $winningEligible = (Test-Path "$winningDir/register.json") -and (Get-Content "$winningDir/register.json" -Raw | ConvertFrom-Json).eligible
+    if ($winningEligible -and -not $winningJobs.Count -and -not (Test-Path "$winningDir/roots-29003.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 2.5) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_winning_starts37.py','capture') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/winning-capture-$stamp.out" -RedirectStandardError "$runDir/winning-capture-$stamp.err"
+    }
     if ((Test-Path "$suffixDir/dev/400000-29003/metrics.json") -and -not (Test-Path "$suffixDir/retired.json") -and -not (Test-Path "$suffixDir/continue-after-400000.json")) {
         & $python -X utf8 scripts/review_suffix_milestone37.py
         if ($LASTEXITCODE -ne 0) {throw 'Could not apply the frozen suffix continuation rule.'}
@@ -198,6 +219,21 @@ if ($Action -eq 'resume') {
     }
     # Forks and 40-source evaluation share the temporary evaluation slot.
     if ($forkJobs.Count) {return}
+    if (-not $validation.Count -and (Test-Path "$mixedTableDir/coverage-protocol.json") -and -not (Test-Path "$mixedTableDir/coverage.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/check_mixed_table_coverage37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/mixed-table-$stamp.out" -RedirectStandardError "$runDir/mixed-table-$stamp.err"
+        return
+    }
+    if (-not $winningJobs.Count -and (Test-Path "$winningDir/roots-29003.json") -and -not (Test-Path "$winningDir/results.json")) {
+        $headroom = -not $validation.Count
+        if (-not $headroom -and $validation.Count -le 2 -and (Get-Command nvidia-smi -ErrorAction SilentlyContinue)) {
+            $vram = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits)
+            $headroom = [int]$vram[0] -ge 3584 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.5
+        }
+        if ($headroom) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_winning_starts37.py','evaluate') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/winning-eval-$stamp.out" -RedirectStandardError "$runDir/winning-eval-$stamp.err"
+            return
+        }
+    }
     if (-not $validation.Count -and (Test-Path "$fieldCalibration/native-fixture.json") -and -not (Test-Path "$fieldCalibration/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/compare_recorded_end37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/field-calibration-$stamp.out" -RedirectStandardError "$runDir/field-calibration-$stamp.err"
         return
@@ -222,6 +258,23 @@ if ($Action -eq 'resume') {
             }
         }
     }
+    if (-not $validation.Count) {
+        foreach ($level in 8,24,64) {
+            if (Test-Path "$validationDir/warband-patterns-$level/paired-controls.json") {continue}
+            $patternGains = @(foreach ($seed in 19001,29003) {
+                $file = "$patternDir/dev/$level-$seed/metrics.json"
+                if (Test-Path $file) {
+                    $r = Get-Content $file -Raw | ConvertFrom-Json
+                    $gain = $r.paired."parent-$seed".estimate[0]
+                    if ($r.paid_games -gt 0 -and $r.changes_against_economic_at_same_state -gt 0 -and $gain -gt 0 -and $r.paired.economic.estimate[0] -gt 0) {$gain}
+                }
+            })
+            if ($patternGains.Count -eq 2 -and ($patternGains | Measure-Object -Average).Average -ge .10) {
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_warband_patterns37.py',$level) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/patterns-eval-$stamp.out" -RedirectStandardError "$runDir/patterns-eval-$stamp.err"
+                return
+            }
+        }
+    }
     if (-not $validation.Count -and -not $donorJobs.Count -and (Test-Path "$validationDir/late-conversion-12/shared-donor.json") -and (Test-Path "$forkDir/protocol.json") -and -not (Test-Path "$forkDir/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/measure_donor_investment37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-investment-$stamp.out" -RedirectStandardError "$runDir/donor-investment-$stamp.err"
         return
@@ -237,7 +290,7 @@ if ($Action -eq 'resume') {
             Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_operating_donor37.py',$next.Name) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/donor-development-$stamp.out" -RedirectStandardError "$runDir/donor-development-$stamp.err"
         }
     }
-    $smallLearners = [int]($stageJobs.Count -gt 0) + [int]($economyJobs.Count -gt 0) + [int]($cycleJobs.Count -gt 0)
+    $smallLearners = [int]($stageJobs.Count -gt 0) + [int]($economyJobs.Count -gt 0) + [int]($cycleJobs.Count -gt 0) + [int]($patternJobs.Count -gt 0)
     if ($smallLearners -ge 2 -and ($peerJobs.Count -or $suffixJobs.Count -or $residualJobs.Count -or $launchedSuffix) -and ($smallLearners -ge 3 -or $launchedSuffix -or -not $roomForEvaluation)) { return }
     if (-not $validation.Count -and $postQueued -and -not $peerExamQueued) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/check_postinvestment_policy37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/postpayment-$stamp.out" -RedirectStandardError "$runDir/postpayment-$stamp.err"
@@ -352,7 +405,8 @@ if ($Action -eq 'status') {
     }
     foreach ($item in @(
         @{name='opening-economy'; folder=$economyDir; pattern='gen-*.json'; workers=$economyJobs; unit='generations'}
-          @{name='deferred-economy'; folder=$deferredDir; pattern='nodes-*.json.gz'; workers=$deferredJobs; unit='reconstructed four-route blocks'}
+        @{name='deferred-economy'; folder=$deferredDir; pattern='nodes-*.json.gz'; workers=$deferredJobs; unit='reconstructed four-route blocks'}
+        @{name='warband-patterns'; folder=$patternDir; pattern='gen-*.json'; workers=$patternJobs; unit='paired complete-game generations'}
         @{name='hand-cycle'; folder=$cycleDir; pattern='block-*.json.gz'; workers=$cycleJobs; unit='three-arm blocks'}
         @{name='economic-stages'; folder=$stageDir; pattern='block-*.json.gz'; workers=$stageJobs; unit='four-arm blocks'}
         @{name='high-tier-suffix'; folder=$suffixDir; pattern='update-*.json'; workers=$suffixJobs; unit='PPO decisions'}

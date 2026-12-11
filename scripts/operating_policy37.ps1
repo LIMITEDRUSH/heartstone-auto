@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37)\.py(\s|$)'
+    $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_economic_stages37|evaluate_economic_stages37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
 $evaluating = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_policy37\.py' })
@@ -14,7 +14,7 @@ $adapter = @($jobs | Where-Object { $_.CommandLine -match 'train_episodic_recrui
 $adapterDir = Join-Path (Split-Path $ledgerDir) 'episodic-adapter-v1'
 $warbandDir = Join-Path (Split-Path $ledgerDir) 'warband-value-v1'
 $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37\.py' })
-$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37)\.py' })
+$validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37|evaluate_economic_stages37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
 $groupWorkers = @($jobs | Where-Object { $_.CommandLine -match 'train_grouped_recruit37\.py' })
@@ -40,6 +40,8 @@ $timewarpDir = Join-Path (Split-Path $ledgerDir) 'timewarp-choice-v1'
 $timewarpJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_timewarp_choices37\.py' })
 $economyDir = Join-Path (Split-Path $ledgerDir) 'opening-economy-v1'
 $economyJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_opening_economy37\.py' })
+$stageDir = Join-Path (Split-Path $ledgerDir) 'economic-stages-v1'
+$stageJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_economic_stages37\.py' })
 $suffixDir = Join-Path (Split-Path $ledgerDir) 'high-tier-suffix-v1'
 $suffixJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_high_tier_suffix37\.py' })
 $saleDir = Join-Path (Split-Path $ledgerDir) 'sale-combat-v1'
@@ -122,6 +124,9 @@ if ($Action -eq 'resume') {
     if (-not $economyJobs.Count -and -not $timewarpJobs.Count -and ((Test-Path "$timewarpDir/retired.json") -or (Test-Path "$timewarpDir/completed.json")) -and (Test-Path "$economyDir/native-smoke.json") -and -not (Test-Path "$economyDir/completed.json") -and -not (Test-Path "$economyDir/retired.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_opening_economy37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/opening-economy-$stamp.out" -RedirectStandardError "$runDir/opening-economy-$stamp.err"
     }
+    if (-not $stageJobs.Count -and -not $economyJobs.Count -and ((Test-Path "$economyDir/completed.json") -or (Test-Path "$economyDir/retired.json")) -and (Test-Path "$stageDir/native-smoke.json") -and -not (Test-Path "$stageDir/completed.json") -and -not (Test-Path "$stageDir/retired.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_economic_stages37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/economic-stages-$stamp.out" -RedirectStandardError "$runDir/economic-stages-$stamp.err"
+    }
     if (-not $timewarpJobs.Count -and (Test-Path "$fullBoardDir/retired.json") -and (Test-Path "$timewarpDir/native-smoke.json") -and -not (Test-Path "$timewarpDir/completed.json") -and -not (Test-Path "$timewarpDir/retired.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_timewarp_choices37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/timewarp-choice-$stamp.out" -RedirectStandardError "$runDir/timewarp-choice-$stamp.err"
     }
@@ -175,6 +180,7 @@ if ($Action -eq 'resume') {
                 @{kind='peer-recruit'; levels=@(100000,400000,1200000); dir=$peerDir}
                 @{kind='high-tier-suffix'; levels=@(100000,400000,1200000); dir=$suffixDir}
                 @{kind='opening-economy'; levels=@(8,24,72); dir=$economyDir}
+                @{kind='economic-stages'; levels=@(20,60,160); dir=$stageDir}
                 @{kind='timewarp-choice'; levels=@(12,36,96); dir=$timewarpDir}
                 @{kind='late-conversion'; levels=@(12,36,96); dir=$lateDir}
                 @{kind='full-board'; levels=@(8,24,64); dir=$fullBoardDir}
@@ -185,17 +191,18 @@ if ($Action -eq 'resume') {
                 foreach ($level in $candidate.levels) {
                     if (Test-Path "$validationDir/$($candidate.kind)-$level/results.json") { continue }
                     $positive = @(foreach ($seed in 19001,29003) {
-                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit','peer-recruit','timewarp-choice','opening-economy','high-tier-suffix')) {
+                        $file = if ($candidate.kind -in @('grouped','field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit','peer-recruit','timewarp-choice','opening-economy','economic-stages','high-tier-suffix')) {
                             Join-Path $candidate.dir "dev/$level-$seed/metrics.json"
                         } else {
                             Join-Path $candidate.dir ('{0}/evaluation-{1:000}.json' -f $seed,$level)
                         }
                         if (Test-Path $file) {
                             $stats = Get-Content $file -Raw | ConvertFrom-Json
-                            if (($candidate.kind -ne 'timewarp-choice' -or ($stats.learned_candidate -and $stats.changed_visits -gt 0)) -and ($candidate.kind -ne 'full-board' -or $stats.learned_candidate) -and $stats.paid_games -gt 0 -and $stats.vs_parent."parent-$seed".gain -gt 0) { $stats.vs_parent."parent-$seed".gain }
+                            $stageChoice = $candidate.kind -ne 'economic-stages' -or @($stats.stage_modes.PSObject.Properties | Where-Object { ($_.Value[1] + $_.Value[2] + $_.Value[3]) -gt 0 }).Count -gt 0
+                            if ($stageChoice -and ($candidate.kind -ne 'timewarp-choice' -or ($stats.learned_candidate -and $stats.changed_visits -gt 0)) -and ($candidate.kind -ne 'full-board' -or $stats.learned_candidate) -and $stats.paid_games -gt 0 -and $stats.vs_parent."parent-$seed".gain -gt 0) { $stats.vs_parent."parent-$seed".gain }
                         }
                     })
-                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit','peer-recruit','timewarp-choice','opening-economy','high-tier-suffix') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
+                    if ($positive.Count -eq 2 -and ($candidate.kind -notin @('field-mix','investment-gate','turn-options','shop-target','turn-credit','full-board','late-conversion','anchored-recruit','peer-recruit','timewarp-choice','opening-economy','economic-stages','high-tier-suffix') -or ($positive | Measure-Object -Average).Average -ge 0.10)) {
                         $nextCheck = @{kind=$candidate.kind; level=$level}
                         break
                     }
@@ -206,6 +213,8 @@ if ($Action -eq 'resume') {
         if ($nextCheck) {
             $arguments = if ($nextCheck.kind -eq 'high-tier-suffix') {
                 @('-u','-X','utf8','scripts/evaluate_high_tier_suffix37.py',$nextCheck.level)
+            } elseif ($nextCheck.kind -eq 'economic-stages') {
+                @('-u','-X','utf8','scripts/evaluate_economic_stages37.py',$nextCheck.level)
             } elseif ($nextCheck.kind -eq 'opening-economy') {
                 @('-u','-X','utf8','scripts/evaluate_opening_economy37.py',$nextCheck.level)
             } elseif ($nextCheck.kind -eq 'timewarp-choice') {
@@ -222,7 +231,7 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
-    [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); field_mix_pids=@($mix | Select-Object -ExpandProperty ProcessId); investment_gate_pids=@($invest | Select-Object -ExpandProperty ProcessId); turn_option_pids=@($turnJobs | Select-Object -ExpandProperty ProcessId); donor_development_pids=@($donorJobs | Select-Object -ExpandProperty ProcessId); high_tier_suffix_pids=@($suffixJobs | Select-Object -ExpandProperty ProcessId); sale_combat_pids=@($saleJobs | Select-Object -ExpandProperty ProcessId); opening_economy_pids=@($economyJobs | Select-Object -ExpandProperty ProcessId); timewarp_choice_pids=@($timewarpJobs | Select-Object -ExpandProperty ProcessId); donor_fork_pids=@($forkJobs | Select-Object -ExpandProperty ProcessId); peer_ppo_pids=@($peerJobs | Select-Object -ExpandProperty ProcessId); anchored_ppo_pids=@($anchoredJobs | Select-Object -ExpandProperty ProcessId); late_conversion_pids=@($lateJobs | Select-Object -ExpandProperty ProcessId); full_board_pids=@($fullBoardJobs | Select-Object -ExpandProperty ProcessId); undo_diagnostic_pids=@($undoJobs | Select-Object -ExpandProperty ProcessId); turn_credit_pids=@($creditJobs | Select-Object -ExpandProperty ProcessId); shop_target_pids=@($shopJobs | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
+    [pscustomobject]@{trainer_pids=@($training | Select-Object -ExpandProperty ProcessId); evaluator_pids=@($evaluating | Select-Object -ExpandProperty ProcessId); adapter_pids=@($adapter | Select-Object -ExpandProperty ProcessId); warband_pids=@($warband | Select-Object -ExpandProperty ProcessId); validation_pids=@($validation | Select-Object -ExpandProperty ProcessId); component_pids=@($components | Select-Object -ExpandProperty ProcessId); grouped_pids=@($groupWorkers | Select-Object -ExpandProperty ProcessId); grouped_evaluation_pids=@($groupEval | Select-Object -ExpandProperty ProcessId); field_mix_pids=@($mix | Select-Object -ExpandProperty ProcessId); investment_gate_pids=@($invest | Select-Object -ExpandProperty ProcessId); turn_option_pids=@($turnJobs | Select-Object -ExpandProperty ProcessId); donor_development_pids=@($donorJobs | Select-Object -ExpandProperty ProcessId); high_tier_suffix_pids=@($suffixJobs | Select-Object -ExpandProperty ProcessId); sale_combat_pids=@($saleJobs | Select-Object -ExpandProperty ProcessId); economic_stages_pids=@($stageJobs | Select-Object -ExpandProperty ProcessId); opening_economy_pids=@($economyJobs | Select-Object -ExpandProperty ProcessId); timewarp_choice_pids=@($timewarpJobs | Select-Object -ExpandProperty ProcessId); donor_fork_pids=@($forkJobs | Select-Object -ExpandProperty ProcessId); peer_ppo_pids=@($peerJobs | Select-Object -ExpandProperty ProcessId); anchored_ppo_pids=@($anchoredJobs | Select-Object -ExpandProperty ProcessId); late_conversion_pids=@($lateJobs | Select-Object -ExpandProperty ProcessId); full_board_pids=@($fullBoardJobs | Select-Object -ExpandProperty ProcessId); undo_diagnostic_pids=@($undoJobs | Select-Object -ExpandProperty ProcessId); turn_credit_pids=@($creditJobs | Select-Object -ExpandProperty ProcessId); shop_target_pids=@($shopJobs | Select-Object -ExpandProperty ProcessId); pause_requested=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
     $os = Get-CimInstance Win32_OperatingSystem
     [pscustomobject]@{timestamp_utc=[DateTime]::UtcNow.ToString('o'); free_host_GiB=[math]::Round($os.FreePhysicalMemory/1MB,2); worker_RSS_GiB=[math]::Round(($jobs | Measure-Object WorkingSetSize -Sum).Sum/1GB,2); free_run_disk_GiB=[math]::Round((Get-PSDrive E).Free/1GB,2); logs=$runDir} | ConvertTo-Json -Compress
     if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {

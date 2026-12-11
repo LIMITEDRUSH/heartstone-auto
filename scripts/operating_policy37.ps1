@@ -8,6 +8,8 @@ $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
     if ($_.CommandLine -match 'scripts[\\/]train_combat_equity37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_sequence37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_observed_acquisitions37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_reachable_warbands37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](qualify_three_rival_course37|train_three_rival_course37|evaluate_three_rival_course37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare_trajectory_preferences37|train_trajectory_preferences37|evaluate_trajectory_preferences37|partition_residual_operations37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37|check_midgame_investment37|qualify_winning_starts37|train_warband_patterns37|evaluate_warband_patterns37|check_mixed_table_coverage37)\.py(\s|$)') {return $true}
@@ -77,6 +79,10 @@ $threeDir = Join-Path (Split-Path $ledgerDir) 'three-rival-course-v1'
 $threeCoverage = @($jobs | Where-Object { $_.CommandLine -match 'qualify_three_rival_course37\.py' })
 $threeJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_three_rival_course37\.py' })
 $threeFresh = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_three_rival_course37\.py' })
+$acquisitionDir = Join-Path (Split-Path $ledgerDir) 'observed-acquisitions-v1/native'
+$acquisitionJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_observed_acquisitions37\.py' })
+$reachableDir = Join-Path (Split-Path $ledgerDir) 'reachable-warband-archive-v1'
+$reachableJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_reachable_warbands37\.py' })
 $residualJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_economic_residual37\.py' })
 $suffixDir = Join-Path (Split-Path $ledgerDir) 'high-tier-suffix-v1'
 $suffixJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_high_tier_suffix37\.py' })
@@ -97,6 +103,13 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    $laneFreed = (Test-Path "$sequenceDir/results.json") -or (Test-Path "$acquisitionDir/results.json") -or (Test-Path "$threeDir/screen.json")
+    if ($laneFreed -and -not $reachableJobs.Count -and (Test-Path "$reachableDir/engineering.json") -and -not (Test-Path "$reachableDir/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.5) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_reachable_warbands37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/reachable-warbands-$stamp.out" -RedirectStandardError "$runDir/reachable-warbands-$stamp.err"
+    }
+    if (-not $acquisitionJobs.Count -and (Test-Path "$acquisitionDir/protocol.json") -and -not (Test-Path "$acquisitionDir/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_observed_acquisitions37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/observed-acquisitions-$stamp.out" -RedirectStandardError "$runDir/observed-acquisitions-$stamp.err"
+    }
     if (-not $threeFresh.Count -and (Test-Path "$threeDir/screen.json") -and (Test-Path "$threeDir/fresh/protocol.json") -and -not (Test-Path "$threeDir/fresh/results.json") -and -not (Test-Path "$threeDir/fresh/skipped.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 3.3) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_three_rival_course37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/three-rival-fresh-$stamp.out" -RedirectStandardError "$runDir/three-rival-fresh-$stamp.err"
     }
@@ -448,6 +461,10 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    $reachableState = if (Test-Path "$reachableDir/results.json") {'completed'} elseif ($reachableJobs.Count) {'process present; check finished follow-ups'} else {'queued or unregistered'}
+    [pscustomobject]@{job='reachable-warband-archive';state=$reachableState;independent_blocks=@(Get-ChildItem "$reachableDir/*/continuations-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled_blocks=16} | ConvertTo-Json -Compress
+    $purchaseState = if (Test-Path "$acquisitionDir/results.json") {'completed'} elseif ($acquisitionJobs.Count) {'process present; check populated blocks'} else {'queued or unregistered'}
+    [pscustomobject]@{job='observed-acquisitions';state=$purchaseState;completed_training_blocks=@(Get-ChildItem "$acquisitionDir/*/*/*.gz" -ErrorAction SilentlyContinue | Where-Object {$_.Directory.Parent.Name -in @('19001','29003')}).Count;scheduled_training_blocks=120} | ConvertTo-Json -Compress
     $threeState = if (Test-Path "$threeDir/screen.json") {'trained and screened'} elseif ($threeJobs.Count) {'optimization or fixture process present'} elseif (-not (Test-Path "$threeDir/qualification.json")) {'qualification pending'} elseif (-not (Get-Content "$threeDir/qualification.json" -Raw | ConvertFrom-Json).eligible) {'qualification failed'} else {'queued for optimizer'}
     [pscustomobject]@{job='three-rival-course';state=$threeState;measured_coverage_blocks=@(Get-ChildItem "$threeDir/*/coverage-*.json.gz" -ErrorAction SilentlyContinue).Count;completed_updates=@(Get-ChildItem "$threeDir/*/update-*.json" -ErrorAction SilentlyContinue).Count} | ConvertTo-Json -Compress
     $sequenceState = if (Test-Path "$sequenceDir/results.json") {'completed'} elseif (Test-Path "$sequenceDir/retired.json") {'retired'} elseif ($sequenceJobs.Count) {'process present; check completed generations'} else {'queued or unregistered'}

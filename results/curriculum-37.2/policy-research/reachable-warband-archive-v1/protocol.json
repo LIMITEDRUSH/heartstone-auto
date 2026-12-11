@@ -1,0 +1,33 @@
+{
+  "driver": "d4cebb4960377a1fd85ed8aae5efb424e091de20f23db5c2b7179d0a10be3be1",
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "initial": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "frozen_head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "seeds": {
+    "19001": 610431000,
+    "29003": 614431000
+  },
+  "blocks": 8,
+  "roots": 8,
+  "stages": [
+    7,
+    9,
+    11
+  ],
+  "futures": 4,
+  "rationale": "Historical naturally reached top-two starts had only 2.6% firsts on independent suffixes. Actively grow instead of retrospectively looking for already-winning records. At each of three two-turn stages expand four legal multi-step policies on the same environment and recorded draw streams. Greedy economic, stochastic economic at .5, stochastic at 1, or greedy family with entity and position exploration at 1. Rank reached states by .70 projected actual native combat equity on four other turn-matched training lineups (3 native trials each) plus .30 remaining life/armor capped at 40. No reward for tavern tier. Nonwinning pre-boundary terminals rank below live starts; already completed firsts rank above. Select ties by original route order, compare simultaneously to a route drawn uniformly in advance and always using the original greedy route. Reuse identical parent expansions within a root.",
+  "independence": "Current native player state and training-only reference battles are used for archive selection. Paths include favorable realized earlier shops and battles. This is a way of constructing reachable curriculum starts, not a deployable search policy or an action-value label. Refresh actual future/recorded draws per stage and again for four independent economic-policy suffixes from turn 11. Current public shop stays fixed. Same source IDs can recur throughout this fixed 185-source library. All original roots and premature deaths remain. Compare root-averaged ranks, bootstrap independently within each of two training seeds. Log selected native archives privately, public action/source traces and hashes for recovery.",
+  "gate": "Per seed at least five distinct live, paid, T11 selected starts yield first in a new future; such firsts at least 4% of ALL scheduled suffix slots. Selected state arm must also have positive rank gain over both uniform and greedy in both seeds, equally weighted combined point >=.20 and lower fixed-bank root 95% bound >0 vs each. Only qualifies training from the archive. No inference-time hidden state, no completion of stage 5/6 from these data."
+}

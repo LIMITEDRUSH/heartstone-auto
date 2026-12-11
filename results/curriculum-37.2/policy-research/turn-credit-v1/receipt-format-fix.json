@@ -1,0 +1,9 @@
+{
+  "original_protocol": "83f538089df0aec488075f93589164884b02b1cd099ca681e9ba1d722880dcde",
+  "original_code": "74c84f82811fede505e099e86a312c04a497c37b1a1301c039e04db99283f637",
+  "fixed_code": "26fe0b72a57751fb8f82ead139d4ba083c66831318f6e78a3ccf38125ced6a08",
+  "change": "Cast two NumPy mean-rank metrics to Python floats before writing orjson and test the identical writer in the fixture. All training and evaluation parameters unchanged.",
+  "affected": "19001 first training cohort reached optimizer and wrote checkpoint, but no committed run receipt. Preserve original checkpoint and replay same deterministic cohort from frozen initial state; count once for optimization and disclose repeated native cost.",
+  "uncommitted_checkpoint": "E:\\TavernGym-runs\\policy-research\\turn-credit-v1\\19001\\uncommitted-pre-serialization-fix-block-001.pt",
+  "uncommitted_sha": "150075343d18203adfa174a42517ae1b131bbdfaf90ac7293a9f65f04538dabe"
+}

@@ -139,7 +139,7 @@ def learn(network, optimizer, steps, rows):
         optimizer.step()
         logs.append(dict(loss=loss.item(),grad_norm=norm,max_log_ratio=diff.detach().abs().max().item()))
     return dict(sampled_decisions=len(steps),sampled_turns=len(rows)*(COPIES-1),terminal_games=matrix.size,
-                mean_greedy=matrix[:,0].mean(),mean_sampled=matrix[:,1:].mean(),optimizer=logs)
+                mean_greedy=float(matrix[:,0].mean()),mean_sampled=float(matrix[:,1:].mean()),optimizer=logs)
 
 
 def evaluate(engine, bank, s, tag, model, rule):
@@ -183,13 +183,21 @@ def main(smoke=False):
         pools,groups=inv.fields.fields(bank,raw)
         anchor=read(ANCHOR)["weights"]
         heads={s:read(dev.OUT.parent/f"weight-{s}-50000.json") for s in SEEDS}
-        store.freeze(OUT/"protocol.json",dict(seeds=SEEDS,anchor_sha=train.sha(ANCHOR),anchor_source="29003 composition generation 48, selected during development; one shared pretrained prior",
+        protocol=dict(seeds=SEEDS,anchor_sha=train.sha(ANCHOR),anchor_source="29003 composition generation 48, selected during development; one shared pretrained prior",
             heads=heads,parents={s:h for s,(_,h) in parents.items()},train_bank=ref["replay_banks"]["warmstart"],groups=groups,
             native=engine.build_info()["source_hash"],code={p.name:train.sha(p) for p in [Path(__file__),Path(actor.__file__),Path(war.__file__),Path(inv.games.__file__)]},
             objective="complete greedy normal prefix, sample all decisions of exactly one recruit turn and use same greedy continuation to terminal; raw-rank leave-one-out advantage vs greedy and other two sampled sibling turns",
             root_turns=TURNS,replicas=COPIES,temperature=TEMP,optimizer="Adam lr .003, two clipped .15 policy-gradient passes per complete root cohort, grad norm 1",
             checkpoints=CHECK,development=inv.fields.DEV_BLOCKS,screen="both paid, both positive versus matched original parents and mean >=.10 to enter 40-source development",
-            scope="train only on training sources; natural cold full-field games for all development; unchanged support and rules; no manual demonstrations or first-place filtering"))
+            scope="train only on training sources; natural cold full-field games for all development; unchanged support and rules; no manual demonstrations or first-place filtering")
+        correction=OUT/"receipt-format-fix.json"
+        if correction.exists():
+            repair=read(correction)
+            name=Path(__file__).name
+            if protocol["code"][name]!=repair["fixed_code"] or train.sha(OUT/"protocol.json")!=repair["original_protocol"]:
+                raise ValueError("Different code or protocol from the recorded receipt-format correction")
+            protocol["code"][name]=repair["original_code"]
+        store.freeze(OUT/"protocol.json",protocol)
         branches={}
         for s,head in heads.items():
             torch.manual_seed(s)
@@ -205,6 +213,7 @@ def main(smoke=False):
                 steps,rows=collect(engine,bank,model,rule,key,roots)
                 old=[p.detach().clone() for p in network.parameters()]
                 out=learn(network,opt,steps,rows)
+                c.orjson.dumps(out)
                 changed=any(not torch.equal(a,b) for a,b in zip(old,network.parameters(),strict=True))
                 if not changed:
                     raise ValueError("No observed learning in native fixture")

@@ -8,6 +8,25 @@ import train_recruit_field_mix37 as mix
 
 
 def candidate(kind, level, seed):
+    if kind=="full-board":
+        import train_full_board37 as board
+        stats=mix.read(board.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
+        state=board.OUT/str(seed)/f"gen-{level:03d}.json"
+        record=mix.read(state)
+        if not stats["learned_candidate"] or not record["accepted"]:
+            raise ValueError("A retained common donor cannot count as two trained candidates")
+        spec=mix.read(board.OUT/"protocol.json")
+        mix.train.old.expect_sha(board.ANCHOR,spec["composition"])
+        _,_,catalog,_,_=mix.train.field.inputs()
+        prior=board.war.Composition(catalog,mix.read(mix.c.direct.pilot.DATA/"banks/train.json"))
+        anchor=mix.read(board.ANCHOR)["weights"]
+        controller=None
+        def score(f,cards,logits,lanes):
+            nonlocal controller
+            if controller is None or (len(lanes)==32 and (f[:,0]==0).all()):
+                controller=board.policy.TransactionPolicy(prior,anchor,record["params"],32)
+            return controller(f,cards,logits,lanes)
+        return stats,stats["vs_parent"][f"parent-{seed}"]["gain"],spec["head"],score,mix.train.sha(state)
     if kind=="turn-credit":
         import train_turn_credit37 as credit
         stats=mix.read(credit.OUT/"dev"/f"{level}-{seed}"/"metrics.json")
@@ -98,6 +117,6 @@ def main(kind,level):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("level",type=int)
-    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options","shop-target","turn-credit"),default="field-mix")
+    parser.add_argument("--kind",choices=("field-mix","investment-gate","turn-options","shop-target","turn-credit","full-board"),default="field-mix")
     args=parser.parse_args()
     main(args.kind,args.level)

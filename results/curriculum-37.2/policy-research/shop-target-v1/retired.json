@@ -1,0 +1,20 @@
+{
+  "status": "stop at committed block",
+  "choice": "Stop v1 following the second complete candidate checkpoint; retain paired root data, both stage fits and ordinary cold start traces.",
+  "reason": "19001 target changes that appeared positive on held-out sampled alternatives lowered mean rank 0.344 on repeated deployment versus the identical backbone (95% interval for gain -0.609 to -0.089). 29003 continued to fail switch qualification. A random single-alternative test under the old continuation did not validate greedy selection across offers throughout a game.",
+  "last_development": 32,
+  "not_dispatched": "continuation to block 64 under the same unverified target ranking objective",
+  "sealed_sources": 0,
+  "last_committed": {
+    "19001": {
+      "blocks": 34,
+      "roots": 654,
+      "terminal_games": 3924
+    },
+    "29003": {
+      "blocks": 34,
+      "roots": 605,
+      "terminal_games": 3630
+    }
+  }
+}

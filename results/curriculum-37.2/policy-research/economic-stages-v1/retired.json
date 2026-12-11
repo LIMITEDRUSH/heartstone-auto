@@ -1,0 +1,23 @@
+{
+  "status": "stop prospective fitting; keep all evidence and saved fits",
+  "last_evaluated_blocks_per_seed": 60,
+  "committed_when_reviewed": {
+    "19001": 69,
+    "29003": 69
+  },
+  "estimates_over_actual_donor": {
+    "20": {
+      "full_bank": -0.01171875,
+      "source_disjoint": -0.015625
+    },
+    "60": {
+      "full_bank": -0.03125,
+      "source_disjoint": -0.033203125
+    }
+  },
+  "receipts": {
+    "20": "17efb1723dfbbe062a19ea55c2908f17928aaeb618cf8c0a9de94d0a08f4856c",
+    "60": "53a94d01b16cc464a381855cbf43cf30632a4c1c313d6686ba2a55d8d30d6216"
+  },
+  "reason": "Both registered 20- and 60-block evaluations have negative pooled incremental point estimates over the actual donor in both fields, with uncertainty including zero. Raw improvement over the original parents remains under 0.20 and does not increase at 60. Do not spend the remaining blocks to 160 on the same upfront selector. Separate delayed-choice fits reuse only the already frozen first 48 blocks."
+}

@@ -6,7 +6,7 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37)\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](compare_recorded_end37|train_deferred_economy37|evaluate_deferred_economy37|check_midgame_investment37)\.py(\s|$)') {return $true}
     $_.CommandLine -match 'scripts[\\/](train_operating_policy37|evaluate_operating_policy37|train_episodic_recruit_adapter37|train_warband_value37|evaluate_operating_validation37|train_grouped_recruit37|evaluate_grouped_recruit37|diagnose_operating_components37|train_recruit_field_mix37|evaluate_field_mix_validation37|train_investment_gate37|train_recruit_turn_options37|train_shop_targets37|train_turn_credit37|diagnose_recruit_undo37|train_full_board37|train_late_conversion37|train_anchored_recruit37|evaluate_operating_donor37|train_peer_recruit37|resume_peer_recruit37|measure_donor_investment37|measure_purchase_investment37|evaluate_peer_recruit37|train_timewarp_choices37|evaluate_timewarp_choices37|train_opening_economy37|evaluate_opening_economy37|train_high_tier_suffix37|evaluate_high_tier_suffix37|train_sale_combat37|evaluate_sale_combat37|recheck_peer_progress37|train_hand_cycle37|train_economic_residual37|train_economic_stages37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py(\s|$)'
 })
 $training = @($jobs | Where-Object { $_.CommandLine -match 'train_operating_policy37\.py\s+(train|resume)\b' })
@@ -18,7 +18,8 @@ $warband = @($jobs | Where-Object { $_.CommandLine -match 'train_warband_value37
 $validation = @($jobs | Where-Object { $_.CommandLine -match '(evaluate_operating_validation37|evaluate_field_mix_validation37|evaluate_peer_recruit37|evaluate_timewarp_choices37|evaluate_opening_economy37|evaluate_high_tier_suffix37|recheck_peer_progress37|evaluate_economic_stages37|compare_economic_components37|check_postinvestment_policy37|evaluate_native_tech_trades37|evaluate_economic_residual37|evaluate_hand_cycle37)\.py' })
 $validationDir = Join-Path (Split-Path $ledgerDir) 'validation-development'
 $fieldCalibration = Join-Path (Split-Path $ledgerDir) 'recorded-close-v1/matched-field'
-$validation += @($jobs | Where-Object { $_.CommandLine -match '(compare_recorded_end37|evaluate_deferred_economy37)\.py' })
+$validation += @($jobs | Where-Object { $_.CommandLine -match '(compare_recorded_end37|evaluate_deferred_economy37|check_midgame_investment37)\.py' })
+$midgameDir = Join-Path (Split-Path $ledgerDir) 'midgame-investment-v1'
 $deferredDir = Join-Path (Split-Path $ledgerDir) 'deferred-economy-v1'
 $deferredJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_deferred_economy37\.py' })
 $groupDir = Join-Path (Split-Path $ledgerDir) 'grouped-recruit-v1'
@@ -53,6 +54,7 @@ $residualDir = Join-Path (Split-Path $ledgerDir) 'economic-residual-v1'
 $residualJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_economic_residual37\.py' })
 $suffixDir = Join-Path (Split-Path $ledgerDir) 'high-tier-suffix-v1'
 $suffixJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_high_tier_suffix37\.py' })
+$suffixReviewPending = (Test-Path "$suffixDir/dev/400000-19001/metrics.json") -and (Test-Path "$suffixDir/dev/400000-29003/metrics.json") -and -not (Test-Path "$suffixDir/continue-after-400000.json") -and -not (Test-Path "$suffixDir/retired.json")
 $saleDir = Join-Path (Split-Path $ledgerDir) 'sale-combat-v1'
 $saleJobs = @($jobs | Where-Object { $_.CommandLine -match '(train|evaluate)_sale_combat37\.py' })
 $anchoredDir = Join-Path (Split-Path $ledgerDir) 'anchored-recruit-v1'
@@ -69,6 +71,10 @@ if ($Action -eq 'pause') {
 if ($Action -eq 'resume') {
     if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+    if ((Test-Path "$suffixDir/dev/400000-29003/metrics.json") -and -not (Test-Path "$suffixDir/retired.json") -and -not (Test-Path "$suffixDir/continue-after-400000.json")) {
+        & $python -X utf8 scripts/review_suffix_milestone37.py
+        if ($LASTEXITCODE -ne 0) {throw 'Could not apply the frozen suffix continuation rule.'}
+    }
     if (-not $deferredJobs.Count -and (Test-Path "$deferredDir/protocol.json") -and -not (Test-Path "$deferredDir/completed.json") -and -not (Test-Path "$deferredDir/retired.json")) {
         $free = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
         if ($free -ge 2.5) {
@@ -163,11 +169,11 @@ if ($Action -eq 'resume') {
     }
     if ($roomForOverlap) { $reserveExam = $false }
     $launchedSuffix = $false
-    if (-not $reserveExam -and -not $residualJobs.Count -and -not $suffixJobs.Count -and -not $peerJobs.Count -and ((Test-Path "$peerDir/retired.json") -or (Test-Path "$peerDir/completed.json")) -and (Test-Path "$suffixDir/optimizer-smoke.json") -and -not (Test-Path "$suffixDir/completed.json") -and -not (Test-Path "$suffixDir/retired.json")) {
+    if (-not $reserveExam -and -not $suffixReviewPending -and -not $residualJobs.Count -and -not $suffixJobs.Count -and -not $peerJobs.Count -and ((Test-Path "$peerDir/retired.json") -or (Test-Path "$peerDir/completed.json")) -and (Test-Path "$suffixDir/optimizer-smoke.json") -and -not (Test-Path "$suffixDir/completed.json") -and -not (Test-Path "$suffixDir/retired.json")) {
         $launchedSuffix = $true
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_high_tier_suffix37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/high-tier-suffix-$stamp.out" -RedirectStandardError "$runDir/high-tier-suffix-$stamp.err"
     }
-    $suffixFinished = (Test-Path "$suffixDir/completed.json") -or (Test-Path "$suffixDir/retired.json")
+    $suffixFinished = (Test-Path "$suffixDir/completed.json") -or (Test-Path "$suffixDir/retired.json") -or $suffixReviewPending
     $residualGate = (Test-Path "$residualDir/dev/400000-19001/starting-policy-and-controls.json") -and (Test-Path "$residualDir/dev/400000-29003/starting-policy-and-controls.json") -and -not (Test-Path "$residualDir/continue-after-400000.json")
     if (-not $reserveExam -and $suffixFinished -and -not $residualGate -and -not $suffixJobs.Count -and -not $peerJobs.Count -and -not $residualJobs.Count -and (Test-Path "$residualDir/optimizer-smoke.json") -and -not (Test-Path "$residualDir/completed.json") -and -not (Test-Path "$residualDir/retired.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_economic_residual37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/economic-residual-$stamp.out" -RedirectStandardError "$runDir/economic-residual-$stamp.err"
@@ -194,6 +200,10 @@ if ($Action -eq 'resume') {
     if ($forkJobs.Count) {return}
     if (-not $validation.Count -and (Test-Path "$fieldCalibration/native-fixture.json") -and -not (Test-Path "$fieldCalibration/results.json")) {
         Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/compare_recorded_end37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/field-calibration-$stamp.out" -RedirectStandardError "$runDir/field-calibration-$stamp.err"
+        return
+    }
+    if (-not $validation.Count -and (Test-Path "$midgameDir/protocol.json") -and (Test-Path "$validationDir/hand-cycle-12/paired-controls.json") -and -not (Test-Path "$midgameDir/results.json")) {
+        Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/check_midgame_investment37.py') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/midgame-investment-$stamp.out" -RedirectStandardError "$runDir/midgame-investment-$stamp.err"
         return
     }
     if (-not $validation.Count) {
@@ -249,7 +259,11 @@ if ($Action -eq 'resume') {
     }
     if (-not $validation.Count) {
         $nextCheck = $null
+        if ((Test-Path "$validationDir/high-tier-suffix-400000/results.json") -and -not (Test-Path "$validationDir/high-tier-suffix-400000/paired-controls.json")) {
+            $nextCheck = @{kind='high-tier-suffix'; level=400000}
+        }
         foreach ($protocol in (Get-ChildItem -Path "$validationDir/*/protocol.json" -ErrorAction SilentlyContinue)) {
+            if ($nextCheck) {break}
             if ($protocol.DirectoryName -like '*-components') { continue }
             if (Test-Path (Join-Path $protocol.DirectoryName 'results.json')) { continue }
             $nextCheck = Get-Content $protocol.FullName -Raw | ConvertFrom-Json
@@ -359,7 +373,8 @@ if ($Action -eq 'status') {
                  elseif (Test-Path $pauseFile) { 'pause requested' }
                  elseif ($item.name -eq 'hand-cycle' -and -not ((Test-Path "$economyDir/completed.json") -or (Test-Path "$economyDir/retired.json") -or (Test-Path "$stageDir/completed.json") -or (Test-Path "$stageDir/retired.json"))) { 'queued for a learning worker' }
                  elseif ($item.name -eq 'economic-residual' -and ($counts['19001'] -ge 400000) -and ($counts['29003'] -ge 400000) -and -not (Test-Path "$residualDir/continue-after-400000.json")) { 'awaiting development evidence' }
-                 elseif ($item.name -eq 'economic-residual' -and -not ((Test-Path "$suffixDir/completed.json") -or (Test-Path "$suffixDir/retired.json"))) { 'queued after high-tier-suffix' }
+                 elseif ($item.name -eq 'high-tier-suffix' -and $suffixReviewPending) { 'paused for locked 400k development review' }
+                 elseif ($item.name -eq 'economic-residual' -and -not ($suffixReviewPending -or (Test-Path "$suffixDir/completed.json") -or (Test-Path "$suffixDir/retired.json"))) { 'queued after high-tier-suffix' }
                  else { 'no live worker; inspect logs or resume' }
         [pscustomobject]@{job=$item.name;state=$state;unit=$item.unit;committed=$counts;last_receipt_utc=$latestWrite} | ConvertTo-Json -Compress
     }

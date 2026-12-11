@@ -1,0 +1,61 @@
+{
+  "driver": "6dcc8d7c32f3898a30303bad9200a4f9466c9fd11606f254f30c38086c17211b",
+  "scorer": "07d2f6aa080bd8da95e93cac5535b3e2a75742b1370117c776391408d7fe534b",
+  "rollout": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+  "full_training": "b512d47c664305ab3bf12b139f8669c875ed41798a4f8d705d06cb0e517dfa6c",
+  "discovery": {
+    "19001": {
+      "original_held_roots": 96,
+      "timing_gain_donor_ops": 0.10416666666666696,
+      "timing_gain_economic_ops": 0.22916666666666696
+    },
+    "29003": {
+      "original_held_roots": 96,
+      "timing_gain_donor_ops": 0.375,
+      "timing_gain_economic_ops": 0.13541666666666607
+    }
+  },
+  "exposed_held_blocks": {
+    "19001": "7f07f6e7e8da5486da18b5c6731b3ae8058cc8f852444a1cf984cf8e066b693a",
+    "29003": "08ada7f5d1c93ab2706ad9da4590872ee924cb7c2f9d43d2badbb3460f08ede1"
+  },
+  "price_model": {
+    "19001": "5c106ca03bb5def5eb4c4416019eac61d3bd26060e8c35ad973f33de03732a40",
+    "29003": "5067a63c440236c835593776759de8377fb2f2e84b0b203bc3e7209816ab37ad"
+  },
+  "timing": "0e01b647cf2e84f2f9fa824c28193fbbce1eb9dbcc9d2c56c1f756b135a0bf53",
+  "composition": "272823e4ab61b12df7f1c83339c49715160a94d920a75791d82bd38355f969be",
+  "common_backbone": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "original_parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "keys": [
+    886400000,
+    886400064,
+    886400128,
+    886400192,
+    886400256,
+    886400320,
+    886400384,
+    886400448,
+    886400512,
+    886400576,
+    886400640,
+    886400704
+  ],
+  "normal_starts": 384,
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "engine": "6c2afe6701810e7c",
+  "hypothesis": "Exploratory stage-60 held summaries suggested positive T5..7 investment effects with both operating policies in both seeds, whereas selecting at all four stage boundaries failed. Test once on new complete normal train-library openings whether using ONLY the previously fitted seed-specific economic margin for legal positive-price upgrades on turns 5..7 improves actual rank over the unchanged common donor. Every non-upgrade score uses the donor, no required upgrade or target rate. Outside T5..7 and for free upgrades use the donor. Earlier discovery used mixed prefixes and later learned stage choices; new cold treatment is intentionally narrow.",
+  "analysis": "Five policies share each of 384 native openings and indexed source streams: both historical parents, one shared operating donor, two seed-specific economic timing models. Primary paired donor rank minus candidate rank; average by opening then equal seeds and resample independent simulated openings jointly. Count first paid differences, including donor pays where candidate waits. Keep identical games. Supplementary both-parent and first/top4/eighth comparisons. Development, conditional on the fixed 185-source library, no holdout.",
+  "advance": "For 40-source development require spontaneous paid decisions and genuine timing differences in both seeds, positive donor gain in each, at least .10 equal-seed gain over donor with lower fixed-library interval >0, plus positive gain in each over own 6M parent. No alternative turn window will be selected from these results. Formal quality thresholds remain separate."
+}

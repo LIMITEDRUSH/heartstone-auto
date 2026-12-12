@@ -1,0 +1,37 @@
+{
+  "code": "93189348692ee89a27cfb201265b801c4e0e2047e6b6882b2d827eb4f5a7f616",
+  "evidence": "2e3cea2ade6a61a80ae33eb9f51a0d68ba4b2024c5dc916ed69732d700524432",
+  "native": "74880296a1588459",
+  "parents": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\19001\\whole\\update-064.pt",
+      "sha256": "64d16df652879e6c78f322a447adf8028ed469e31de399c1d48d58acb8476660"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\29003\\whole\\update-064.pt",
+      "sha256": "4783a363abbf37bc000f4f529699a569eee7fa4727784011d6f19fe9abebce43"
+    }
+  },
+  "keys": {
+    "19001": 801735037,
+    "29003": 811735037
+  },
+  "updates": 128,
+  "held": [
+    821735037,
+    821735101,
+    821735165,
+    821735229,
+    821735293,
+    821735357,
+    821735421,
+    821735485,
+    821735549,
+    821735613,
+    821735677,
+    821735741
+  ],
+  "scope": "Two separately fit policy heads on frozen whole64 operators. In ordinary new unscaled 185-source openings all economics and all other actions remain autonomous. Only after the base actually chooses a friendly recipient of Reverber Drake, or commits to a legal sale on a board where a prior explicitly selected recipient can still be sold, rescore the alternatives of that operation. Never initiate a sale, buy a particular unit or require paying or keeping it. Track own previously chosen EID + printed card within lobby; feed only counts, public own card/board numbers and learned parent scores. Never use private opponent data, engine attachment identity, future rolls or an original win to choose actions. Explicit identity change ends tracking of that identity. Direct observations include aggregate visible attachment counts.",
+  "learning": "128 ordered updates of 32 new native origins per seed. Pair a greedy parent and sampled operating head on the same exogenous native and source schedule. Other decisions greedy and identically decoded. For each operating decision exact gradient of .90 softmax + .10 uniform on eligible choices, using centered bounded public feature vectors. Behavior's prior is .25 of clipped relative parent log score for targets and .70 for sales. Natural raw placement gain +2.1 per changed first is a root-level return; independent parent return is an action-independent baseline given the opening. Sum scores within a root, average over all 32, include untouched and lost games. Adam .022 with norm-1 clipping, .002 coefficient shrinkage. No reward for selecting particular entities, accumulating attachments, selling or upgrading. Store both action trajectories, decisions, returns, RNG key/index and full optimizer state.",
+  "screen": "Fixed update 128, greedy deployment (sampling removed). 384 common new normal openings for both training seeds with parent, target only, sale only and joint. Compare ranks, first/top4/eighth, paid and same-entity use. Each joint must actually change >=6 games, have positive rank gain vs parent and no loss in first count. Pooled gain >=.08 and lower paired-root 95% >0, at least 8 truly higher-tier paid/bought/fielded games per seed. This is a local development gate only. Conditional eligible stats diagnostic. No sealed sources or automatic wider promotion."
+}

@@ -19,6 +19,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/]qualify_native_first_prefix37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_paid_contenders37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]measure_recurring_recipient37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recurring_recipient37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recorded_operations37\.py(\s|$)') {return $true}
@@ -223,6 +224,8 @@ $contenderDir = Join-Path (Split-Path $ledgerDir) 'paid-contender-curriculum-v1'
 $contenderWorkers = @($jobs | Where-Object CommandLine -Match 'qualify_paid_contenders37\.py')
 $recipientDir = Join-Path (Split-Path $ledgerDir) 'recurring-recipient-v1'
 $recipientWorkers = @($jobs | Where-Object CommandLine -Match 'measure_recurring_recipient37\.py')
+$recipientFitDir = Join-Path (Split-Path $ledgerDir) 'recurring-recipient-policy-v1'
+$recipientFitWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_recurring_recipient37\.py')
 $exchangeDir = Join-Path (Split-Path $ledgerDir) 'paid-hand-exchange-v1'
 $exchangeWorkers = @($jobs | Where-Object CommandLine -Match 'learn_paid_hand_exchange37\.py')
 $orderFit = @($jobs | Where-Object CommandLine -Match 'train_native_order37\.py train')
@@ -483,6 +486,10 @@ if ($Action -in 'resume','tick') {
             'qualify_paid_contenders37','run'
         } elseif (-not $recipientWorkers.Count -and (Test-Path "$recipientDir/protocol.json") -and -not (Test-Path "$recipientDir/results.json")) {
             'measure_recurring_recipient37','run'
+        } elseif (-not $recipientFitWorkers.Count -and (Test-Path "$recipientFitDir/evaluation/protocol.json") -and -not (Test-Path "$recipientFitDir/locked.json")) {
+            'train_recurring_recipient37','train'
+        } elseif (-not $recipientFitWorkers.Count -and (Test-Path "$recipientFitDir/locked.json") -and -not (Test-Path "$recipientFitDir/evaluation/results.json")) {
+            'evaluate_recurring_recipient37','run'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1334,6 +1341,7 @@ if ($Action -in 'resume','tick') {
 if ($Action -eq 'status') {
     [pscustomobject]@{job='paid-contenders';workers=@($contenderWorkers|Select-Object ProcessId,CommandLine);selections=@(Get-ChildItem "$contenderDir/*/selection-*.json" -ErrorAction SilentlyContinue).Count;futures=@(Get-ChildItem "$contenderDir/*/new-futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$contenderDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recurring-recipient';workers=@($recipientWorkers|Select-Object ProcessId,CommandLine);verified=@(Get-ChildItem "$recipientDir/*/archive-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$recipientDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='recurring-recipient-policy';workers=@($recipientFitWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$recipientFitDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;locked=(Test-Path "$recipientFitDir/locked.json");evaluated=(Test-Path "$recipientFitDir/evaluation/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='gem-economy';workers=@($gemWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$gemDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;locked=(Test-Path "$gemDir/locked.json");retired=(Test-Path "$gemDir/retired.json");evaluation=(Test-Path "$gemDir/evaluation/results.json")} | ConvertTo-Json -Compress

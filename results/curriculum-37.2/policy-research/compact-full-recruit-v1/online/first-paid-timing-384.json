@@ -1,0 +1,143 @@
+{
+  "population": "Existing ordinary development tapes at updates 192 and 384; first accepted action with a positive quoted upgrade fee. Prior accepted zero-fee upgrades are reported separately. No claim of decision optimality from the realized tapestream.",
+  "seeds": {
+    "19001": {
+      "192": {
+        "assigned": 192,
+        "first_cash_origin": {
+          "no_paid": 4,
+          "prior_submitted_zero_fee": 178,
+          "no_prior_submitted_zero_fee": 10
+        },
+        "first_cash_from_tier": {
+          "2": 178,
+          "1": 10
+        },
+        "first_cash_turn": {
+          "10": 19,
+          "8": 56,
+          "9": 66,
+          "5": 10,
+          "7": 24,
+          "6": 10,
+          "11": 2,
+          "12": 1
+        },
+        "median_fee": 5.0,
+        "wins_with_payment": []
+      },
+      "384": {
+        "assigned": 192,
+        "first_cash_origin": {
+          "no_paid": 68,
+          "prior_submitted_zero_fee": 124
+        },
+        "first_cash_from_tier": {
+          "2": 124
+        },
+        "first_cash_turn": {
+          "14": 3,
+          "11": 36,
+          "12": 26,
+          "9": 20,
+          "10": 31,
+          "8": 2,
+          "13": 6
+        },
+        "median_fee": 6.0,
+        "wins_with_payment": [
+          {
+            "native_seed": 2864456814769454966,
+            "upgrades": [
+              {
+                "turn": 9,
+                "from_tier": 1,
+                "price": 0,
+                "decision": 137
+              },
+              {
+                "turn": 9,
+                "from_tier": 2,
+                "price": 7,
+                "decision": 138
+              },
+              {
+                "turn": 11,
+                "from_tier": 3,
+                "price": 6,
+                "decision": 168
+              },
+              {
+                "turn": 12,
+                "from_tier": 4,
+                "price": 10,
+                "decision": 181
+              },
+              {
+                "turn": 13,
+                "from_tier": 5,
+                "price": 10,
+                "decision": 190
+              }
+            ],
+            "last_observed_end": {
+              "turn": 13,
+              "tier": 6,
+              "size": 7,
+              "total_atk_hp": 880
+            }
+          }
+        ]
+      }
+    },
+    "29003": {
+      "192": {
+        "assigned": 192,
+        "first_cash_origin": {
+          "prior_submitted_zero_fee": 175,
+          "no_prior_submitted_zero_fee": 14,
+          "no_paid": 3
+        },
+        "first_cash_from_tier": {
+          "2": 175,
+          "1": 14
+        },
+        "first_cash_turn": {
+          "10": 23,
+          "9": 74,
+          "11": 12,
+          "8": 47,
+          "7": 14,
+          "4": 1,
+          "5": 13,
+          "6": 5
+        },
+        "median_fee": 4,
+        "wins_with_payment": []
+      },
+      "384": {
+        "assigned": 192,
+        "first_cash_origin": {
+          "prior_submitted_zero_fee": 186,
+          "no_paid": 5,
+          "no_prior_submitted_zero_fee": 1
+        },
+        "first_cash_from_tier": {
+          "2": 186,
+          "1": 1
+        },
+        "first_cash_turn": {
+          "9": 92,
+          "10": 40,
+          "12": 3,
+          "11": 13,
+          "8": 32,
+          "6": 3,
+          "7": 4
+        },
+        "median_fee": 4,
+        "wins_with_payment": []
+      }
+    }
+  }
+}

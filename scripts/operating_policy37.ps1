@@ -14,8 +14,9 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]train_crown_target37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]continue_compact_native37\.py(\s|$)') {return $true}
-    if ($_.CommandLine -match 'scripts[\\/](fit_paired_investment37|trace_compact_deployments37)\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_adaptive_rosters37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_stratified_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]probe_compact_investment37\.py(\s|$)') {return $true}
@@ -194,7 +195,9 @@ $stratifiedJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_stratifi
 $pairedFitDir = Join-Path (Split-Path $ledgerDir) 'paired-investment-returns-v1'
 $compactLongDir = Join-Path (Split-Path $ledgerDir) 'compact-long-recruit-v1'
 $compactLongJobs = @($jobs | Where-Object { $_.CommandLine -match 'continue_compact_native37\.py' })
-$recordedJobs = @($jobs | Where-Object { $_.CommandLine -match '(fit_paired_investment37|trace_compact_deployments37)\.py' })
+$crownDir = Join-Path (Split-Path $ledgerDir) 'compact-crown-target-v1'
+$crownJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_crown_target37\.py' })
+$recordedJobs = @($jobs | Where-Object { $_.CommandLine -match '(fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37)\.py' })
 $adaptiveDir = Join-Path (Split-Path $ledgerDir) 'adaptive-recorded-training-v1'
 $adaptiveJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_adaptive_rosters37\.py' })
 $survivalCreditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
@@ -434,6 +437,7 @@ if ($Action -in 'resume','tick') {
             (Test-Path "$compactProbeDir/natural-payments/results.json")) {'trace_compact_deployments37'}
             elseif ((-not (Test-Path "$pairedFitDir/models.json") -and (Test-Path "$stratifiedDir/29003/stratified/update-064.json")) -or
                     (-not (Test-Path "$pairedFitDir/results.json") -and (Test-Path "$stratifiedDir/29003/stratified/update-128.json"))) {'fit_paired_investment37'}
+            elseif ((Test-Path "$compactDir/online/first-paid-timing-384.json") -and -not (Test-Path "$compactDir/online/endpoint-entities/results.json")) {'trace_compact_endpoint37'}
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($recordedScript -and $null -ne $cpu -and $cpu -lt 68 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5) {
             $argsForRun = @('-u','-X','utf8',"scripts/$recordedScript.py")
@@ -445,6 +449,21 @@ if ($Action -in 'resume','tick') {
             } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
             $auxFree=$false
             $waveCapacity.Available=[Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-7.8)/5)))
+        }
+    }
+    if (-not $crownJobs.Count -and -not $compactStartsThisTick -and $auxFree -and $commitGiB -ge 8.2 -and
+        (Test-Path "$compactLongDir/29003/update-0385.json") -and
+        -not (Test-Path "$crownDir/development/results.json") -and
+        (-not (Test-Path "$crownDir/locked.json") -or (Test-Path "$compactLongDir/development-0768/results.json"))) {
+        $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($null -ne $cpu -and $cpu -lt 65 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.5) {
+            $priorBlas=$env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS='1'
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_crown_target37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/compact-crown-$stamp.out" -RedirectStandardError "$runDir/compact-crown-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
+            $auxFree=$false
+            $waveCapacity.Available=[Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.2)/5)))
         }
     }
     if ($auxFree -and (Test-Path "$consequenceDir/training-protocol.json") -and (Test-Path "$consequenceDir/prepared.json") -and -not (Test-Path "$consequenceDir/held.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
@@ -1115,8 +1134,10 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='contextual-shop-ppo';worker_pids=@($contextShopJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$contextShopDir/*/context/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;engineered=(Test-Path "$contextShopDir/engineering.json");complete=(Test-Path "$contextShopDir/dev/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='stratified-recruit-ppo';worker_pids=@($stratifiedJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$stratifiedDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$stratifiedDir/engineering.json");complete=(Test-Path "$stratifiedDir/dev/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='paid-deployment-followup';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'trace_compact_deployments37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$compactProbeDir/deployment-followup/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=16;complete=(Test-Path "$compactProbeDir/deployment-followup/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='compact-384-entities';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'trace_compact_endpoint37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$compactDir/online/endpoint-entities/*/deployments/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=12;complete=(Test-Path "$compactDir/online/endpoint-entities/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='paired-investment-fit';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'fit_paired_investment37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$pairedFitDir/*/prefix-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=256;models_locked=(Test-Path "$pairedFitDir/models.json");complete=(Test-Path "$pairedFitDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-long-recruit';worker_pids=@($compactLongJobs|Select-Object -ExpandProperty ProcessId);updates_beyond_384=@(Get-ChildItem "$compactLongDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;milestones=@(768,1536);closed=(Test-Path "$compactLongDir/closed.json");fresh_complete=(Test-Path "$compactLongDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='compact-crown-target';worker_pids=@($crownJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$crownDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=768;locked=(Test-Path "$crownDir/locked.json");complete=(Test-Path "$crownDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='adaptive-recorded-training';worker_pids=@($adaptiveJobs|Select-Object -ExpandProperty ProcessId);course=@(Get-ChildItem "$adaptiveDir/*/course/update-*.json" -ErrorAction SilentlyContinue).Count;normal_extension=@(Get-ChildItem "$adaptiveDir/*/normal/update-*.json" -ErrorAction SilentlyContinue).Count;engineered=(Test-Path "$adaptiveDir/engineering.json");complete=(Test-Path "$adaptiveDir/dev-384/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-payment-probe';worker_pids=@($compactProbeJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$compactProbeDir/19001/*/*.json.gz","$compactProbeDir/29003/*/*.json.gz" -ErrorAction SilentlyContinue).Count;repaired_blocks=@(Get-ChildItem "$compactProbeDir/common-prefix-repair/*/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=80;complete=(Test-Path "$compactProbeDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='asymmetric-baseline-ppo';worker_pids=@($asymmetricJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$asymmetricDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$asymmetricDir/engineering.json");closed=(Test-Path "$asymmetricDir/normal/results.json")} | ConvertTo-Json -Compress

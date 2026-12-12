@@ -1,0 +1,105 @@
+{
+  "driver": "247a512f773c9e722fdbd9dd67c6d9410cd80b57cccc77ce5db2cf280a78c198",
+  "training": "704e31e117847d44213c2291e58a81fe218821e5551ff06fe183a5afc989133e",
+  "disclosure": "The first 32 update aggregates were previously inspected; all of them belong only to fitting. No held conditional outcome comparisons were used to select features or the estimator.",
+  "fit_updates": [
+    1,
+    64
+  ],
+  "hold_updates": [
+    65,
+    128
+  ],
+  "seeds": [
+    19001,
+    29003
+  ],
+  "features": [
+    "turn",
+    "fee",
+    "gold",
+    "tier",
+    "cash_after_fee",
+    "life",
+    "armor",
+    "live_seats",
+    "board_size",
+    "board_body",
+    "largest_body",
+    "hand_size",
+    "minions_in_hand",
+    "hand_body",
+    "shop_minions",
+    "cash_buy_minions",
+    "affordable_after_fee",
+    "best_buy_body",
+    "best_buy_tier",
+    "shop_spells",
+    "pay_log_probability",
+    "redraw_log_probability",
+    "prior_paid",
+    "prior_refreshes"
+  ],
+  "interactions": [
+    [
+      "cash_after_fee",
+      "board_body"
+    ],
+    [
+      "cash_after_fee",
+      "cash_buy_minions"
+    ],
+    [
+      "fee",
+      "tier"
+    ],
+    [
+      "turn",
+      "tier"
+    ],
+    [
+      "tier",
+      "board_body"
+    ],
+    [
+      "life",
+      "board_body"
+    ],
+    [
+      "turn",
+      "life"
+    ],
+    [
+      "cash_after_fee",
+      "best_buy_tier"
+    ],
+    [
+      "turn",
+      "best_buy_body"
+    ],
+    [
+      "hand_size",
+      "board_size"
+    ],
+    [
+      "board_size",
+      "best_buy_body"
+    ],
+    [
+      "fee",
+      "prior_paid"
+    ],
+    [
+      "fee",
+      "pay_log_probability"
+    ],
+    [
+      "fee",
+      "redraw_log_probability"
+    ]
+  ],
+  "ridge": 32,
+  "question": "Do directly paired continuation returns distinguish investments from redraws using the actual predecision board, shop, funds, action history and scores? Previously the PPO integrated each terminal with its own score-function gradient; here supervise a separate conditional mean rank difference and evaluate its choices directly on later paired returns. The two actions share a new future before stochastic continuations by the same current operator; later payment is allowed.",
+  "method": "All originally eligible first forks; one observed rank difference (redraw minus pay) per root. Re-enact only the recorded opening prefix and verify whole public float/card/filter hashes and all opponent source draws at the decision. No state or action after the fork is a feature. Per seed fit one ridge on the first 64 updates, standardized train-only columns (minimum scale .10, clipped to +/-6); declared pair products of those columns. Intercept unpenalized. No label tuning.",
+  "hold": "Lock both fits before evaluating updates 65..128. Compare the higher predicted choice (tie redraw) to always paying, always refreshing, and the live policy's higher probability among those two. Conditional improvement qualification requires every contrast positive in each seed, average gain over policy >=.05 and lower descriptive 95% grouped interval >0 for equal-seed gain over policy. Resample whole update batches within seed, conditional on this learning trajectory. Report rank, first/top4/eighth, eligible and all assigned roots. A pass licenses a new normal deployment trial only; this reads evolving stochastic operators and comparison is restricted to the first eligible pair. It does not replace other legal actions, label upgrades optimal, or admit to final testing."
+}

@@ -296,7 +296,8 @@ if ($Action -in 'resume','tick') {
         }
     }
     $cpuCommitMinimum = if ($activeWorkers.Count -eq 2 -and $waveCapacity.Available -eq 0) {10} else {19}
-    if (-not $compactJobs.Count -and (Test-Path "$sequenceImproveDir/held.json") -and $commitGiB -ge 9.5) {
+    $auxFree = -not ($compactJobs.Count + $sequenceFitJobs.Count + $consequenceJobs.Count + $legacyCalJobs.Count + $centralJobs.Count)
+    if ($auxFree -and $commitGiB -ge 9.5) {
         $compactCommand = if ((Test-Path "$compactDir/data-protocol.json") -and -not (Test-Path "$compactDir/prepared.json")) {
             'scripts/prepare_compact_recruit37.py','prepare'
         } elseif ((Test-Path "$compactDir/distillation-protocol.json") -and -not (Test-Path "$compactDir/distilled.json")) {
@@ -309,36 +310,40 @@ if ($Action -in 'resume','tick') {
             try {
                 $env:OPENBLAS_NUM_THREADS='1'
                 Start-Process -FilePath $python -ArgumentList (@('-u','-X','utf8')+@($compactCommand)) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/compact-recruit-$stamp.out" -RedirectStandardError "$runDir/compact-recruit-$stamp.err"
+                $auxFree=$false
             } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
         }
     }
-    if (-not $sequenceFitJobs.Count -and (Test-Path "$sequenceImproveDir/protocol.json") -and -not (Test-Path "$sequenceImproveDir/held.json") -and (Test-Path "$consequenceDir/held.json") -and (Test-Path "$legacyCalDir/results.json") -and $commitGiB -ge 7.5) {
+    if ($auxFree -and (Test-Path "$sequenceImproveDir/protocol.json") -and -not (Test-Path "$sequenceImproveDir/held.json") -and $commitGiB -ge 7.5) {
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpu -and $cpu -lt 75 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4) {
             $priorBlas = $env:OPENBLAS_NUM_THREADS
             try {
                 $env:OPENBLAS_NUM_THREADS = '1'
                 Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/learn_sequential_recruit37.py','fit') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/sequential-recruit-fit-$stamp.out" -RedirectStandardError "$runDir/sequential-recruit-fit-$stamp.err"
+                $auxFree=$false
             } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
         }
     }
-    if (-not $consequenceJobs.Count -and (Test-Path "$consequenceDir/training-protocol.json") -and (Test-Path "$consequenceDir/prepared.json") -and -not (Test-Path "$consequenceDir/held.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+    if ($auxFree -and (Test-Path "$consequenceDir/training-protocol.json") -and (Test-Path "$consequenceDir/prepared.json") -and -not (Test-Path "$consequenceDir/held.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpu -and $cpu -lt 68) {
             $oldBlas = $env:OPENBLAS_NUM_THREADS
             try {
                 $env:OPENBLAS_NUM_THREADS='1'
                 Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_consequences37.py','fit') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/consequence-pretrain-$stamp.out" -RedirectStandardError "$runDir/consequence-pretrain-$stamp.err"
+                $auxFree=$false
             } finally {$env:OPENBLAS_NUM_THREADS=$oldBlas}
         }
     }
-    if (-not $legacyCalJobs.Count -and $commitGiB -ge $cpuCommitMinimum -and (Test-Path "$legacyCalDir/build-*.json") -and (Test-Path "$legacyCalDir/protocol.json") -and -not (Test-Path "$legacyCalDir/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+    if ($auxFree -and $commitGiB -ge $cpuCommitMinimum -and (Test-Path "$legacyCalDir/build-*.json") -and (Test-Path "$legacyCalDir/protocol.json") -and -not (Test-Path "$legacyCalDir/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpu -and $cpu -lt 68) {
             Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/calibrate_legacy_observer37.py','run') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/legacy-calibration-$stamp.out" -RedirectStandardError "$runDir/legacy-calibration-$stamp.err"
+            $auxFree=$false
         }
     }
-    if (-not $centralJobs.Count -and (Test-Path "$centralDir/protocol.json") -and -not (Test-Path "$centralDir/results.json") -and (Test-Path "$legacyCalDir/results.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+    if ($auxFree -and (Test-Path "$centralDir/protocol.json") -and -not (Test-Path "$centralDir/results.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpu -and $cpu -lt 70) {
             $oldBlas = $env:OPENBLAS_NUM_THREADS
@@ -432,17 +437,6 @@ if ($Action -in 'resume','tick') {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/qualify_survival_splitting37.py','run') 'survival-splitting'
         }
     }
-    if ($waveCapacity.Available -gt 0 -and -not $asymmetricJobs.Count -and (Test-Path "$asymmetricDir/protocol.json")) {
-        $decision = if (Test-Path "$asymmetricDir/normal/results.json") {Get-Content -Raw "$asymmetricDir/normal/results.json" | ConvertFrom-Json}
-        $command = if (-not $decision) {'scripts/train_asymmetric_baseline37.py','train'}
-            elseif ($decision.qualifies -and -not (Test-Path "$(Split-Path $ledgerDir)/validation-development/locked-asymmetric-v1/results.json")) {'scripts/evaluate_asymmetric_baseline37.py'}
-        if ($command -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.8) {
-            $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
-            if ($gpu.Count -and [int]$gpu[0] -ge 3500) {
-                Start-NativeResearchWorker (@('-u','-X','utf8') + @($command)) 'asymmetric-baseline'
-            }
-        }
-    }
     if (-not $sequenceEvalJobs.Count -and (Test-Path "$sequenceImproveDir/normal/protocol.json") -and (Test-Path "$sequenceImproveDir/held.json") -and -not (Test-Path "$sequenceImproveDir/normal/results.json") -and -not (Test-Path "$sequenceImproveDir/normal/skipped.json")) {
         if ((Get-Content -Raw "$sequenceImproveDir/held.json" | ConvertFrom-Json).qualifies) {
             $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
@@ -452,6 +446,17 @@ if ($Action -in 'resume','tick') {
         } elseif ($commitGiB -ge 6.5) {
             & $python -X utf8 scripts/evaluate_sequential_recruit37.py run
             if ($LASTEXITCODE -ne 0) {throw 'Could not record the sequential gate decision'}
+        }
+    }
+    if ($waveCapacity.Available -gt 0 -and -not $asymmetricJobs.Count -and (Test-Path "$asymmetricDir/protocol.json")) {
+        $decision = if (Test-Path "$asymmetricDir/normal/results.json") {Get-Content -Raw "$asymmetricDir/normal/results.json" | ConvertFrom-Json}
+        $command = if (-not $decision) {'scripts/train_asymmetric_baseline37.py','train'}
+            elseif ($decision.qualifies -and -not (Test-Path "$(Split-Path $ledgerDir)/validation-development/locked-asymmetric-v1/results.json")) {'scripts/evaluate_asymmetric_baseline37.py'}
+        if ($command -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.8) {
+            $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+            if ($gpu.Count -and [int]$gpu[0] -ge 3500) {
+                Start-NativeResearchWorker (@('-u','-X','utf8') + @($command)) 'asymmetric-baseline'
+            }
         }
     }
     if (-not $survivalCreditJobs.Count -and (Test-Path "$survivalCreditDir/protocol.json") -and -not (Test-Path "$survivalCreditDir/normal/results.json")) {

@@ -13,7 +13,7 @@ try {
         if (Test-Path "$logs/pause.requested") { break }
         $failed = Get-ChildItem $logs -Filter '*.err' -File | Where-Object {
             $_.LastWriteTimeUtc -ge $since -and $_.Length -gt 0 -and
-            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|midgame_stopping37|menu_purchase_currency37|postpaid_targets37|lobby_specialists37|postpayment_credit37|mature_continuation37|postpayment_ppo37|corrected-normal|corrected-ordinary' -and
+            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|midgame_stopping37|menu_purchase_currency37|postpaid_targets37|lobby_specialists37|postpayment_credit37|mature_continuation37|postpayment_ppo37|purchase_horizon37|corrected-normal|corrected-ordinary' -and
             (Select-String -LiteralPath $_.FullName -SimpleMatch 'Traceback (most recent call last)' -Quiet)
         } | Select-Object -First 1
         if ($failed) { throw "Worker failed. Inspect $($failed.FullName) before restarting the queue watcher." }
@@ -36,7 +36,8 @@ try {
             (Test-Path "$root/$_/protocol.json") -and -not (Test-Path "$root/$_/results.json")
         })
         $paidPpoDone = -not (Test-Path "$root/postpayment-ppo-v1/protocol.json") -or (Test-Path "$root/postpayment-ppo-v1/development/results.json")
-        if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and $postpaidDone -and $newContinuationsDone -and $paidPpoDone -and
+        $purchaseHorizonDone = -not (Test-Path "$root/purchase-horizon-v1/protocol.json") -or (Test-Path "$root/purchase-horizon-v1/results.json")
+        if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and $postpaidDone -and $newContinuationsDone -and $paidPpoDone -and $purchaseHorizonDone -and
             (Test-Path "$root/lobby-specialists-v1/development/results.json") -and
             (Test-Path "$root/native-option-values-v1/development/results.json") -and
             (Test-Path "$root/reverse-recruit-v1/development/results.json")) { break }

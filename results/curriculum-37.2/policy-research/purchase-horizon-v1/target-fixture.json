@@ -1,0 +1,40 @@
+{
+  "code": "3f6ebb0d38f4d8dc7174991d35e8243d9a48e851d49ffb4c91c96e9a7649fe6b",
+  "by_seed": {
+    "19001": {
+      "checked": 127,
+      "counts": {
+        "roots": 32,
+        "regular_positive_minion_buys": 435,
+        "already_visible_in_inventory": 202,
+        "absent": 53,
+        "present": 64,
+        "later_eligible_same_turn": 54,
+        "endpoint_unobserved": 10,
+        "no_distinct_legal_same_price": 52
+      },
+      "quadrilateral_error": [
+        1.4901161193847656e-08,
+        0.00014941394329071045
+      ]
+    },
+    "29003": {
+      "checked": 150,
+      "counts": {
+        "roots": 32,
+        "regular_positive_minion_buys": 396,
+        "present": 63,
+        "already_visible_in_inventory": 145,
+        "absent": 72,
+        "later_eligible_same_turn": 82,
+        "endpoint_unobserved": 15,
+        "no_distinct_legal_same_price": 19
+      },
+      "quadrilateral_error": [
+        2.9802322387695312e-08,
+        1.4193356037139893e-05
+      ]
+    }
+  },
+  "scope": "One fitting block per seed. Resolve raw native action indices, public item, same-lane T+2 classification and allied body units independently. Four synthetic state/card crosses check true contextual dependence; the additive control has zero cross contrast. No held inputs or new games."
+}

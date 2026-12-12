@@ -1,0 +1,786 @@
+{
+  "design": "6d3b307558d54ccbda1a1b006e6533b8b860625bd2f5b4e9721cfe32f3e8f2e7",
+  "code": "d1ed3dc935d035109759ef4636a37df724a0a95f5e54330bf781338c39cdce11",
+  "scope": "Post hoc decomposition of the already exposed 512 ordinary development starts per seed. The two strata use whether the baseline actually exhausted 50 actions with >=3 gold in the whole game, not information available at the first changed action. No causal mediation, extra simulations or ranking of new actors. Examples are the first encountered changed pair in each outcome group in sorted block/lane order. Action codes are the native 245-action layout.",
+  "seeds": {
+    "19001": {
+      "n": 512,
+      "changed": 498,
+      "unchanged": 14,
+      "first_differences": [
+        {
+          "original": 2,
+          "new": 0,
+          "openings": 229
+        },
+        {
+          "original": 2,
+          "new": 1,
+          "openings": 91
+        },
+        {
+          "original": 7,
+          "new": 30,
+          "openings": 32
+        },
+        {
+          "original": 2,
+          "new": 197,
+          "openings": 18
+        },
+        {
+          "original": 7,
+          "new": 32,
+          "openings": 17
+        },
+        {
+          "original": 7,
+          "new": 31,
+          "openings": 15
+        },
+        {
+          "original": 2,
+          "new": 21,
+          "openings": 12
+        },
+        {
+          "original": 2,
+          "new": 20,
+          "openings": 10
+        },
+        {
+          "original": 46,
+          "new": 54,
+          "openings": 8
+        },
+        {
+          "original": 2,
+          "new": 19,
+          "openings": 7
+        },
+        {
+          "original": 2,
+          "new": 198,
+          "openings": 7
+        },
+        {
+          "original": 2,
+          "new": 18,
+          "openings": 4
+        },
+        {
+          "original": 4,
+          "new": 1,
+          "openings": 4
+        },
+        {
+          "original": 2,
+          "new": 17,
+          "openings": 4
+        },
+        {
+          "original": 2,
+          "new": 22,
+          "openings": 4
+        },
+        {
+          "original": 2,
+          "new": 11,
+          "openings": 4
+        },
+        {
+          "original": 2,
+          "new": 9,
+          "openings": 3
+        },
+        {
+          "original": 2,
+          "new": 10,
+          "openings": 3
+        },
+        {
+          "original": 4,
+          "new": 11,
+          "openings": 2
+        },
+        {
+          "original": 2,
+          "new": 3,
+          "openings": 2
+        },
+        {
+          "original": 4,
+          "new": 10,
+          "openings": 2
+        },
+        {
+          "original": 2,
+          "new": 16,
+          "openings": 2
+        },
+        {
+          "original": 2,
+          "new": 223,
+          "openings": 2
+        },
+        {
+          "original": 7,
+          "new": 33,
+          "openings": 2
+        },
+        {
+          "original": 2,
+          "new": 210,
+          "openings": 2
+        },
+        {
+          "original": 2,
+          "new": 224,
+          "openings": 2
+        },
+        {
+          "original": 4,
+          "new": 8,
+          "openings": 1
+        },
+        {
+          "original": 26,
+          "new": 11,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 230,
+          "openings": 1
+        },
+        {
+          "original": 27,
+          "new": 5,
+          "openings": 1
+        },
+        {
+          "original": 4,
+          "new": 197,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 199,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 240,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 142,
+          "openings": 1
+        },
+        {
+          "original": 25,
+          "new": 11,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 217,
+          "openings": 1
+        }
+      ],
+      "funded_cap_pairs": [
+        {
+          "original": false,
+          "new": false,
+          "count": 440
+        },
+        {
+          "original": true,
+          "new": false,
+          "count": 64
+        },
+        {
+          "original": true,
+          "new": true,
+          "count": 8
+        }
+      ],
+      "rank_by_original_funded_cap": [
+        {
+          "original_funded": false,
+          "n": 440,
+          "total_rank_gain": 8,
+          "mean_rank_gain": 0.01818181818181818,
+          "gain_contribution_per_all_512": 0.015625,
+          "improved": 47,
+          "worsened": 36
+        },
+        {
+          "original_funded": true,
+          "n": 72,
+          "total_rank_gain": 45,
+          "mean_rank_gain": 0.625,
+          "gain_contribution_per_all_512": 0.087890625,
+          "improved": 35,
+          "worsened": 20
+        }
+      ],
+      "examples": {
+        "worsened": {
+          "native_seed": 6661669244922236790,
+          "block": "891735037",
+          "lane": 0,
+          "first_changed_decision_zero_based": 15,
+          "original_action": 2,
+          "new_action": 0,
+          "actions_before": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_next": [
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "new_next": [
+            0,
+            12,
+            46,
+            30,
+            9
+          ],
+          "original_rank": 4,
+          "new_rank": 7,
+          "original_paid": [],
+          "new_paid": [],
+          "original_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\19001\\clone\\891735037.json.gz",
+            "sha256": "f9ddaec0df4073947c0faf633917fae0a899feff969f24b0a72b6bc9eb3ed983",
+            "n": 32,
+            "cost": {
+              "physical_steps": 7855,
+              "batches": 390,
+              "origins": 32
+            }
+          },
+          "candidate_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\19001\\departure\\891735037.json.gz",
+            "sha256": "be55de109880df1f08cfd49c8e6edb1d141016477ce367545796750c166957a5",
+            "n": 32,
+            "cost": {
+              "physical_steps": 7221,
+              "batches": 378,
+              "origins": 32
+            }
+          }
+        },
+        "improved": {
+          "native_seed": 11691808179517717223,
+          "block": "891735037",
+          "lane": 1,
+          "first_changed_decision_zero_based": 12,
+          "original_action": 7,
+          "new_action": 32,
+          "actions_before": [
+            7,
+            46,
+            7,
+            46
+          ],
+          "original_next": [
+            7,
+            46,
+            7,
+            46,
+            7
+          ],
+          "new_next": [
+            32,
+            8,
+            46,
+            0,
+            9
+          ],
+          "original_rank": 8,
+          "new_rank": 4,
+          "original_paid": [],
+          "new_paid": [
+            {
+              "turn": 10,
+              "from_tier": 2,
+              "price": 7,
+              "decision": 197
+            },
+            {
+              "turn": 12,
+              "from_tier": 3,
+              "price": 6,
+              "decision": 226
+            }
+          ],
+          "original_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\19001\\clone\\891735037.json.gz",
+            "sha256": "f9ddaec0df4073947c0faf633917fae0a899feff969f24b0a72b6bc9eb3ed983",
+            "n": 32,
+            "cost": {
+              "physical_steps": 7855,
+              "batches": 390,
+              "origins": 32
+            }
+          },
+          "candidate_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\19001\\departure\\891735037.json.gz",
+            "sha256": "be55de109880df1f08cfd49c8e6edb1d141016477ce367545796750c166957a5",
+            "n": 32,
+            "cost": {
+              "physical_steps": 7221,
+              "batches": 378,
+              "origins": 32
+            }
+          }
+        },
+        "tied_changed": {
+          "native_seed": 7190145940415818676,
+          "block": "891735037",
+          "lane": 4,
+          "first_changed_decision_zero_based": 7,
+          "original_action": 2,
+          "new_action": 1,
+          "actions_before": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_next": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "new_next": [
+            1,
+            11,
+            46,
+            7,
+            46
+          ],
+          "original_rank": 5,
+          "new_rank": 5,
+          "original_paid": [],
+          "new_paid": [],
+          "original_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\19001\\clone\\891735037.json.gz",
+            "sha256": "f9ddaec0df4073947c0faf633917fae0a899feff969f24b0a72b6bc9eb3ed983",
+            "n": 32,
+            "cost": {
+              "physical_steps": 7855,
+              "batches": 390,
+              "origins": 32
+            }
+          },
+          "candidate_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\19001\\departure\\891735037.json.gz",
+            "sha256": "be55de109880df1f08cfd49c8e6edb1d141016477ce367545796750c166957a5",
+            "n": 32,
+            "cost": {
+              "physical_steps": 7221,
+              "batches": 378,
+              "origins": 32
+            }
+          }
+        }
+      }
+    },
+    "29003": {
+      "n": 512,
+      "changed": 460,
+      "unchanged": 52,
+      "first_differences": [
+        {
+          "original": 2,
+          "new": 0,
+          "openings": 340
+        },
+        {
+          "original": 2,
+          "new": 197,
+          "openings": 29
+        },
+        {
+          "original": 7,
+          "new": 31,
+          "openings": 22
+        },
+        {
+          "original": 7,
+          "new": 30,
+          "openings": 21
+        },
+        {
+          "original": 7,
+          "new": 32,
+          "openings": 16
+        },
+        {
+          "original": 46,
+          "new": 54,
+          "openings": 9
+        },
+        {
+          "original": 4,
+          "new": 1,
+          "openings": 4
+        },
+        {
+          "original": 2,
+          "new": 1,
+          "openings": 3
+        },
+        {
+          "original": 2,
+          "new": 19,
+          "openings": 2
+        },
+        {
+          "original": 7,
+          "new": 33,
+          "openings": 2
+        },
+        {
+          "original": 2,
+          "new": 22,
+          "openings": 2
+        },
+        {
+          "original": 29,
+          "new": 0,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 207,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 21,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 218,
+          "openings": 1
+        },
+        {
+          "original": 4,
+          "new": 10,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 226,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 16,
+          "openings": 1
+        },
+        {
+          "original": 4,
+          "new": 9,
+          "openings": 1
+        },
+        {
+          "original": 2,
+          "new": 17,
+          "openings": 1
+        },
+        {
+          "original": 27,
+          "new": 17,
+          "openings": 1
+        }
+      ],
+      "funded_cap_pairs": [
+        {
+          "original": false,
+          "new": false,
+          "count": 446
+        },
+        {
+          "original": false,
+          "new": true,
+          "count": 1
+        },
+        {
+          "original": true,
+          "new": false,
+          "count": 57
+        },
+        {
+          "original": true,
+          "new": true,
+          "count": 8
+        }
+      ],
+      "rank_by_original_funded_cap": [
+        {
+          "original_funded": false,
+          "n": 447,
+          "total_rank_gain": 9,
+          "mean_rank_gain": 0.020134228187919462,
+          "gain_contribution_per_all_512": 0.017578125,
+          "improved": 27,
+          "worsened": 29
+        },
+        {
+          "original_funded": true,
+          "n": 65,
+          "total_rank_gain": 57,
+          "mean_rank_gain": 0.8769230769230769,
+          "gain_contribution_per_all_512": 0.111328125,
+          "improved": 32,
+          "worsened": 10
+        }
+      ],
+      "examples": {
+        "improved": {
+          "native_seed": 6661669244922236790,
+          "block": "891735037",
+          "lane": 0,
+          "first_changed_decision_zero_based": 28,
+          "original_action": 2,
+          "new_action": 197,
+          "actions_before": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_next": [
+            2,
+            2,
+            2,
+            0,
+            8
+          ],
+          "new_next": [
+            197,
+            2,
+            2,
+            2,
+            0
+          ],
+          "original_rank": 7,
+          "new_rank": 4,
+          "original_paid": [
+            {
+              "turn": 10,
+              "from_tier": 2,
+              "price": 3,
+              "decision": 116
+            },
+            {
+              "turn": 11,
+              "from_tier": 3,
+              "price": 7,
+              "decision": 120
+            }
+          ],
+          "new_paid": [
+            {
+              "turn": 11,
+              "from_tier": 2,
+              "price": 5,
+              "decision": 133
+            },
+            {
+              "turn": 12,
+              "from_tier": 3,
+              "price": 7,
+              "decision": 137
+            }
+          ],
+          "original_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\29003\\clone\\891735037.json.gz",
+            "sha256": "f7fb346794663f4806eecce4935d59a6942002d04439e153088cdbe803f62a35",
+            "n": 32,
+            "cost": {
+              "physical_steps": 5392,
+              "batches": 319,
+              "origins": 32
+            }
+          },
+          "candidate_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\29003\\departure\\891735037.json.gz",
+            "sha256": "41f2ab3daba507c29b35799d46fd92d928f51612cad05176e0eb021f04f10470",
+            "n": 32,
+            "cost": {
+              "physical_steps": 4816,
+              "batches": 285,
+              "origins": 32
+            }
+          }
+        },
+        "tied_changed": {
+          "native_seed": 11691808179517717223,
+          "block": "891735037",
+          "lane": 1,
+          "first_changed_decision_zero_based": 12,
+          "original_action": 7,
+          "new_action": 30,
+          "actions_before": [
+            7,
+            46,
+            7,
+            46
+          ],
+          "original_next": [
+            7,
+            46,
+            7,
+            46,
+            7
+          ],
+          "new_next": [
+            30,
+            10,
+            46,
+            0,
+            11
+          ],
+          "original_rank": 6,
+          "new_rank": 6,
+          "original_paid": [
+            {
+              "turn": 10,
+              "from_tier": 2,
+              "price": 6,
+              "decision": 253
+            },
+            {
+              "turn": 11,
+              "from_tier": 3,
+              "price": 7,
+              "decision": 258
+            }
+          ],
+          "new_paid": [
+            {
+              "turn": 10,
+              "from_tier": 2,
+              "price": 4,
+              "decision": 137
+            }
+          ],
+          "original_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\29003\\clone\\891735037.json.gz",
+            "sha256": "f7fb346794663f4806eecce4935d59a6942002d04439e153088cdbe803f62a35",
+            "n": 32,
+            "cost": {
+              "physical_steps": 5392,
+              "batches": 319,
+              "origins": 32
+            }
+          },
+          "candidate_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\29003\\departure\\891735037.json.gz",
+            "sha256": "41f2ab3daba507c29b35799d46fd92d928f51612cad05176e0eb021f04f10470",
+            "n": 32,
+            "cost": {
+              "physical_steps": 4816,
+              "batches": 285,
+              "origins": 32
+            }
+          }
+        },
+        "worsened": {
+          "native_seed": 8832205875594104856,
+          "block": "891735037",
+          "lane": 10,
+          "first_changed_decision_zero_based": 8,
+          "original_action": 7,
+          "new_action": 32,
+          "actions_before": [
+            7,
+            4,
+            7,
+            4
+          ],
+          "original_next": [
+            7,
+            4,
+            7,
+            4,
+            7
+          ],
+          "new_next": [
+            32,
+            1,
+            11,
+            46,
+            30
+          ],
+          "original_rank": 5,
+          "new_rank": 7,
+          "original_paid": [
+            {
+              "turn": 9,
+              "from_tier": 2,
+              "price": 6,
+              "decision": 143
+            },
+            {
+              "turn": 10,
+              "from_tier": 3,
+              "price": 7,
+              "decision": 149
+            },
+            {
+              "turn": 11,
+              "from_tier": 4,
+              "price": 10,
+              "decision": 153
+            }
+          ],
+          "new_paid": [
+            {
+              "turn": 11,
+              "from_tier": 2,
+              "price": 5,
+              "decision": 130
+            }
+          ],
+          "original_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\29003\\clone\\891735037.json.gz",
+            "sha256": "f7fb346794663f4806eecce4935d59a6942002d04439e153088cdbe803f62a35",
+            "n": 32,
+            "cost": {
+              "physical_steps": 5392,
+              "batches": 319,
+              "origins": 32
+            }
+          },
+          "candidate_trajectory": {
+            "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\development\\29003\\departure\\891735037.json.gz",
+            "sha256": "41f2ab3daba507c29b35799d46fd92d928f51612cad05176e0eb021f04f10470",
+            "n": 32,
+            "cost": {
+              "physical_steps": 4816,
+              "batches": 285,
+              "origins": 32
+            }
+          }
+        }
+      }
+    }
+  }
+}

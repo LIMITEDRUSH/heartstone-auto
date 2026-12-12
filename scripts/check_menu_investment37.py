@@ -11,10 +11,11 @@ torch,L=fit.torch,fit.L
 OUT=fit.OUT/"investment"
 KEYS=tuple(951735037+64*i for i in range(16))
 ROLES=("natural","delay","advance","postpaid_clone")
+ORIGINAL_CODE="d2ae0ca5be53471b0651791a577724651c1e8f2c6960b2fd25969519d4c1819e"
 
 
 def register():
-    store.freeze(OUT/"protocol.json",dict(code=r.train.sha(Path(__file__)),development=r.train.sha(exam.OUT/"results.json"),
+    store.freeze(OUT/"protocol.json",dict(code=ORIGINAL_CODE,development=r.train.sha(exam.OUT/"results.json"),
         weights=mix.read(fit.OUT/"locked.json"),keys=KEYS,roles=ROLES,sources=185,complete_openings=512,
         test="Use new normal full-native development lobbies only after both learned departure policies satisfy the "
              "original-parent rank entrance. No future evidence available to the actor. Test the actual updated "
@@ -39,16 +40,32 @@ def register():
                   "bound >0 for each, using Bonferroni 98.333% two-sided intervals for the three joint means. "
                   "Normal first/paid rates alone do not identify timing. This is a development diagnosis of "
                   "these specific alternatives and cannot open the sealed set."))
+    store.freeze(OUT/"inference-amendment.json",dict(original=ORIGINAL_CODE,code=r.train.sha(Path(__file__)),
+        original_protocol=r.train.sha(OUT/"protocol.json"),prior_exposure="Two completed natural-only 19001 "
+        "blocks; third block stopped on the live natural-action parity assertion before producing a terminal "
+        "archive. No completed intervention arm or paired effect. Preserve old receipts and verify the first "
+        "two blocks' natural action/source/rank identities upon replay.",
+        repair="Fixed width 32 can break a greedy near-tie differently from the locked deployed variable-width "
+               "policy. Use actual unpadded deployed inference on the natural arm throughout and log every "
+               "elective public input hash, selected action, best legal nonpayment and unmodified clone choice. "
+               "Until the first real treatment difference, verify the same original visible inputs and replay "
+               "the actual baseline choices or their exact recorded same-menu alternative; reject a discrepancy "
+               "exceeding .0001 in current score. After divergence both weights use ordinary unpadded inference "
+               "and only the originally specified intervention. Record any numerical alignment before treatment "
+               "and any width-32 flip on the natural arm. Same lobbies, models, alternatives, timing and statistics."))
 
 
 class Policy(exam.MenuPolicy):
-    def __init__(self,clone,head,role):
+    def __init__(self,clone,head,role,reference):
         super().__init__(clone,head)
         self.role=role
         self.indices=np.zeros(32,int)
         self.paid=[None]*32
         self.buy=[None]*32
         self.edits=[[] for _ in range(32)]
+        self.reference=reference
+        self.menus_logged=[[] for _ in range(32)]
+        self.numerical=[[] for _ in range(32)]
 
     def bind(self,orig,env,seats,live):
         obs,own,moves=super().bind(orig,env,seats,live)
@@ -56,24 +73,43 @@ class Policy(exam.MenuPolicy):
         return obs,own,moves
 
     def forward(self,f,ids,mask,hero):
-        # Fixed width for the otherwise unchanged frozen clone, even when other lanes die early.
         z=super().forward(f,ids,mask,hero)
         if self.role=="natural":
-            raw=self.clone.model(f,ids,mask,hero)
             seen=np.zeros((len(f),L.N_ACTIONS),np.uint8)
             for j,counts in enumerate(self.previous):
                 for a,n in counts.items(): seen[j,a]=n
             ctx=np.stack([fit.context(row.numpy()) for row in f])
-            exact=self.head(raw,torch.from_numpy(seen),torch.from_numpy(ctx))
-            if not torch.equal(z.argmax(1),exact.argmax(1)):
-                raise ValueError("Standard-width natural action differs from deployed greedy policy")
+            ix32=torch.arange(32).clamp(max=len(f)-1)
+            padded=self.clone.model(*(v[ix32] for v in (f,ids,mask,hero)))[:len(f)]
+            width32=self.head(padded,torch.from_numpy(seen),torch.from_numpy(ctx)).argmax(1)
         result=z.clone()
         shops=f[:,slice(*L.F["shop"])].reshape(len(f),L.N_SHOP,L.ITEM_F)
         for j,slot in enumerate(self.slots):
             h=slot//8
             turn=self.turns[h]
             ix=int(self.indices[h])
-            normal=int(z[j].argmax())
+            local=int(z[j].argmax())
+            normal=local
+            scores=z[j].clone()
+            scores[L.A_UPGRADE]=-torch.inf
+            other=int(scores.argmax())
+            bare=int(self.clone.last[j].argmax())
+            if self.role=="natural" or not self.edits[h]:
+                sig=fit.signature(f[j].numpy(),ids[j].numpy(),np.packbits(mask[j].numpy()),hero[j].numpy()).hex()
+                if self.role=="natural":
+                    self.menus_logged[h].append([ix,sig,normal,other,bare])
+                    if local!=int(width32[j]):
+                        self.numerical[h].append([ix,local,int(width32[j]),float(z[j,local]-z[j,width32[j]])])
+                else:
+                    menu=self.reference[h].get(ix)
+                    if menu is None or menu[1]!=sig: raise ValueError("Unmatched public menu before intervention")
+                    normal,alt,old_bare=menu[2:]
+                    if normal!=local:
+                        self.numerical[h].append([ix,local,normal,float(z[j,local]-z[j,normal])])
+                    if max(float(z[j,local]-z[j,normal]),float(scores[other]-scores[alt]),
+                           float(self.clone.last[j,bare]-self.clone.last[j,old_bare]))>.0001:
+                        raise ValueError("Pre-intervention score discrepancy exceeds numerical tolerance")
+                    other,bare=alt,old_bare
             fee=round(10*float(f[j,11]))
             gold=round(10*float(f[j,7]))
             tier=round(6*float(f[j,10]))
@@ -88,17 +124,16 @@ class Policy(exam.MenuPolicy):
                     self.buy[h]=dict(at=ix,turn=turn,fee=fee,tier=tier,gold=gold,action=normal,price=price)
             selected=normal
             if self.role=="delay" and self.paid[h] and turn==self.paid[h]["turn"] and can and normal==L.A_UPGRADE:
-                scores=z[j].clone()
-                scores[L.A_UPGRADE]=-torch.inf
-                selected=int(scores.argmax())
+                selected=other
             elif self.role=="advance" and self.buy[h] and ix==self.buy[h]["at"]:
                 selected=L.A_UPGRADE
             elif self.role=="postpaid_clone" and was_paid and turn<=was_paid["turn"]+1:
-                selected=int(self.clone.last[j].argmax())
+                selected=bare
             if selected!=normal:
                 if not mask[j,selected]:raise ValueError("Illegal counterfactual decision")
-                result[j,selected]=result[j].max()+5
                 self.edits[h].append(dict(at=ix,turn=turn,natural=normal,executed=selected))
+            if selected!=local:
+                result[j,selected]=result[j].max()+5
         return result
 
     def advance(self,orig,env,live,moves,obs):
@@ -106,27 +141,26 @@ class Policy(exam.MenuPolicy):
         return super().advance(orig,env,live,moves,obs)
 
 
-class Padded(torch.nn.Module):
+class CloneLogits(torch.nn.Module):
     def __init__(self,clone):
         super().__init__()
         self.model=clone
 
     def forward(self,*inputs):
-        n=len(inputs[0])
-        ix=torch.arange(32).clamp(max=n-1)
-        self.last=self.model(*(v[ix] for v in inputs))[:n]
+        self.last=self.model(*inputs)
         return self.last
 
 
-def play(field,cat,clone,head,key,s,role):
-    ctl=Policy(Padded(clone),head,role)
+def play(field,cat,clone,head,key,s,role,reference):
+    ctl=Policy(CloneLogits(clone),head,role,reference)
     with exam.assess.pay.track_deployments(cat) as units,exam.assess.assess.count_native_caps() as caps:
         with patch.object(c,"observation",partial(ctl.bind,c.observation)),patch.object(c,"step",partial(ctl.advance,c.step)):
             rows,cost,_=base.play(order.study.engine,field,ctl,key,32,False,s)
     for h,(g,u,cap) in enumerate(zip(rows,units,caps,strict=True)):
         if len(g["actions"])!=ctl.indices[h]:raise ValueError("Wrong action trace length")
         g.update(natural_paid=ctl.paid[h],alternative_buy=ctl.buy[h],edits=ctl.edits[h],
-                 acquisitions=list(u.values()),cap_closes=cap)
+                 numerical=ctl.numerical[h],acquisitions=list(u.values()),cap_closes=cap)
+        if role=="natural":g["verified_menus"]=ctl.menus_logged[h]
     return rows,cost
 
 
@@ -142,7 +176,11 @@ def score(runs):
     absolute,paired,pooled={}, {}, {role:[] for role in ROLES[1:]}
     gates={}
     for s in fit.SEEDS:
-        for role in ROLES: absolute[f"{s}/{role}"]=exam.assess.summarize(runs[s,role])
+        for role in ROLES:
+            metric=exam.assess.summarize(runs[s,role])
+            counts=[len(g["numerical"]) for g in sum(runs[s,role],[])]
+            metric.update(numerical_decisions=sum(counts),numerical_openings=sum(n>0 for n in counts))
+            absolute[f"{s}/{role}"]=metric
         natural=sum(runs[s,"natural"],[])
         for role in ROLES[1:]:
             changed,delta,eligible=[],[],[]
@@ -183,12 +221,20 @@ def run():
         fit.restore(s,"departure",fit.EPOCHS,head)
         for role in ROLES:
             blocks=runs[s,role]=[]
-            for k in KEYS:
+            for b,k in enumerate(KEYS):
                 if base.paused():return
-                ref=OUT/str(s)/role/f"{k}.json"
-                path=fit.RUN/"investment"/str(s)/role/f"{k}.json.gz"
+                ref=OUT/"exact-inference"/str(s)/role/f"{k}.json"
+                path=fit.RUN/"investment"/"exact-inference"/str(s)/role/f"{k}.json.gz"
                 if not ref.exists():
-                    rows,cost=play(field,cat,clone,head,k,s,role)
+                    reference=None if role=="natural" else [{v[0]:v for v in g["verified_menus"]} for g in runs[s,"natural"][b]]
+                    rows,cost=play(field,cat,clone,head,k,s,role,reference)
+                    old=OUT/str(s)/role/f"{k}.json"
+                    if old.exists():
+                        reference_path=Path(mix.read(old)["path"])
+                        fit.offline.checked(reference_path,mix.read(old)["sha256"])
+                        for a,oldrow in zip(rows,c.read_gz(reference_path)["rows"],strict=True):
+                            if any(a[key]!=oldrow[key] for key in ("actions","placement","sources","native_seed")):
+                                raise ValueError("Previously verified natural block did not reproduce")
                     sha=c.gzip_write(path,dict(rows=rows,cost=cost))
                     store.freeze(ref,dict(path=str(path),sha256=sha,cost=cost))
                 fit.offline.checked(path,mix.read(ref)["sha256"])

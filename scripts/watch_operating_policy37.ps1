@@ -1,0 +1,37 @@
+# Drive the existing resource-aware queue across worker exits on this machine.
+[CmdletBinding()]
+param()
+$ErrorActionPreference = 'Stop'
+$root = Join-Path (Split-Path $PSScriptRoot) 'results/curriculum-37.2/policy-research'
+$logs = 'E:/TavernGym-runs/policy-research/buy-head-v1'
+$mutex = [Threading.Mutex]::new($false, 'Local\TavernGym37ResearchQueueWatch')
+try {
+    try { $owns = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $owns = $true }
+    if (-not $owns) { return }
+    $since = [DateTime]::UtcNow
+    while ($true) {
+        if (Test-Path "$logs/pause.requested") { break }
+        $failed = Get-ChildItem $logs -Filter '*.err' -File | Where-Object {
+            $_.LastWriteTimeUtc -ge $since -and $_.Length -gt 0 -and
+            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|corrected-normal|corrected-ordinary' -and
+            (Select-String -LiteralPath $_.FullName -SimpleMatch 'Traceback (most recent call last)' -Quiet)
+        } | Select-Object -First 1
+        if ($failed) { throw "Worker failed. Inspect $($failed.FullName) before restarting the queue watcher." }
+        $menu = "$root/native-menu-exits-v1"
+        $parents = "$menu/transfer/parents/results.json"
+        $transferDone = (Test-Path "$menu/transfer/validation/results.json") -or (Test-Path "$menu/transfer/validation/skipped.json")
+        $attributionDone = (Test-Path $parents) -and (
+            -not (Get-Content -Raw $parents | ConvertFrom-Json).entry -or (Test-Path "$menu/investment/results.json"))
+        $ordinary = "$root/reflector-rules-v2/runs/ordinary"
+        $ordinaryDone = (Test-Path "$ordinary/dev-1536/results.json") -and (
+            -not (Get-Content "$ordinary/dev-1536/results.json" -Raw | ConvertFrom-Json).qualifies -or (Test-Path "$ordinary/fresh/results.json"))
+        if ($transferDone -and $attributionDone -and $ordinaryDone -and
+            (Test-Path "$root/native-option-values-v1/development/results.json") -and
+            (Test-Path "$root/reverse-recruit-v1/development/results.json")) { break }
+        & "$PSScriptRoot/operating_policy37.ps1" tick
+        Start-Sleep -Seconds 30
+    }
+} finally {
+    if ($owns) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
+}

@@ -1,0 +1,84 @@
+{
+  "code": "5d72ea354c562d5b46af6bdfe3133be3234fec9722c87a67de4b022e6cbf5fea",
+  "source": "bf1b128f397069312d11d3ddfaa8f018044f15f4f974046c96ad196ae3fc53e7",
+  "prefix_evidence": "550cc0e0e63d28e4c9c31d1437ec2ee6bad168816ecf956c63e8c42710eaa5d4",
+  "visible_card_indices": {
+    "BG37_Giant_306": [
+      4279,
+      4280
+    ],
+    "BG34_PreMadeChamp_022": [
+      2507,
+      2508
+    ]
+  },
+  "prefixes": {
+    "19001": {
+      "winner": {
+        "assigned": 28,
+        "reached": 28,
+        "BG37_Giant_306": 16,
+        "BG34_PreMadeChamp_022": 20,
+        "both": 12
+      },
+      "sibling": {
+        "assigned": 28,
+        "reached": 27,
+        "BG37_Giant_306": 9,
+        "BG34_PreMadeChamp_022": 11,
+        "both": 6
+      }
+    },
+    "29003": {
+      "winner": {
+        "assigned": 26,
+        "reached": 26,
+        "BG37_Giant_306": 12,
+        "BG34_PreMadeChamp_022": 12,
+        "both": 6
+      },
+      "sibling": {
+        "assigned": 26,
+        "reached": 21,
+        "BG37_Giant_306": 3,
+        "BG34_PreMadeChamp_022": 3,
+        "both": 1
+      }
+    }
+  },
+  "elective_offers": {
+    "19001": {
+      "BG37_Giant_306": {
+        "all_fitting_openings": 3584,
+        "offered": 728,
+        "took_first_offer": 714,
+        "took_ever": 714,
+        "same_card_visible_on_board_after_take": 710
+      },
+      "BG34_PreMadeChamp_022": {
+        "all_fitting_openings": 3584,
+        "offered": 442,
+        "took_first_offer": 440,
+        "took_ever": 440,
+        "same_card_visible_on_board_after_take": 436
+      }
+    },
+    "29003": {
+      "BG37_Giant_306": {
+        "all_fitting_openings": 3584,
+        "offered": 757,
+        "took_first_offer": 757,
+        "took_ever": 757,
+        "same_card_visible_on_board_after_take": 754
+      },
+      "BG34_PreMadeChamp_022": {
+        "all_fitting_openings": 3584,
+        "offered": 442,
+        "took_first_offer": 424,
+        "took_ever": 442,
+        "same_card_visible_on_board_after_take": 429
+      }
+    }
+  },
+  "scope": "Exploratory. These two cards were selected after inspecting the existing 54 first-discordant opening pairs; their presence in the T11 board is not a causal card payoff. Prefix denominators include non-survivors with reached listed separately. The second panel uses every ordinary/sustained stochastic fitting trajectory in the existing offline corpus (earlier eight fitting blocks already inspected). Count exact public, legal selectable choices and the learner's actual acceptance. Card identity later visible on own board is not an entity-level causal follow-through. These counts describe these behavior policies, not a guarantee about any new learned actor, all acquisition routes or late-game strength. No new simulations, protected sources, action labels or phase-gate changes."
+}

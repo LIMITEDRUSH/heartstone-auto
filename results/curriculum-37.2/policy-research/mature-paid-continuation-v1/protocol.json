@@ -1,0 +1,105 @@
+{
+  "code": "adec812382b02b4cdb72d86e9ce3cf80f0ce440e2373a3030b6b9134d6786b75",
+  "donor_locks": {
+    "768": {
+      "19001-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\19001\\update-0768.pt",
+        "sha256": "add65d4d0808f583e6f33d5f79e39219176dc966ef671d9f0c8c0db7faba9c31"
+      },
+      "29003-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\29003\\update-0768.pt",
+        "sha256": "bc94a905ed64e67c6d19526162cef1c5845f7da2af4d3a8472360d6a86d3b77e"
+      }
+    },
+    "1536": {
+      "19001-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\19001\\update-1536.pt",
+        "sha256": "ae9d30ad35f2c1561574a7f112bb36aa37e707a4060ebd7ffe6da0d73c073f75"
+      },
+      "29003-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\29003\\update-1536.pt",
+        "sha256": "a4fd2d1c01754bebe5dfe97d85a33592a1ee7dd0a3811bf60a225bafa4020fce"
+      }
+    }
+  },
+  "originals": "d5c8ddfbed9ac2bf3729caff8c3d9bbc1dd658ca3880a860858e55fe3eca578e",
+  "horizon": "f466030bcf1c458f963ab83dc84d457acd2c3b710688677556f9617331267a0d",
+  "limited_transfer": "c03e3643e878d41ab687209ccb338025c66ae39ddeb61547f6c09d5e24015cfc",
+  "menu": {
+    "19001/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\observed\\epoch-06.pt",
+      "sha256": "f34c57e8d42b75881c4f3c84a9c358024cddeec5cb2f80364c1fc94e0fdc1482"
+    },
+    "19001/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\departure\\epoch-06.pt",
+      "sha256": "b43e4f230eb9176d3f5fe78dd885f9ddcdc792c52183ec69382fb0c946e0aec3"
+    },
+    "29003/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\observed\\epoch-06.pt",
+      "sha256": "15ca36a905b134fa844025bcc256737b1acbd46792711597d1a424cc06776372"
+    },
+    "29003/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\departure\\epoch-06.pt",
+      "sha256": "9665caaaea7cf5d4d9b2724bca5467bf2eca6ad3f87a02a93255f98c61ff679c"
+    }
+  },
+  "clones": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\19001\\bc\\epoch-04.pt",
+      "sha256": "9c4da66c48c874a08c2169eda4abf55f4242fe3465a943cb3b2ddbf1ccd5e7bf"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\29003\\bc\\epoch-04.pt",
+      "sha256": "4a0dfc4bd2cd7a989b550a1ba5525d706f0963c8ac1dd386eb45a8e08200288c"
+    }
+  },
+  "native": "74880296a1588459",
+  "bank": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+  "historical_policy_constraints": {
+    "move_cap": 6,
+    "cancel_cap": 2,
+    "no_refreeze": true
+  },
+  "native_rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "blocks": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    41,
+    42
+  ],
+  "collection": "First 32 fitting blocks by original index, 1024 ordinary openings per seed. Unmodified normal baseline is already exposed; reproduce all previously observed moves, acquisitions, opponent streams and ranks. The two new continuation treatments have never been run on these paths. Through the first positive-price elective upgrade replay the original actor's accepted prefix, checking all elective public menu hashes; verify the actual native wallet debit. Never-paying games stay in all arms. After payment, either same-seed 768 or same-seed 1536 controls every remaining eligible native action without lookahead. Their own historical no-refreeze, six move and two cancel policy restrictions start from actual public action counts since the start of the turn, including the prefix. These are operator restrictions only, not native rules. The earlier target router never changed a family or repeated menu; the present teacher qualification directly tests when to spend, refresh, sell, buy, place, upgrade again and end.",
+  "test": "Fixture with full donor control from the first action must reproduce all legal accepted actions, opponents, costed/free upgrades and placements on 32 archived ordinary development games per seed and version. Qualification uses all 1024 assigned normal openings per seed and keeps failed/no-change continuations. Both mature seeds must beat their natural normal actor AND matched earlier operator on mean rank. Each needs >=64 actual changed opening paths and >=16 paid then fielded higher-tier acquisitions. No fewer firsts and top4/eighth protections 2pp vs its natural baseline. Equal-seed gains >=.10 vs natural and >=.05 vs 768, with lower bound >0 in both paired 97.5% opening bootstrap intervals (20000 draws, seeds share sampled openings). No optional stopping, subsetting, or teacher training on null results. This tests a constrained teacher on prior train-library openings only, not independent development or promotion. A pass supports a separate trainable native learner; the cutoff and historical filter are not to be passed off as learner decisions. No 40 or sealed sources, no change to incumbent policy."
+}

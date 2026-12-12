@@ -1,0 +1,35 @@
+{
+  "code": "90b07144c6b3c414b159073e2b5385590db845194a6b4fbef294037232d20205",
+  "evidence": "74f80c48f5845238edda8e59a4c04ce56ed54366bcd650961d069922d7b272a3",
+  "native": "74880296a1588459",
+  "start": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-384.pt",
+      "sha256": "58a21a7c3f1176d039c6c3fe6b506505470c43af2f1419b25ddb73b5c9ab985d"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\29003\\online-384.pt",
+      "sha256": "9f285362589e73d441fa5a750edbc402fe573c565520cf798af5b579d6db3dad"
+    }
+  },
+  "keys": {
+    "19001": 641735037,
+    "29003": 651735037
+  },
+  "updates": 96,
+  "normal_keys": [
+    661735037,
+    661735101,
+    661735165,
+    661735229,
+    661735293,
+    661735357,
+    661735421,
+    661735485
+  ],
+  "seals": 0,
+  "question": "Can the actor learn when and which visible target to answer using terminal return, including the first cancellation opportunity? Prior interventions answered only a demonstrably repeating prompt and saw no change in firsts. Source is genuinely provided in the learner observation; the original compact actor does not condition its choice-target ranking on that source.",
+  "model": "Freeze each B0 native economic/ordering policy. At a cancellable native prompt where B0 would cancel and there is at least one visible option, a trained actor factorizes cancel/complete and conditional target. Public input = predecision globals, visible option attributes and card embeddings, own pending source, base margins/counts and whether this exact prompt was cancelled two accepted learner actions ago. No state hash used as semantic feature. Target logit uses B0 conditional score and learned source/context by option interaction. Initial greedy has negative complete log-odds and exactly reproduces B0. Other actions chosen by B0. Sampling and greedy hierarchical decoding are declared separately. No forced upgrade or script targets.",
+  "learning": "Two independent training seeds. Each update pairs 32 new full native training-bank openings, two independent prompt sampling streams per opening. No randomness in other actor choices. Both siblings finish; use each sibling's original rank plus 2.1 first-place utility as the independent action baseline for the other. Two full-batch clipped ratio steps on actual prompt decisions only, original per-trajectory objective, entropy .002, gradient cap 1, AdamW .003. Raw rank separately. Fixed 96 updates. Receipts and checksummed raw action histories; checkpoint includes optimizer and next deterministic environment/policy keys.",
+  "evaluation": "Lock both endpoints. 256 fresh shared ordinary training-bank starts/seed, paired native greedy natural, unconditional best legal answer whenever B0 would cancel, previously measured repeat-only script, and learned head. Report mean/first/top-four/eighth, autonomous paid/follow and interventions by repeat status. Require positive learned gain over B0 in each seed, equal mean >=.10 and paired 95% lower>0, >=16 changed openings per seed, top4/8th point no worse than 2pp per seed. Report contrasts vs both scripts and mark contextual superiority only when positive vs both in both seeds and positive pooled lower bounds. No formal success from prompt skill alone, no deployment or held-out source exposure."
+}

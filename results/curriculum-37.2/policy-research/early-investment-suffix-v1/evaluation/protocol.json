@@ -1,0 +1,18 @@
+{
+  "driver": "a5cbee673438a5add4e7a8754b19dbc6f5ee09a3d4557109c856433cd2f690fe",
+  "course": "a794e84a23afc84d8743f757af42d0022bffc950bf289ee3e4392b2c528ae4b7",
+  "policies": [
+    "initial",
+    "ordinary",
+    "course"
+  ],
+  "arms": [
+    "pay",
+    "buy"
+  ],
+  "steps": 64,
+  "root_generator": "fixed separate B0 prefix object",
+  "deployment": "native greedy, same 32-wide inference per arm at conditional roots; normal openings reuse ordinary benchmark inference and source configuration",
+  "resampling": "10,000 draws of paired native opening indices shared across policies, arms and training seeds. Conditional estimates give each eligible root equal weight within seed, then give the two seeds equal weight. 95% descriptive development intervals.",
+  "gates": "use all locked early-investment-suffix-v1 protocol criteria; no further model selection"
+}

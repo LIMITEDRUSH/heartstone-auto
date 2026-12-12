@@ -1,0 +1,38 @@
+{
+  "i": 32,
+  "s": 29003,
+  "key": 591739133,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\early-investment-suffix-v1\\29003\\update-032.pt",
+    "sha256": "03ba26a0225ef4c902ee7a0a2b0940909bc52adba35274bac13dd5ff472de597"
+  },
+  "forced": {
+    "pay": 10,
+    "buy": 10
+  },
+  "tape": {
+    "path": "E:\\TavernGym-runs\\policy-research\\early-investment-suffix-v1\\29003\\update-032.json.gz",
+    "sha256": "198e7fd87cc711ada33c4bbfac081aa6ecaa83ec43c266be89e805a8338ba125"
+  },
+  "cost": {
+    "physical_steps": 5217,
+    "batches": 256,
+    "origins": 32,
+    "all_nontrivial": 5208,
+    "excluded_through_scripted_pivot": 425
+  },
+  "seconds": 5.908610599988606,
+  "decisions": 4783,
+  "optimizer_draws": 9566,
+  "passes": 2,
+  "policy_kl": 0.006749092601239681,
+  "preupdate_max": 4.5299530029296875e-06,
+  "paid_in_batch": 82,
+  "fees_declined": 1073,
+  "losses": [
+    0.03406729149681173,
+    1.5783841955034357,
+    1.226722434947365,
+    0.2789731915844114
+  ]
+}

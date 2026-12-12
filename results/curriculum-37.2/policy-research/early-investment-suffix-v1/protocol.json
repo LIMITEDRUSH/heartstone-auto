@@ -1,0 +1,40 @@
+{
+  "driver": "43489c3d9d64e5ca5b8a436e59c6163914a54c1701078001eb0c9c54571f4a3d",
+  "native": "74880296a1588459",
+  "baseline": "ed7ea7c63331d6fb387d2046b272943a3ed7c3e83de9ae6706165ee716e1405e",
+  "attribution": "e49687a4b8ebd246bde5b7d1e52f3b76a9c0c1172f05bbf2e693d4455b1b664c",
+  "evidence": {
+    "19001": {
+      "n": 128,
+      "paid": 67,
+      "first_cash_from_one": 0
+    },
+    "29003": {
+      "n": 128,
+      "paid": 121,
+      "first_cash_from_one": 0
+    }
+  },
+  "keys": {
+    "19001": 581735037,
+    "29003": 591735037
+  },
+  "updates": 64,
+  "normal_dev": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "fixed_course_evaluation": [
+    631735037,
+    631735101,
+    631735165,
+    631735229
+  ],
+  "hypothesis": "After removing the position-limit dependency, both greedy initializers paid only from tier 2 in 128 ordinary starts each. The old action-stratified experiment only targeted menus where pay and refresh each already had >=.02 probability and weighted the entire continuation by current action probability. Here train the ability to operate at genuinely rare, early paid states even if the actor assigns fee effectively zero mass. No attempt to update the timing decision using imposed actions.",
+  "course": "Every update uses the SAME 32 ordinary full-native openings as the ongoing whole-order arm, same public model, inherited optimizer, mixture decoder and reward. Before seeing any menu or outcome assign eight ordinary and exactly three per arm x target turn 2..5. For a pay or buy assignment take first natural tier-one menu in that turn with positive legal fee and a legal minion purchase with positive posted price such that the wallet cannot immediately pay both. Force precisely one upgrade, or choose the originally highest-scored qualifying minion and buy it. At all other decisions the sampled actor controls the seat. Keep the true paid cost, hand and roster. No grafted resources or weaker opponents. Exclude every decision up to AND including the forced action from PPO and value loss for that hall; rehearsal and never-triggered halls keep every real on-policy decision. No reinforcement target for the imposed choice. Whole-hall count and key schedule matched; report unequal effective decisions, optimizer draws and cost. Atomic checkpoints and raw training tapes on E. Forced payment is never autonomy evidence.",
+  "evaluation": "Fixed 64 updates both seeds. First compare three greedy continuations (initializer, same-budget whole ordinary 64 and course 64) from identical init-policy prefixes/own source draws on 128 NEW native openings per seed, allocated evenly to turns 2..5. Run both pay and reasonable buy at the same root and let each continuation play to terminal. No qualifying menu: keep denominator and original identical outcome. Require >=48 eligible roots per seed, positive pay-branch improvement vs both ordinary64 and initializer in each seed, equal-seed paid gain vs ordinary64 >=.10 and lower paired 95% >0, and buy-branch gain vs ordinary64 no worse than -.20 point in either seed, before further use as an early-after-payment continuation. Report its own pay-vs-buy difference overall and T2/3 and T4/5 (descriptive). Additionally evaluate true normal, fully autonomous starts vs matched ordinary64, initializer and both original parents on native/historical supports. A useful continuation alone cannot demonstrate an optimal investment or authorize supervised upgrade preferences. No source holdout or new formal confirmation at this stage."
+}

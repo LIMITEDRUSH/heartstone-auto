@@ -1,0 +1,355 @@
+{
+  "absolute": {
+    "19001-natural": {
+      "games": 128,
+      "rank": 4.875,
+      "first": 0,
+      "top4": 56,
+      "eighth": 8,
+      "paid_games": 67,
+      "paid": 134,
+      "free": 104,
+      "paid_then_buy_and_play_or_magnetize": 30,
+      "peak_end_tier": {
+        "5": 15,
+        "4": 25,
+        "2": 37,
+        "3": 23,
+        "1": 24,
+        "6": 4
+      }
+    },
+    "19001-wait_turn": {
+      "games": 128,
+      "rank": 4.84375,
+      "first": 0,
+      "top4": 55,
+      "eighth": 8,
+      "paid_games": 41,
+      "paid": 74,
+      "free": 105,
+      "paid_then_buy_and_play_or_magnetize": 6,
+      "peak_end_tier": {
+        "3": 17,
+        "4": 17,
+        "2": 63,
+        "1": 24,
+        "5": 4,
+        "6": 3
+      }
+    },
+    "19001-pay_at_end": {
+      "games": 128,
+      "rank": 4.8359375,
+      "first": 0,
+      "top4": 58,
+      "eighth": 9,
+      "paid_games": 68,
+      "paid": 137,
+      "free": 104,
+      "paid_then_buy_and_play_or_magnetize": 33,
+      "peak_end_tier": {
+        "5": 15,
+        "4": 26,
+        "2": 37,
+        "3": 23,
+        "1": 23,
+        "6": 4
+      }
+    },
+    "19001-no_cash": {
+      "games": 128,
+      "rank": 4.84375,
+      "first": 0,
+      "top4": 56,
+      "eighth": 8,
+      "paid_games": 0,
+      "paid": 0,
+      "free": 107,
+      "paid_then_buy_and_play_or_magnetize": 0,
+      "peak_end_tier": {
+        "2": 101,
+        "1": 24,
+        "3": 3
+      }
+    },
+    "29003-natural": {
+      "games": 128,
+      "rank": 4.71875,
+      "first": 1,
+      "top4": 56,
+      "eighth": 6,
+      "paid_games": 121,
+      "paid": 322,
+      "free": 126,
+      "paid_then_buy_and_play_or_magnetize": 98,
+      "peak_end_tier": {
+        "5": 39,
+        "3": 9,
+        "4": 48,
+        "6": 25,
+        "2": 5,
+        "1": 2
+      }
+    },
+    "29003-wait_turn": {
+      "games": 128,
+      "rank": 4.6875,
+      "first": 1,
+      "top4": 61,
+      "eighth": 4,
+      "paid_games": 110,
+      "paid": 240,
+      "free": 129,
+      "paid_then_buy_and_play_or_magnetize": 73,
+      "peak_end_tier": {
+        "4": 44,
+        "5": 26,
+        "6": 12,
+        "3": 29,
+        "2": 15,
+        "1": 2
+      }
+    },
+    "29003-pay_at_end": {
+      "games": 128,
+      "rank": 4.71875,
+      "first": 1,
+      "top4": 56,
+      "eighth": 6,
+      "paid_games": 121,
+      "paid": 322,
+      "free": 126,
+      "paid_then_buy_and_play_or_magnetize": 98,
+      "peak_end_tier": {
+        "5": 39,
+        "3": 9,
+        "4": 48,
+        "6": 25,
+        "2": 5,
+        "1": 2
+      }
+    },
+    "29003-no_cash": {
+      "games": 128,
+      "rank": 4.640625,
+      "first": 0,
+      "top4": 65,
+      "eighth": 4,
+      "paid_games": 0,
+      "paid": 0,
+      "free": 155,
+      "paid_then_buy_and_play_or_magnetize": 0,
+      "peak_end_tier": {
+        "3": 29,
+        "2": 97,
+        "1": 2
+      }
+    }
+  },
+  "paired": {
+    "19001-wait_turn": {
+      "n": 128,
+      "exposed": 67,
+      "all": {
+        "estimate": [
+          -0.03125
+        ],
+        "interval": [
+          [
+            -0.1171875,
+            0.0546875
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": [
+          -0.05970149253731343
+        ],
+        "interval": [
+          [
+            -0.23880597014925373,
+            0.1044776119402985
+          ]
+        ]
+      }
+    },
+    "19001-pay_at_end": {
+      "n": 128,
+      "exposed": 3,
+      "all": {
+        "estimate": [
+          -0.0390625
+        ],
+        "interval": [
+          [
+            -0.125,
+            0.015625
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": [
+          -1.6666666666666667
+        ],
+        "interval": [
+          [
+            -4.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "19001-no_cash": {
+      "n": 128,
+      "exposed": 67,
+      "all": {
+        "estimate": [
+          -0.03125
+        ],
+        "interval": [
+          [
+            -0.125,
+            0.0625
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": [
+          -0.05970149253731343
+        ],
+        "interval": [
+          [
+            -0.23880597014925373,
+            0.11940298507462686
+          ]
+        ]
+      }
+    },
+    "29003-wait_turn": {
+      "n": 128,
+      "exposed": 121,
+      "all": {
+        "estimate": [
+          -0.03125
+        ],
+        "interval": [
+          [
+            -0.2109375,
+            0.140625
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": [
+          -0.03305785123966942
+        ],
+        "interval": [
+          [
+            -0.23140495867768596,
+            0.1487603305785124
+          ]
+        ]
+      }
+    },
+    "29003-pay_at_end": {
+      "n": 128,
+      "exposed": 0,
+      "all": {
+        "estimate": [
+          0.0
+        ],
+        "interval": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "29003-no_cash": {
+      "n": 128,
+      "exposed": 121,
+      "all": {
+        "estimate": [
+          -0.078125
+        ],
+        "interval": [
+          [
+            -0.25,
+            0.09375
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": [
+          -0.08264462809917356
+        ],
+        "interval": [
+          [
+            -0.2644628099173554,
+            0.09917355371900827
+          ]
+        ]
+      }
+    }
+  },
+  "equal_seed": {
+    "wait_turn": {
+      "all": {
+        "estimate": [
+          -0.03125
+        ],
+        "interval": [
+          [
+            -0.1328125,
+            0.0703125
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": -0.04637967188849143,
+        "interval": [
+          -0.1761376980627005,
+          0.08521738100978093
+        ],
+        "valid_resamples": 10000
+      }
+    },
+    "pay_at_end": {
+      "all": {
+        "estimate": [
+          -0.01953125
+        ],
+        "interval": [
+          [
+            -0.0625,
+            0.0078125
+          ]
+        ]
+      }
+    },
+    "no_cash": {
+      "all": {
+        "estimate": [
+          -0.0546875
+        ],
+        "interval": [
+          [
+            -0.15234375,
+            0.04296875
+          ]
+        ]
+      },
+      "conditional": {
+        "estimate": -0.0711730603182435,
+        "interval": [
+          -0.20207592627314033,
+          0.05807741600037884
+        ],
+        "valid_resamples": 10000
+      }
+    }
+  },
+  "both_timing_directions_supported": false
+}

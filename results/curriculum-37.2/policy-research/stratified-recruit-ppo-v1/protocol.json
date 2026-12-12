@@ -1,0 +1,32 @@
+{
+  "trainer": "33c01cee7bc70090a6d24b890933b6b44f7df4b594aad25631a87f95fdec0f7e",
+  "collector": "ab243ac0d1cb16394324dbffe6df51cc62feaa8a12de3fcd69d90a2c07d83630",
+  "native_driver": "f89e0668322494ea2374f0a50b37a985eac8aad40f4c6e09cd1f0c6bf6f598af",
+  "conditional_buy_head": "44e86e065bd5bd6d438292c69c97d08d8cf449bd873af65db9c789794d2e52b6",
+  "evidence": "dc05fa69c8ca4a40ef9bee5a1725f30b282888400e05a717b8b03d1cdcec2332",
+  "starts": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-064.pt",
+      "sha256": "bf7c278886fc4e09af7e4ac89acc9a9994c3f44730fc7203a09e6af5b5ba49e5"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\29003\\online-064.pt",
+      "sha256": "97094c247108a851127fb3ad5ada980d61b354080b4769a2fe21bed2cd21d81e"
+    }
+  },
+  "keys": {
+    "19001": 251735000,
+    "29003": 261735000
+  },
+  "roles": [
+    "iid",
+    "stratified"
+  ],
+  "roots": 32,
+  "updates": 128,
+  "optimizer_draws_per_update": 6144,
+  "hypothesis": "Earlier positive-price decisions often outweighed refresh, especially at first payment, while prior alternative comparisons mainly covered minion purchases. Ordinary categorical trajectories rarely observe both downstream outcomes of an investment in the identical situation. Train the complete actor, including later spending/deployment, under its own probability distribution with purposeful sampling of the three different futures. Previous survival splitting split at final population thresholds, retained a donor scoring surface and did not perform action-stratified integration.",
+  "collection": "Cold full-strength openings, seven unscaled 185-source recorded seats, both independent compact policies start from update 64 with the same zero conditional purchase head and reset optimizer. At most one boundary, first T4..10 regular decision with a positive affordable upgrade, refresh legal, both probabilities >=.02 and remaining action mass >=.10. Prefix samples the whole policy. Three suffixes share a newly keyed native/opponent future and subsequent common categorical noise. STRATIFIED takes U with mass pi(U), R with pi(R), and one sample from all remaining legal actions with their total mass. IID takes three independent full-policy samples, mass 1/3. Original unconditional action log probability at every pivot. No eligible boundary means one complete ordinary game. Control and treatment have identical starting policy, per-update origin count, branching schedule rule and optimizer budget. Arm-specific exposure, terminals and engine cost recorded.",
+  "learning": "All decisions before and after boundary learn. Prefix target mixes all later terminal rank distributions by their old-policy branch masses. Descendants carry their own terminal rank and branch mass. Absolute rank utility (4.5-rank+2.1*first)/4, state-only public value baseline, undiscounted terminal returns. Sample systematic draws proportional to branch mass, scale actor by total weighted decisions/(origins*150). One PPO pass with clip .15, categorical rank critic .20, entropy .002, max grad 1, AdamW lr .00018, wd .0002. Report sampled coverage and voluntary evaluation separately from quadrature-imposed training actions. Checkpoint model+optimizer+independent deterministic next sampling key at every update.",
+  "screening": "Use fixed update 128, all 192 paired ordinary greedy development starts. Each stratified seed must exceed both original parents, its own warm economic policy, exact start and same-budget iid control, mean own-parent gain >=.10, >=1 first and >=16 paid followed by buying and playing/magnetizing per seed. Then and only then lock both for fresh 256 ordinary cold starts plus all controls before any 40-source development or formal threshold. No promotion from training counts."
+}

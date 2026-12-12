@@ -1,0 +1,5 @@
+{
+  "original": "901a679b9e27ce1c5d386747da9b7ac229b5d934e26cd0a599698c4852f6a883",
+  "coded": "6b088f24ed66a84ef0307c9bb5000de04b3523640a26056d3c839ac5f8634a59",
+  "reason": "First 19001 training pair reached terminal and the in-memory update completed, but orjson rejected two NumPy float64 public features while writing the trajectory. No trajectory, optimizer checkpoint or update receipt was committed. Convert those same double values losslessly to Python float before native trace serialization; replay the same indexed pair from the original weights. First failed dispatch included 64 terminal traces and one discarded optimizer step. Endpoints, gates, source and decision rules retain their original values."
+}

@@ -13,7 +13,7 @@ try {
         if (Test-Path "$logs/pause.requested") { break }
         $failed = Get-ChildItem $logs -Filter '*.err' -File | Where-Object {
             $_.LastWriteTimeUtc -ge $since -and $_.Length -gt 0 -and
-            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|midgame_stopping37|menu_purchase_currency37|postpaid_targets37|lobby_specialists37|postpayment_credit37|mature_continuation37|postpayment_ppo37|evaluate_postfee_prefix37|recover_common_prefix37|purchase_horizon37|recruit_pair_goals37|sale_financing37|recover_financing_actions37|normal_market37|routed_market37|routed_payment37|routed_stopping37|market_donor37|routed_timewarp37|owned_card_trades37|timewarp_delegation37|matched_market37|matched_funding37|source_cohort_market37|corrected-normal|corrected-ordinary' -and
+            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|midgame_stopping37|menu_purchase_currency37|postpaid_targets37|lobby_specialists37|postpayment_credit37|mature_continuation37|postpayment_ppo37|evaluate_postfee_prefix37|recover_common_prefix37|purchase_horizon37|recruit_pair_goals37|sale_financing37|recover_financing_actions37|normal_market37|routed_market37|routed_payment37|routed_stopping37|market_donor37|routed_timewarp37|owned_card_trades37|timewarp_delegation37|matched_market37|matched_funding37|source_cohort_market37|frozen_market37|corrected-normal|corrected-ordinary' -and
             (Select-String -LiteralPath $_.FullName -SimpleMatch 'Traceback (most recent call last)' -Quiet)
         } | Select-Object -First 1
         if ($failed) { throw "Worker failed. Inspect $($failed.FullName) before restarting the queue watcher." }
@@ -52,10 +52,12 @@ try {
         $seasonalDone = -not (Test-Path "$root/routed-timewarp-v1/protocol.json") -or (Test-Path "$root/routed-timewarp-v1/results.json") -or (Test-Path "$root/routed-timewarp-v1/insufficient.json")
         $cardTradesDone = -not (Test-Path "$root/owned-card-trades-v1/protocol.json") -or (Test-Path "$root/owned-card-trades-v1/development/results.json") -or (Test-Path "$root/owned-card-trades-v1/insufficient.json")
         $seasonalChooserDone = -not (Test-Path "$root/learned-timewarp-visits-v1/live/protocol.json") -or (Test-Path "$root/learned-timewarp-visits-v1/live/results.json")
+        $frozenMarketDone = -not (Test-Path "$root/repeated-freeze-market-v1/protocol.json") -or (Test-Path "$root/repeated-freeze-market-v1/insufficient.json") -or (Test-Path "$root/repeated-freeze-market-v1/development/results.json")
+        $cohortLearningDone = -not (Test-Path "$root/source-cohort-market-v1/learning/protocol.json") -or (Test-Path "$root/source-cohort-market-v1/learning/development/results.json")
         $sourceCohortDone = -not (Test-Path "$root/source-cohort-market-v1/protocol.json") -or (Test-Path "$root/source-cohort-market-v1/results.json")
         $matchedMarketDone = -not (Test-Path "$root/matched-funding-continuation-v2/protocol.json") -or (Test-Path "$root/matched-funding-continuation-v2/assessment/results.json") -or (Test-Path "$root/matched-funding-continuation-v2/insufficient.json")
         if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and $postpaidDone -and $newContinuationsDone -and $paidPpoDone -and $purchaseHorizonDone -and $pairSkillDone -and $saleFinanceDone -and $marketDone -and $earlyPathsDone -and
-            -not $marketFollowupPending -and $routedMarketDone -and $marketDonorDone -and $routedStoppingDone -and $seasonalDone -and $cardTradesDone -and $seasonalChooserDone -and $matchedMarketDone -and $sourceCohortDone -and (Test-Path "$root/lobby-specialists-v1/development/results.json") -and
+            -not $marketFollowupPending -and $routedMarketDone -and $marketDonorDone -and $routedStoppingDone -and $seasonalDone -and $cardTradesDone -and $seasonalChooserDone -and $matchedMarketDone -and $sourceCohortDone -and $cohortLearningDone -and $frozenMarketDone -and (Test-Path "$root/lobby-specialists-v1/development/results.json") -and
             (Test-Path "$root/native-option-values-v1/development/results.json") -and
             (Test-Path "$root/reverse-recruit-v1/development/results.json")) { break }
         & "$PSScriptRoot/operating_policy37.ps1" tick

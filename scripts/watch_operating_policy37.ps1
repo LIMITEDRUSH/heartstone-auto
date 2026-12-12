@@ -13,7 +13,7 @@ try {
         if (Test-Path "$logs/pause.requested") { break }
         $failed = Get-ChildItem $logs -Filter '*.err' -File | Where-Object {
             $_.LastWriteTimeUtc -ge $since -and $_.Length -gt 0 -and
-            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|corrected-normal|corrected-ordinary' -and
+            $_.Name -match 'native_menu_exits37|reverse_recruit37|menu_investment37|native_option_values37|midgame_stopping37|corrected-normal|corrected-ordinary' -and
             (Select-String -LiteralPath $_.FullName -SimpleMatch 'Traceback (most recent call last)' -Quiet)
         } | Select-Object -First 1
         if ($failed) { throw "Worker failed. Inspect $($failed.FullName) before restarting the queue watcher." }
@@ -25,7 +25,10 @@ try {
         $ordinary = "$root/reflector-rules-v2/runs/ordinary"
         $ordinaryDone = (Test-Path "$ordinary/dev-1536/results.json") -and (
             -not (Get-Content "$ordinary/dev-1536/results.json" -Raw | ConvertFrom-Json).qualifies -or (Test-Path "$ordinary/fresh/results.json"))
-        if ($transferDone -and $attributionDone -and $ordinaryDone -and
+        $stopping = "$root/midgame-stopping-v1"
+        $stoppingDone = (Test-Path "$stopping/results.json") -or ((Test-Path "$stopping/engineering.json") -and
+            -not (Get-Content "$stopping/engineering.json" -Raw | ConvertFrom-Json).qualifies)
+        if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and
             (Test-Path "$root/native-option-values-v1/development/results.json") -and
             (Test-Path "$root/reverse-recruit-v1/development/results.json")) { break }
         & "$PSScriptRoot/operating_policy37.ps1" tick

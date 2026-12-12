@@ -1,0 +1,44 @@
+{
+  "seed": 19001,
+  "role": "bc",
+  "epoch": 3,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\19001\\bc\\epoch-03.pt",
+    "sha256": "2265f9ab97710fe371c2a48a2a68980c986613b3aa1d7124fb4fab3e7ee263bf"
+  },
+  "draws": 229376,
+  "weight": {
+    "all": {
+      "count": 229376,
+      "q10_median_q90": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "effective_n": 229376.0
+    },
+    "paid": {
+      "count": 2181,
+      "q10_median_q90": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "effective_n": 2181.0
+    },
+    "declined": {
+      "count": 32863,
+      "q10_median_q90": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "effective_n": 32863.0
+    }
+  },
+  "nll_kl_grad": [
+    1.2851980310598654,
+    0.04608055625534949,
+    1.5754696274442332
+  ]
+}

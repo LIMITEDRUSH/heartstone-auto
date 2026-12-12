@@ -23,7 +23,9 @@ def main():
     shop=pending+layout["PENDING_KINDS"]+7*34+10*43
     choice=shop+8*43
     OUT.mkdir(exist_ok=True)
-    freeze(OUT/"protocol.json",dict(driver=digest(Path(__file__)),native=engine.build_info()["source_hash"],
+    freeze(OUT/"protocol-v2.json",dict(driver=digest(Path(__file__)),previous_version="f7fb05ed",
+        repair="Convert aggregate NumPy counters to Python integers for JSON. Recheck all stored menus unchanged.",
+        native=engine.build_info()["source_hash"],
         source=digest(DATA/"data-protocol.json"),fit_blocks=BLOCKS,source_spell=reward,
         method="Existing fitting blocks only. Count every native normal Discover observation T4..14, then require an immediately prior same-turn submitted play of the standard Triple Reward spell with its pre-action hand slot visible. Require earlier real positive-fee upgrade and at least two legal distinct visible minion card types on this menu. Original stochastic behavior probabilities from the archived logits. Do not infer an unobserved spell cast or a target identity. Report unique roots, decisions, actual non-modal picks, their behavior support and frequency of modal slots. No value or intervention attribution."))
     summary={}
@@ -64,7 +66,7 @@ def main():
                     tier=int(round(6*f[j,10])),source_tape=rec["tapes_sha256"],cards=cards.tolist(),actions=actions.tolist(),prob=prob.tolist(),actual=int(act[j])))
         if len(roots)!=32*len(BLOCKS):raise ValueError("Overlapping origins")
         freeze(OUT/f"menus-{s}.json",menu_rows)
-        summary[s]=dict(origins=len(roots),episodes=2*len(roots),exposed_origins=len(seen),counts=dict(counts),
+        summary[s]=dict(origins=len(roots),episodes=2*len(roots),exposed_origins=len(seen),counts={k:int(v) for k,v in counts.items()},
                         mode_position=dict(positions),executed_position=dict(picks),distinct_card_types=len(options))
     freeze(OUT/"coverage.json",dict(by_seed=summary,new_games=0,scope="Descriptive existing fit trajectories only"))
 

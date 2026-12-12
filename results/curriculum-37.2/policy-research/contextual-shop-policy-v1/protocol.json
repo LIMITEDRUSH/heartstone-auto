@@ -1,0 +1,26 @@
+{
+  "driver": "44e86e065bd5bd6d438292c69c97d08d8cf449bd873af65db9c789794d2e52b6",
+  "support": "18c3ccba1756ecb9c7cb62fd7c55a94ba8e14835b58f1c6f4990b1ca079432ef",
+  "original": "780509ec83185a4ad20c47001651c138d9bc32301279cd789e98318afd516256",
+  "initialization": "01b6592dbd300926dedf27e435190a610c6501f3d44740e1e632f787e24cce63",
+  "seeds": [
+    19001,
+    29003
+  ],
+  "updates": 192,
+  "roots_per_update": 32,
+  "keys": {
+    "19001": 201985300,
+    "29003": 211985300
+  },
+  "development": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "design": "Fixed 192 ordinary complete-game updates per seed. Add a 16-dimensional multiplicative interaction between an item's learned visible representation and the shared public board/hand/shop/choice context to the original buy score only. Zero final projection. The full independent actor remains trainable and operates the whole game. Exact same initial policy, native origins, policy RNG schedule, terminal utility, critic, samples per origin, optimizer and native action filters as the previous separable compact actor. No labels from teacher disagreements; only actual raw-placement-derived terminal training. Match saved control weights at update 192, or continue that arm separately to 192 if the original branch stops earlier. No restarting an existing training arm.",
+  "gate": "Use all 192 paired normal development starts at fixed endpoint. Each seed must improve in mean rank over BOTH original parents, its own economic strategy, its own initialization and its same-budget static-order arm. Mean own-parent improvement >=.10; >=1 first and >=16 paid followed by buying and playing or magnetizing in each. Only then lock and test fresh 256 normal roots before 40-source development. Report raw scores and root intervals. No interim checkpoint selection; the structural support and fixture do not establish game benefit."
+}

@@ -1,11 +1,21 @@
-param([ValidateSet('status','pause','resume')][string]$Action='status')
+param([ValidateSet('status','pause','resume','tick')][string]$Action='status')
 $ErrorActionPreference='Stop'
 $workspace = Split-Path $PSScriptRoot
 $runDir = 'E:/TavernGym-runs/policy-research/buy-head-v1'
 $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scripts/python.exe'
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
+$dispatchMutex = $null
+if ($Action -in 'resume','tick') {
+    $dispatchMutex = [Threading.Mutex]::new($false,'Local\TavernGym37PolicyResearchDispatch')
+    try { $entered = $dispatchMutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $entered = $true }
+    if (-not $entered) { $dispatchMutex.Dispose(); return }
+}
+try {
+if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/](?:prepare_compact_recruit|distill_compact_recruit|train_compact_native)37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](?:learn|evaluate)_sequential_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_consequence_policy37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_consequences37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](?:train|evaluate)_asymmetric_baseline37\.py(\s|$)') {return $true}
@@ -162,6 +172,11 @@ $consequenceDir = Join-Path (Split-Path $ledgerDir) 'recruit-consequence-pretrai
 $consequenceJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_consequences37\.py' })
 $consequencePpoDir = Join-Path (Split-Path $ledgerDir) 'consequence-encoder-ppo-v1'
 $consequencePpoJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_consequence_policy37\.py' })
+$sequenceImproveDir = Join-Path (Split-Path $ledgerDir) 'sequential-recruit-improvement-v1'
+$sequenceFitJobs = @($jobs | Where-Object { $_.CommandLine -match 'learn_sequential_recruit37\.py' })
+$sequenceEvalJobs = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_sequential_recruit37\.py' })
+$compactDir = Join-Path (Split-Path $ledgerDir) 'compact-full-recruit-v1'
+$compactJobs = @($jobs | Where-Object { $_.CommandLine -match '(?:prepare_compact_recruit|distill_compact_recruit|train_compact_native)37\.py' })
 $survivalCreditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
 $redrawDir = Join-Path (Split-Path $ledgerDir) 'paid-shop-redraw-v1'
 $redrawJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_paid_shop_redraw37\.py' })
@@ -211,8 +226,9 @@ if ($Action -eq 'pause') {
     New-Item -Path $pauseFile -ItemType File -Force | Out-Null
     Write-Output 'Pause requested. Training commits the current update and evaluation completes its current block.'
 }
-if ($Action -eq 'resume') {
-    if (Test-Path -LiteralPath $pauseFile) {Remove-Item -LiteralPath $pauseFile}
+if ($Action -in 'resume','tick') {
+    if ($Action -eq 'resume' -and (Test-Path -LiteralPath $pauseFile)) {Remove-Item -LiteralPath $pauseFile}
+    if (Test-Path -LiteralPath $pauseFile) {return}
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
     $cpuResearch = if ((Test-Path "$standingDir/protocol.json") -and -not (Test-Path "$standingDir/qualified.json")) {
         @{Script='scripts/qualify_public_standings37.py';Mode='run';Log='public-standings'}
@@ -248,6 +264,7 @@ if ($Action -eq 'resume') {
         if ($_.CommandLine -match $workerPattern) { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/]((?:train|evaluate)_asymmetric_baseline37)\.py') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](train_consequence_policy37)\.py') { $Matches[1] }
+        elseif ($_.CommandLine -match 'scripts[\\/](evaluate_sequential_recruit37)\.py') { $Matches[1] }
     } | Select-Object -Unique)
     $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
     $commitGiB = ($memory.CommitLimit - $memory.CommittedBytes) / 1GB
@@ -255,7 +272,7 @@ if ($Action -eq 'resume') {
     $inferenceSlot = [int]($legacyJobs.Count -gt 0)
     $waveCapacity = @{Available = [Math]::Max(0, [Math]::Min(2 - $activeWorkers.Count - $inferenceSlot, $commitSlots))}
     function Start-NativeResearchWorker([string[]]$Arguments, [string]$LogName) {
-        if ($waveCapacity.Available -le 0) {return}
+        if ($waveCapacity.Available -le 0 -or (Test-Path -LiteralPath $pauseFile)) {return}
         Start-Process -FilePath $python -ArgumentList $Arguments -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/$LogName-$stamp.out" -RedirectStandardError "$runDir/$LogName-$stamp.err"
         $waveCapacity.Available--
     }
@@ -279,6 +296,32 @@ if ($Action -eq 'resume') {
         }
     }
     $cpuCommitMinimum = if ($activeWorkers.Count -eq 2 -and $waveCapacity.Available -eq 0) {10} else {19}
+    if (-not $compactJobs.Count -and (Test-Path "$sequenceImproveDir/held.json") -and $commitGiB -ge 9.5) {
+        $compactCommand = if ((Test-Path "$compactDir/data-protocol.json") -and -not (Test-Path "$compactDir/prepared.json")) {
+            'scripts/prepare_compact_recruit37.py','prepare'
+        } elseif ((Test-Path "$compactDir/distillation-protocol.json") -and -not (Test-Path "$compactDir/distilled.json")) {
+            'scripts/distill_compact_recruit37.py','fit'
+        } elseif ((Test-Path "$compactDir/online-protocol.json") -and (Test-Path "$compactDir/distilled.json") -and -not (Test-Path "$compactDir/online/closed.json")) {
+            'scripts/train_compact_native37.py','train'
+        }
+        if ($compactCommand -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5 -and (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime -lt 65) {
+            $priorBlas=$env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS='1'
+                Start-Process -FilePath $python -ArgumentList (@('-u','-X','utf8')+@($compactCommand)) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/compact-recruit-$stamp.out" -RedirectStandardError "$runDir/compact-recruit-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
+        }
+    }
+    if (-not $sequenceFitJobs.Count -and (Test-Path "$sequenceImproveDir/protocol.json") -and -not (Test-Path "$sequenceImproveDir/held.json") -and (Test-Path "$consequenceDir/held.json") -and (Test-Path "$legacyCalDir/results.json") -and $commitGiB -ge 7.5) {
+        $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($null -ne $cpu -and $cpu -lt 75 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4) {
+            $priorBlas = $env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS = '1'
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/learn_sequential_recruit37.py','fit') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/sequential-recruit-fit-$stamp.out" -RedirectStandardError "$runDir/sequential-recruit-fit-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
+        }
+    }
     if (-not $consequenceJobs.Count -and (Test-Path "$consequenceDir/training-protocol.json") -and (Test-Path "$consequenceDir/prepared.json") -and -not (Test-Path "$consequenceDir/held.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpu -and $cpu -lt 68) {
@@ -398,6 +441,17 @@ if ($Action -eq 'resume') {
             if ($gpu.Count -and [int]$gpu[0] -ge 3500) {
                 Start-NativeResearchWorker (@('-u','-X','utf8') + @($command)) 'asymmetric-baseline'
             }
+        }
+    }
+    if (-not $sequenceEvalJobs.Count -and (Test-Path "$sequenceImproveDir/normal/protocol.json") -and (Test-Path "$sequenceImproveDir/held.json") -and -not (Test-Path "$sequenceImproveDir/normal/results.json") -and -not (Test-Path "$sequenceImproveDir/normal/skipped.json")) {
+        if ((Get-Content -Raw "$sequenceImproveDir/held.json" | ConvertFrom-Json).qualifies) {
+            $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+            if ($waveCapacity.Available -gt 0 -and $gpu.Count -and [int]$gpu[0] -ge 2600 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+                Start-NativeResearchWorker @('-u','-X','utf8','scripts/evaluate_sequential_recruit37.py','run') 'sequential-recruit-eval'
+            }
+        } elseif ($commitGiB -ge 6.5) {
+            & $python -X utf8 scripts/evaluate_sequential_recruit37.py run
+            if ($LASTEXITCODE -ne 0) {throw 'Could not record the sequential gate decision'}
         }
     }
     if (-not $survivalCreditJobs.Count -and (Test-Path "$survivalCreditDir/protocol.json") -and -not (Test-Path "$survivalCreditDir/normal/results.json")) {
@@ -929,6 +983,8 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='legacy-operation-transfer';worker_pids=@($legacyJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$legacyDir/normal/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=56;engineered=(Test-Path "$legacyDir/engineering.json");closed=(Test-Path "$legacyDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recruit-consequence-encoder';worker_pids=@($consequenceJobs|Select-Object -ExpandProperty ProcessId);epochs=@(Get-ChildItem "$consequenceDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;scheduled=24;prepared=(Test-Path "$consequenceDir/prepared.json");closed=(Test-Path "$consequenceDir/held.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='consequence-encoder-ppo';worker_pids=@($consequencePpoJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$consequencePpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;registered=(Test-Path "$consequencePpoDir/protocol.json");held_gate=(Test-Path "$consequenceDir/held.json");skipped=(Test-Path "$consequencePpoDir/skipped.json");complete=(Test-Path "$consequencePpoDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='sequential-recruit-improvement';fit_pids=@($sequenceFitJobs|Select-Object -ExpandProperty ProcessId);eval_pids=@($sequenceEvalJobs|Select-Object -ExpandProperty ProcessId);prepared=@(Get-ChildItem "$sequenceImproveDir/*/data-*.json" -ErrorAction SilentlyContinue).Count;weights=@(Get-ChildItem "$sequenceImproveDir/*/weights.json" -ErrorAction SilentlyContinue).Count;held=(Test-Path "$sequenceImproveDir/held.json");closed=((Test-Path "$sequenceImproveDir/normal/results.json") -or (Test-Path "$sequenceImproveDir/normal/skipped.json"))} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='compact-full-recruit';worker_pids=@($compactJobs|Select-Object -ExpandProperty ProcessId);shards=@(Get-ChildItem "$compactDir/*/extra-*.json" -ErrorAction SilentlyContinue).Count;epochs=@(Get-ChildItem "$compactDir/*/distill-*.json" -ErrorAction SilentlyContinue).Count;online_updates=@(Get-ChildItem "$compactDir/*/online-*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$compactDir/online/closed.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='asymmetric-baseline-ppo';worker_pids=@($asymmetricJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$asymmetricDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$asymmetricDir/engineering.json");closed=(Test-Path "$asymmetricDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='survival-credit-ppo';worker_pids=@($survivalCreditJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$survivalCreditDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$survivalCreditDir/engineering.json");closed=(Test-Path "$survivalCreditDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='paid-shop-redraw';worker_pids=@($redrawJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$redrawDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;closed=(Test-Path "$redrawDir/normal/results.json")} | ConvertTo-Json -Compress
@@ -1046,4 +1102,7 @@ if ($Action -eq 'status') {
     }
     $latest = Get-ChildItem "$runDir/*.err" | Where-Object Length -gt 0 | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
     if ($latest) {Write-Output "Recorded stderr: $($latest.Name)"; Get-Content -LiteralPath $latest.FullName -Tail 4}
+}
+} finally {
+    if ($dispatchMutex) { $dispatchMutex.ReleaseMutex(); $dispatchMutex.Dispose() }
 }

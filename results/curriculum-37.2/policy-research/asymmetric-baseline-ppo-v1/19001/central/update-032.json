@@ -1,0 +1,40 @@
+{
+  "i": 32,
+  "s": 19001,
+  "role": "central",
+  "key": 168929192,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\asymmetric-baseline-ppo-v1\\19001\\central\\update-032.pt",
+    "sha256": "ee79c93b62a4045fafbf5ed9089361a88ce9d96ebcbf031b1cce49047cc64ff1"
+  },
+  "tapes_sha": "354aa7f2d58005335d8f5d42821fc0954c2f6d797681724b3e5be3d429b07fad",
+  "coverage": [
+    {
+      "origins": 32,
+      "eligible": 6494,
+      "anchored": 4413,
+      "physical_steps": 9248,
+      "batch_calls": 289,
+      "anchors": 111
+    },
+    {
+      "origins": 32,
+      "eligible": 6581,
+      "anchored": 4554,
+      "physical_steps": 9120,
+      "batch_calls": 285,
+      "anchors": 109
+    }
+  ],
+  "eligible": 13075,
+  "draws": 8192,
+  "unique_draws": 8192,
+  "paid_games": 64,
+  "first": 0,
+  "losses": [
+    -0.03179693111451343,
+    1.9250819683074951,
+    0.0016092154910438694
+  ],
+  "preupdate_max": 9.5367431640625e-07
+}

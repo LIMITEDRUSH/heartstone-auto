@@ -1,0 +1,24 @@
+{
+  "driver": "f89e0668322494ea2374f0a50b37a985eac8aad40f4c6e09cd1f0c6bf6f598af",
+  "student": "5bf4d682a84d05046ac439a8fa89aa1d8a850aca360aa6c544507a6bd7494916",
+  "keys": {
+    "19001": 201985300,
+    "29003": 211985300
+  },
+  "milestones": [
+    64,
+    192,
+    384
+  ],
+  "development": [
+    1442000000,
+    1442000064,
+    1442000128,
+    1442000192,
+    1442000256,
+    1442000320
+  ],
+  "regular_rules": "Seven unscaled recorded seats from 185 training sources, full rules, normal cold starts at every update. Independent compact policy takes all learner decisions. No parent score, forced tier, policy anchor or search at training or deployment. Only current public fields, legal menu, hero and powers. CPU single-thread neural inference, native two threads.",
+  "training": "Two seeds. Start from each locked distilled actor with empty online optimizer. 32 complete games/update, sampled categorical policy all nonsingletons, independent native/policy/update streams. Original rank utility (4.5-rank+2.1*first)/4; per-trajectory lambda one inside a round, .80 on crossings, terminal-only actual utility, categorical rank critic. Clipped PPO .15, fixed per-root factor 150, critic .20 entropy .002, AdamW .00018 wd .0002, clip grad 1. Up to two shuffled passes, each unique decision once/pass, batch <=256, skip second pass if measured pre-to-post KL>.025. Endpoints 64,192,384. Restorable at update boundaries. No terminal discount or intermediate reward.",
+  "decision": "Evaluate distilled start and every milestone greedily on the same 192 development roots with both original and warm economic controls. Stop for severe degradation only if both seeds lose at least .50 ranks to initialization with no own-parent gain at both 64 and 192. Otherwise run through 384. First milestone where both beat own initial, own economic and both originals, mean own-parent gain >=.10 with >=1 actual first and >=16 autonomous paid-and-operated games each becomes locked for a new 256-origin replication. No early promotion from losses, imitation agreement or training wins. Subsequent 40-source, formal quality, causal operating and single sealed-source gates preserved."
+}

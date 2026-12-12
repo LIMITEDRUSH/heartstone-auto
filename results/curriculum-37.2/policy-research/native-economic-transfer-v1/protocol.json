@@ -1,0 +1,54 @@
+{
+  "code": "9c11e15ba32bc78e3d86ab3c4abeb032e27cdd2015eb7d696f8b718ef34a4c08",
+  "prior": "a52ca48301dff5fff8462f0bcdb6294bd6fad79b7a7aa44bf1ff57df7b4e75b1",
+  "order": "ed7ea7c63331d6fb387d2046b272943a3ed7c3e83de9ae6706165ee716e1405e",
+  "native": "74880296a1588459",
+  "composition": {
+    "19001": {
+      "formation": {
+        "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\19001\\whole\\update-064.pt",
+        "sha256": "64d16df652879e6c78f322a447adf8028ed469e31de399c1d48d58acb8476660"
+      },
+      "early": {
+        "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-384.pt",
+        "sha256": "58a21a7c3f1176d039c6c3fe6b506505470c43af2f1419b25ddb73b5c9ab985d"
+      },
+      "late": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\19001\\update-0768.pt",
+        "sha256": "add65d4d0808f583e6f33d5f79e39219176dc966ef671d9f0c8c0db7faba9c31"
+      }
+    },
+    "29003": {
+      "formation": {
+        "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\29003\\whole\\update-064.pt",
+        "sha256": "4783a363abbf37bc000f4f529699a569eee7fa4727784011d6f19fe9abebce43"
+      },
+      "early": {
+        "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\29003\\online-384.pt",
+        "sha256": "9f285362589e73d441fa5a750edbc402fe573c565520cf798af5b579d6db3dad"
+      },
+      "late": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\29003\\update-0768.pt",
+        "sha256": "bc94a905ed64e67c6d19526162cef1c5845f7da2af4d3a8472360d6a86d3b77e"
+      }
+    }
+  },
+  "normal_keys": [
+    831735037,
+    831735101,
+    831735165,
+    831735229,
+    831735293,
+    831735357,
+    831735421,
+    831735485
+  ],
+  "roles": [
+    "whole64",
+    "earlier384",
+    "ordinary768"
+  ],
+  "question": "Ordinary768 under historical training filters had 2/3 firsts but only limited improvement over its own initializer; using a regular compact actor unrestricted previously caused move loops. The independent whole64 position function is learned on the corrected full-native support. Does the ordinary768 ECONOMIC policy transfer its decisions into a deployable fully native system, when early and late economic backbones both receive exactly the same stable position function? This differs from starting whole-board training at compact384. Copying its final slot matrix alone would assume hidden encoders stayed aligned; run the entire original public position encoder each time.",
+  "contract": "All roles keep every native legal action including all rearrangements. The shared whole64 position function and public architecture supply move scores, each economic backbone scores all nonmove actions. Same group support/mixture, fully greedy and no trainer ceilings. Fixture reconstructs whole64 from its own economic and position components and compares both actual action histories and ranks. Economic and formation components both use the current legal public state, no training/online replanning or private inputs. No source change. Report complete paid/free and same-entity fielding.",
+  "screen": "256 new normal native openings, shared across seeds and roles. Independent root-paired bootstrap for this 185-source library. Fixed economic768 must improve raw mean vs both earlier384 and intact whole64 in EACH seed, gain against whole64 >=.10 pooled with 95% lower >0, >=1 first, >=32 naturally paid origins and >=8 paid/higher-tier purchase/fielded per seed, <=10% native cap closes with 3+ gold per seed. No choosing among weights after looking. Success permits subsequent matched fine-tuning, not formal validation or deployment. Failure stops this transfer recipe."
+}

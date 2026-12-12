@@ -1,0 +1,76 @@
+{
+  "case": "paid",
+  "mismatches": [
+    {
+      "lane": 31,
+      "native_seed": 10307746893252281235,
+      "other": 2,
+      "fields": [
+        "actions"
+      ],
+      "action_at": 144,
+      "state_at": null,
+      "end": 209,
+      "before": [
+        {
+          "sig": "edb1817e8a0ad46f04304704df90f3cdee1dcc57be04cd77bd3f89105f67b734",
+          "order": [
+            110,
+            102,
+            94
+          ],
+          "z": [
+            -1.544529914855957,
+            -1.544529914855957,
+            -1.544529914855957
+          ],
+          "row": 30,
+          "batch": 31
+        },
+        {
+          "sig": "edb1817e8a0ad46f04304704df90f3cdee1dcc57be04cd77bd3f89105f67b734",
+          "order": [
+            110,
+            118,
+            102
+          ],
+          "z": [
+            -1.5445297956466675,
+            -1.5445297956466675,
+            -1.544529914855957
+          ],
+          "row": 31,
+          "batch": 32
+        }
+      ]
+    }
+  ],
+  "unscored_engineering_cost": {
+    "0": {
+      "physical_steps": 7068,
+      "batches": 366,
+      "origins": 32
+    },
+    "1": {
+      "physical_steps": 7069,
+      "batches": 366,
+      "origins": 32
+    },
+    "2": {
+      "physical_steps": 7077,
+      "batches": 366,
+      "origins": 32
+    },
+    "3": {
+      "physical_steps": 7065,
+      "batches": 366,
+      "origins": 32
+    }
+  },
+  "block_roles": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

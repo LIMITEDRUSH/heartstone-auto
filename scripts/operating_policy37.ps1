@@ -36,6 +36,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](prepare|learn)_purchase_horizon37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recruit_pair_goals37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]learn_sale_financing37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](recover_common_prefix37|check_normal_market_operator37)\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_menu_purchase_currency37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_reverse_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_round_route_repeatability37\.py(\s|$)') {return $true}
@@ -269,13 +270,15 @@ $postCreditWorkers = @($jobs | Where-Object CommandLine -Match 'measure_postpaym
 $matureDir = Join-Path (Split-Path $ledgerDir) 'mature-paid-continuation-v1'
 $matureWorkers = @($jobs | Where-Object CommandLine -Match 'qualify_mature_continuation37\.py')
 $paidPpoDir = Join-Path (Split-Path $ledgerDir) 'postpayment-ppo-v1'
-$paidPpoWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate|parallel)_postpayment_ppo37\.py')
+$paidPpoWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate|parallel)_postpayment_ppo37\.py|recover_common_prefix37\.py"?\s+(seed|run|verify-paid)\b')
 $purchaseHorizonDir = Join-Path (Split-Path $ledgerDir) 'purchase-horizon-v1'
 $purchaseHorizonWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|learn)_purchase_horizon37\.py')
 $pairSkillDir = Join-Path (Split-Path $ledgerDir) 'recruit-pair-goals-v1'
 $pairSkillWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_recruit_pair_goals37\.py')
 $saleFinanceDir = Join-Path (Split-Path $ledgerDir) 'sale-financed-purchase-v1'
-$saleFinanceWorkers = @($jobs | Where-Object CommandLine -Match 'learn_sale_financing37\.py')
+$saleFinanceWorkers = @($jobs | Where-Object CommandLine -Match 'learn_sale_financing37\.py|recover_common_prefix37\.py"?\s+(sale|verify-sale)\b')
+$marketOperatorDir = Join-Path (Split-Path $ledgerDir) 'normal-market-operator-v1'
+$marketOperatorWorkers = @($jobs | Where-Object CommandLine -Match 'check_normal_market_operator37\.py')
 $currencyWorkers = @($jobs | Where-Object CommandLine -Match 'check_menu_purchase_currency37\.py')
 $reverseDir = Join-Path (Split-Path $ledgerDir) 'reverse-recruit-v1'
 $reverseWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|train|evaluate)_reverse_recruit37\.py')
@@ -645,7 +648,11 @@ if ($Action -in 'resume','tick') {
             'qualify_mature_continuation37','run'
         } elseif (-not $paidPpoWorkers.Count -and (Test-Path "$paidPpoDir/protocol.json") -and -not (Test-Path "$paidPpoDir/locked.json") -and
                   ($matureWorkers.Count + $stoppingWorkers.Count + $reverseWorkers.Count + $specialistWorkers.Count -lt 8)) {
-            if ((Test-Path "$paidPpoDir/parallel/verified.json") -and $commitGiB -ge 8.2 -and
+            if (Test-Path "$paidPpoDir/recovery/diagnosis.json") {
+                if ((Test-Path "$paidPpoDir/recovery/verified.json") -and $commitGiB -ge 8.2 -and $memory.AvailableMBytes -ge 5120) {
+                    'recover_common_prefix37','run'
+                }
+            } elseif ((Test-Path "$paidPpoDir/parallel/verified.json") -and $commitGiB -ge 8.2 -and
                 (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5) {
                 'parallel_postpayment_ppo37','run'
             } else {
@@ -677,10 +684,14 @@ if ($Action -in 'resume','tick') {
         (Test-Path "$pairSkillDir/29003/skill-engineering.json") -and -not (Test-Path "$pairSkillDir/development/results.json")) {
         if (Test-Path "$pairSkillDir/locked.json") {'evaluate_recruit_pair_goals37','run'} else {'train_recruit_pair_goals37','train'}
     } elseif (-not $saleFinanceWorkers.Count -and (Test-Path "$saleFinanceDir/protocol.json") -and -not (Test-Path "$saleFinanceDir/results.json") -and
+        (-not (Test-Path "$saleFinanceDir/recovery/blocked.json") -or (Test-Path "$saleFinanceDir/recovery/verified.json")) -and
         (-not (Test-Path "$saleFinanceDir/engineering.json") -or (Get-Content "$saleFinanceDir/engineering.json" -Raw|ConvertFrom-Json).eligible)) {
-        'learn_sale_financing37','run'
+        if (Test-Path "$saleFinanceDir/recovery/verified.json") {'recover_common_prefix37','sale'} else {'learn_sale_financing37','run'}
+    } elseif (-not $marketOperatorWorkers.Count -and (Test-Path "$saleFinanceDir/results.json") -and
+        (Test-Path "$marketOperatorDir/29003/engineering.json") -and -not (Test-Path "$marketOperatorDir/results.json")) {
+        'check_normal_market_operator37','run'
     }
-    if ($auxFree -and $pairEntry -and -not ($pairSkillWorkers.Count + $saleFinanceWorkers.Count) -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096) {
+    if ($auxFree -and $pairEntry -and -not ($pairSkillWorkers.Count + $saleFinanceWorkers.Count + $marketOperatorWorkers.Count) -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096) {
         $priorBlas=$env:OPENBLAS_NUM_THREADS
         try {
             $env:OPENBLAS_NUM_THREADS='1'

@@ -1,0 +1,24 @@
+{
+  "driver": "83950a8ba8677900618d4c4138603fc4d9d67e3b9c364caa4554c90c99162e3a",
+  "native": "74880296a1588459",
+  "measured": "83ead2d8b001892444d4601f8987b673948b487a155560fba6533d77b0472e68",
+  "contracts": [
+    "5385591b446980ccf6ad920fb923170ceff18cf36f1c10b78a60ee445db9fb66",
+    "8d7fe5883dc2717308375aa9aa45381a64576b9b2ca6df55a4122e26750bc6e5"
+  ],
+  "trajectories": {
+    "19001/1442000000": "f1cf9460d6de3cca99ef1e9dbfc8eec668d99767ca0aa2287da86bb0014e625c",
+    "19001/1442000064": "9b09af3fa79dff0d09184e9b205b2cda32893c3b7d3179b02ccb7bd6c47246af",
+    "19001/1442000128": "25ac5955437b5f0e8abc5916801138fb08aa0834663e3ab75999590ab9bb0dbc",
+    "19001/1442000192": "56d372b8a609c209abdab75be3f2a3cb68467b9f671a3af15f3f71bfe1e048ac",
+    "19001/1442000256": "d1db2511cf26de49a803ce8cf33d932a000fe87ebf785a4044a0f5873ad5508f",
+    "19001/1442000320": "8e74c87116858ebe991bed227faf6cec981b756445b9edae738f08a1191e9c22",
+    "29003/1442000000": "ed58e5d34817d46a299a3647c185a707e13561bf25d33f550d24e812481b5d86",
+    "29003/1442000064": "f64644e5bb0f2778c07ed3698a7670491c9b6543ce30a5999736964838864c71",
+    "29003/1442000128": "7ae8386a69f702d1103640b2f106ff446151df24f4dc762cd2234a1b4ea88a15",
+    "29003/1442000192": "471672821e9bf6f20942b0a74a885cc7bf655f563322a549fae0d71844dfc7de",
+    "29003/1442000256": "52e2d9f42da5228ef555ba8eb37ceb4c61dc68e4f2b28058f39127958e1a8e92",
+    "29003/1442000320": "9df09a0ec04391c2f0d15ebfab5991418561d43dbbf48cca0b1abdd2cb955ae8"
+  },
+  "design": "No new openings. Full native action support, same accepted actions, field exposures, terminal ranks. Recover owner-side exact minion card and entity, track purchase, accepted hand play and observed board deployment. Examine bought units of higher printed tier than before the most recent positive-price upgrade, deployed by its next turn. Track at deployment-turn end and two later ends, reporting absence separately from missing end, and actual sale separately from absence. No counterfactual benefit or exclusive access claimed; Timewarp and other sources can allow early access."
+}

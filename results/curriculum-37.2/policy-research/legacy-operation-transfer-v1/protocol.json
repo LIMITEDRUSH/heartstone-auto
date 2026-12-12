@@ -1,0 +1,58 @@
+{
+  "sha": {
+    "evaluate_legacy_operations37.py": "9618db947a9a29e87b51f21464d65fedc125084a3935df88cf65474a32186f91",
+    "legacy_operation_policy37.py": "7ee1155b8ef1d03c549347f50ab044bc7b11b1a42c7be19bba924ceee8a81b5b",
+    "operating_rollout37.py": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66",
+    "continue_public_standing_ppo37.py": "793d558f473f96d47d7776e0df0796730f45fe3347747f2e4eb5161e91ed4db9"
+  },
+  "upstream": "https://github.com/asd-HS/hearthstone-bg-agent",
+  "source_version": "9b96cf0c8788d8f3f6caf65b1408b11f8fbee3b3",
+  "model": "https://huggingface.co/asd-HS/hearthstone-bg-agent",
+  "revision": "a6d208c5c248d314f89fc05ed55f78d522f5c53b",
+  "weight": "eb2cb3de029705beaa278f079a676999e17b43a2c789fc36da7a2b2547b844b8",
+  "iteration": 750,
+  "historical_engine": "c807e9aa1a6746ee",
+  "native": "6c2afe6701810e7c",
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "shared_reference": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "economics": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "keys": [
+    187819000,
+    187819064,
+    187819128,
+    187819192,
+    187819256,
+    187819320,
+    187819384,
+    187819448
+  ],
+  "count": 32,
+  "roles": [
+    "historical",
+    "19001-parent",
+    "29003-parent",
+    "19001-economic",
+    "29003-economic",
+    "19001-suffix",
+    "29003-suffix"
+  ],
+  "question": "Does a pretrained independent recurrent actor published before the 37.2 source collection transfer operating skill to 37.2, directly or after an economic policy made its first autonomous positive-price upgrade? It is a new external initialization and exact legacy observation is not available.",
+  "projection": "Current allowed v1 observation only. Preserve canonical historical card names and their printed historical static table. New-only cards map to historical zero ID; retain public dynamic numbers. Drop new Resilient keyword and two mission features from each minion/item, leaving all old tribe bits at original offsets. Historical obs2-only extension zero. Same trainer filters and action quotas; legacy head greedily selects source then target among allowed actions 0..195, forced native sole or lowest valid action if no historical index exists. No hidden opponent, RNG or result input. No search or imitation. Float32 public legacy input, release weights as shipped.",
+  "suffix": "Both normal Gen24 economic actors until first actual paid upgrade, then the common historical policy controls every remaining decision. Before handoff teacher-force supported actions through the historical recurrence; skip an out-of-codec prefix action, log incidence. Greedy direct role uses the external weight once total, not once as each seed. Record full terminal actions, prices, source draws and codec OOV and fallback counts.",
+  "analysis": "Prespecified fixed 256 ordinary origins in eight blocks for all seven roles, no optional stopping. Root paired bootstrap 10000; source-bank conditional, exploratory. Direct qualifies for two new downstream training seeds if gain >=.20 and lower bound >0 over each Gen24, positive over both original parents, >=16 paid then buy/play games and at least one first. Suffix qualifies if both suffixes gain >=.10 over own Gen24 and >0 over own original, >=16 paid then buy/play for each. Neither single common donor nor this field substitutes for two independent training seeds or formal confirmation."
+}

@@ -1,0 +1,6 @@
+{
+  "original": "bedeb886a63880fb77edc79f4a2e6ba931c78dba6bd544305be599ec43a5c95b",
+  "current": "5db8aecf4c0fac63a6149642c0646b2dfdaf5f31aa39514e4e923c3b8993fb18",
+  "design": "25675e4e89969008fd05a1731927b5641ede44fff61534b102f4984bd3518b45",
+  "reason": "Engineering block zero stopped before applying a new future: the native BatchEnv.load binding accepts JSON text, whereas orjson.dumps returns bytes. Decode the same serialization as UTF-8 before calling load. Original protocol and strict post-load equality retained. No statistical root, new continuation outcome, threshold or other operative behavior changed."
+}

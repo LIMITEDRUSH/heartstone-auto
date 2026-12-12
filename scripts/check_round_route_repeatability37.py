@@ -10,10 +10,11 @@ np,c,store,r,mix=trial.np,trial.c,trial.store,trial.r,trial.mix
 OUT=trial.OUT/"future-check"
 RUN=trial.RUN/"future-check"
 BLOCKS=(1,3,5,7)
+INITIAL_CODE="bedeb886a63880fb77edc79f4a2e6ba931c78dba6bd544305be599ec43a5c95b"
 
 
 def protocol():
-    store.freeze(OUT/"protocol.json",dict(code=r.train.sha(Path(__file__)),collection=r.train.sha(trial.OUT/"collection-protocol.json"),
+    store.freeze(OUT/"protocol.json",dict(code=INITIAL_CODE,collection=r.train.sha(trial.OUT/"collection-protocol.json"),
         upper=r.train.sha(trial.OUT/"upper-protocol.json"),lower=mix.read(trial.fit.OUT/"locked.json"),
         sample="All 128 scheduled openings per seed in fitting blocks 1,3,5,7, including unreached and identical arms. "
                "Original outcomes for this fitting pool already exist and the aggregate 32-block coverage was exposed. "
@@ -32,6 +33,11 @@ def protocol():
                  "use distinct native openings. Also report repeatable firsts, disagreement and finite denominators. "
                  "Original best-of-five consumes the realized result; never use it at deployment. This is separate "
                  "from the already locked autonomous 128-block normal screen and cannot change it."))
+    store.freeze(OUT/"serialization-amendment.json",dict(original=INITIAL_CODE,current=r.train.sha(Path(__file__)),
+        design=r.train.sha(OUT/"protocol.json"),reason="Engineering block zero stopped before applying a new future: "
+        "the native BatchEnv.load binding accepts JSON text, whereas orjson.dumps returns bytes. Decode the same "
+        "serialization as UTF-8 before calling load. Original protocol and strict post-load equality retained. "
+        "No statistical root, new continuation outcome, threshold or other operative behavior changed."))
 
 
 def key(*parts):
@@ -64,7 +70,7 @@ def simulate(field,model,seed,block,arm,future,original,reference):
             draw=key("option-repeated-future",seed,start,h,future)
             words=[key("option-native",draw,k) for k in range(4)]
             state["game"]["rng"]={"s":words}
-            env.load(h,c.orjson.dumps(state))
+            env.load(h,c.orjson.dumps(state).decode("utf-8"))
             readback=c.orjson.loads(env.save(h))
             if readback!=state:
                 raise ValueError("Native future installation changed additional state")

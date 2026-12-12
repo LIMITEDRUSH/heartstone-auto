@@ -25,7 +25,7 @@
 
 ## 训练与运行
 
-当前登记的经营训练包括在实际模型分工中从头或从第 8 回合优化交易动作，以及从第 1536 次更新恢复历史交易策略和优化器。第 6/9 回合时空商店的比较使用已锁定的权重。下一项付费后具体买卖对象训练已通过两个种子的工程验收；实时进度由下列状态命令查询。[分工内 PPO](routed-market-ppo-v1/protocol.json) · [历史权重续训](market-donor-continuation-v1/protocol.json) · [时空商店](routed-timewarp-v1/protocol.json) · [升本后的买卖对象](owned-card-trades-v1/protocol.json)
+两项经营训练分别在实际模型分工中比较从第 1 或第 8 回合起优化交易动作，以及从第 1536 次更新恢复历史交易策略和优化器。付费后买卖对象的双种子训练已经启动，两种网络均已从实际首个检查点恢复四步 AdamW 状态。时空商店两次固定交接未过门槛；按实际商品决定是否交接的模型已锁定，下一步在新的正常开局自由运行。实时进度由下列状态命令查询。[分工内 PPO](routed-market-ppo-v1/protocol.json) · [历史权重续训](market-donor-continuation-v1/protocol.json) · [固定交接结果](routed-timewarp-v1/RESULTS.zh-CN.md) · [条件交接的已暴露开发结果](learned-timewarp-visits-v1/internal.json) · [升本后的买卖对象](owned-card-trades-v1/protocol.json)
 
 正式验收还没有产生第一次结果。39 个来源留给通过开发门槛且已锁定的候选。若未来需要多次独立验收，将按第 k 次分配双侧显著性水平 0.05/[k(k+1)]，每次使用新的独立来源，同时报告原协议的 95% 区间。第一次正式验收因此还需通过 97.5% 区间保护。40 来源的开发比较单独登记。[正式验收与数据暴露规则](confirmation-series.json)
 

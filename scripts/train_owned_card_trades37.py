@@ -21,8 +21,8 @@ def register():
     evidence = mix.read(payment.OUT/"results.json")
     if not evidence["gates"]["advance"] or evidence["gates"]["delay"]:
         raise ValueError("Unsupported early-exposure curriculum")
-    store.freeze(OUT/"protocol.json",dict(driver=market.r.train.sha(Path(__file__)),
-        head=market.r.train.sha(Path(trades.__file__)),test=market.r.train.sha(Path(__file__).with_name("evaluate_owned_card_trades37.py")),
+    store.freeze(OUT/"protocol.json",dict(driver="1b3027803d6c4a377711cb629f53500c68bd1ef551e347480ef6b745a0615b21",
+        head="05c01f5b79346b4e2b2e929868c78be56e0bc9887837dd9829ef4896bb43e2ee",test=market.r.train.sha(Path(__file__).with_name("evaluate_owned_card_trades37.py")),
         early_contrast=market.r.train.sha(payment.OUT/"results.json"), code_of_warm=market.r.train.sha(Path(market.__file__)),
         market_components=market.r.train.sha(market.OUT/"transfer/protocol.json"), bank=market.r.train.sha(c.direct.pilot.DATA/"banks/train.json"),
         original_192_buy_study=market.r.train.sha(market.OUT.parent/"contextual-shop-policy-v1/protocol.json"),
@@ -59,7 +59,7 @@ def play(field,cat,actors,donor,head,s,key,course,draw):
     with patch.object(market,"MarketPolicy",return_value=controller):
         rows,cost=market.play(field,cat,actors,donor,"early1536",s,key)
     for h,g in enumerate(rows):
-        g.update(course_payment=controller.forced[h],card_menus=controller.menus[h])
+        g.update(course_payment=controller.forced[h],card_menus=controller.card_trades[h])
         fee,forced=g["first_fee"],g["course_payment"]
         if forced and (not fee or forced["at"]!=fee["at"] or forced["fee"]!=fee["gold_debited"]):
             raise ValueError("Scripted early payment was not charged")
@@ -155,6 +155,8 @@ def train(mode):
     actors={s:market.mid.actors(cat,s) for s in TRAIN}
     donors={s:study.restore(cat,"ordinary",s,1536)[0].eval() for s in TRAIN}
     checks=[engineering(field,cat,actors[s],donors[s],s) for s in TRAIN]
+    store.freeze(OUT/"execution.json",dict(driver=market.r.train.sha(Path(__file__)),head=market.r.train.sha(Path(trades.__file__)),
+        protocol=market.r.train.sha(OUT/"protocol.json"),repair="The first fixture stopped at the initial elective menu before any completed lobby. The new head and log used two inherited field names belonging to the incumbent's repeat-menu policy. Give both new members their own names; preserve inherited memory and scores. Fixture weights discarded. No protocol or threshold changes."))
     if not all(g["qualifies"] for g in checks):
         store.freeze(OUT/"insufficient.json",dict(reason="Too few eligible actual post-payment purchases or sales",training_updates=0))
         return

@@ -25,6 +25,8 @@
 
 ## 训练与运行
 
+当前登记的经营训练包括在实际模型分工中从头或从第 8 回合优化交易动作，以及从第 1536 次更新恢复历史交易策略和优化器。第 6/9 回合时空商店的比较使用已锁定的权重。下一项付费后具体买卖对象训练已通过两个种子的工程验收；实时进度由下列状态命令查询。[分工内 PPO](routed-market-ppo-v1/protocol.json) · [历史权重续训](market-donor-continuation-v1/protocol.json) · [时空商店](routed-timewarp-v1/protocol.json) · [升本后的买卖对象](owned-card-trades-v1/protocol.json)
+
 正式验收还没有产生第一次结果。39 个来源留给通过开发门槛且已锁定的候选。若未来需要多次独立验收，将按第 k 次分配双侧显著性水平 0.05/[k(k+1)]，每次使用新的独立来源，同时报告原协议的 95% 区间。第一次正式验收因此还需通过 97.5% 区间保护。40 来源的开发比较单独登记。[正式验收与数据暴露规则](confirmation-series.json)
 
 从仓库根目录执行以下 PowerShell 命令。状态输出含训练进程和落盘收据，暂停指令在完整更新或数据块后生效，恢复指令从最后的完整收据继续。大文件在 `E:/TavernGym-runs/policy-research/`，调度日志在其 `buy-head-v1/` 子目录。

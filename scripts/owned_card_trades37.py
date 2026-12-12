@@ -29,12 +29,12 @@ class CardTradeHead(nn.Module):
 class TradePolicy(market.MarketPolicy):
     def __init__(self, actors, donor, head, s, key, advance, draw):
         super().__init__(actors,donor,"early1536",s,key,None)
-        self.head = head
+        self.trade_head = head
         self.early_course = advance
         self.draw = draw
         self.streams = [np.random.default_rng([1805537,s,key,lane,draw+1]) for lane in range(32)]
         self.forced = [None]*32
-        self.menus = [[] for _ in range(32)]
+        self.card_trades = [[] for _ in range(32)]
         self.tape = defaultdict(list)
 
     def encoded(self, f, ids, name):
@@ -114,7 +114,7 @@ class TradePolicy(market.MarketPolicy):
         grid = torch.tensor(starting)[:,None]+torch.arange(L.N_SHOP)
         warm = raw.gather(1,grid)
         item,team = self.features(f[ix],ids[ix],sale)
-        scores = (warm+self.head(item,team,sale)).masked_fill(~legal,-torch.inf)
+        scores = (warm+self.trade_head(item,team,sale)).masked_fill(~legal,-torch.inf)
         if self.draw<0:
             best = scores.argmax(1)
             chosen = torch.where(scores[row,best]-scores[row,local]>1e-5,best,local)
@@ -129,7 +129,7 @@ class TradePolicy(market.MarketPolicy):
             h = self.slots[j]//8
             a = int(starting[n]+chosen[n])
             if not mask[j,a]: raise ValueError("Illegal learned within-family choice")
-            self.menus[h].append([int(self.at[h]),int(self.turns[h]),int(self.proposed[j]),a,int(legal[n].sum())])
+            self.card_trades[h].append([int(self.at[h]),int(self.turns[h]),int(self.proposed[j]),a,int(legal[n].sum())])
             self.proposed[j] = a
             result[j].zero_()
             result[j,a] = 1.

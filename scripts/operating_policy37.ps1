@@ -32,6 +32,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_lobby_specialists37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_routed_market37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]test_routed_payment37\.py(?:"|\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]continue_market_donor37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]measure_postpayment_credit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_mature_continuation37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate|parallel)_postpayment_ppo37\.py(?:"|\s|$)') {return $true}
@@ -285,6 +286,8 @@ $marketTransferDir = Join-Path $marketOperatorDir 'transfer'
 $marketTransferWorkers = @($jobs | Where-Object CommandLine -Match 'transfer_normal_market37\.py')
 $routedPaymentDir = Join-Path $marketOperatorDir 'investment'
 $routedPaymentWorkers = @($jobs | Where-Object CommandLine -Match 'test_routed_payment37\.py')
+$marketDonorDir = Join-Path (Split-Path $ledgerDir) 'market-donor-continuation-v1'
+$marketDonorWorkers = @($jobs | Where-Object CommandLine -Match 'continue_market_donor37\.py')
 $routedMarketDir = Join-Path (Split-Path $ledgerDir) 'routed-market-ppo-v1'
 $routedMarketWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_routed_market37\.py')
 $earlyPathsDir = Join-Path (Split-Path $ledgerDir) 'early-path-credit-v1'
@@ -708,12 +711,15 @@ if ($Action -in 'resume','tick') {
         if (Test-Path "$routedMarketDir/locked.json") {'evaluate_routed_market37','run'} else {'train_routed_market37','train'}
     } elseif (-not $routedPaymentWorkers.Count -and (Test-Path "$routedPaymentDir/29003/engineering.json") -and -not (Test-Path "$routedPaymentDir/results.json")) {
         'test_routed_payment37','run'
+    } elseif (-not $marketDonorWorkers.Count -and (Test-Path "$marketDonorDir/protocol.json") -and -not (Test-Path "$marketDonorDir/closed.json")) {
+        'continue_market_donor37','run'
     } elseif (-not $earlyPathWorkers.Count -and (Test-Path "$earlyPathsDir/19001/block-001.json") -and
         ((Test-Path "$saleFinanceDir/results.json") -or (Test-Path "$marketOperatorDir/results.json")) -and -not (Test-Path "$earlyPathsDir/results.json")) {
         'measure_early_recruit_paths37','run'
     }
-    $economicWorkers = [int]($pairSkillWorkers.Count -gt 0) + [int]($saleFinanceWorkers.Count -gt 0) + [int]($marketOperatorWorkers.Count -gt 0) + [int]($earlyPathWorkers.Count -gt 0) + [int]($marketTransferWorkers.Count -gt 0) + [int]($routedMarketWorkers.Count -gt 0) + [int]($routedPaymentWorkers.Count -gt 0)
-    $economicLimit = if ($releasedPaidLane -and (Test-Path "$specialistDir/development/results.json") -and $commitGiB -ge 8.5) {3} elseif ($releasedPaidLane) {2} else {1}
+    $economicWorkers = [int]($pairSkillWorkers.Count -gt 0) + [int]($saleFinanceWorkers.Count -gt 0) + [int]($marketOperatorWorkers.Count -gt 0) + [int]($earlyPathWorkers.Count -gt 0) + [int]($marketTransferWorkers.Count -gt 0) + [int]($routedMarketWorkers.Count -gt 0) + [int]($routedPaymentWorkers.Count -gt 0) + [int]($marketDonorWorkers.Count -gt 0)
+    $releasedEvaluations = [int](Test-Path "$specialistDir/development/results.json") + [int](Test-Path "$paidPpoDir/development/results.json")
+    $economicLimit = if ($releasedPaidLane -and $commitGiB -ge 8.5) {2+$releasedEvaluations} elseif ($releasedPaidLane) {2} else {1}
     if ($auxFree -and $pairEntry -and $economicWorkers -lt $economicLimit -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096) {
         $priorBlas=$env:OPENBLAS_NUM_THREADS
         try {
@@ -1580,6 +1586,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='normal-market-40-development';workers=@($marketTransferWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$marketTransferDir/*/*/*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$marketTransferDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='routed-market-ppo';workers=@($routedMarketWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$routedMarketDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;locked=(Test-Path "$routedMarketDir/locked.json");evaluated=(Test-Path "$routedMarketDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='routed-payment-attribution';workers=@($routedPaymentWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$routedPaymentDir/*/17*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$routedPaymentDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='market-donor-continuation';workers=@($marketDonorWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$marketDonorDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$marketDonorDir/closed.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='normal-market-operator';workers=@($marketOperatorWorkers|Select-Object ProcessId,CommandLine);engineering=(Test-Path "$marketOperatorDir/29003/prefix-engineering.json");blocks=@(Get-ChildItem "$marketOperatorDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;complete=(Test-Path "$marketOperatorDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='early-recruit-paths';workers=@($earlyPathWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$earlyPathsDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;complete=(Test-Path "$earlyPathsDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='reverse-recruit';workers=@($reverseWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$reverseDir/captures/*/*.json" -ErrorAction SilentlyContinue).Count;updates=@(Get-ChildItem "$reverseDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;end=448;evaluated=(Test-Path "$reverseDir/development/results.json")} | ConvertTo-Json -Compress

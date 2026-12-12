@@ -1,0 +1,32 @@
+{
+  "code": "1d29b373b7c67f03555df540534533f378337060b5da895e9cb394162bb77e9e",
+  "evidence": "d59402492fa90beefce43be85951bf87ebfd6f97a611d4b90e233f8bc780fb47",
+  "original": "626b62c9088f4618479e23282c005b2ae8b13396036616d55e1ed42583d669ac",
+  "native": "74880296a1588459",
+  "seeds": {
+    "19001": 731735037,
+    "29003": 741735037
+  },
+  "starts": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\sequential-payment-v1\\19001\\update-096.pt",
+      "sha256": "474900a96d7f9590c690a5ff94e252aa363980de245ef6ed7f530932c28a9ef8"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\sequential-payment-v1\\29003\\update-096.pt",
+      "sha256": "426c5f20b651e25051c8a997ca098cdb43575b137b13140f83e2a6758b17695a"
+    }
+  },
+  "practice_updates": 64,
+  "total_updates": 128,
+  "origins_per_update": 32,
+  "roles": [
+    "rank",
+    "practice"
+  ],
+  "task": "In the first 512 ordinary sequential-payment starts per seed, natural affordable producer and later outlet combinations were routinely available. Test practicing the construction AND conversion of persistent Blood Gem bonuses. Gem payload on the living board has an actual native counter; Tavern-spell beneficiaries lack an equivalent generic provenance counter. This run selects gems on measurement grounds.",
+  "control": "Both arms start at the same prespecified sequential-payment update 96, retain normal source seats, all native prices/choices, optimizer and upstream gradient. Same contextual learnable acquisition/play/sale/activation/response scores and opening seeds. Both use an independently randomized 0 or +2.5 persistent gem exploration logit on half the openings in the first 64 updates. The same ordinary payment sampler in both arms retains the existing coherent early-payment exploration. Both gem exploration and bonus credit are removed after update 64. Neutral exploration for greedy deployment at all times.",
+  "reward": "Both receive raw native rank utility with the existing first-place premium. PRACTICE alone, for the first 64 updates, adds centered training-only score from the first owned native decision on T8,10,12. score=min(1,log(1+own living board gem attack+health)/log(65))*min(1,own permanent gem extra/2). Dead or absent landmarks score zero. Earlier turns only, .94 per preceding turn, total normalized weight .50. Leave-one-other-origin-out mean in each preassigned gem shift stratum. Full underlying rank labels and ordinary public critic target unchanged. Both arms then 64 raw-rank updates. No gem count or private snapshot enters deployed action scoring. Real cost, real shop and real living board, no injected cards.",
+  "tests": "Before fitting each seed reproduce inherited neutral greedy trace/placements/sources on 32 normal starts. Both arms match stochastic probabilities/actions at initialization. Two blocks of 32 need at least four real joint bonus-and-assigned-gem openings per seed and nonzero differentiable economic head.",
+  "screen": "At update 64 report mechanism descriptively without selecting weight. Lock 128 per arm/seed. On 256 shared fresh ordinary training-library openings compare practice, matched rank, inherited 96. Both seeds must beat both controls in raw rank, equal gain vs rank >=.10 lower paired 95% >0, >=16 actual higher-tier bought & fielded after autonomous payment each, minimum one first per seed, increased achieved gem score per origin vs rank in both, top4/eighth no worse by >.02 vs rank each. No claim of optimal payment or formal promotion. Preassign keys 751735037+64*j for j=0..7. No sealed data."
+}

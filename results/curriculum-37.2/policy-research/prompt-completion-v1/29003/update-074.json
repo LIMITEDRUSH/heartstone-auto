@@ -1,0 +1,67 @@
+{
+  "seed": 29003,
+  "i": 74,
+  "key": 651744509,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\prompt-completion-v1\\29003\\update-074.pt",
+    "sha256": "50bb79de1362258cdd5575de8555915bb753073d1cc8fb83f587cbcaf85b60f3"
+  },
+  "tape": {
+    "path": "E:\\TavernGym-runs\\policy-research\\prompt-completion-v1\\29003\\update-074.json.gz",
+    "sha256": "40b94e39b97dcc57e75ba3b98cf2d91e4075dcc1a7451d9c277497f629a6442a"
+  },
+  "costs": [
+    {
+      "physical_steps": 5657,
+      "batches": 314,
+      "origins": 32
+    },
+    {
+      "physical_steps": 5673,
+      "batches": 314,
+      "origins": 32
+    }
+  ],
+  "outcomes": [
+    {
+      "games": 32,
+      "rank": 4.71875,
+      "first": 0,
+      "top4": 16,
+      "eighth": 1,
+      "paid_games": 32,
+      "paid": 77,
+      "free": 33,
+      "paid_then_buy_and_play_or_magnetize": 26,
+      "peak_end_tier": {
+        "3": 7,
+        "4": 11,
+        "5": 7,
+        "6": 7
+      }
+    },
+    {
+      "games": 32,
+      "rank": 4.71875,
+      "first": 0,
+      "top4": 16,
+      "eighth": 1,
+      "paid_games": 32,
+      "paid": 77,
+      "free": 33,
+      "paid_then_buy_and_play_or_magnetize": 26,
+      "peak_end_tier": {
+        "3": 7,
+        "4": 11,
+        "5": 7,
+        "6": 7
+      }
+    }
+  ],
+  "eligible": 22,
+  "nonzero_advantages": 0,
+  "answered": 12,
+  "preupdate_logprob_error": 5.960464477539063e-08,
+  "grad_norm": 0.0005328615661710501,
+  "updated": true
+}

@@ -1,0 +1,48 @@
+{
+  "i": 76,
+  "s": 29003,
+  "role": "direct",
+  "key": 591744765,
+  "cost": {
+    "physical_steps": 5591,
+    "batches": 275,
+    "origins": 32
+  },
+  "tape": "0bda732f685968bb56e9e3ffdcbcefbae5d5b635c4a209992289499e6501c9d9",
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\29003\\direct\\update-076.pt",
+    "sha256": "d00ef56a7997691e14e07c83246972fb7506536699e4d8ae434c631d3e941057"
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 5.0625,
+    "first": 0,
+    "top4": 11,
+    "eighth": 2,
+    "paid_games": 30,
+    "paid": 70,
+    "free": 30,
+    "paid_then_buy_and_play_or_magnetize": 23,
+    "peak_end_tier": {
+      "4": 15,
+      "5": 7,
+      "3": 5,
+      "6": 3,
+      "2": 2
+    }
+  },
+  "seconds": 6.426297800033353,
+  "decisions": 5591,
+  "optimizer_draws": 11182,
+  "passes": 2,
+  "policy_kl": 0.004063210915774107,
+  "preupdate_max": 3.0994415283203125e-06,
+  "paid_in_batch": 70,
+  "fees_declined": 1206,
+  "losses": [
+    0.005304617633969015,
+    1.5600403601473027,
+    1.3068582198836587,
+    0.3460415188561786
+  ]
+}

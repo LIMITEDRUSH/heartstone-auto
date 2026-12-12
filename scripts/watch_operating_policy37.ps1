@@ -42,7 +42,8 @@ try {
         $saleFinanceDone = -not (Test-Path "$saleFinance/protocol.json") -or (Test-Path "$saleFinance/results.json") -or
             ((Test-Path "$saleFinance/engineering.json") -and -not (Get-Content "$saleFinance/engineering.json" -Raw|ConvertFrom-Json).eligible)
         $marketDone = -not (Test-Path "$root/normal-market-operator-v1/protocol.json") -or (Test-Path "$root/normal-market-operator-v1/results.json")
-        if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and $postpaidDone -and $newContinuationsDone -and $paidPpoDone -and $purchaseHorizonDone -and $pairSkillDone -and $saleFinanceDone -and $marketDone -and
+        $earlyPathsDone = -not (Test-Path "$root/early-path-credit-v1/protocol.json") -or (Test-Path "$root/early-path-credit-v1/results.json")
+        if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and $postpaidDone -and $newContinuationsDone -and $paidPpoDone -and $purchaseHorizonDone -and $pairSkillDone -and $saleFinanceDone -and $marketDone -and $earlyPathsDone -and
             (Test-Path "$root/lobby-specialists-v1/development/results.json") -and
             (Test-Path "$root/native-option-values-v1/development/results.json") -and
             (Test-Path "$root/reverse-recruit-v1/development/results.json")) { break }

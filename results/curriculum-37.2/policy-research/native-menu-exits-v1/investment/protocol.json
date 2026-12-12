@@ -1,0 +1,50 @@
+{
+  "code": "d2ae0ca5be53471b0651791a577724651c1e8f2c6960b2fd25969519d4c1819e",
+  "development": "6d3b307558d54ccbda1a1b006e6533b8b860625bd2f5b4e9721cfe32f3e8f2e7",
+  "weights": {
+    "19001/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\observed\\epoch-06.pt",
+      "sha256": "f34c57e8d42b75881c4f3c84a9c358024cddeec5cb2f80364c1fc94e0fdc1482"
+    },
+    "19001/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\departure\\epoch-06.pt",
+      "sha256": "b43e4f230eb9176d3f5fe78dd885f9ddcdc792c52183ec69382fb0c946e0aec3"
+    },
+    "29003/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\observed\\epoch-06.pt",
+      "sha256": "15ca36a905b134fa844025bcc256737b1acbd46792711597d1a424cc06776372"
+    },
+    "29003/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\departure\\epoch-06.pt",
+      "sha256": "9665caaaea7cf5d4d9b2724bca5467bf2eca6ad3f87a02a93255f98c61ff679c"
+    }
+  },
+  "keys": [
+    951735037,
+    951735101,
+    951735165,
+    951735229,
+    951735293,
+    951735357,
+    951735421,
+    951735485,
+    951735549,
+    951735613,
+    951735677,
+    951735741,
+    951735805,
+    951735869,
+    951735933,
+    951735997
+  ],
+  "roles": [
+    "natural",
+    "delay",
+    "advance",
+    "postpaid_clone"
+  ],
+  "sources": 185,
+  "complete_openings": 512,
+  "test": "Use new normal full-native development lobbies only after both learned departure policies satisfy the original-parent rank entrance. No future evidence available to the actor. Test the actual updated policy from ordinary starts, not just all states where an upgrade is legal. Delay its first natural elective positive-price payment until its next recruit turn, choosing the next highest original score on payment menus only. Separately, at its first T2..9 tier-one elective purchase of an actual minion while a cash upgrade is legal and paying for both is unaffordable, force that legal payment instead and then hand back immediately. Exclude any game already cash-upgraded before the purchase from this advance intervention. No intervention if the nominated menu is absent. The third contrast holds the natural first cash payment fixed, then removes only the new learned menu-history score through that and the following recruit turn; clone still has free access to all actions including further upgrades, and history always advances on the submitted actions. No change before payment or in subsequent turns. All interventions are diagnostic scripts, never demonstrations or investment labels. Native prices, opponents and free/passive tier changes unaffected.",
+  "inference": "Standardize both natural and intervention clone inference to batches of width 32, compare all 512 openings and the appropriate naturally reached subset, verifying the exact prefix including the pivot for post-payment. List paired delays/advances/postpaid-clone minus natural rank, raw first/top4/eighth and subsequent purchases/fielded entities; retain failures and nonchanges. Use paired roots conditional on the 185-source bank, equal-seed within shared origins. Evidence for all three local questions requires each seed to have >=32 eligible origins and a positive reached-subset rank point estimate at each contrast; pooled all-opening lower bound >0 for each, using Bonferroni 98.333% two-sided intervals for the three joint means. Normal first/paid rates alone do not identify timing. This is a development diagnosis of these specific alternatives and cannot open the sealed set."
+}

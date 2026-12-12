@@ -1,0 +1,175 @@
+{
+  "experiment": "65db4e9fd432e4826ee0605173832fa49a75f4dfeb60e38710fb85e8a1d86945",
+  "policy": "d1b25865879e7f4672dec496522d12cb7ddfcdf0b13a3b626e863b53fa4bb1d8",
+  "parent_rollout": "8287cdbf2f3156bf389fce5dc4618d52e92d584d26f8bb86c742dabb01cc8289",
+  "qualification": "085352c836e77045d03ed1268bc7a24330b3f03e32d0078cc3aa9b3777adeb9c",
+  "native": "74880296a1588459",
+  "clones": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\19001\\bc\\epoch-04.pt",
+      "sha256": "9c4da66c48c874a08c2169eda4abf55f4242fe3465a943cb3b2ddbf1ccd5e7bf"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\29003\\bc\\epoch-04.pt",
+      "sha256": "4a0dfc4bd2cd7a989b550a1ba5525d706f0963c8ac1dd386eb45a8e08200288c"
+    }
+  },
+  "heads": {
+    "19001/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\observed\\epoch-06.pt",
+      "sha256": "f34c57e8d42b75881c4f3c84a9c358024cddeec5cb2f80364c1fc94e0fdc1482"
+    },
+    "19001/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\departure\\epoch-06.pt",
+      "sha256": "b43e4f230eb9176d3f5fe78dd885f9ddcdc792c52183ec69382fb0c946e0aec3"
+    },
+    "29003/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\observed\\epoch-06.pt",
+      "sha256": "15ca36a905b134fa844025bcc256737b1acbd46792711597d1a424cc06776372"
+    },
+    "29003/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\departure\\epoch-06.pt",
+      "sha256": "9665caaaea7cf5d4d9b2724bca5467bf2eca6ad3f87a02a93255f98c61ff679c"
+    }
+  },
+  "operators": {
+    "768": {
+      "19001-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\19001\\update-0768.pt",
+        "sha256": "add65d4d0808f583e6f33d5f79e39219176dc966ef671d9f0c8c0db7faba9c31"
+      },
+      "29003-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\29003\\update-0768.pt",
+        "sha256": "bc94a905ed64e67c6d19526162cef1c5845f7da2af4d3a8472360d6a86d3b77e"
+      }
+    },
+    "1536": {
+      "19001-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\19001\\update-1536.pt",
+        "sha256": "ae9d30ad35f2c1561574a7f112bb36aa37e707a4060ebd7ffe6da0d73c073f75"
+      },
+      "29003-ordinary": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\29003\\update-1536.pt",
+        "sha256": "a4fd2d1c01754bebe5dfe97d85a33592a1ee7dd0a3811bf60a225bafa4020fce"
+      }
+    }
+  },
+  "parents": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "bank": {
+    "bank_sha256": "44fb2242336ae249ae28dec6b4e54fd5533bc534dec942d3681735c09bdce90b",
+    "source_games": 40,
+    "recorders": 40,
+    "boards": 336
+  },
+  "groups": [
+    [
+      "fs-e139953a1bada6b5dfe3ff4b",
+      "fs-9dbd0f17b0627a9812be6946",
+      "fs-4fda3b67633148b64a6ed117",
+      "fs-d6355b421d4dfbcf2722de50",
+      "fs-2ded6d41f164020cd41eeb30"
+    ],
+    [
+      "fs-71c9cbc25cdbc479f6423e63",
+      "fs-7b585588d40b0ed2bed060b7",
+      "fs-0119480e6397885ee25b992f",
+      "fs-fd4ec854ca8866d4887bb178",
+      "fs-943c81dc136f2bd8087ab874"
+    ],
+    [
+      "fs-36b69ab253498bee237ada78",
+      "fs-d1e456e550dfc1e8fc302262",
+      "fs-73754800c3c6ca00a3535242",
+      "fs-fc0e1bb8c351dcbe59959f7a",
+      "fs-db57253666d3ba9bd7f4feb5"
+    ],
+    [
+      "fs-42073ad1f55960a34d995569",
+      "fs-64ea72843d1f376a67c564a0",
+      "fs-ec7196e287d764a01dd6c78d",
+      "fs-ff7ef963b8fc0cf72ea5b987",
+      "fs-2231027bcb8944a22bac9343"
+    ],
+    [
+      "fs-a229ab3a9c1bdf58ba1ac1ed",
+      "fs-ee3be438417bb2b3094e633b",
+      "fs-fec40f29c6d27457b9ab9f32",
+      "fs-2d274c485012d84eabbb2e3d",
+      "fs-7a25945ac3214a04faaf162a"
+    ],
+    [
+      "fs-f408faea978fcd0f97b7589c",
+      "fs-656513b4f09d7d61f0949206",
+      "fs-a59ab1347d919c58732238d4",
+      "fs-58f013121cf6ac38ffdd3ab6",
+      "fs-2917a15d5be38e336e76a5eb"
+    ],
+    [
+      "fs-47f77d60eca7739648584baa",
+      "fs-17cfb25e8a814e72cea0deb6",
+      "fs-636b9043bf2ca4a4e956d948",
+      "fs-a52d6a015dc61d70dfaf2957",
+      "fs-7864e64ddd918702d05cdc1b"
+    ],
+    [
+      "fs-c6ed0e4217affbfed758d42c",
+      "fs-127a9ba32fdf2ce7742788f0",
+      "fs-fbdfe9003c10c0c2c2d40d3b",
+      "fs-6d55819debcbab7e960ff2a7",
+      "fs-fd2bb1e195137da85a6a1153"
+    ]
+  ],
+  "keys": [
+    1699735037,
+    1699735101,
+    1699735165,
+    1699735229,
+    1699735293,
+    1699735357,
+    1699735421,
+    1699735485,
+    1699735549,
+    1699735613,
+    1699735677,
+    1699735741,
+    1699735805,
+    1699735869,
+    1699735933,
+    1699735997,
+    1699736061,
+    1699736125,
+    1699736189,
+    1699736253,
+    1699736317,
+    1699736381,
+    1699736445,
+    1699736509,
+    1699736573,
+    1699736637,
+    1699736701,
+    1699736765,
+    1699736829,
+    1699736893,
+    1699736957,
+    1699737021
+  ],
+  "roles": [
+    "early1536",
+    "early768",
+    "incumbent",
+    "canonical",
+    "native_parent"
+  ],
+  "seeds": [
+    19001,
+    29003
+  ],
+  "streams": "32 normal origins per key, exactly the same openings and per-seat source schedule across all ten actors",
+  "design": "Fresh openings on the historically exposed 40 development sources. 16 blocks drawn from their usual mixed bank and two per each of eight disjoint five-source panels. Report the panels separately. No search, forced upgrades, labels or private opponent inputs. Candidate and early768 use identical full native market delegation from the first nonrepeated ordinary economic decision. Incumbent is the unmodified prior menu actor. Canonical originals use their historical inference filters; native_parent sensitivity uses the same original weights with unrestricted native support. Early768 controls historical training maturity, not equal total training budget.",
+  "scoring": "Report per-seed mean rank, first/top4/eighth, paid/free, tier and same-instance acquisitions. Disclose genuine wallet debits for hybrid roles. Primary contrasts against BOTH original parents, then against incumbent, early768 and both unfiltered parents. Positive placement gain is control minus candidate. Paired percentile 95% intervals by 512 independent simulated openings or the eight complete disjoint groups. Equal own-seed contrast within each shared unit before bootstrap. These estimates are development diagnostics, not sequential confirmation.",
+  "readiness": "On each field both candidates must improve mean rank vs both canonical parents, incumbent and early768. Equal-seed gain vs matched original >=0.20 with lower 95% bound >0. Each candidate needs autonomous verified payment and timely higher-tier fielding, absolute top4 >=50%, first gain vs own canonical >=2pp with lower>0, top4 lower>=-2pp, eighth upper<=2pp. This cannot replace matched-budget evaluation, independent attribution or one-time sealed confirmation.",
+  "sealed_sources": 0
+}

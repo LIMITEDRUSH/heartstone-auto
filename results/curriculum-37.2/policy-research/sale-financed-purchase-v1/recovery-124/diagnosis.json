@@ -1,0 +1,119 @@
+{
+  "case": "sale",
+  "mismatches": [
+    {
+      "lane": 30,
+      "native_seed": 5181940329550239026,
+      "other": "sale",
+      "fields": [
+        "prefix_hash",
+        "actions"
+      ],
+      "action_at": 121,
+      "state_at": 122,
+      "end": 154,
+      "reference_pivot": null,
+      "other_pivot": null,
+      "before": [
+        {
+          "sig": "41ee7b731909535037d6a3900fcbdb37f8bf469435020d935a2ab3d5eff9085d",
+          "order": [
+            14,
+            10,
+            202
+          ],
+          "z": [
+            -1.0550410747528076,
+            -1.0550415515899658,
+            -3.5666065216064453
+          ],
+          "row": 21,
+          "batch": 22
+        },
+        {
+          "sig": "41ee7b731909535037d6a3900fcbdb37f8bf469435020d935a2ab3d5eff9085d",
+          "order": [
+            10,
+            14,
+            202
+          ],
+          "z": [
+            -1.0550413131713867,
+            -1.0550413131713867,
+            -3.5666065216064453
+          ],
+          "row": 22,
+          "batch": 23
+        }
+      ]
+    },
+    {
+      "lane": 30,
+      "native_seed": 5181940329550239026,
+      "other": "trade",
+      "fields": [
+        "prefix_hash",
+        "actions"
+      ],
+      "action_at": 121,
+      "state_at": 122,
+      "end": 154,
+      "reference_pivot": null,
+      "other_pivot": null,
+      "before": [
+        {
+          "sig": "41ee7b731909535037d6a3900fcbdb37f8bf469435020d935a2ab3d5eff9085d",
+          "order": [
+            14,
+            10,
+            202
+          ],
+          "z": [
+            -1.0550410747528076,
+            -1.0550415515899658,
+            -3.5666065216064453
+          ],
+          "row": 21,
+          "batch": 22
+        },
+        {
+          "sig": "41ee7b731909535037d6a3900fcbdb37f8bf469435020d935a2ab3d5eff9085d",
+          "order": [
+            10,
+            14,
+            202
+          ],
+          "z": [
+            -1.0550413131713867,
+            -1.0550413131713867,
+            -3.5666065216064453
+          ],
+          "row": 19,
+          "batch": 20
+        }
+      ]
+    }
+  ],
+  "unscored_engineering_cost": {
+    "keep": {
+      "physical_steps": 4526,
+      "batches": 236,
+      "origins": 32
+    },
+    "sale": {
+      "physical_steps": 4594,
+      "batches": 236,
+      "origins": 32
+    },
+    "trade": {
+      "physical_steps": 4534,
+      "batches": 236,
+      "origins": 32
+    }
+  },
+  "block_roles": [
+    "keep",
+    "sale",
+    "trade"
+  ]
+}

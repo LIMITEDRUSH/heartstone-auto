@@ -36,7 +36,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](prepare|learn)_purchase_horizon37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recruit_pair_goals37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]learn_sale_financing37\.py(\s|$)') {return $true}
-    if ($_.CommandLine -match 'scripts[\\/](recover_common_prefix37|check_normal_market_operator37|measure_early_recruit_paths37|evaluate_postfee_prefix37)\.py(?:"|\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](recover_common_prefix37|recover_financing_actions37|transfer_normal_market37|check_normal_market_operator37|measure_early_recruit_paths37|evaluate_postfee_prefix37)\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_menu_purchase_currency37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_reverse_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_round_route_repeatability37\.py(\s|$)') {return $true}
@@ -276,9 +276,11 @@ $purchaseHorizonWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|le
 $pairSkillDir = Join-Path (Split-Path $ledgerDir) 'recruit-pair-goals-v1'
 $pairSkillWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_recruit_pair_goals37\.py')
 $saleFinanceDir = Join-Path (Split-Path $ledgerDir) 'sale-financed-purchase-v1'
-$saleFinanceWorkers = @($jobs | Where-Object CommandLine -Match 'learn_sale_financing37\.py|recover_common_prefix37\.py"?\s+(sale|verify-sale)\b')
+$saleFinanceWorkers = @($jobs | Where-Object CommandLine -Match 'learn_sale_financing37\.py|recover_financing_actions37\.py|recover_common_prefix37\.py"?\s+(sale|verify-sale)\b')
 $marketOperatorDir = Join-Path (Split-Path $ledgerDir) 'normal-market-operator-v1'
 $marketOperatorWorkers = @($jobs | Where-Object CommandLine -Match 'check_normal_market_operator37\.py')
+$marketTransferDir = Join-Path $marketOperatorDir 'transfer'
+$marketTransferWorkers = @($jobs | Where-Object CommandLine -Match 'transfer_normal_market37\.py')
 $earlyPathsDir = Join-Path (Split-Path $ledgerDir) 'early-path-credit-v1'
 $earlyPathWorkers = @($jobs | Where-Object CommandLine -Match 'measure_early_recruit_paths37\.py')
 $currencyWorkers = @($jobs | Where-Object CommandLine -Match 'check_menu_purchase_currency37\.py')
@@ -688,16 +690,19 @@ if ($Action -in 'resume','tick') {
         if (Test-Path "$pairSkillDir/locked.json") {'evaluate_recruit_pair_goals37','run'} else {'train_recruit_pair_goals37','train'}
     } elseif (-not $saleFinanceWorkers.Count -and (Test-Path "$saleFinanceDir/protocol.json") -and -not (Test-Path "$saleFinanceDir/results.json") -and
         (-not (Test-Path "$saleFinanceDir/recovery/blocked.json") -or (Test-Path "$saleFinanceDir/recovery/verified.json")) -and
+        (-not (Test-Path "$saleFinanceDir/recovery-124/blocked.json") -or (Test-Path "$saleFinanceDir/recovery-124/verified.json")) -and
         (-not (Test-Path "$saleFinanceDir/engineering.json") -or (Get-Content "$saleFinanceDir/engineering.json" -Raw|ConvertFrom-Json).eligible)) {
-        if (Test-Path "$saleFinanceDir/recovery/verified.json") {'recover_common_prefix37','sale'} else {'learn_sale_financing37','run'}
+        if (Test-Path "$saleFinanceDir/recovery-124/verified.json") {'recover_financing_actions37','run'} elseif (Test-Path "$saleFinanceDir/recovery/verified.json") {'recover_common_prefix37','sale'} else {'learn_sale_financing37','run'}
     } elseif (-not $marketOperatorWorkers.Count -and ($releasedPaidLane -or (Test-Path "$saleFinanceDir/results.json")) -and
         (Test-Path "$marketOperatorDir/29003/prefix-engineering.json") -and -not (Test-Path "$marketOperatorDir/results.json")) {
         'check_normal_market_operator37','run'
+    } elseif (-not $marketTransferWorkers.Count -and (Test-Path "$marketTransferDir/protocol.json") -and -not (Test-Path "$marketTransferDir/results.json")) {
+        'transfer_normal_market37','run'
     } elseif (-not $earlyPathWorkers.Count -and (Test-Path "$earlyPathsDir/19001/block-001.json") -and
         ((Test-Path "$saleFinanceDir/results.json") -or (Test-Path "$marketOperatorDir/results.json")) -and -not (Test-Path "$earlyPathsDir/results.json")) {
         'measure_early_recruit_paths37','run'
     }
-    $economicWorkers = [int]($pairSkillWorkers.Count -gt 0) + [int]($saleFinanceWorkers.Count -gt 0) + [int]($marketOperatorWorkers.Count -gt 0) + [int]($earlyPathWorkers.Count -gt 0)
+    $economicWorkers = [int]($pairSkillWorkers.Count -gt 0) + [int]($saleFinanceWorkers.Count -gt 0) + [int]($marketOperatorWorkers.Count -gt 0) + [int]($earlyPathWorkers.Count -gt 0) + [int]($marketTransferWorkers.Count -gt 0)
     $economicLimit = if ($releasedPaidLane) {2} else {1}
     if ($auxFree -and $pairEntry -and $economicWorkers -lt $economicLimit -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096) {
         $priorBlas=$env:OPENBLAS_NUM_THREADS
@@ -1562,6 +1567,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='purchase-horizon';workers=@($purchaseHorizonWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$purchaseHorizonDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;weights=@(Get-ChildItem "$purchaseHorizonDir/*/*-weights.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$purchaseHorizonDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recruit-pair-goals';workers=@($pairSkillWorkers|Select-Object ProcessId,CommandLine);epochs=@(Get-ChildItem "$pairSkillDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;normal_blocks=@(Get-ChildItem "$pairSkillDir/development/*/*/block-*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$pairSkillDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sale-financed-purchase';workers=@($saleFinanceWorkers|Select-Object ProcessId,CommandLine);engineering=(Test-Path "$saleFinanceDir/engineering.json");blocks=@(Get-ChildItem "$saleFinanceDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;models=(Test-Path "$saleFinanceDir/models.json");complete=(Test-Path "$saleFinanceDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='normal-market-40-development';workers=@($marketTransferWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$marketTransferDir/*/*/*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$marketTransferDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='normal-market-operator';workers=@($marketOperatorWorkers|Select-Object ProcessId,CommandLine);engineering=(Test-Path "$marketOperatorDir/29003/prefix-engineering.json");blocks=@(Get-ChildItem "$marketOperatorDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;complete=(Test-Path "$marketOperatorDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='early-recruit-paths';workers=@($earlyPathWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$earlyPathsDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;complete=(Test-Path "$earlyPathsDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='reverse-recruit';workers=@($reverseWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$reverseDir/captures/*/*.json" -ErrorAction SilentlyContinue).Count;updates=@(Get-ChildItem "$reverseDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;end=448;evaluated=(Test-Path "$reverseDir/development/results.json")} | ConvertTo-Json -Compress

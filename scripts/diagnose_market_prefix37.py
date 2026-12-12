@@ -9,7 +9,7 @@ import train_postpayment_ppo37 as paid
 from describe_reverse_warbands37 import frozen
 
 
-def compare(repo, name, data, traces, costs):
+def compare(repo, name, data, traces, costs, destination="recovery"):
     first = next(iter(data))
     differences = []
     for role, rows in data.items():
@@ -42,11 +42,11 @@ def compare(repo, name, data, traces, costs):
             if mark is not None:
                 info["before"] = [t.get(mark) for t in (left, right)]
             differences.append(info)
-    frozen(repo / "recovery" / "diagnosis.json", dict(case=name, mismatches=differences,
+    frozen(repo / destination / "diagnosis.json", dict(case=name, mismatches=differences,
             unscored_engineering_cost=costs, block_roles=list(data)))
 
 
-def main(name):
+def main(name, block=32):
     paid.torch.set_num_threads(1)
     field, cat, _, _ = paid.order.study.inputs()
     rows, traces, costs = {}, {}, {}
@@ -67,7 +67,7 @@ def main(name):
         stack.enter_context(paid.order.native_support())
         stack.enter_context(patch.object(paid.exam.MenuPolicy,"forward",inspect))
         if name == "sale":
-            seed, key = 29003, sale.KEYS[32]
+            seed, key = 29003, sale.KEYS[block]
             models = sale.mid.actors(cat,seed)
             canonical = sale.history.catalog()
             tiers = paid.np.zeros(len(canonical),int)
@@ -76,7 +76,7 @@ def main(name):
             for role in sale.ARMS:
                 trace = traces[role] = [{} for _ in range(32)]
                 rows[role], costs[role] = sale.play(field,cat,models,(canonical,tiers),role,seed,key)
-            compare(sale.OUT,name,rows,traces,costs)
+            compare(sale.OUT,name,rows,traces,costs,"recovery" if block==32 else f"recovery-{block}")
         else:
             seed, key = 19001, paid.KEYS[19001]+128*80
             net,head,_ = paid.restore(cat,seed,"public",79)
@@ -89,4 +89,6 @@ def main(name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("case", choices=("paid","sale"))
-    main(parser.parse_args().case)
+    parser.add_argument("--sale-block",type=int,default=32)
+    args = parser.parse_args()
+    main(args.case,args.sale_block)

@@ -1,0 +1,103 @@
+{
+  "code": "32008a4153c075dcb39bfb71e976cd836159f2b5e35f7dfd0f710d16b0b8dcf4",
+  "source": "e43618d8f53a0bd86bd1c1c3b9f711111c49db32766678a970933640c60552be",
+  "results": {
+    "19001-whole64": {
+      "origins": 27,
+      "unresolved": 0,
+      "no_cycle": 2,
+      "cycles": {
+        "4,7": 16,
+        "46,7": 13,
+        "196": 2,
+        "29,7": 2,
+        "2": 1,
+        "26,7": 1,
+        "46,34": 1,
+        "25,7": 1,
+        "54,7": 1
+      },
+      "tape": "91697ed16d53e47179db86ad3563c729f780756cd5699a41cb570f443dabff0c"
+    },
+    "19001-earlier384": {
+      "origins": 43,
+      "unresolved": 0,
+      "no_cycle": 3,
+      "cycles": {
+        "46,7": 38,
+        "4,7": 20,
+        "26,7": 6,
+        "25,7": 6,
+        "5,7": 5,
+        "196": 5,
+        "28,7": 4,
+        "27,7": 2,
+        "29,7": 1
+      },
+      "tape": "4742f894ec125f3d1ea957110764295216dd6f56a23bb103e735cd7c5e1e2168"
+    },
+    "19001-ordinary768": {
+      "origins": 25,
+      "unresolved": 0,
+      "no_cycle": 5,
+      "cycles": {
+        "46,7": 20,
+        "4,7": 6,
+        "5,7": 2,
+        "23,7": 1,
+        "28,7": 1,
+        "24,7": 1
+      },
+      "tape": "e2fa1b6944cc76a9d40ca5e3f83a8097d7af5312021152d01131b7139ea6d2f4"
+    },
+    "29003-whole64": {
+      "origins": 21,
+      "unresolved": 0,
+      "no_cycle": 1,
+      "cycles": {
+        "46,7": 19,
+        "196": 10,
+        "27,7": 6,
+        "28,7": 5,
+        "26,7": 2,
+        "25,7": 1
+      },
+      "tape": "65e6f695d9d39f36539be4fb3b7dd16bcc62f6a79f2737f86bf3f54c69a13bd3"
+    },
+    "29003-earlier384": {
+      "origins": 32,
+      "unresolved": 0,
+      "no_cycle": 0,
+      "cycles": {
+        "46,7": 28,
+        "4,7": 23,
+        "27,7": 10,
+        "28,7": 7,
+        "196": 3,
+        "26,7": 2,
+        "25,7": 2,
+        "23,7": 1,
+        "29,7": 1,
+        "24,7": 1
+      },
+      "tape": "77b0624602919023c30a6638f0e57aba5cfda36c644c9d9e13ce453f1aef2613"
+    },
+    "29003-ordinary768": {
+      "origins": 38,
+      "unresolved": 0,
+      "no_cycle": 0,
+      "cycles": {
+        "46,7": 48,
+        "4,7": 8,
+        "196": 6,
+        "24,7": 3,
+        "28,7": 2,
+        "27,7": 1,
+        "26,7": 1,
+        "54,7": 1
+      },
+      "tape": "e0d27bd9b37b955fc2f91b6a396f1e70c959e99246552de9b86b2fdbe1b62fe2"
+    }
+  },
+  "definition": "Native cap close with >=3 unspent gold and exactly one logged accepted END in the same turn. Look backward before END for the shortest repeated sequence of identical action IDs, length 1..4, at least four repeats. Identical IDs alone do not guarantee same target, same state or loss. No re-simulation."
+}

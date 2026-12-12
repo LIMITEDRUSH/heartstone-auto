@@ -1,0 +1,58 @@
+{
+  "i": 109,
+  "seed": 29003,
+  "role": "rank",
+  "key": 741748989,
+  "cost": {
+    "physical_steps": 5646,
+    "batches": 290,
+    "origins": 32
+  },
+  "metrics": {
+    "decisions": 5638,
+    "optimizer_draws": 11276,
+    "passes": 2,
+    "policy_kl": 0.004623972810804844,
+    "preupdate_max": 1.5497207641601562e-06,
+    "paid_in_batch": 86,
+    "fees_declined": 1231,
+    "losses": [
+      -0.013052067020907998,
+      1.7069544222043909,
+      1.0798217861548713,
+      0.3245135506857996
+    ]
+  },
+  "extra": 0.0,
+  "achieved": [
+    0.01233652933993475,
+    0.03758438277240464,
+    0.020813988944248057
+  ],
+  "absolute": {
+    "games": 32,
+    "rank": 4.53125,
+    "first": 0,
+    "top4": 18,
+    "eighth": 1,
+    "paid_games": 30,
+    "paid": 86,
+    "free": 22,
+    "paid_then_buy_and_play_or_magnetize": 28,
+    "peak_end_tier": {
+      "4": 13,
+      "6": 6,
+      "2": 3,
+      "5": 8,
+      "3": 2
+    }
+  },
+  "tape": {
+    "path": "E:\\TavernGym-runs\\policy-research\\gem-economy-v1\\29003\\rank\\update-109.json.gz",
+    "sha256": "06fce81c4199a1e22ddf4bc917e71b112d5d98c95f9016ca0e9b17e75ef2f76c"
+  },
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\gem-economy-v1\\29003\\rank\\update-109.pt",
+    "sha256": "31733b56d25e666ea66160ac770b3ef861fc0ceb20fa998c9234c2b76ce8607b"
+  }
+}

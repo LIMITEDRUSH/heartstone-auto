@@ -295,7 +295,7 @@ $forkJobs = @($jobs | Where-Object { $_.CommandLine -match 'measure_(donor|purch
 $donorJobs = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_operating_donor37\.py' })
 if ($Action -eq 'pause') {
     New-Item -Path $pauseFile -ItemType File -Force | Out-Null
-    Write-Output 'Pause requested. Training commits the current update and evaluation completes its current block.'
+    Write-Output 'Pause requested. Workers stop at their next safe boundary. Offline value fitting resumes from the last committed epoch.'
 }
 if ($Action -in 'resume','tick') {
     if ($Action -eq 'resume' -and (Test-Path -LiteralPath $pauseFile)) {Remove-Item -LiteralPath $pauseFile}

@@ -1,0 +1,8 @@
+{
+  "code": "fa6ed3612bc8ce37f9a8b657914b963e320b40999420649d9d09b1af33321352",
+  "archive": "df5c81294e12af74aced2027a4c0cc7ead20d52f555b5c67d8ed376c342ca509",
+  "margin": "a4414e5b2c016830601e792e6f1fb23495592aebb29ed468c3797cb6802c72e5",
+  "question": "On T7..12 after an actual earlier paid upgrade, how often does the economic policy prefer to buy an offered minion with enough gold to refresh and still buy? Previous matched memory PPO could not make refresh greedy on most ordinary off-family states regardless of head weights. Prior end-of-turn shop carry and previously tested generic family effects do not learn feedback from spending gold to redraw now before buying. This specific coverage analysis is exploratory and separate from the failed omnibus margin gate.",
+  "sample": "Both seeds, all 48 earlier collection blocks, first preassigned stochastic sibling only. Count distinct origins, rounds, decisions, paid redraws actually sampled and whether they led to another buy decision that turn. No conditioning on placement. Previous paid requires a positive price at an earlier recorded decision. Eligible ordinary multi-action points must satisfy the native masks and best economic action must be a minion purchase; no prototype runtime intervention yet.",
+  "gate": "Each seed >=256 distinct origins, >=128 with a contest on at least two separate rounds, and >=128 origins with a contest for which economic buy minus refresh >=4 unscaled logit units. If satisfied, test learning just this repeated buy/redraw decision from sibling-paired normal terminal returns. No inference on whether paying for extra shops is beneficial from coverage."
+}

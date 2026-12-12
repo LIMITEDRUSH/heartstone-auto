@@ -1,0 +1,6 @@
+{
+  "code": "f04ef46ed1942f013e99e3fb2c2da4191a39b1f0427cde690c08b3ce90d84881",
+  "data": "df5c81294e12af74aced2027a4c0cc7ead20d52f555b5c67d8ed376c342ca509",
+  "analysis": "All 48 archived matched economic behavior blocks per seed; ordinary recruit decisions on turns 4..14 with multiple effective actions. Scores are the recorded temperature-.5 behavior logits multiplied by .5. A memory-policy head with two strictly bounded +/-2 corrections cannot make a legal action whose economic gap is >=4 the greedy action. Within play use each native action position and report action-frequency and best-family measures separately. Compare to actions actually sampled. This is an upper bound on expressivity only; it does not estimate treatment effects or apply to the extra unbounded forecast head. No new games or outcome selection.",
+  "gate": "Consider an alternative parameterization if both seeds have at least two families among pay, buy, sell and deploy for which >=25 percent of eligible states where another family is economic-greedy cannot be switched to that family even at maximum residual. Each denominator must exceed 1000."
+}

@@ -6,13 +6,16 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]evaluate_locked_operations37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_survival_credit37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_paid_shop_redraw37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_survival_splitting37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]measure_outcome_batch37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]trace_recurrent_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_serial_rivals37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_rival_persistence37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recruit_mode37\.py(\s|$)') {return $true}
-    if ($_.CommandLine -match 'scripts[\\/]train_public_standing_ppo37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](?:train|continue)_public_standing_ppo37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_public_standings37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_golden_investment_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_recorded_strength_course37\.py(\s|$)') {return $true}
@@ -137,8 +140,13 @@ $serialDir = Join-Path (Split-Path $ledgerDir) 'serial-rivals-ppo-v1'
 $serialJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_serial_rivals37\.py' })
 $rivalJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_rival_persistence37\.py' })
 $modeJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_mode37\.py' })
+$creditDir = Join-Path (Split-Path $ledgerDir) 'survival-credit-ppo-v1'
+$creditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
+$redrawDir = Join-Path (Split-Path $ledgerDir) 'paid-shop-redraw-v1'
+$redrawJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_paid_shop_redraw37\.py' })
 $standingPpoDir = Join-Path (Split-Path $ledgerDir) 'public-standing-ppo-v1'
-$standingPpoJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_public_standing_ppo37\.py' })
+$lockedEvalJobs = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_locked_operations37\.py' })
+$standingPpoJobs = @($jobs | Where-Object { $_.CommandLine -match '(?:train|continue)_public_standing_ppo37\.py' })
 $standingJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_public_standings37\.py' })
 $goldenJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_golden_investment_order37\.py' })
 $strengthDir = Join-Path (Split-Path $ledgerDir) 'recorded-strength-course-v1'
@@ -207,13 +215,37 @@ if ($Action -eq 'resume') {
         }
     }
     # Count one native worker per script; the Windows venv launcher has a second PID.
-    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns|round_memory_ppo)37|train_recruit_(?:triggers|decoding)37|train_spell_allocation37|train_shop_carry37|qualify_recorded_strength_course37|train_golden_investment_order37|train_public_standing_ppo37|train_serial_rivals37|qualify_survival_splitting37)\.py'
+    $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns|round_memory_ppo)37|train_recruit_(?:triggers|decoding)37|train_spell_allocation37|train_shop_carry37|qualify_recorded_strength_course37|train_golden_investment_order37|(?:train|continue)_public_standing_ppo37|train_serial_rivals37|qualify_survival_splitting37|train_paid_shop_redraw37|train_survival_credit37|evaluate_locked_operations37)\.py'
     $activeWorkers = @($jobs | ForEach-Object { if ($_.CommandLine -match $workerPattern) { $Matches[1] } } | Select-Object -Unique)
     $waveCapacity = @{Available = [Math]::Max(0, 3 - $activeWorkers.Count)}
     function Start-NativeResearchWorker([string[]]$Arguments, [string]$LogName) {
         if ($waveCapacity.Available -le 0) {return}
         Start-Process -FilePath $python -ArgumentList $Arguments -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/$LogName-$stamp.out" -RedirectStandardError "$runDir/$LogName-$stamp.err"
         $waveCapacity.Available--
+    }
+    if (-not $lockedEvalJobs.Count -and $waveCapacity.Available -gt 0) {
+        $warmGates = [ordered]@{memory=$memoryDir;standing=$standingPpoDir;golden=$goldenDir;serial=$serialDir;redraw=$redrawDir;credit=$creditDir}
+        foreach ($family in $warmGates.Keys) {
+            $record = Join-Path $warmGates[$family] 'normal/results.json'
+            $dest = Join-Path (Split-Path $ledgerDir) "validation-development/locked-$family-v1/results.json"
+            if (-not (Test-Path $record) -or (Test-Path $dest)) {continue}
+            $outcome = Get-Content -Raw -LiteralPath $record | ConvertFrom-Json
+            $passed = switch ($family) {
+                'memory' {$outcome.eligible.current -or $outcome.eligible.recurrent}
+                'standing' {$outcome.qualifies}
+                'redraw' {$outcome.qualifies}
+                'credit' {$outcome.qualifies}
+                'golden' {$outcome.eligible_for_40}
+                'serial' {$outcome.passes}
+            }
+            if ($passed -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+                $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+                if ($freeGpu.Count -and [int]$freeGpu[0] -ge 3000) {
+                    Start-NativeResearchWorker @('-u','-X','utf8','scripts/evaluate_locked_operations37.py','run',$family) "locked-validation-$family"
+                    break
+                }
+            }
+        }
     }
     if (-not $decoderJobs.Count -and (Test-Path "$decoderDir/behavior-support.json") -and -not (Test-Path "$decoderDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
@@ -255,10 +287,12 @@ if ($Action -eq 'resume') {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_golden_investment_order37.py','train') 'golden-order'
         }
     }
-    if (-not $standingPpoJobs.Count -and (Test-Path "$standingPpoDir/protocol.json") -and -not (Test-Path "$standingPpoDir/retired.json") -and -not (Test-Path "$standingPpoDir/normal/results.json") -and -not (Test-Path "$standingPpoDir/normal/skipped.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
+    $standingBlocked = (Test-Path "$standingPpoDir/diagnostic-pending.json") -and -not (Test-Path "$standingPpoDir/diagnostic-resolved.json")
+    if (-not $standingPpoJobs.Count -and -not $standingBlocked -and (Test-Path "$standingPpoDir/protocol.json") -and -not (Test-Path "$standingPpoDir/retired.json") -and -not (Test-Path "$standingPpoDir/normal/results.json") -and -not (Test-Path "$standingPpoDir/normal/skipped.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($freeGpu.Count -and [int]$freeGpu[0] -ge 3600) {
-            Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_public_standing_ppo37.py','train') 'standing-ppo'
+            $standingEntrypoint = if (Test-Path "$standingPpoDir/diagnostic-resolved.json") {"scripts/continue_public_standing_ppo37.py"} else {"scripts/train_public_standing_ppo37.py"}
+            Start-NativeResearchWorker @('-u','-X','utf8',$standingEntrypoint,'train') 'standing-ppo'
         }
     }
     if (-not $serialJobs.Count -and (Test-Path "$serialDir/law-fixture.json") -and -not (Test-Path "$serialDir/normal/results.json") -and -not (Test-Path "$serialDir/normal/skipped.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.0) {
@@ -271,6 +305,24 @@ if ($Action -eq 'resume') {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($freeGpu.Count -and [int]$freeGpu[0] -ge 2600) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/qualify_survival_splitting37.py','run') 'survival-splitting'
+        }
+    }
+    if (-not $creditJobs.Count -and (Test-Path "$creditDir/protocol.json") -and -not (Test-Path "$creditDir/normal/results.json")) {
+        $ram = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
+        $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($gpu.Count -and [int]$gpu[0] -ge 3500 -and $ram -ge 4.8 -and $waveCapacity.Available -gt 0) {
+            Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_survival_credit37.py','train') 'survival-credit'
+        } elseif ($activeWorkers.Count -eq 3 -and $waveCapacity.Available -eq 0 -and $gpu.Count -and [int]$gpu[0] -ge 5200 -and $ram -ge 5.8 -and (Test-Path "$creditDir/engineering.json")) {
+            $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+            if ($null -ne $cpu -and $cpu -lt 70) {
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_survival_credit37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/survival-credit-$stamp.out" -RedirectStandardError "$runDir/survival-credit-$stamp.err"
+            }
+        }
+    }
+    if (-not $redrawJobs.Count -and (Test-Path "$redrawDir/training-protocol.json") -and -not (Test-Path "$redrawDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
+        $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+        if ($freeGpu.Count -and [int]$freeGpu[0] -ge 2200) {
+            Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_paid_shop_redraw37.py','train') 'paid-shop-redraw'
         }
     }
     if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/credit-protocol.json") -and -not (Test-Path "$actionReturnDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
@@ -759,7 +811,7 @@ if ($Action -eq 'resume') {
 }
 if ($Action -eq 'status') {
     [pscustomobject]@{job='correlated-recruit-modes';worker_pids=@($modeJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$modeDir/*/windows-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;locked=(Test-Path "$modeDir/locked.json");held=(Test-Path "$modeDir/held.json")} | ConvertTo-Json -Compress
-    [pscustomobject]@{job='public-standing-ppo';worker_pids=@($standingPpoJobs|Select-Object -ExpandProperty ProcessId);registered=(Test-Path "$standingPpoDir/protocol.json");updates=@(Get-ChildItem "$standingPpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;engineered=(Test-Path "$standingPpoDir/engineering.json");closed=((Test-Path "$standingPpoDir/normal/skipped.json") -or (Test-Path "$standingPpoDir/normal/results.json") -or (Test-Path "$standingPpoDir/retired.json"))} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='public-standing-ppo';rejection_fixture=(Test-Path "$standingPpoDir/diagnostic-resolved.json");worker_pids=@($standingPpoJobs|Select-Object -ExpandProperty ProcessId);registered=(Test-Path "$standingPpoDir/protocol.json");updates=@(Get-ChildItem "$standingPpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;engineered=(Test-Path "$standingPpoDir/engineering.json");closed=((Test-Path "$standingPpoDir/normal/skipped.json") -or (Test-Path "$standingPpoDir/normal/results.json") -or (Test-Path "$standingPpoDir/retired.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='public-standing-value';worker_pids=@($standingJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$standingDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;complete=(Test-Path "$standingDir/qualified.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='golden-investment-order';worker_pids=@($goldenJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$goldenDir/*/order-[0-9][0-9][0-9].json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;engineered=(Test-Path "$goldenDir/engineering.json");complete=(Test-Path "$goldenDir/normal/results.json")} | ConvertTo-Json -Compress
     $courseQualified = if (Test-Path "$strengthDir/qualified.json") {(Get-Content -Raw "$strengthDir/qualified.json" | ConvertFrom-Json).use_course} else {$null}
@@ -771,6 +823,8 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='survival-splitting';worker_pids=@($survivalJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$survivalDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=64;engineered=(Test-Path "$survivalDir/engineering.json");complete=(Test-Path "$survivalDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='outcome-batch-support';worker_pids=@($outcomeJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$outcomeDir/*/gradient-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;complete=(Test-Path "$outcomeDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recurrent-payment-utilization';worker_pids=@($usageJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$usageDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=36;complete=(Test-Path "$usageDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='survival-credit-ppo';worker_pids=@($creditJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$creditDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$creditDir/engineering.json");closed=(Test-Path "$creditDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='paid-shop-redraw';worker_pids=@($redrawJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$redrawDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;closed=(Test-Path "$redrawDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='serial-rivals-ppo';worker_pids=@($serialJobs|Select-Object -ExpandProperty ProcessId);registered=(Test-Path "$serialDir/protocol.json");updates=@(Get-ChildItem "$serialDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=256;engineered=(Test-Path "$serialDir/engineering.json");closed=((Test-Path "$serialDir/normal/results.json") -or (Test-Path "$serialDir/normal/skipped.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recruit-intent-decoder';worker_pids=@($decoderJobs|Select-Object -ExpandProperty ProcessId);generations=@(Get-ChildItem "$decoderDir/*/*/gen-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;locked=(Test-Path "$decoderDir/locked.json");evaluated=(Test-Path "$decoderDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='round-growth';worker_pids=@($growthJobs|Select-Object -ExpandProperty ProcessId);weights_locked=(Test-Path "$growthDir/locked.json");held_complete=(Test-Path "$growthDir/held.json")} | ConvertTo-Json -Compress

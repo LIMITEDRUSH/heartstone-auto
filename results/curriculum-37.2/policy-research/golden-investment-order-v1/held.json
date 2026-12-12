@@ -1,0 +1,208 @@
+{
+  "19001": {
+    "all_origins": {
+      "roots": 384,
+      "estimate": [
+        -0.013020833333333334,
+        0.0234375,
+        0.036458333333333336
+      ],
+      "interval": [
+        [
+          -0.12766927083333335,
+          0.10416666666666667
+        ],
+        [
+          -0.057291666666666664,
+          0.10677083333333333
+        ],
+        [
+          -0.044270833333333336,
+          0.1171875
+        ]
+      ]
+    },
+    "forced_order": {
+      "roots": 186,
+      "estimate": [
+        -0.026881720430107527,
+        -0.07526881720430108,
+        -0.04838709677419355
+      ],
+      "interval": [
+        [
+          -0.26344086021505375,
+          0.20967741935483872
+        ],
+        [
+          -0.3333333333333333,
+          0.1827956989247312
+        ],
+        [
+          -0.3118279569892473,
+          0.22043010752688172
+        ]
+      ]
+    },
+    "paid_before": {
+      "0": {
+        "roots": 117,
+        "estimate": [
+          -0.05128205128205128,
+          -0.17094017094017094,
+          -0.11965811965811966
+        ],
+        "interval": [
+          [
+            -0.36752136752136755,
+            0.26495726495726496
+          ],
+          [
+            -0.49572649572649574,
+            0.1623931623931624
+          ],
+          [
+            -0.452991452991453,
+            0.2222222222222222
+          ]
+        ]
+      },
+      "1": {
+        "roots": 69,
+        "estimate": [
+          0.014492753623188406,
+          0.08695652173913043,
+          0.07246376811594203
+        ],
+        "interval": [
+          [
+            -0.2898550724637681,
+            0.3333333333333333
+          ],
+          [
+            -0.3188405797101449,
+            0.5217391304347826
+          ],
+          [
+            -0.3188405797101449,
+            0.4782608695652174
+          ]
+        ]
+      }
+    },
+    "columns": [
+      "constant_vs_parent",
+      "state_vs_parent",
+      "state_vs_constant"
+    ],
+    "forced_columns": [
+      "pay_before_vs_pay_after",
+      "pay_before_vs_current_turn_stay",
+      "pay_after_vs_current_turn_stay"
+    ],
+    "scope": "All assigned natural origins for learned policy. Forced contrasts conditional only on pre-action public eligibility, with fallback retained. Root intervals conditional on training field; both orders can differ in price or completion."
+  },
+  "29003": {
+    "all_origins": {
+      "roots": 384,
+      "estimate": [
+        0.049479166666666664,
+        0.033854166666666664,
+        -0.015625
+      ],
+      "interval": [
+        [
+          -0.09114583333333333,
+          0.1875
+        ],
+        [
+          -0.08854166666666667,
+          0.15885416666666666
+        ],
+        [
+          -0.08333333333333333,
+          0.052083333333333336
+        ]
+      ]
+    },
+    "forced_order": {
+      "roots": 247,
+      "estimate": [
+        0.004048582995951417,
+        0.05668016194331984,
+        0.05263157894736842
+      ],
+      "interval": [
+        [
+          -0.1902834008097166,
+          0.20242914979757085
+        ],
+        [
+          -0.1700404858299595,
+          0.2834008097165992
+        ],
+        [
+          -0.16609311740890692,
+          0.27530364372469635
+        ]
+      ]
+    },
+    "paid_before": {
+      "0": {
+        "roots": 154,
+        "estimate": [
+          0.09090909090909091,
+          0.11038961038961038,
+          0.01948051948051948
+        ],
+        "interval": [
+          [
+            -0.18181818181818182,
+            0.36363636363636365
+          ],
+          [
+            -0.2012987012987013,
+            0.42207792207792205
+          ],
+          [
+            -0.2727272727272727,
+            0.3181818181818182
+          ]
+        ]
+      },
+      "1": {
+        "roots": 93,
+        "estimate": [
+          -0.13978494623655913,
+          -0.03225806451612903,
+          0.10752688172043011
+        ],
+        "interval": [
+          [
+            -0.3870967741935484,
+            0.10752688172043011
+          ],
+          [
+            -0.34408602150537637,
+            0.26881720430107525
+          ],
+          [
+            -0.20430107526881722,
+            0.43010752688172044
+          ]
+        ]
+      }
+    },
+    "columns": [
+      "constant_vs_parent",
+      "state_vs_parent",
+      "state_vs_constant"
+    ],
+    "forced_columns": [
+      "pay_before_vs_pay_after",
+      "pay_before_vs_current_turn_stay",
+      "pay_after_vs_current_turn_stay"
+    ],
+    "scope": "All assigned natural origins for learned policy. Forced contrasts conditional only on pre-action public eligibility, with fallback retained. Root intervals conditional on training field; both orders can differ in price or completion."
+  }
+}

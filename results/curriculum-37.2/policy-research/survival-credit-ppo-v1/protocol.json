@@ -1,0 +1,49 @@
+{
+  "qualification": "4ad3e204af0b3c9ab1a7602af017b5aa75954f48a99a87954988693fc5f04bd9",
+  "files": {
+    "train_survival_credit37.py": "27d28daeb3cc923ebe9e78119fb49a97ee8c779ce8ed369eb3cb3e7a58030358",
+    "survival_credit_policy37.py": "0543d51f52ef0a44c7a91c2f6498c203e2f04b889622c8e4d871d81424b21c34",
+    "qualify_survival_splitting37.py": "e218edcb7529114a682cccdf3109e4cf08214789f7bdefd9f9dd3b4538e0d263",
+    "train_goal_recruit37.py": "c0fee399707c9f5f9b8125a0ed4ff8778f13c17a0e0f914aa366691e388e89b4",
+    "operating_rollout37.py": "2bcef22fccd405773d1b776b469426ce353cffbfd249edb63055a760be52da66"
+  },
+  "bank": {
+    "bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+    "source_games": 185,
+    "recorders": 158,
+    "boards": 1623
+  },
+  "head": {
+    "path": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\29003\\policy-50000.pt",
+    "sha256": "b9547ad8a577d1f76e76d8bb18c6cf54735b10bdd5f37b4015f1d0035f4de3a2"
+  },
+  "models": {
+    "19001": "1b5091f6b49a4bd9ecd527cb7513ea92cf6f55fd957e81862d86efa298b0e5b7",
+    "29003": "3d94bc7a9cf93d25b01a0d3d03b48d88eefcbe05033eb0f0d68c150cb7b8825d"
+  },
+  "economic": {
+    "19001": "3b9383686749cd7324ded714ec340785a9c1f0c71e7ab5b97f7c4e5262cb3f05",
+    "29003": "6fb7a808e92616397ac3cb6fafc4ac5d1664d03903d1d461a2e66a564d50d24a"
+  },
+  "keys": {
+    "19001": 151819000,
+    "29003": 155819000
+  },
+  "fresh": [
+    159819000,
+    159819064,
+    159819128,
+    159819192,
+    159819256,
+    159819320,
+    159819384,
+    159819448
+  ],
+  "updates": 128,
+  "optimizer_draws": 8192,
+  "question": "Independent full-bank qualification observed more paid winner origins and lower terminal first variance per decision under conserved-mass natural survival branching. Does that translate to actual ordinary unbranched recruit policy gains when all earlier decisions share their conditional terminal distribution?",
+  "design": "Start exactly at seed-specific economic Gen24. Ordinary and split share the identical zero residual owner-visible entity actor and rank critic. Both sample all legal filtered actions at T=.5 in training. Hero decisions keep their economic scores. Unbranched ordinary greedy deployment. No extra visible inputs, privileged critic, scripted upgrade, reward for growth or tier, or search at deployment. Fixed 185-source complete field throughout.",
+  "sample": "Per update SPLIT has 64 normal roots as two x32 with the qualified natural 3-then-4 descendant rule; ORDINARY has the same first 64 roots plus 6 independent normal roots, approximating the measured 1.09x decision cost. Exact cost may differ; receipts include native steps, batches, roots, active decisions, mass and unique draws. Independent keys across training seeds. Both use 8192 mass-proportional systematic shuffled optimizer draws per update. Retain exact logged native histories, including no-payment and early-death roots.",
+  "learning": "For each ancestor before a split, terminal target is the rank histogram of all its descendants normalized by its own mass. A child action receives its own conditional target and ancestor mass. Objective terminal U=(4.5-rank+2.1*first)/4 only. Advantage is conditional U minus the pre-update state critic, no within-episode time normalization. Loss is clipped PPO with ratio [.85,1.15], per-root scaling by fixed 150, categorical rank loss .20, KL to economic anchor .025; AdamW .00025, wd .0005, clip norm 1, one pass of sixteen x512. Both arms and seeds 128 updates, fixed endpoint. Log resampling multiplicity separately from native actions. Resume from optimizer, weights, update and counter-based sampling keys.",
+  "evaluation": "All final roles run 256 fresh identical ordinary cold starts. Split must beat ordinary, seed economic, own original on mean rank independently, mean own-original gain >=.10, at least one actual first and >=16 paid then bought-and-played roots per seed; first counts >= matched ordinary each, >=2 additional firsts across seeds. Report cross-parent differences and paired root intervals, separate actual placement outcomes. Development only; final quality and source isolation rules still apply."
+}

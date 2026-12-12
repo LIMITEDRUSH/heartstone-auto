@@ -1,0 +1,115 @@
+{
+  "driver": "14fd9e1e9c43d06ae476857c1fd6b1557eda6f503b105bca978990d019fc62bd",
+  "archive": "7562eb99bf23c5695625e48077677719606a6c95a424f4feaafa9470de949f49",
+  "native": "6c2afe6701810e7c",
+  "seeds": [
+    19001,
+    29003
+  ],
+  "fit": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46
+  ],
+  "held": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39,
+    43,
+    47
+  ],
+  "kinds": [
+    "buy",
+    "sell",
+    "play_minion",
+    "play_spell",
+    "magnetize",
+    "activate",
+    "upgrade",
+    "refresh"
+  ],
+  "targets": [
+    "gold",
+    "hand_count",
+    "board_attack",
+    "board_health",
+    "effective_life",
+    "next_turn_extra_gold",
+    "spell_attack_health_bonus",
+    "gem_attack_health_bonus",
+    "tavern_attack_health_bonus"
+  ],
+  "asinh_scale": [
+    1.0,
+    1.0,
+    5.0,
+    5.0,
+    3.0,
+    1.0,
+    2.0,
+    2.0,
+    5.0
+  ],
+  "groups": [
+    [
+      0,
+      4,
+      5
+    ],
+    [
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      6,
+      7,
+      8
+    ]
+  ],
+  "action": "Before a regular accepted action, capture visible owner state and chosen source/target/position. Next ordinary observation must belong to the same seat, origin, episode branch and turn, with only actual choice/target resolutions in between. All missing endpoints or intervening ordinary actions excluded and counted. Both siblings and every overlapping transition stay in their original full block. Catalogue IDs identify printed cards only.",
+  "target": "Cash delta in excess of quoted buy/refresh/upgrade price or nominal +1 sale, visible hand count in excess of simple buy/play/magnet transfer, net board attack and health beyond arrival/removal body, life including armor, extra income next turn, own spell/gem/tavern buff stats. Labels capture the actual engine action and any following target selections, not a pure causal effect of the chosen card in isolation. No terminal rank or reward is used in pretraining.",
+  "budget": "At most 1024 unique transitions per original 32-root block pooled across two policy draws. First up to 100 per observed family, fill uniform without replacement. This deliberately changes the action mix; report held predictive metrics on the same sampling scheme. No new lobbies or policy-gradient updates while preparing."
+}

@@ -6,6 +6,8 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]train_consequence_policy37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]train_recruit_consequences37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](?:train|evaluate)_asymmetric_baseline37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_private_critic37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]calibrate_legacy_observer37\.py(\s|$)') {return $true}
@@ -156,6 +158,10 @@ $centralDir = Join-Path (Split-Path $ledgerDir) 'central-critic-qualification-v1
 $centralJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_private_critic37\.py' })
 $asymmetricDir = Join-Path (Split-Path $ledgerDir) 'asymmetric-baseline-ppo-v1'
 $asymmetricJobs = @($jobs | Where-Object { $_.CommandLine -match '(?:train|evaluate)_asymmetric_baseline37\.py' })
+$consequenceDir = Join-Path (Split-Path $ledgerDir) 'recruit-consequence-pretraining-v1'
+$consequenceJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recruit_consequences37\.py' })
+$consequencePpoDir = Join-Path (Split-Path $ledgerDir) 'consequence-encoder-ppo-v1'
+$consequencePpoJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_consequence_policy37\.py' })
 $survivalCreditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
 $redrawDir = Join-Path (Split-Path $ledgerDir) 'paid-shop-redraw-v1'
 $redrawJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_paid_shop_redraw37\.py' })
@@ -241,6 +247,7 @@ if ($Action -eq 'resume') {
     $activeWorkers = @($jobs | ForEach-Object {
         if ($_.CommandLine -match $workerPattern) { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/]((?:train|evaluate)_asymmetric_baseline37)\.py') { $Matches[1] }
+        elseif ($_.CommandLine -match 'scripts[\\/](train_consequence_policy37)\.py') { $Matches[1] }
     } | Select-Object -Unique)
     $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
     $commitGiB = ($memory.CommitLimit - $memory.CommittedBytes) / 1GB
@@ -272,6 +279,16 @@ if ($Action -eq 'resume') {
         }
     }
     $cpuCommitMinimum = if ($activeWorkers.Count -eq 2 -and $waveCapacity.Available -eq 0) {10} else {19}
+    if (-not $consequenceJobs.Count -and (Test-Path "$consequenceDir/training-protocol.json") -and (Test-Path "$consequenceDir/prepared.json") -and -not (Test-Path "$consequenceDir/held.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($null -ne $cpu -and $cpu -lt 68) {
+            $oldBlas = $env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS='1'
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recruit_consequences37.py','fit') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/consequence-pretrain-$stamp.out" -RedirectStandardError "$runDir/consequence-pretrain-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$oldBlas}
+        }
+    }
     if (-not $legacyCalJobs.Count -and $commitGiB -ge $cpuCommitMinimum -and (Test-Path "$legacyCalDir/build-*.json") -and (Test-Path "$legacyCalDir/protocol.json") -and -not (Test-Path "$legacyCalDir/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpu -and $cpu -lt 68) {
@@ -394,6 +411,17 @@ if ($Action -eq 'resume') {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($freeGpu.Count -and [int]$freeGpu[0] -ge 2200) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_paid_shop_redraw37.py','train') 'paid-shop-redraw'
+        }
+    }
+    if (-not $consequencePpoJobs.Count -and (Test-Path "$consequencePpoDir/protocol.json") -and (Test-Path "$consequenceDir/held.json") -and -not (Test-Path "$consequencePpoDir/skipped.json") -and -not (Test-Path "$consequencePpoDir/normal/results.json")) {
+        if ((Get-Content -Raw "$consequenceDir/held.json" | ConvertFrom-Json).qualifies) {
+            $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
+            if ($waveCapacity.Available -gt 0 -and $gpu.Count -and [int]$gpu[0] -ge 3500 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.8) {
+                Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_consequence_policy37.py','train') 'consequence-ppo'
+            }
+        } elseif ($commitGiB -ge 6.5) {
+            & $python -X utf8 scripts/train_consequence_policy37.py train
+            if ($LASTEXITCODE -ne 0) {throw 'Could not record the held gate decision'}
         }
     }
     if (-not $actionReturnJobs.Count -and (Test-Path "$actionReturnDir/credit-protocol.json") -and -not (Test-Path "$actionReturnDir/qualification.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
@@ -899,6 +927,8 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='recurrent-payment-utilization';worker_pids=@($usageJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$usageDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=36;complete=(Test-Path "$usageDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='legacy-observation-calibration';worker_pids=@($legacyCalJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$legacyCalDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=24;closed=(Test-Path "$legacyCalDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='legacy-operation-transfer';worker_pids=@($legacyJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$legacyDir/normal/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=56;engineered=(Test-Path "$legacyDir/engineering.json");closed=(Test-Path "$legacyDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='recruit-consequence-encoder';worker_pids=@($consequenceJobs|Select-Object -ExpandProperty ProcessId);epochs=@(Get-ChildItem "$consequenceDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;scheduled=24;prepared=(Test-Path "$consequenceDir/prepared.json");closed=(Test-Path "$consequenceDir/held.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='consequence-encoder-ppo';worker_pids=@($consequencePpoJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$consequencePpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;registered=(Test-Path "$consequencePpoDir/protocol.json");held_gate=(Test-Path "$consequenceDir/held.json");skipped=(Test-Path "$consequencePpoDir/skipped.json");complete=(Test-Path "$consequencePpoDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='asymmetric-baseline-ppo';worker_pids=@($asymmetricJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$asymmetricDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$asymmetricDir/engineering.json");closed=(Test-Path "$asymmetricDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='survival-credit-ppo';worker_pids=@($survivalCreditJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$survivalCreditDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$survivalCreditDir/engineering.json");closed=(Test-Path "$survivalCreditDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='paid-shop-redraw';worker_pids=@($redrawJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$redrawDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;closed=(Test-Path "$redrawDir/normal/results.json")} | ConvertTo-Json -Compress

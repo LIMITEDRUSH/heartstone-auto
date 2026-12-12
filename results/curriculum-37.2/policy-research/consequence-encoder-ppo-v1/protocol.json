@@ -1,0 +1,29 @@
+{
+  "driver": "dfbaa6e73e070e09e819921ef84748a79d13b60719a82bd6574c628f76a16f9d",
+  "pretrain": "8a48cb662a7b8f3127e4bd1ab931afa489fc9100974497954530e4e7a1f03c59",
+  "rollout": "27d28daeb3cc923ebe9e78119fb49a97ee8c779ce8ed369eb3cb3e7a58030358",
+  "actor": "0543d51f52ef0a44c7a91c2f6498c203e2f04b889622c8e4d871d81424b21c34",
+  "keys": {
+    "19001": 181923000,
+    "29003": 185923000
+  },
+  "fresh": [
+    189923000,
+    189923064,
+    189923128,
+    189923192,
+    189923256,
+    189923320,
+    189923384,
+    189923448
+  ],
+  "roles": [
+    "family",
+    "entity"
+  ],
+  "updates": 96,
+  "admission": "Only if the independently held transaction-prediction gate specified in the registered pretraining passes in both seeds. No learned effect score added to action scores or rewards.",
+  "manipulation": "Only initialize card embedding, entity MLP and state context MLP from the corresponding locked action-entity or action-family native prediction arm. Discard the regression head, reset both action and public rank heads identically and both AdamW states to empty. Verify both initial greedy complete trajectories equal each seed's own original Gen24 baseline.",
+  "training": "All ordinary full-rule eight-seat cold starts from fixed 185-source bank. Both roles per seed use same 70 natural openings per update (32+32+6), selection and optimizer streams. Exactly the unbranched survival-training sampler and update, without any survival splitting: 8192 systematic shuffled optimizer draws, sixteen x512, true terminal (4.5-rank+2.1*first)/4, state-only public rank baseline; PPO clip .15, rank CE .20, KL anchor .025, AdamW .00025 wd .0005 grad norm 1. Ninety-six complete updates per role per seed, fixed final checkpoint. No actor reads targets, private rivals, simulated futures or the outcome probe.",
+  "gate": "At the fixed endpoint run both PPO arms, economic and original parent seeds on identical 256 new ordinary greedy starts. Entity must beat matched family, own economic and both original parents in each seed, mean own-parent gain >=.10, at least one first per seed, first at least matched family and >=16 natural paid-and-operated roots/seed. Then 40-source development only. Standard formal rank, first, safeguards, timing/continuation and sealed gates still apply."
+}

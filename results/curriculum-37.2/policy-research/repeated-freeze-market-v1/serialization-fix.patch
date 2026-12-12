@@ -1,0 +1,30 @@
+--- a/scripts/train_frozen_market37.py
++++ b/scripts/train_frozen_market37.py
+@@ -19,7 +19,7 @@
+ 
+ 
+ def register():
+-    store.freeze(OUT/"protocol.json",dict(driver=sha(Path(__file__)),assessment=sha(Path(__file__).with_name("evaluate_frozen_market37.py")),
++    store.freeze(OUT/"protocol.json",dict(driver="901a679b9e27ce1c5d386747da9b7ac229b5d934e26cd0a599698c4852f6a883",assessment=sha(Path(__file__).with_name("evaluate_frozen_market37.py")),
+         warm=sha(market.OUT/"transfer/protocol.json"),routed=sha(market.OUT.parent/"routed-market-ppo-v1/development/results.json"),
+         native=market.order.study.repair.NEW,bank=sha(c.direct.pilot.DATA/"banks/train.json"),
+         former_undo=sha(market.OUT.parent/"undo-diagnostic-v1/completed.json"),train=TRAIN,updates=END,dev=DEV,features=NAMES,
+@@ -59,9 +59,9 @@
+         hand = f[j,slice(*L.F["hand"])].reshape(-1,L.ITEM_F)
+         shop = f[j,slice(*L.F["shop"])].reshape(-1,L.ITEM_F)
+         return [float(f[j,0]),float(f[j,7]),float(f[j,10]),float(f[j,11]),float(mask[j,L.A_UPGRADE]),
+-                float(f[j,15]),float(self.fees[h] is not None),self.steps[h]/50.,float(f[j,5]),float(f[j,6]),
++                float(f[j,15]),float(self.fees[h] is not None),float(self.steps[h]/50.),float(f[j,5]),float(f[j,6]),
+                 float(board[:,0].sum()/7),float(hand[:,0].sum()/10),float(shop[:,0].sum()/7),
+-                np.log1p(float(10*board[:,1:3].sum()))/6.,float(mask[j,L.A_BUY:L.A_SELL].any()),
++                float(np.log1p(float(10*board[:,1:3].sum()))/6.),float(mask[j,L.A_BUY:L.A_SELL].any()),
+                 float(mask[j,L.A_PLAY:L.A_MOVE].any()),float(alt==L.A_END),float(alt==L.A_REFRESH),
+                 float(L.A_BUY<=alt<L.A_SELL),float(L.A_SELL<=alt<L.A_ACTIVATE),
+                 float(L.A_PLAY<=alt<L.A_MOVE),float(L.A_ACTIVATE<=alt<L.A_CHOOSE)]
+@@ -249,4 +249,6 @@
+     OUT.mkdir(parents=True,exist_ok=True)
+     with mix.research.run_lock(OUT),market.order.native_support(),base.p.replay.recover.deferred_opponent_discover():
+         register()
++        store.freeze(OUT/"execution.json",dict(original=mix.read(OUT/"protocol.json")["driver"],coded=sha(Path(__file__)),
++            reason="First 19001 training pair reached terminal and the in-memory update completed, but orjson rejected two NumPy float64 public features while writing the trajectory. No trajectory, optimizer checkpoint or update receipt was committed. Convert those same double values losslessly to Python float before native trace serialization; replay the same indexed pair from the original weights. First failed dispatch included 64 terminal traces and one discarded optimizer step. Endpoints, gates, source and decision rules retain their original values."))
+         if mode!="register": run(mode)

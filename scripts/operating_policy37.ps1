@@ -32,7 +32,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_lobby_specialists37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]measure_postpayment_credit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_mature_continuation37\.py(\s|$)') {return $true}
-    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_postpayment_ppo37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate|parallel)_postpayment_ppo37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|learn)_purchase_horizon37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_menu_purchase_currency37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_reverse_recruit37\.py(\s|$)') {return $true}
@@ -267,7 +267,7 @@ $postCreditWorkers = @($jobs | Where-Object CommandLine -Match 'measure_postpaym
 $matureDir = Join-Path (Split-Path $ledgerDir) 'mature-paid-continuation-v1'
 $matureWorkers = @($jobs | Where-Object CommandLine -Match 'qualify_mature_continuation37\.py')
 $paidPpoDir = Join-Path (Split-Path $ledgerDir) 'postpayment-ppo-v1'
-$paidPpoWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_postpayment_ppo37\.py')
+$paidPpoWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate|parallel)_postpayment_ppo37\.py')
 $purchaseHorizonDir = Join-Path (Split-Path $ledgerDir) 'purchase-horizon-v1'
 $purchaseHorizonWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|learn)_purchase_horizon37\.py')
 $currencyWorkers = @($jobs | Where-Object CommandLine -Match 'check_menu_purchase_currency37\.py')
@@ -639,7 +639,12 @@ if ($Action -in 'resume','tick') {
             'qualify_mature_continuation37','run'
         } elseif (-not $paidPpoWorkers.Count -and (Test-Path "$paidPpoDir/protocol.json") -and -not (Test-Path "$paidPpoDir/locked.json") -and
                   ($matureWorkers.Count + $stoppingWorkers.Count + $reverseWorkers.Count + $specialistWorkers.Count -lt 8)) {
-            'train_postpayment_ppo37','train'
+            if ((Test-Path "$paidPpoDir/parallel/verified.json") -and $commitGiB -ge 8.2 -and
+                (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5) {
+                'parallel_postpayment_ppo37','run'
+            } else {
+                'train_postpayment_ppo37','train'
+            }
         } elseif (-not $paidPpoWorkers.Count -and (Test-Path "$paidPpoDir/locked.json") -and -not (Test-Path "$paidPpoDir/development/results.json")) {
             'evaluate_postpayment_ppo37','run'
         } elseif (-not $purchaseHorizonWorkers.Count -and (Test-Path "$purchaseHorizonDir/protocol.json") -and -not (Test-Path "$purchaseHorizonDir/data-lock.json")) {

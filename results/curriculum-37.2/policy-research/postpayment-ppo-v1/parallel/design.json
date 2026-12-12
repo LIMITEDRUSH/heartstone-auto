@@ -1,0 +1,5 @@
+{
+  "code": "7217bea4034721382b3311d7c1a7f00ffae80c944f805d30c340d9d7a05e29de",
+  "training_design": "2282b9a3bcae008000f24d90c8817a6fb00cb9eb807182ef624dad28b54284d5",
+  "purpose": "Parallel execution by independent initialization seed. Each runs the original training function under its single seed; both matched arms, all batch sizes, update order within seed, checks, randomness and data format unchanged. Per-seed final manifests joined after both weights verify. Before enabling, repeat first 19001/public and 29003/sibling updates in separate fixture directories and compare exact tensors, optimizer, RNG keys, metrics, every native action and terminal. Engineering work only."
+}

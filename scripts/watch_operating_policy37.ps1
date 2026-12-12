@@ -49,8 +49,9 @@ try {
         $routedMarketDone = -not (Test-Path "$root/routed-market-ppo-v1/protocol.json") -or (Test-Path "$root/routed-market-ppo-v1/development/results.json")
         $marketDonorDone = -not (Test-Path "$root/market-donor-continuation-v1/protocol.json") -or (Test-Path "$root/market-donor-continuation-v1/closed.json")
         $routedStoppingDone = -not (Test-Path "$root/routed-stopping-v1/protocol.json") -or (Test-Path "$root/routed-stopping-v1/results.json") -or (Test-Path "$root/routed-stopping-v1/insufficient.json")
+        $seasonalDone = -not (Test-Path "$root/routed-timewarp-v1/protocol.json") -or (Test-Path "$root/routed-timewarp-v1/results.json") -or (Test-Path "$root/routed-timewarp-v1/insufficient.json")
         if ($transferDone -and $attributionDone -and $ordinaryDone -and $stoppingDone -and $postpaidDone -and $newContinuationsDone -and $paidPpoDone -and $purchaseHorizonDone -and $pairSkillDone -and $saleFinanceDone -and $marketDone -and $earlyPathsDone -and
-            -not $marketFollowupPending -and $routedMarketDone -and $marketDonorDone -and $routedStoppingDone -and (Test-Path "$root/lobby-specialists-v1/development/results.json") -and
+            -not $marketFollowupPending -and $routedMarketDone -and $marketDonorDone -and $routedStoppingDone -and $seasonalDone -and (Test-Path "$root/lobby-specialists-v1/development/results.json") -and
             (Test-Path "$root/native-option-values-v1/development/results.json") -and
             (Test-Path "$root/reverse-recruit-v1/development/results.json")) { break }
         & "$PSScriptRoot/operating_policy37.ps1" tick

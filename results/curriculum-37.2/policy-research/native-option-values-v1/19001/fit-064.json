@@ -1,0 +1,70 @@
+{
+  "seed": 19001,
+  "level": 64,
+  "weights": {
+    "terminal": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-option-values-v1\\19001\\upper-terminal-064.json.gz",
+      "sha256": "784e7270a153a2c387a357665659b17c94e1a30c22a1acb051d356a6e065f5e7"
+    },
+    "schedule": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-option-values-v1\\19001\\upper-schedule-064.json.gz",
+      "sha256": "685a468bd1c73331f00069804d07a549c155fec4aecb336b97dafa23ac74dd73"
+    },
+    "backward": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-option-values-v1\\19001\\upper-backward-064.json.gz",
+      "sha256": "ab4aa1ad736c4d62b7f046667cec982e809f9ce4536be874f7f20154371eaff6"
+    }
+  },
+  "held": {
+    "terminal": {
+      "total": 256,
+      "eligible": 193,
+      "selected": [
+        164,
+        26,
+        30,
+        24,
+        12
+      ],
+      "mean_single_intervention": -0.02734375,
+      "ci95": [
+        -0.12890625,
+        0.0703125
+      ]
+    },
+    "schedule": {
+      "total": 256,
+      "eligible": 193,
+      "selected": [
+        256,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_single_intervention": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "backward": {
+      "total": 256,
+      "eligible": 193,
+      "selected": [
+        169,
+        24,
+        25,
+        22,
+        16
+      ],
+      "mean_single_intervention": -0.02734375,
+      "ci95": [
+        -0.12890625,
+        0.0703125
+      ]
+    }
+  },
+  "fitting_turns": 1403,
+  "protocol": "53c1b8e5189128ef4ea79ffffbc0e2dac965514c21b68bfc1c4c5a31d5193692"
+}

@@ -24,6 +24,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_native_iql37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_round_options37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](collect|train|evaluate)_native_option_values37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_menu_exits37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_round_route_repeatability37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py(\s|$)') {return $true}
@@ -240,6 +241,8 @@ $roundOptionWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate
 $optionValueDir = Join-Path (Split-Path $ledgerDir) 'native-option-values-v1'
 $optionValueWorkers = @($jobs | Where-Object CommandLine -Match '(collect|train|evaluate)_native_option_values37\.py')
 $optionRepeatWorkers = @($jobs | Where-Object CommandLine -Match 'check_round_route_repeatability37\.py')
+$menuExitDir = Join-Path (Split-Path $ledgerDir) 'native-menu-exits-v1'
+$menuExitWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_native_menu_exits37\.py')
 $optionValueSeed = $null
 $optionFitDue = $false
 if ((Test-Path "$optionValueDir/upper-protocol.json") -and (Test-Path "$optionValueDir/19001/fixture.json") -and (Test-Path "$optionValueDir/29003/fixture.json")) {
@@ -544,6 +547,12 @@ if ($Action -in 'resume','tick') {
                   (Test-Path "$optionValueDir/29003/fit-064.json") -and (Test-Path "$optionValueDir/future-check/protocol.json") -and
                   -not (Test-Path "$optionValueDir/future-check/results.json")) {
             'check_round_route_repeatability37','run'
+        } elseif (-not $menuExitWorkers.Count -and (Test-Path "$menuExitDir/development/19001/engineering.json") -and
+                  (Test-Path "$menuExitDir/development/29003/engineering.json") -and -not (Test-Path "$menuExitDir/locked.json") -and
+                  (-not (Test-Path "$menuExitDir/coverage.json") -or (Get-Content "$menuExitDir/coverage.json" -Raw | ConvertFrom-Json).qualifies)) {
+            'train_native_menu_exits37','train'
+        } elseif (-not $menuExitWorkers.Count -and (Test-Path "$menuExitDir/locked.json") -and -not (Test-Path "$menuExitDir/development/results.json")) {
+            'evaluate_native_menu_exits37','run'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1401,6 +1410,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='native-round-options';workers=@($roundOptionWorkers|Select-Object ProcessId,CommandLine);epochs=@(Get-ChildItem "$roundOptionDir/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;policies_locked=(Test-Path "$roundOptionDir/locked.json");evaluated=(Test-Path "$roundOptionDir/execution/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='native-option-values';workers=@($optionValueWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$optionValueDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;fits=@(Get-ChildItem "$optionValueDir/*/fit-*.json" -ErrorAction SilentlyContinue).Count;policies_locked=(Test-Path "$optionValueDir/locked.json");evaluated=(Test-Path "$optionValueDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='round-route-repeatability';workers=@($optionRepeatWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$optionValueDir/future-check/*/block-*.json" -ErrorAction SilentlyContinue).Count;evaluated=(Test-Path "$optionValueDir/future-check/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='native-menu-exits';workers=@($menuExitWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$menuExitDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;epochs=@(Get-ChildItem "$menuExitDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;evaluated=(Test-Path "$menuExitDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='gem-economy';workers=@($gemWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$gemDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;locked=(Test-Path "$gemDir/locked.json");retired=(Test-Path "$gemDir/retired.json");evaluation=(Test-Path "$gemDir/evaluation/results.json")} | ConvertTo-Json -Compress

@@ -6,7 +6,7 @@
 
 ## 原父基线与较早的研究对照
 
-新开局的时机对照支持一种具体的留本决定。当一本的购买和付费升本争用同一笔金币时，保留原购买比提前付费等权改善 0.395 名 [0.294, 0.495]。在策略原来主动付费的首次机会，照常行动相对推迟一回合为 −0.035 名 [−0.078, 0.010]。两项均为 97.5% 配对区间。已开始在新的训练来源大厅收集连续两次真实付费机会的配对终局，用于学习何时应继续等待。[时机对照](normal-market-operator-v1/investment/RESULTS.zh-CN.md) · [连续决策的拟合与留出标准](routed-stopping-v1/protocol.json)
+新开局的时机对照支持一种具体的留本决定。当一本的购买和付费升本争用同一笔金币时，保留原购买比提前付费等权改善 0.395 名 [0.294, 0.495]。在策略原来主动付费的首次机会，照常行动相对推迟一回合为 −0.035 名 [−0.078, 0.010]。两项均为 97.5% 配对区间。在新的双机会检验中，锁定的择时模型相对固定等待一次为 −0.002 名，98.33% 区间 [−0.025, +0.020]。当前证据仍未建立原经营策略主动付费的择时优势。[时机对照](normal-market-operator-v1/investment/RESULTS.zh-CN.md) · [连续两次提议的留出结果](routed-stopping-v1/RESULTS.zh-CN.md)
 
 保留两颗各 600 万决策的原父模型作为正式基线。此前研究策略由本种子的四轮行为克隆权重及六轮 departure 菜单头组成，只在本回合重复遇到同一可见菜单时调整此前执行过的合法动作分数。它仍可独立运行，也是当前组合策略的一部分。原生规则指纹为 `74880296a1588459`。[原父权重与哈希](baseline-and-donor.json) · [克隆权重与规则](native-menu-exits-v1/protocol.json) · [两颗 departure 权重](native-menu-exits-v1/locked.json) · [较早策略的部署解码](../../../scripts/evaluate_native_menu_exits37.py)
 
@@ -25,7 +25,7 @@
 
 ## 训练与运行
 
-历史交易策略到第 1920 次更新后，比第 1536 次在新正常开局平均少 0.061 名，区间跨零。该续训已按门槛结束。另一项交易训练在实际模型分工中比较从第 1 或第 8 回合起优化买卖动作。付费后具体买卖对象的两种模型也在训练。连续付费择时模型已经锁定，正进入每颗 2,048 个留出开局的比较。时空商店根据真实商品决定是否交接的模型已经在新的正常开局自由运行。实时进度由下列状态命令查询。[交易续训终点](market-donor-continuation-v1/RESULTS.zh-CN.md) · [分工内 PPO](routed-market-ppo-v1/protocol.json) · [连续择时权重](routed-stopping-v1/models.json) · [时空商店新开局评价](learned-timewarp-visits-v1/live/protocol.json) · [付费后的买卖对象](owned-card-trades-v1/protocol.json)
+历史交易策略到第 1920 次更新后，比第 1536 次在新正常开局平均少 0.061 名，区间跨零。该续训已按门槛结束。另一项分工内买卖训练的四个终点已经锁定，正在比较从第 1 或第 8 回合起学习的正常对局结果。时空商店条件交接也在新的正常开局自由运行。现有两项经营训练分别学习付费后的具体买卖对象，以及在同一中盘状态选择购买或升本后怎样操作到终局。实时进度由下列状态命令查询。[交易续训终点](market-donor-continuation-v1/RESULTS.zh-CN.md) · [分工内 PPO 权重](routed-market-ppo-v1/locked.json) · [时空商店新开局评价](learned-timewarp-visits-v1/live/protocol.json) · [付费后的买卖对象](owned-card-trades-v1/protocol.json) · [双向经营训练与校准](matched-funding-continuation-v2/protocol.json)
 
 正式验收还没有产生第一次结果。39 个来源留给通过开发门槛且已锁定的候选。若未来需要多次独立验收，将按第 k 次分配双侧显著性水平 0.05/[k(k+1)]，每次使用新的独立来源，同时报告原协议的 95% 区间。第一次正式验收因此还需通过 97.5% 区间保护。40 来源的开发比较单独登记。[正式验收与数据暴露规则](confirmation-series.json)
 

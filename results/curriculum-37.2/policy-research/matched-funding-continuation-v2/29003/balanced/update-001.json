@@ -1,0 +1,60 @@
+{
+  "seed": 29003,
+  "role": "balanced",
+  "i": 1,
+  "key": 1919735165,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\matched-funding-continuation-v2\\29003\\balanced\\update-001.pt",
+    "sha256": "78d7037c1b56e04a0e877b5d4acf37c320579c96388af8e54a08bab2689df786"
+  },
+  "trajectory": {
+    "path": "E:\\TavernGym-runs\\policy-research\\matched-funding-continuation-v2\\29003\\balanced\\update-001.json.gz",
+    "sha256": "0c5582602fe482b8789a105c35a88789bb21ccab79d59022d869795711195b3f"
+  },
+  "cost": [
+    {
+      "physical_steps": 5143,
+      "batches": 238,
+      "origins": 32
+    },
+    {
+      "physical_steps": 5209,
+      "batches": 251,
+      "origins": 32
+    }
+  ],
+  "metrics": {
+    "available": 1741,
+    "draws": 1024,
+    "distinct": 1024,
+    "preupdate_error": 1.430511474609375e-06,
+    "gradient": 0.25004904717206955,
+    "trained_origins": 52,
+    "first_draws": 0,
+    "post_fee_draws": 844,
+    "t1_7_draws": 15
+  },
+  "reached": 26,
+  "actual_branch_fees": [
+    0,
+    26
+  ],
+  "ranks": [
+    {
+      "3": 5,
+      "5": 8,
+      "6": 5,
+      "4": 9,
+      "2": 3,
+      "7": 2
+    },
+    {
+      "5": 8,
+      "6": 6,
+      "3": 7,
+      "4": 8,
+      "2": 2,
+      "7": 1
+    }
+  ]
+}

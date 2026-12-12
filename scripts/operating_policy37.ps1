@@ -32,6 +32,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_lobby_specialists37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]measure_postpayment_credit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_mature_continuation37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_postpayment_ppo37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_menu_purchase_currency37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_reverse_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_round_route_repeatability37\.py(\s|$)') {return $true}
@@ -264,6 +265,8 @@ $postCreditDir = Join-Path (Split-Path $ledgerDir) 'postpayment-sibling-credit-v
 $postCreditWorkers = @($jobs | Where-Object CommandLine -Match 'measure_postpayment_credit37\.py')
 $matureDir = Join-Path (Split-Path $ledgerDir) 'mature-paid-continuation-v1'
 $matureWorkers = @($jobs | Where-Object CommandLine -Match 'qualify_mature_continuation37\.py')
+$paidPpoDir = Join-Path (Split-Path $ledgerDir) 'postpayment-ppo-v1'
+$paidPpoWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_postpayment_ppo37\.py')
 $currencyWorkers = @($jobs | Where-Object CommandLine -Match 'check_menu_purchase_currency37\.py')
 $reverseDir = Join-Path (Split-Path $ledgerDir) 'reverse-recruit-v1'
 $reverseWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|train|evaluate)_reverse_recruit37\.py')
@@ -631,6 +634,11 @@ if ($Action -in 'resume','tick') {
             'measure_postpayment_credit37','run'
         } elseif (-not $matureWorkers.Count -and (Test-Path "$postCreditDir/results.json") -and (Test-Path "$matureDir/protocol.json") -and -not (Test-Path "$matureDir/results.json")) {
             'qualify_mature_continuation37','run'
+        } elseif (-not $paidPpoWorkers.Count -and (Test-Path "$paidPpoDir/protocol.json") -and -not (Test-Path "$paidPpoDir/locked.json") -and
+                  ($matureWorkers.Count + $stoppingWorkers.Count + $reverseWorkers.Count + $specialistWorkers.Count -lt 8)) {
+            'train_postpayment_ppo37','train'
+        } elseif (-not $paidPpoWorkers.Count -and (Test-Path "$paidPpoDir/locked.json") -and -not (Test-Path "$paidPpoDir/development/results.json")) {
+            'evaluate_postpayment_ppo37','run'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1496,6 +1504,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='lobby-midgame-specialists';workers=@($specialistWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$specialistDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;engineering=(Test-Path "$specialistDir/29003/engineering.json");screened=(Test-Path "$specialistDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='postpayment-sibling-credit';workers=@($postCreditWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$postCreditDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;screened=(Test-Path "$postCreditDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='mature-postpayment-continuation';workers=@($matureWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$matureDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;registered=(Test-Path "$matureDir/protocol.json");screened=(Test-Path "$matureDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='postpayment-ppo';workers=@($paidPpoWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$paidPpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;registered=(Test-Path "$paidPpoDir/protocol.json");locked=(Test-Path "$paidPpoDir/locked.json");screened=(Test-Path "$paidPpoDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='reverse-recruit';workers=@($reverseWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$reverseDir/captures/*/*.json" -ErrorAction SilentlyContinue).Count;updates=@(Get-ChildItem "$reverseDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;end=448;evaluated=(Test-Path "$reverseDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress

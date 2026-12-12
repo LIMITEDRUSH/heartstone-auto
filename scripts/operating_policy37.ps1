@@ -29,6 +29,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/]check_menu_investment37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](collect|fit|evaluate)_midgame_stopping37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|fit|evaluate)_postpaid_targets37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_lobby_specialists37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_menu_purchase_currency37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_reverse_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_round_route_repeatability37\.py(\s|$)') {return $true}
@@ -255,6 +256,8 @@ $stoppingDir = Join-Path (Split-Path $ledgerDir) 'midgame-stopping-v1'
 $stoppingWorkers = @($jobs | Where-Object CommandLine -Match '(collect|fit|evaluate)_midgame_stopping37\.py')
 $postpaidDir = Join-Path (Split-Path $ledgerDir) 'postpaid-target-policy-v1'
 $postpaidWorkers = @($jobs | Where-Object CommandLine -Match '(train|fit|evaluate)_postpaid_targets37\.py')
+$specialistDir = Join-Path (Split-Path $ledgerDir) 'lobby-specialists-v1'
+$specialistWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_lobby_specialists37\.py')
 $currencyWorkers = @($jobs | Where-Object CommandLine -Match 'check_menu_purchase_currency37\.py')
 $reverseDir = Join-Path (Split-Path $ledgerDir) 'reverse-recruit-v1'
 $reverseWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|train|evaluate)_reverse_recruit37\.py')
@@ -602,6 +605,12 @@ if ($Action -in 'resume','tick') {
             'fit_postpaid_targets37','fit'
         } elseif (-not $postpaidWorkers.Count -and (Test-Path "$postpaidDir/results.json") -and -not (Test-Path "$postpaidDir/normal/results.json") -and -not (Test-Path "$postpaidDir/normal/skipped.json")) {
             'evaluate_postpaid_targets37','run'
+        } elseif (-not $specialistWorkers.Count -and (Test-Path "$specialistDir/development/execution-protocol.json") -and -not (Test-Path "$specialistDir/29003/engineering.json")) {
+            'train_lobby_specialists37','engineering'
+        } elseif (-not $specialistWorkers.Count -and (Test-Path "$specialistDir/29003/engineering.json") -and -not (Test-Path "$specialistDir/locked.json")) {
+            'train_lobby_specialists37','train'
+        } elseif (-not $specialistWorkers.Count -and (Test-Path "$specialistDir/locked.json") -and -not (Test-Path "$specialistDir/development/results.json")) {
+            'evaluate_lobby_specialists37','run'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1464,6 +1473,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='menu-investment';workers=@($menuInvestmentWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$menuExitDir/investment/exact-inference/*/*/*.json" -ErrorAction SilentlyContinue).Count;evaluated=(Test-Path "$menuExitDir/investment/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='midgame-stopping';workers=@($stoppingWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$stoppingDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;engineering=(Test-Path "$stoppingDir/engineering.json");evaluated=(Test-Path "$stoppingDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='postpaid-target-operating-policy';workers=@($postpaidWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$postpaidDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;engineering=(Test-Path "$postpaidDir/engineering.json");screened=(Test-Path "$postpaidDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='lobby-midgame-specialists';workers=@($specialistWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$specialistDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;engineering=(Test-Path "$specialistDir/29003/engineering.json");screened=(Test-Path "$specialistDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='reverse-recruit';workers=@($reverseWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$reverseDir/captures/*/*.json" -ErrorAction SilentlyContinue).Count;updates=@(Get-ChildItem "$reverseDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;end=448;evaluated=(Test-Path "$reverseDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress

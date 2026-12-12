@@ -1,0 +1,39 @@
+{
+  "code": "fcf6cf82ad72b45213fbbd1f5b06173d6c513b8a642785b9356fc2df9cf04e11",
+  "training": "ac807f3a315f5979bf308b439279c79816d0cc316caca5e127c7d0b39c2eddb9",
+  "estimates": "392042a0655acc3cea51b02d4b17364021693d913ac04ed84c98638ab464e76a",
+  "held": [
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    13,
+    15,
+    16,
+    18,
+    21,
+    23,
+    26,
+    28,
+    29,
+    30,
+    31,
+    34,
+    35,
+    37,
+    38,
+    41,
+    44,
+    46
+  ],
+  "columns": [
+    "anchor",
+    "later_same_turn",
+    "following_turn",
+    "all_affected",
+    "sum_action_bias_within_block_covariance_trace"
+  ],
+  "interpretation": "Side 0 ordinary Gen24 held games. Score the already fixed PPO carry rule, without fitting or choosing interventions. Single-step statistics are root-equal weighted residual second moments. The last statistic is the variance trace of the sum of affected-turn contributions in 245 shared native action-bias coordinates, centered within original blocks. Omits cross terms with unaffected decisions and full-network gradients. Intervals resample roots within blocks. Development diagnostics only; no change to training or acceptance."
+}

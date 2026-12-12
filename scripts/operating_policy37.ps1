@@ -720,6 +720,10 @@ if ($Action -in 'resume','tick') {
     $economicWorkers = [int]($pairSkillWorkers.Count -gt 0) + [int]($saleFinanceWorkers.Count -gt 0) + [int]($marketOperatorWorkers.Count -gt 0) + [int]($earlyPathWorkers.Count -gt 0) + [int]($marketTransferWorkers.Count -gt 0) + [int]($routedMarketWorkers.Count -gt 0) + [int]($routedPaymentWorkers.Count -gt 0) + [int]($marketDonorWorkers.Count -gt 0)
     $releasedEvaluations = [int](Test-Path "$specialistDir/development/results.json") + [int](Test-Path "$paidPpoDir/development/results.json")
     $economicLimit = if ($releasedPaidLane -and $commitGiB -ge 8.5) {2+$releasedEvaluations} elseif ($releasedPaidLane) {2} else {1}
+    if ($marketTransferWorkers.Count -and $routedMarketWorkers.Count -and $commitGiB -ge 8.3 -and $memory.AvailableMBytes -ge 6800 -and
+        (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime -lt 55) {
+        $economicLimit++
+    }
     if ($auxFree -and $pairEntry -and $economicWorkers -lt $economicLimit -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096) {
         $priorBlas=$env:OPENBLAS_NUM_THREADS
         try {

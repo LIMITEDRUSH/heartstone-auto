@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-12-11T19:31:55-05:00",
+  "evidence": "Three Rust allocation failures, orjson buffer allocation failure, and PyO3 null pointer occurred in the same window. Windows performance counter after process exit reported 66384855040 committed of 82778025984 bytes. Physical memory and GPU-only admission missed host commit competition. Exact instantaneous pre-exit usage unavailable.",
+  "verified": {
+    "public-standing-ppo-v1": {
+      "completed": 219,
+      "contiguous_groups": [
+        {
+          "receipt": "public-standing-ppo-v1/19001/own/update-055.json",
+          "sha256": "b1760e418a7c6aad91a7c52bfce52415827815be17178763d8a327a1cdfc6a43",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\public-standing-ppo-v1\\19001\\own\\update-055.pt",
+            "sha256": "7f522ab5d2db2ae96b23b5e185361f2b70971ed8d0ef8ea823a220daf8da9739"
+          },
+          "verified_tape": null
+        },
+        {
+          "receipt": "public-standing-ppo-v1/19001/standings/update-055.json",
+          "sha256": "6917eaf0afa19926bdfa1ad037e568f4fe04fa433fe1b3e0ba994e2a973f24c6",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\public-standing-ppo-v1\\19001\\standings\\update-055.pt",
+            "sha256": "7e19220cab36940b9edaffc812a407a7da8f0e56deaa12401737bc0ec7332c40"
+          },
+          "verified_tape": null
+        },
+        {
+          "receipt": "public-standing-ppo-v1/29003/own/update-055.json",
+          "sha256": "eb698f9c403261ffdfe2c4761caf0fcc52a4ac035f4c7e3188d8bff5cedaf503",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\public-standing-ppo-v1\\29003\\own\\update-055.pt",
+            "sha256": "040eaf290b6fb1341d67713fa5119ea3b7bd4ef842b68304cd23ec29df8d25d8"
+          },
+          "verified_tape": null
+        },
+        {
+          "receipt": "public-standing-ppo-v1/29003/standings/update-054.json",
+          "sha256": "f265240955680636770a6f6aef2bbe6446f3d107b382b7fcf0a7f7afbf32d13a",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\public-standing-ppo-v1\\29003\\standings\\update-054.pt",
+            "sha256": "d237c517adc89bf6c1abf573a7b002855735e7c97d43573f5d45e7921ed81964"
+          },
+          "verified_tape": null
+        }
+      ]
+    },
+    "serial-rivals-ppo-v1": {
+      "completed": 158,
+      "contiguous_groups": [
+        {
+          "receipt": "serial-rivals-ppo-v1/19001/independent/update-040.json",
+          "sha256": "4096519cff47dd5920da8feceb399cadcd752f5927cdd9af06eb0f6caec75b3e",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\serial-rivals-ppo-v1\\19001\\independent\\update-040.pt",
+            "sha256": "e060a73680b5e9d552ea2b5c4d286e50d76808b356321cb780106fedd25d602e"
+          },
+          "verified_tape": null
+        },
+        {
+          "receipt": "serial-rivals-ppo-v1/19001/serial/update-040.json",
+          "sha256": "adea5935e156ec1d63ded1efb26c7744d04b78ad9951ab022c307bf66afbf3cf",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\serial-rivals-ppo-v1\\19001\\serial\\update-040.pt",
+            "sha256": "c003292d4df84b80bd64b5c4c9bf79c479845187ad1764f699075146de25157c"
+          },
+          "verified_tape": null
+        },
+        {
+          "receipt": "serial-rivals-ppo-v1/29003/independent/update-039.json",
+          "sha256": "1054a1be5c554ce2557af02b0d1c596b348f7940912464d2184e001011d54e7c",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\serial-rivals-ppo-v1\\29003\\independent\\update-039.pt",
+            "sha256": "d4de75e6c46c53a1b2a351c9f5093863d94e0224d6d982420a3201b99420492b"
+          },
+          "verified_tape": null
+        },
+        {
+          "receipt": "serial-rivals-ppo-v1/29003/serial/update-039.json",
+          "sha256": "ebdb7e225da6b9ca90b44d3a509e9aad7d89cae9fb52d3d342d386f2399cf134",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\serial-rivals-ppo-v1\\29003\\serial\\update-039.pt",
+            "sha256": "c3a7b99a88a24bbd76f9f9da4438d98ee75c648d5f7786a2911b7ad58ab145e5"
+          },
+          "verified_tape": null
+        }
+      ]
+    },
+    "paid-shop-redraw-v1": {
+      "completed": 126,
+      "contiguous_groups": [
+        {
+          "receipt": "paid-shop-redraw-v1/19001/shop/update-032.json",
+          "sha256": "1be266a53de3bb24b80759751fe73febcb28b4b263c3d44b20710da8b5b0b7a1",
+          "verified_checkpoint": null,
+          "verified_tape": "9f0c93729fe3273d80a1a3ae5c6e9eb14687fdf510d7be95c450fdffc767649f"
+        },
+        {
+          "receipt": "paid-shop-redraw-v1/19001/treasury/update-032.json",
+          "sha256": "3208712b3ae9895dfe5d04d7f64321abbdcbefaceb61dbb9cdae7ef2c8526df4",
+          "verified_checkpoint": null,
+          "verified_tape": "d07d3637e0431dde217585e624578fe0107cf2f4fd46b2399cc9ca71c54a5ffc"
+        },
+        {
+          "receipt": "paid-shop-redraw-v1/29003/shop/update-031.json",
+          "sha256": "41cd667f93dd86bd9874f34cea9c17e8054fd1966294b23bf291fff983566b41",
+          "verified_checkpoint": null,
+          "verified_tape": "6611f4d65e15ccc1c19756b12e038e4f4dfdb278396d2967cd2e3a976055a44f"
+        },
+        {
+          "receipt": "paid-shop-redraw-v1/29003/treasury/update-031.json",
+          "sha256": "521728d932c18d91fdb1fc9909e0ef3e04bd6f1f5d4195cea30ebbbf53de9ccb",
+          "verified_checkpoint": null,
+          "verified_tape": "32265f31f295152c62b04d9e43d2802a6ab6d79d0d035dc373948a442a33be79"
+        }
+      ]
+    },
+    "survival-credit-ppo-v1": {
+      "completed": 68,
+      "contiguous_groups": [
+        {
+          "receipt": "survival-credit-ppo-v1/19001/ordinary/update-017.json",
+          "sha256": "6533c80c5977b33d9320df0efab3678201b597a1ff21b3111572a4003b9ecbde",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\survival-credit-ppo-v1\\19001\\ordinary\\update-017.pt",
+            "sha256": "5c794d808060d2b8f8883b4d71752fcb5a4d64dc7e12325832407ddecbce7324"
+          },
+          "verified_tape": "af793a9fc0fe41f55d0bcc6b1021c4d02bbc216a31ef56a51895ff406e8f1301"
+        },
+        {
+          "receipt": "survival-credit-ppo-v1/19001/split/update-017.json",
+          "sha256": "8aa7e74fb3bf73d4cbfe8b9acab62bfb0d71666d4d6f598b2aa6ccf2fd451d2f",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\survival-credit-ppo-v1\\19001\\split\\update-017.pt",
+            "sha256": "f52fb886c36c93fe7d52d9b4c936308f134102830919ac77462054a71912946b"
+          },
+          "verified_tape": "37f94949947dbde24338f0437ac55bd915c3975534e587c46f4f687afc8876ec"
+        },
+        {
+          "receipt": "survival-credit-ppo-v1/29003/ordinary/update-017.json",
+          "sha256": "1e16194c7960a062cc8e2e2b4429391899cc319b08e7968955ced97f427e77dd",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\survival-credit-ppo-v1\\29003\\ordinary\\update-017.pt",
+            "sha256": "980fd4bd9fe4adbdab929c224eb8ee50b12f8480b8f90ac91ee487d0ff06f975"
+          },
+          "verified_tape": "35f6d5931257392191aba21d7c8db58a963325206185d55f60c4b7c0dcbbf727"
+        },
+        {
+          "receipt": "survival-credit-ppo-v1/29003/split/update-017.json",
+          "sha256": "f8d834c85b099d0554eae2eb1c8fafa2683d0f6e90481d1cf188a214f360dc69",
+          "verified_checkpoint": {
+            "path": "E:\\TavernGym-runs\\policy-research\\survival-credit-ppo-v1\\29003\\split\\update-017.pt",
+            "sha256": "b34aac18a1682b325f8b854dafffafb8445f1f26cbc1f4451ca39641bad57da2"
+          },
+          "verified_tape": "2482fb8b4b9b1dc4187673643ee484caac853721d0e94ceba2c6d10b298ba1e5"
+        }
+      ]
+    },
+    "legacy-operation-transfer-v1": {
+      "crc_verified_blocks": 50,
+      "verified_terminals": 1600,
+      "files": {
+        "19001-economic/187819000.json.gz": "4c46c63f29cd02ac0b1f70b2a0e5d16e42547be49afa2e2cbef6a3958ce95574",
+        "19001-economic/187819064.json.gz": "136d661f6383ad78ce78b448d212803e600b2a8921ab31e989ac9130a27eda67",
+        "19001-economic/187819128.json.gz": "f47baa37eed92141556c36cb3da7f744628e47271cdffda42af6e01adb78ee2b",
+        "19001-economic/187819192.json.gz": "f8551c7effe07a920f4ed3598d6c2645e3eeccfed5619c62ca47fa6b1a60ccc4",
+        "19001-economic/187819256.json.gz": "90e29c2bc16a4400a9d8f5b128888f99381788b84fc27200044920fce57375cf",
+        "19001-economic/187819320.json.gz": "010b3f3e66fcb10dd4235808a4431500f15e061ea8dfc8d54d0169e47405abc0",
+        "19001-economic/187819384.json.gz": "19d101bf827d865b68f062041564164af8f6d2357bbb0b11202a7f3aa397cd7d",
+        "19001-parent/187819000.json.gz": "261863e087939f03bd6ce36513331a2c59a51524ed3713dd3d8ba386207c360b",
+        "19001-parent/187819064.json.gz": "11293bdbfd6ba8667adc5c38044af687bb2e47c9cf048e12c5b9289e3f0295c0",
+        "19001-parent/187819128.json.gz": "52244c4473be6dbbefc169e5f7d9d35425373a2e7c65e64dbf10bb2ecba17984",
+        "19001-parent/187819192.json.gz": "77b3d1cbf02f924ca329343afbb1fdd225c30c113d781b40221a0cd4b6c3b376",
+        "19001-parent/187819256.json.gz": "792ccfb290b7bc986d176976ecf103851a466efad65a3cb973098515cde0ddc4",
+        "19001-parent/187819320.json.gz": "546b975e9babe899c25bb6f1c209b514606a83f134427ee6e2926e065a5ad0ee",
+        "19001-parent/187819384.json.gz": "2bffdcdf68bc501ed5198642f3f104d952a6336df7877e4bdf833365bc4fce58",
+        "19001-suffix/187819000.json.gz": "941475fa41002a97ec8ff48ba044bfc7ba66b1f3f94b0beafe8f323e80202793",
+        "19001-suffix/187819064.json.gz": "0394d14a8df1219e273dd3ce8dda0168df4e624dd9c3d6b662c12ea22041f7ae",
+        "19001-suffix/187819128.json.gz": "e4fa856495a62e6fb0b9b599d97f07dcdd2a1d991fc971de523d9f338bcf37bd",
+        "19001-suffix/187819192.json.gz": "f854e75e82723b00183850447b0d96efebea4ddfc265f9ceaacccf793561df8a",
+        "19001-suffix/187819256.json.gz": "8ec83f797895666b87303550dbbeade7214fc6a66adf14c2b46553fdd18b2411",
+        "19001-suffix/187819320.json.gz": "57e6cbbff8aefd0a4d484bac27e44563dc5f4377a3a40d5c1b1e4122c881f053",
+        "19001-suffix/187819384.json.gz": "f53e5e83b3e21d81650ea0f187064179b67cc3716391e625b30870c68ef18137",
+        "29003-economic/187819000.json.gz": "274dd377c1b36a098745240250e82f947bfc59bf76116b18bf79e8aec702b78c",
+        "29003-economic/187819064.json.gz": "806c06e1b7846b7c513bcf22a4c8cd5eb9837e0a427944697a75e0d48af49859",
+        "29003-economic/187819128.json.gz": "f2a505ce0c8cdf1e02306d0df79e5476f3a251ed1191f58c18aecf818a965163",
+        "29003-economic/187819192.json.gz": "df68ecc054a764248e8a316a7d5b2b09c0549cf8c0110e48d356b483c9d47744",
+        "29003-economic/187819256.json.gz": "92c58f8b788f5506b5bbd3103981213479a8a3ac149cff8a139195dda66593cd",
+        "29003-economic/187819320.json.gz": "9652e5e40345bd2e1358c04806539cb06911b6061c9c1f8c42f2fcfc214f7180",
+        "29003-economic/187819384.json.gz": "8b1d886bf1b2e7e32ca5d58dd9d12efa13c4b30210ce3d1f2bc7524daba86085",
+        "29003-parent/187819000.json.gz": "286a3501eab68032f6db3c4c8ab2ced045473a9ebf422576745a88aa062e9723",
+        "29003-parent/187819064.json.gz": "22ad536e56857d573a7f95f83ffdf83b90924b1b2c0f543b29fd691adbedd35d",
+        "29003-parent/187819128.json.gz": "fb964577167bdb8c5a260f96d00267fb1c6d22e9764d03f9829997c9684e071e",
+        "29003-parent/187819192.json.gz": "5398914d752d0fbddd648ed2ddade848975a87b92da41a5fd0308edc8f668cf8",
+        "29003-parent/187819256.json.gz": "5606d4994a2d72283efdfffee40a599adf182bd458cb9d0c96405459046ac055",
+        "29003-parent/187819320.json.gz": "0c562a40fe56ba4d3531636c78b343833a6f7a82482e7d41436f1eccb2dc4cd1",
+        "29003-parent/187819384.json.gz": "3b18763b68b030ea279855630d1089f1aa11dbc55d158889e8465c96fd1d64d0",
+        "29003-suffix/187819000.json.gz": "e032f26ba80c2be35e8ebe9fe0a4aefc313b8838ca1c0a82cf39b463a20be2a8",
+        "29003-suffix/187819064.json.gz": "4c7b6cea23b1d3abae327d9d906ca18c73f4310bbd89fad363424ef219c1e255",
+        "29003-suffix/187819128.json.gz": "9cd42a26636a7e12c342d5dc45dbbc1565ae64ae24e7fe195c0a9cf6d915f6d5",
+        "29003-suffix/187819192.json.gz": "f28f06f1aeb8abcd4cdff47ba01367565a4035da9173c4124f3ba7e0be26c722",
+        "29003-suffix/187819256.json.gz": "6b3c695fd7c4d50af5812f787fd2bf1e15a3e73b7918156e2e1ae4edb368cb88",
+        "29003-suffix/187819320.json.gz": "6f72ae38cbbb728c7972553b1c547dd0091f7c641e055b6997e48a3423c389e7",
+        "29003-suffix/187819384.json.gz": "64b79801d88738772be429882ca12aeab6e49c30184b9b4df803a144f7117463",
+        "historical/187819000.json.gz": "bd83e239ec36334539ea7b46450790d8087d2f164928e3ffe18522a1f96b2b65",
+        "historical/187819064.json.gz": "7f8a122967865f88c3f4c02280fa77ffe0b473801bdf0ce3a0b99d7a9ab6339c",
+        "historical/187819128.json.gz": "d0a0d8c94e29cc09980053bf25ea231a730c8b9a32d6981403b12e50188020e1",
+        "historical/187819192.json.gz": "dabd1394ca32807c780e7ea5ed004227bd4caf2b53ea81d527c62dd93459d6b2",
+        "historical/187819256.json.gz": "1798d81abb29b09cd0290999808d4e6d9b526c38e2037fd206f04f6b90524fe6",
+        "historical/187819320.json.gz": "ee52fa2e5d91e7ba163bee22f9f10251afc7c989ca44ab242bf70d9e0c4e8821",
+        "historical/187819384.json.gz": "660ed83ed7e92701afa20e20257bb64d9d2f23aa6e3e662414d9f3794ada20c9",
+        "historical/187819448.json.gz": "ae3a949e0c73e292b41749c1acfbeae644dd6c52bf213d53d228198f8bf16e30"
+      }
+    }
+  },
+  "dispatch": "At most two normal GPU research workers including the transfer evaluation. Reserve 6 GiB system commit plus 5 GiB per newly admitted worker. CPU historical calibration uses one Torch thread and only starts with at least 19 GiB commit headroom. Global pause applies between committed units. Reuse the same root keys, weight, optimizer and role; repeat only the last unpublished unit. No new evaluation eligibility or selection."
+}

@@ -6,6 +6,8 @@ $python = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a/.venv/Scri
 $ledgerDir = Join-Path $workspace 'results/curriculum-37.2/policy-research/buy-head-v1'
 $pauseFile = Join-Path $runDir 'pause.requested'
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]qualify_private_critic37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]calibrate_legacy_observer37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]evaluate_legacy_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]evaluate_locked_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_survival_credit37\.py(\s|$)') {return $true}
@@ -147,6 +149,10 @@ $healthJobs = @($jobs | Where-Object { $_.CommandLine -match 'trace_native_recru
 $survivalCreditDir = Join-Path (Split-Path $ledgerDir) 'survival-credit-ppo-v1'
 $legacyDir = Join-Path (Split-Path $ledgerDir) 'legacy-operation-transfer-v1'
 $legacyJobs = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_legacy_operations37\.py' })
+$legacyCalDir = Join-Path (Split-Path $ledgerDir) 'legacy-observation-calibration-v1'
+$legacyCalJobs = @($jobs | Where-Object { $_.CommandLine -match 'calibrate_legacy_observer37\.py' })
+$centralDir = Join-Path (Split-Path $ledgerDir) 'central-critic-qualification-v1'
+$centralJobs = @($jobs | Where-Object { $_.CommandLine -match 'qualify_private_critic37\.py' })
 $survivalCreditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
 $redrawDir = Join-Path (Split-Path $ledgerDir) 'paid-shop-redraw-v1'
 $redrawJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_paid_shop_redraw37\.py' })
@@ -230,15 +236,18 @@ if ($Action -eq 'resume') {
     # Count one native worker per script; the Windows venv launcher has a second PID.
     $workerPattern = 'scripts[\\/]((?:train|evaluate)_(?:final_duel|hero_operations|effect_operations|growth_replacements|native_action_returns|round_memory_ppo)37|train_recruit_(?:triggers|decoding)37|train_spell_allocation37|train_shop_carry37|qualify_recorded_strength_course37|train_golden_investment_order37|(?:train|continue)_public_standing_ppo37|train_serial_rivals37|qualify_survival_splitting37|train_paid_shop_redraw37|train_survival_credit37|evaluate_locked_operations37)\.py'
     $activeWorkers = @($jobs | ForEach-Object { if ($_.CommandLine -match $workerPattern) { $Matches[1] } } | Select-Object -Unique)
-    $waveCapacity = @{Available = [Math]::Max(0, 3 - $activeWorkers.Count)}
+    $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
+    $commitGiB = ($memory.CommitLimit - $memory.CommittedBytes) / 1GB
+    $commitSlots = [Math]::Max(0, [Math]::Floor(($commitGiB - 6) / 5))
+    $inferenceSlot = [int]($legacyJobs.Count -gt 0)
+    $waveCapacity = @{Available = [Math]::Max(0, [Math]::Min(2 - $activeWorkers.Count - $inferenceSlot, $commitSlots))}
     function Start-NativeResearchWorker([string[]]$Arguments, [string]$LogName) {
         if ($waveCapacity.Available -le 0) {return}
         Start-Process -FilePath $python -ArgumentList $Arguments -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/$LogName-$stamp.out" -RedirectStandardError "$runDir/$LogName-$stamp.err"
         $waveCapacity.Available--
     }
-    # The historical actor is evaluated once. Limit its native threads while
-    # the four training workers are learning, and only admit it with headroom.
-    if (-not $legacyJobs.Count -and (Test-Path "$legacyDir/engineering.json") -and -not (Test-Path "$legacyDir/normal/results.json")) {
+    # GPU evaluation occupies the same physical and commit budget as training.
+    if ($waveCapacity.Available -gt 0 -and -not $legacyJobs.Count -and (Test-Path "$legacyDir/engineering.json") -and -not (Test-Path "$legacyDir/normal/results.json")) {
         $freeRam = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($freeRam -ge 5.0 -and $null -ne $cpu -and $cpu -lt 65) {
@@ -251,9 +260,26 @@ if ($Action -eq 'resume') {
                 $oldRayon = $env:RAYON_NUM_THREADS
                 try {
                     $env:RAYON_NUM_THREADS='2'
-                    Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/evaluate_legacy_operations37.py','run') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/legacy-operations-$stamp.out" -RedirectStandardError "$runDir/legacy-operations-$stamp.err"
+                    Start-NativeResearchWorker @('-u','-X','utf8','scripts/evaluate_legacy_operations37.py','run') 'legacy-operations'
                 } finally {$env:RAYON_NUM_THREADS=$oldRayon}
             }
+        }
+    }
+    $cpuCommitMinimum = if ($activeWorkers.Count -eq 2 -and $waveCapacity.Available -eq 0) {10} else {19}
+    if (-not $legacyCalJobs.Count -and $commitGiB -ge $cpuCommitMinimum -and (Test-Path "$legacyCalDir/build-*.json") -and (Test-Path "$legacyCalDir/protocol.json") -and -not (Test-Path "$legacyCalDir/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($null -ne $cpu -and $cpu -lt 68) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/calibrate_legacy_observer37.py','run') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/legacy-calibration-$stamp.out" -RedirectStandardError "$runDir/legacy-calibration-$stamp.err"
+        }
+    }
+    if (-not $centralJobs.Count -and (Test-Path "$centralDir/protocol.json") -and -not (Test-Path "$centralDir/results.json") -and (Test-Path "$legacyCalDir/results.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
+        $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($null -ne $cpu -and $cpu -lt 70) {
+            $oldBlas = $env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS='1'
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/qualify_private_critic37.py','run') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/central-critic-$stamp.out" -RedirectStandardError "$runDir/central-critic-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$oldBlas}
         }
     }
     if (-not $lockedEvalJobs.Count -and $waveCapacity.Available -gt 0) {
@@ -345,11 +371,6 @@ if ($Action -eq 'resume') {
         $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($gpu.Count -and [int]$gpu[0] -ge 3500 -and $ram -ge 4.8 -and $waveCapacity.Available -gt 0) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_survival_credit37.py','train') 'survival-credit'
-        } elseif ($activeWorkers.Count -eq 3 -and $waveCapacity.Available -eq 0 -and $gpu.Count -and [int]$gpu[0] -ge 5200 -and $ram -ge 5.8 -and (Test-Path "$survivalCreditDir/engineering.json")) {
-            $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
-            if ($null -ne $cpu -and $cpu -lt 70) {
-                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_survival_credit37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/survival-credit-$stamp.out" -RedirectStandardError "$runDir/survival-credit-$stamp.err"
-            }
         }
     }
     if (-not $redrawJobs.Count -and (Test-Path "$redrawDir/training-protocol.json") -and -not (Test-Path "$redrawDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
@@ -843,6 +864,9 @@ if ($Action -eq 'resume') {
     }
 }
 if ($Action -eq 'status') {
+    $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
+    [pscustomobject]@{job='host-memory';available_ram_gib=[Math]::Round($memory.AvailableMBytes/1024,2);available_commit_gib=[Math]::Round(($memory.CommitLimit-$memory.CommittedBytes)/1GB,2);gpu_research_worker_cap=2;global_pause=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='central-critic-qualification';worker_pids=@($centralJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$centralDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;closed=(Test-Path "$centralDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='correlated-recruit-modes';worker_pids=@($modeJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$modeDir/*/windows-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;locked=(Test-Path "$modeDir/locked.json");held=(Test-Path "$modeDir/held.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='public-standing-ppo';rejection_fixture=(Test-Path "$standingPpoDir/diagnostic-resolved.json");worker_pids=@($standingPpoJobs|Select-Object -ExpandProperty ProcessId);registered=(Test-Path "$standingPpoDir/protocol.json");updates=@(Get-ChildItem "$standingPpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;engineered=(Test-Path "$standingPpoDir/engineering.json");closed=((Test-Path "$standingPpoDir/normal/skipped.json") -or (Test-Path "$standingPpoDir/normal/results.json") -or (Test-Path "$standingPpoDir/retired.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='public-standing-value';worker_pids=@($standingJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$standingDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;complete=(Test-Path "$standingDir/qualified.json")} | ConvertTo-Json -Compress
@@ -856,6 +880,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='survival-splitting';worker_pids=@($survivalJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$survivalDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=64;engineered=(Test-Path "$survivalDir/engineering.json");complete=(Test-Path "$survivalDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='outcome-batch-support';worker_pids=@($outcomeJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$outcomeDir/*/gradient-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;complete=(Test-Path "$outcomeDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recurrent-payment-utilization';worker_pids=@($usageJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$usageDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=36;complete=(Test-Path "$usageDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='legacy-observation-calibration';worker_pids=@($legacyCalJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$legacyCalDir/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=24;closed=(Test-Path "$legacyCalDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='legacy-operation-transfer';worker_pids=@($legacyJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$legacyDir/normal/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=56;engineered=(Test-Path "$legacyDir/engineering.json");closed=(Test-Path "$legacyDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='survival-credit-ppo';worker_pids=@($survivalCreditJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$survivalCreditDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$survivalCreditDir/engineering.json");closed=(Test-Path "$survivalCreditDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='paid-shop-redraw';worker_pids=@($redrawJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$redrawDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;closed=(Test-Path "$redrawDir/normal/results.json")} | ConvertTo-Json -Compress

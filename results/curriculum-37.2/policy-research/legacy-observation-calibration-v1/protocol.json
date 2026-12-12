@@ -1,0 +1,24 @@
+{
+  "script": "337b4e7082c1627906e290d8c1b747e5d5732fb8f153a27bc59fdc8ad92129cb",
+  "keys": [
+    237319000,
+    237319064,
+    237319128,
+    237319192,
+    237319256,
+    237319320,
+    237319384,
+    237319448
+  ],
+  "roles": [
+    "zero",
+    "own_history",
+    "release"
+  ],
+  "lanes": 8,
+  "weight": "eb2cb3de029705beaa278f079a676999e17b43a2c789fc36da7a2b2547b844b8",
+  "purpose": "Diagnose observation dependence of iteration 750 in its own published game version, separately from 37.2 transfer. Default legacy rule configuration with seven native bots. No 37.2 source files, no substitute for the target opponent field.",
+  "arms": "Same CPU float32 greedy release network, hidden state reset by independent game, same 0..195 mask and starting game seeds. Zero keeps observe v1 only. Own history adds only g2 gold spent in turn and forty owner stat counters, last combat, permanent effect IDs/stacks, and six board_x values available in 37.2 (attachment count, counter, temporary attack/health, activations, triple reward). Release uses original observe2.",
+  "gates": "A positive full-minus-zero rank benefit with paired lower bound above zero supports a historical observation dependence. If own_history improves at least +.15 rank over zero and the lower bound exceeds 0, qualify its narrowly reconstructible channels for a new 37.2 comparison. Do not infer that historical script results replicate on 37.2 or apply to players.",
+  "metrics": "Each start counts once per role, ordinary complete terminal rank, first/top4/eighth, posted paid and free upgrades; paired bootstrap of 64 whole starts with 10000 draws, seed 67411. Record every action and guard outcome. No best checkpoint."
+}

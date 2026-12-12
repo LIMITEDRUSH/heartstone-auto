@@ -1,0 +1,428 @@
+{
+  "source": "54c6f6add42583a86ccb49375fa932118eac7631cbcc0811ad18a0c8ed86a77b",
+  "code": "f6e8180d0a6e5611ca9d746b1f185f0c5032d40dd438258c6c735bacedf4e476",
+  "handoff": {
+    "19001": {
+      "identical_through_payment": 256,
+      "actual_handoff": 254,
+      "changed_after_handoff": 254
+    },
+    "29003": {
+      "identical_through_payment": 256,
+      "actual_handoff": 239,
+      "changed_after_handoff": 239
+    }
+  },
+  "absolute": {
+    "historical": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [
+        [
+          2,
+          1,
+          256
+        ]
+      ],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 235
+      },
+      "postpayment_game_counts": {
+        "buy": 256,
+        "deploy": 256,
+        "sell": 239,
+        "roll": 227,
+        "buy_deploy_and_sell": 239
+      },
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 2.06640625,
+          "mean_size": 2.10546875,
+          "median_atk_plus_hp": 12.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 3.83203125,
+          "mean_size": 6.0078125,
+          "median_atk_plus_hp": 54.5
+        },
+        "9": {
+          "observed": 198,
+          "mean_tier": 5.98989898989899,
+          "mean_size": 6.974747474747475,
+          "median_atk_plus_hp": 145.0
+        },
+        "12": {
+          "observed": 38,
+          "mean_tier": 6.0,
+          "mean_size": 6.973684210526316,
+          "median_atk_plus_hp": 392.0
+        }
+      }
+    },
+    "19001-parent": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 256
+      },
+      "postpayment_game_counts": {},
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 3.33203125,
+          "median_atk_plus_hp": 20.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 6.06640625,
+          "median_atk_plus_hp": 78.0
+        },
+        "9": {
+          "observed": 255,
+          "mean_tier": 1.0,
+          "mean_size": 6.227450980392157,
+          "median_atk_plus_hp": 188.0
+        },
+        "12": {
+          "observed": 114,
+          "mean_tier": 1.0,
+          "mean_size": 6.526315789473684,
+          "median_atk_plus_hp": 446.5
+        },
+        "15": {
+          "observed": 1,
+          "mean_tier": 1.0,
+          "mean_size": 7.0,
+          "median_atk_plus_hp": 2907.0
+        }
+      }
+    },
+    "29003-parent": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 256
+      },
+      "postpayment_game_counts": {},
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 3.265625,
+          "median_atk_plus_hp": 20.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 6.62890625,
+          "median_atk_plus_hp": 86.5
+        },
+        "9": {
+          "observed": 251,
+          "mean_tier": 1.0,
+          "mean_size": 6.741035856573705,
+          "median_atk_plus_hp": 186.0
+        },
+        "12": {
+          "observed": 126,
+          "mean_tier": 1.0,
+          "mean_size": 6.936507936507937,
+          "median_atk_plus_hp": 316.5
+        }
+      }
+    },
+    "19001-economic": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [
+        [
+          4,
+          1,
+          65
+        ],
+        [
+          5,
+          1,
+          145
+        ],
+        [
+          8,
+          2,
+          21
+        ],
+        [
+          9,
+          2,
+          23
+        ]
+      ],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 256
+      },
+      "postpayment_game_counts": {
+        "buy": 254,
+        "deploy": 254,
+        "sell": 253,
+        "roll": 251,
+        "buy_deploy_and_sell": 253
+      },
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 3.25390625,
+          "median_atk_plus_hp": 20.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 2.0,
+          "mean_size": 6.49609375,
+          "median_atk_plus_hp": 85.0
+        },
+        "9": {
+          "observed": 251,
+          "mean_tier": 3.697211155378486,
+          "mean_size": 6.892430278884462,
+          "median_atk_plus_hp": 197.0
+        },
+        "12": {
+          "observed": 109,
+          "mean_tier": 4.6880733944954125,
+          "mean_size": 6.981651376146789,
+          "median_atk_plus_hp": 438.0
+        }
+      }
+    },
+    "29003-economic": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [
+        [
+          4,
+          1,
+          13
+        ],
+        [
+          5,
+          1,
+          182
+        ],
+        [
+          9,
+          2,
+          13
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          11,
+          2,
+          19
+        ],
+        [
+          12,
+          2,
+          3
+        ]
+      ],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 256
+      },
+      "postpayment_game_counts": {
+        "buy": 225,
+        "deploy": 229,
+        "sell": 223,
+        "roll": 223,
+        "buy_deploy_and_sell": 219
+      },
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 3.25390625,
+          "median_atk_plus_hp": 20.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 2.0,
+          "mean_size": 6.51171875,
+          "median_atk_plus_hp": 85.0
+        },
+        "9": {
+          "observed": 252,
+          "mean_tier": 2.373015873015873,
+          "mean_size": 6.940476190476191,
+          "median_atk_plus_hp": 195.5
+        },
+        "12": {
+          "observed": 101,
+          "mean_tier": 4.326732673267327,
+          "mean_size": 7.0,
+          "median_atk_plus_hp": 453.0
+        },
+        "15": {
+          "observed": 2,
+          "mean_tier": 6.0,
+          "mean_size": 7.0,
+          "median_atk_plus_hp": 1014.0
+        }
+      }
+    },
+    "19001-suffix": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [
+        [
+          4,
+          1,
+          65
+        ],
+        [
+          5,
+          1,
+          145
+        ],
+        [
+          8,
+          2,
+          21
+        ],
+        [
+          9,
+          2,
+          23
+        ]
+      ],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 256
+      },
+      "postpayment_game_counts": {
+        "buy": 251,
+        "deploy": 254,
+        "sell": 254,
+        "roll": 240,
+        "buy_deploy_and_sell": 251
+      },
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 3.25390625,
+          "median_atk_plus_hp": 20.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 2.80859375,
+          "mean_size": 6.74609375,
+          "median_atk_plus_hp": 80.5
+        },
+        "9": {
+          "observed": 253,
+          "mean_tier": 5.450592885375494,
+          "mean_size": 6.940711462450593,
+          "median_atk_plus_hp": 143.0
+        },
+        "12": {
+          "observed": 77,
+          "mean_tier": 6.0,
+          "mean_size": 6.896103896103896,
+          "median_atk_plus_hp": 303.0
+        },
+        "15": {
+          "observed": 1,
+          "mean_tier": 6.0,
+          "mean_size": 7.0,
+          "median_atk_plus_hp": 330.0
+        }
+      }
+    },
+    "29003-suffix": {
+      "origins": 256,
+      "paid_first_turn_and_previous_tier": [
+        [
+          4,
+          1,
+          13
+        ],
+        [
+          5,
+          1,
+          182
+        ],
+        [
+          9,
+          2,
+          13
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          11,
+          2,
+          19
+        ],
+        [
+          12,
+          2,
+          3
+        ]
+      ],
+      "positive_fee_opportunities": {
+        "ever_legal_positive_fee": 256,
+        "ever_chose_other_at_positive_fee": 256
+      },
+      "postpayment_game_counts": {
+        "buy": 233,
+        "deploy": 236,
+        "sell": 233,
+        "roll": 215,
+        "buy_deploy_and_sell": 231
+      },
+      "end_turn_conditioned_on_ending_that_recruit": {
+        "3": {
+          "observed": 256,
+          "mean_tier": 1.0,
+          "mean_size": 3.25390625,
+          "median_atk_plus_hp": 20.0
+        },
+        "6": {
+          "observed": 256,
+          "mean_tier": 2.69921875,
+          "mean_size": 6.7578125,
+          "median_atk_plus_hp": 84.0
+        },
+        "9": {
+          "observed": 252,
+          "mean_tier": 4.916666666666667,
+          "mean_size": 6.920634920634921,
+          "median_atk_plus_hp": 153.0
+        },
+        "12": {
+          "observed": 77,
+          "mean_tier": 5.584415584415584,
+          "mean_size": 6.909090909090909,
+          "median_atk_plus_hp": 324.0
+        },
+        "15": {
+          "observed": 1,
+          "mean_tier": 6.0,
+          "mean_size": 7.0,
+          "median_atk_plus_hp": 330.0
+        }
+      }
+    }
+  },
+  "caveat": "Buy/play/sell counts describe operations after natural spending; these raw families need not refer to the same entity. Warband statistics condition on reaching and explicitly ending the named recruit. Neither establishes counterfactual upgrade value."
+}

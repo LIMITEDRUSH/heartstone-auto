@@ -23,6 +23,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/]evaluate_native_economic_transfer37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_native_iql37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_round_options37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](collect|train|evaluate)_native_option_values37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recorded_operations37\.py(\s|$)') {return $true}
@@ -235,6 +236,19 @@ $implicitDir = Join-Path (Split-Path $ledgerDir) 'native-implicit-value-v1'
 $implicitWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|train|evaluate)_native_iql37\.py')
 $roundOptionDir = Join-Path (Split-Path $ledgerDir) 'native-round-options-v1'
 $roundOptionWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_native_round_options37\.py')
+$optionValueDir = Join-Path (Split-Path $ledgerDir) 'native-option-values-v1'
+$optionValueWorkers = @($jobs | Where-Object CommandLine -Match '(collect|train|evaluate)_native_option_values37\.py')
+$optionValueSeed = $null
+$optionFitDue = $false
+if ((Test-Path "$optionValueDir/upper-protocol.json") -and (Test-Path "$optionValueDir/19001/fixture.json") -and (Test-Path "$optionValueDir/29003/fixture.json")) {
+    foreach ($seed in 19001,29003) {
+        foreach ($level in '032','064','128') {
+            if ((Test-Path "$optionValueDir/$seed/block-$level.json") -and -not (Test-Path "$optionValueDir/$seed/fit-$level.json")) {$optionFitDue=$true}
+        }
+        if (-not $optionValueSeed -and -not (Test-Path "$optionValueDir/$seed/complete.json") -and
+            -not @($optionValueWorkers | Where-Object CommandLine -Match "collect_native_option_values37\.py\s+$seed(\s|$)").Count) {$optionValueSeed="$seed"}
+    }
+}
 $exchangeDir = Join-Path (Split-Path $ledgerDir) 'paid-hand-exchange-v1'
 $exchangeWorkers = @($jobs | Where-Object CommandLine -Match 'learn_paid_hand_exchange37\.py')
 $orderFit = @($jobs | Where-Object CommandLine -Match 'train_native_order37\.py train')
@@ -517,6 +531,13 @@ if ($Action -in 'resume','tick') {
             if ($optionGpuFree.Count -and [int]$optionGpuFree[0] -ge 4600) {'train_native_round_options37','train'}
         } elseif (-not $roundOptionWorkers.Count -and (Test-Path "$roundOptionDir/locked.json") -and -not (Test-Path "$roundOptionDir/execution/results.json")) {
             'evaluate_native_round_options37','run'
+        } elseif ($optionFitDue -and -not @($optionValueWorkers | Where-Object CommandLine -Match 'train_native_option_values37\.py').Count) {
+            'train_native_option_values37','fit'
+        } elseif ($optionValueSeed) {
+            'collect_native_option_values37',$optionValueSeed
+        } elseif ((Test-Path "$optionValueDir/locked.json") -and (Test-Path "$optionValueDir/development/protocol.json") -and
+                  -not (Test-Path "$optionValueDir/development/results.json") -and -not @($optionValueWorkers | Where-Object CommandLine -Match 'evaluate_native_option_values37\.py').Count) {
+            'evaluate_native_option_values37','run'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1372,6 +1393,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='native-economic-transfer';workers=@($transferEcoWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$transferEcoDir/*/*/*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$transferEcoDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='native-implicit-value';workers=@($implicitWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$implicitDir/*/data-*.json" -ErrorAction SilentlyContinue).Count;epochs=@(Get-ChildItem "$implicitDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;data_locked=(Test-Path "$implicitDir/data-lock.json");policies_locked=(Test-Path "$implicitDir/locked.json");evaluated=(Test-Path "$implicitDir/evaluation/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='native-round-options';workers=@($roundOptionWorkers|Select-Object ProcessId,CommandLine);epochs=@(Get-ChildItem "$roundOptionDir/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;policies_locked=(Test-Path "$roundOptionDir/locked.json");evaluated=(Test-Path "$roundOptionDir/execution/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='native-option-values';workers=@($optionValueWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$optionValueDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;fits=@(Get-ChildItem "$optionValueDir/*/fit-*.json" -ErrorAction SilentlyContinue).Count;policies_locked=(Test-Path "$optionValueDir/locked.json");evaluated=(Test-Path "$optionValueDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='gem-economy';workers=@($gemWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$gemDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;locked=(Test-Path "$gemDir/locked.json");retired=(Test-Path "$gemDir/retired.json");evaluation=(Test-Path "$gemDir/evaluation/results.json")} | ConvertTo-Json -Compress

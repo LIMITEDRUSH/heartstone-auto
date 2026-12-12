@@ -1,0 +1,37 @@
+{
+  "code": "cc80a11f66f7e7f7927e98b000522f1332fb41d7add6c6878bb5f96882341ad2",
+  "collection": "cf986e56f1fefd740006c8689a71308b557ced27fcf05c648dc917b8bba8f3f3",
+  "lower": "3f5f965ca4f0857f6196711f11fb7bcd6348a7851b19c365ede9cc8dad33c3b4",
+  "milestones": [
+    32,
+    64,
+    128
+  ],
+  "methods": [
+    "terminal",
+    "schedule",
+    "backward"
+  ],
+  "evaluation_keys": [
+    881735037,
+    881735101,
+    881735165,
+    881735229,
+    881735293,
+    881735357,
+    881735421,
+    881735485,
+    881735549,
+    881735613,
+    881735677,
+    881735741,
+    881735805,
+    881735869,
+    881735933,
+    881735997
+  ],
+  "inference": "All five actions on T2..14 (or just keep unconditioned clone); route once on first elective visible observation, execute selected lower actor for the full round. No mode selection by hidden data or RNG at deployment. Equal unconditional legal support. Only own first elective round state is needed. Fixed lower actor and heads never see labels for which investment is optimal.",
+  "regression": "Each root contributes only its nominated turn to regression. Fit two independent alternating block halves of the nonheld blocks; paired targets are 4 differences to the neutral arm. Fit intercept shrunk by n/(n+24), feature scales floor .15, clip standardized inputs at 4; ridge penalty .25*n. The fifth output estimates the expected downstream uplift averaged under the actual background mixture. Select maximum of mean predicted contrast minus half the between-half range minus .08; neutral score zero. Use mean predictions for value evaluation and clip uplift to +/-2 raw utility. At each stage fit backward from T14. Terminal method targets just complete -rank+2.1*first. Backward adds the subsequent estimated policy uplift at each observed arm's next elective round before subtraction. This is the difference relative to the prospectively randomized background continuation, not the realized future at deployment. Expected improvement for the selected policy is its chosen contrast minus the background-probability average contrast plus predicted common downstream uplift. Schedule uses the same recursive targets and penalties, intercepts alone. Unreached roots remain in overall reports, never create artificial zero-reward transitions.",
+  "exposure": "Each eighth whole block held out of all fits. Report direct paired future outcomes when the learned choice is applied only once at the assigned turn. This retrospective held estimate concerns subsequent random background, not repeating the learned policy. Fit all three methods at 32/64/128, fixed 128 endpoints only for a new independent development screen. Never choose by intermediate scores.",
+  "screen": "512 new paired normal full-native openings, same keys across both training seeds, 185 sources. Autonomous backward policy vs unchanged clone, same-data terminal-only and state-blind schedule. Require each seed better in raw rank than all three, >=1 first and no fewer firsts than unchanged clone, top4/eighth no worse than 2pp vs clone, >=32 autonomous paid origins, >=16 paid and higher-tier subsequently fielded by next round, and >=32 roots with at least one mode different from fitted schedule. Joint paired gain vs both unchanged clone and schedule >=.10 with 95% lower>0. Always retain ranks, alternative policies and full trajectories. This is development only; formal two-original comparisons, causality of timing, 40-source transfer, protected stage 5/6 rules and single sealed evaluation remain further requirements."
+}

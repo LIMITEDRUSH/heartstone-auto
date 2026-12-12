@@ -14,6 +14,7 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]replicate_locked_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_crown_target37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]continue_compact_native37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37)\.py(\s|$)') {return $true}
@@ -188,6 +189,7 @@ $compactJobs = @($jobs | Where-Object { $_.CommandLine -match '(?:prepare_compac
 $contextShopDir = Join-Path (Split-Path $ledgerDir) 'contextual-shop-policy-v1'
 $contextShopJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_contextual_shop37\.py' })
 $compactEvalJobs = @($jobs | Where-Object { $_.CommandLine -match 'evaluate_compact_native37\.py' })
+$lockedRecruitJobs = @($jobs | Where-Object { $_.CommandLine -match 'replicate_locked_recruit37\.py' })
 $compactProbeDir = Join-Path (Split-Path $ledgerDir) 'compact-payment-probe-v1'
 $compactProbeJobs = @($jobs | Where-Object { $_.CommandLine -match 'probe_compact_investment37\.py' })
 $stratifiedDir = Join-Path (Split-Path $ledgerDir) 'stratified-recruit-ppo-v1'
@@ -289,6 +291,7 @@ if ($Action -in 'resume','tick') {
         elseif ($_.CommandLine -match 'scripts[\\/](train_consequence_policy37)\.py') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](evaluate_sequential_recruit37)\.py') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](evaluate_compact_native37)\.py') { $Matches[1] }
+        elseif ($_.CommandLine -match 'scripts[\\/](replicate_locked_recruit37)\.py') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](continue_compact_native37)\.py\s+fresh') { $Matches[1] }
     } | Select-Object -Unique)
     $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
@@ -304,6 +307,21 @@ if ($Action -in 'resume','tick') {
     if (-not $compactLongJobs.Count -and $waveCapacity.Available -gt 0 -and (Test-Path "$compactLongDir/closed.json") -and
         -not (Test-Path "$compactLongDir/normal/results.json") -and (Get-Content -Raw "$compactLongDir/closed.json"|ConvertFrom-Json).reason -eq 'fresh_normal') {
         Start-NativeResearchWorker @('-u','-X','utf8','scripts/continue_compact_native37.py','fresh') 'compact-long-normal'
+    }
+    if (-not $lockedRecruitJobs.Count -and $waveCapacity.Available -gt 0) {
+        foreach ($trial in @(
+            @{name='stratified';folder=$stratifiedDir;screen='dev'},
+            @{name='course';folder=$adaptiveDir;screen='dev-384'},
+            @{name='crown';folder=$crownDir;screen='development'}
+        )) {
+            $freshDir = Join-Path $trial.folder 'normal'
+            $screenPath = Join-Path $trial.folder "$($trial.screen)/results.json"
+            if ((Test-Path "$freshDir/protocol.json") -and (Test-Path $screenPath) -and
+                -not (Test-Path "$freshDir/results.json") -and (Get-Content $screenPath -Raw | ConvertFrom-Json).qualifies) {
+                Start-NativeResearchWorker @('-u','-X','utf8','scripts/replicate_locked_recruit37.py',$trial.name,'run') "fresh-$($trial.name)"
+                break
+            }
+        }
     }
     if (-not $compactEvalJobs.Count -and $waveCapacity.Available -gt 0) {
         foreach ($family in @('compact','context')) {

@@ -1,0 +1,49 @@
+{
+  "driver": "c2ea188962694b981fbffb9c36cb8c7bd3157416967e98653a59abce47500c8a",
+  "matched": "59463341fc06e6b79d8adb0b675796114b7ee51d5df7c652eb64870eec19372c",
+  "start": 384,
+  "end": 768,
+  "sha_start": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-384.pt",
+      "sha256": "58a21a7c3f1176d039c6c3fe6b506505470c43af2f1419b25ddb73b5c9ab985d"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\29003\\online-384.pt",
+      "sha256": "9f285362589e73d441fa5a750edbc402fe573c565520cf798af5b579d6db3dad"
+    }
+  },
+  "first_window": {
+    "19001": {
+      "initial_bonus": 4.30703125,
+      "previous_wins": 3,
+      "previous_starts": 1024
+    },
+    "29003": {
+      "initial_bonus": 4.209375,
+      "previous_wins": 4,
+      "previous_starts": 1024
+    }
+  },
+  "fresh_keys": [
+    501735021,
+    501735085,
+    501735149,
+    501735213,
+    501735277,
+    501735341,
+    501735405,
+    501735469,
+    501735533,
+    501735597,
+    501735661,
+    501735725,
+    501735789,
+    501735853,
+    501735917,
+    501735981
+  ],
+  "evidence": "In two ordinary 384-update runs the final training window had only 13 and 11 wins out of 3072, even as both seeds' actual mean rank improved. The normal greedy development endpoints beat both parents, the economic controller and their own initializer on rank but won only 1 and 0 of 192 each.",
+  "learning": "Compare the ongoing exact fixed-premium continuation to adaptive first-place utility. Identical own update-384 weights, full AdamW state, native sampler, public actor, critic CE, ordinary rules, all 32 roots/update, previous-key schedule and PPO algorithm. No extra outcome branch, course or extra probability on paid upgrades. Terminal utility (4.5-rank+b*first)/4; the public distributional baseline uses the same current b. Hold b fixed during each 32-update window. Before each window b=clip(b_previous+100*(.025-firsts/1024),2.1,16.1) using only the preceding actual categorical training window. For update 385 use the original last 1024 training games and previous b=2.1. The training win target is a controller setpoint, not a change in final acceptance or a guarantee about greedy deployment. Report unchanged raw placement, first, top4, eighth and action coverage.",
+  "evaluation": "Only cumulative 768 eligible; same number of complete roots and same PPO pass/KL rule, report actual effective decisions and optimizer draws in both policies. All 192 ordinary development roots and all existing long-run controls. Each seed must beat own 384, own initializer, own Gen24, both original parents and equal-origin fixed-premium 768 on raw mean rank, have >=1 first, >=16 paid then bought and played/magnetized, no fewer firsts than matched per seed, and >=2 additional firsts over matched total. Mean own-parent gain >=.10. Only if met run a separate 512 fresh full-field paired replication with frozen controls; same thresholds there. Raw formal gates remain additional."
+}

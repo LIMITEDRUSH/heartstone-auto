@@ -1,0 +1,45 @@
+{
+  "i": 201,
+  "key": 202011028,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-201.pt",
+    "sha256": "d55b8aa566bd4e8d099176586bf5c7e0e0503ed53d899cbf80d34421c2eba14e"
+  },
+  "tape": "a99bbd4534cb97c9326d8425e6238bf73a7964aabb588eab778c10a749b4b137",
+  "cost": {
+    "physical_steps": 5799,
+    "batches": 248,
+    "origins": 32
+  },
+  "seconds": 6.220754500012845,
+  "absolute": {
+    "games": 32,
+    "rank": 5.03125,
+    "first": 0,
+    "top4": 13,
+    "eighth": 1,
+    "paid_games": 32,
+    "paid": 88,
+    "free": 29,
+    "paid_then_buy_and_play_or_magnetize": 32,
+    "peak_end_tier": {
+      "5": 10,
+      "6": 7,
+      "4": 12,
+      "3": 3
+    }
+  },
+  "decisions": 5798,
+  "optimizer_draws": 11596,
+  "passes": 2,
+  "policy_kl": 0.002288742922246456,
+  "preupdate_max": 1.9073486328125e-06,
+  "paid_in_batch": 88,
+  "fees_declined": 1528,
+  "losses": [
+    -0.008857035913578053,
+    1.5873307637546374,
+    1.7337229070456133,
+    0.21246767691943957
+  ]
+}

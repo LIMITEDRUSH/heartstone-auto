@@ -14,6 +14,7 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]train_adaptive_rosters37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_stratified_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]probe_compact_investment37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]evaluate_compact_native37\.py(\s|$)') {return $true}
@@ -188,6 +189,8 @@ $compactProbeDir = Join-Path (Split-Path $ledgerDir) 'compact-payment-probe-v1'
 $compactProbeJobs = @($jobs | Where-Object { $_.CommandLine -match 'probe_compact_investment37\.py' })
 $stratifiedDir = Join-Path (Split-Path $ledgerDir) 'stratified-recruit-ppo-v1'
 $stratifiedJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_stratified_recruit37\.py' })
+$adaptiveDir = Join-Path (Split-Path $ledgerDir) 'adaptive-recorded-training-v1'
+$adaptiveJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_adaptive_rosters37\.py' })
 $survivalCreditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
 $redrawDir = Join-Path (Split-Path $ledgerDir) 'paid-shop-redraw-v1'
 $redrawJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_paid_shop_redraw37\.py' })
@@ -383,6 +386,16 @@ if ($Action -in 'resume','tick') {
         $cpuload = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($null -ne $cpuload -and $cpuload -lt 68 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 6) {
             Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_stratified_recruit37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/stratified-recruit-$stamp.out" -RedirectStandardError "$runDir/stratified-recruit-$stamp.err"
+            $compactStartsThisTick++
+            $waveCapacity.Available = [Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.8)/5)))
+        }
+    }
+    $cpuActors = [int]($compactJobs.Count -gt 0) + [int]($contextShopJobs.Count -gt 0) + [int]($stratifiedJobs.Count -gt 0)
+    if (-not $adaptiveJobs.Count -and $cpuActors -lt 3 -and -not $compactStartsThisTick -and $commitGiB -ge 8.8 -and (Test-Path "$adaptiveDir/protocol.json") -and -not (Test-Path "$adaptiveDir/dev-384/results.json")) {
+        $canContinue = -not (Test-Path "$adaptiveDir/29003/course/update-384.json") -or (Test-Path "$stratifiedDir/29003/stratified/update-128.json")
+        $cpuload = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($canContinue -and $null -ne $cpuload -and $cpuload -lt 68 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 6) {
+            Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_adaptive_rosters37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/adaptive-rosters-$stamp.out" -RedirectStandardError "$runDir/adaptive-rosters-$stamp.err"
             $waveCapacity.Available = [Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.8)/5)))
         }
     }
@@ -1053,6 +1066,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='compact-full-recruit';worker_pids=@($compactJobs|Select-Object -ExpandProperty ProcessId);shards=@(Get-ChildItem "$compactDir/*/extra-*.json" -ErrorAction SilentlyContinue).Count;epochs=@(Get-ChildItem "$compactDir/*/distill-*.json" -ErrorAction SilentlyContinue).Count;online_updates=@(Get-ChildItem "$compactDir/*/online-*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$compactDir/online/closed.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='contextual-shop-ppo';worker_pids=@($contextShopJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$contextShopDir/*/context/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;engineered=(Test-Path "$contextShopDir/engineering.json");complete=(Test-Path "$contextShopDir/dev/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='stratified-recruit-ppo';worker_pids=@($stratifiedJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$stratifiedDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$stratifiedDir/engineering.json");complete=(Test-Path "$stratifiedDir/dev/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='adaptive-recorded-training';worker_pids=@($adaptiveJobs|Select-Object -ExpandProperty ProcessId);course=@(Get-ChildItem "$adaptiveDir/*/course/update-*.json" -ErrorAction SilentlyContinue).Count;normal_extension=@(Get-ChildItem "$adaptiveDir/*/normal/update-*.json" -ErrorAction SilentlyContinue).Count;engineered=(Test-Path "$adaptiveDir/engineering.json");complete=(Test-Path "$adaptiveDir/dev-384/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-payment-probe';worker_pids=@($compactProbeJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$compactProbeDir/19001/*/*.json.gz","$compactProbeDir/29003/*/*.json.gz" -ErrorAction SilentlyContinue).Count;repaired_blocks=@(Get-ChildItem "$compactProbeDir/common-prefix-repair/*/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=80;complete=(Test-Path "$compactProbeDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='asymmetric-baseline-ppo';worker_pids=@($asymmetricJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$asymmetricDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$asymmetricDir/engineering.json");closed=(Test-Path "$asymmetricDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='survival-credit-ppo';worker_pids=@($survivalCreditJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$survivalCreditDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;engineered=(Test-Path "$survivalCreditDir/engineering.json");closed=(Test-Path "$survivalCreditDir/normal/results.json")} | ConvertTo-Json -Compress

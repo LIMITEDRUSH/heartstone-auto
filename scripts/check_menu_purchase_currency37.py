@@ -61,22 +61,33 @@ def check(field, key, rows, pivots):
 def probe(mode):
     if mode == "attribution":
         dest = mid.prior.OUT / "currency"
-    else:
+    elif mode == "engineering":
         dest = mid.OUT / "currency"
+    else:
+        if not (mid.OUT/"models.json").exists():
+            raise ValueError("Lock the midgame fits before auditing the complete panel")
+        dest = mid.OUT / "currency-panel"
     if (dest/"results.json").exists():
         return
     field = order.study.inputs()[0]
     all_stats = {}
     for s in mid.SEEDS:
         stats = {}
-        indices = list(enumerate(mid.prior.KEYS, 1)) if mode=="attribution" else [(0,mid.prior.KEYS[0])]
+        if mode=="attribution":
+            indices = list(enumerate(mid.prior.KEYS, 1))
+        elif mode=="engineering":
+            indices = [(0,mid.prior.KEYS[0])]
+        else:
+            indices = list(enumerate(mix.read(mid.OUT/"inputs.json")["keys"],1))
         for i, key in indices:
             if mid.base.paused():
                 return
             dst = dest/str(s)/f"block-{i:03}.json"
             if not dst.exists():
-                idx = (mid.prior.OUT/"exact-inference"/str(s)/"natural"/f"{key}.json"
-                       if mode=="attribution" else mid.OUT/str(s)/"engineering.json")
+                if mode=="attribution":
+                    idx=mid.prior.OUT/"exact-inference"/str(s)/"natural"/f"{key}.json"
+                else:
+                    idx=mid.OUT/str(s)/("engineering.json" if mode=="engineering" else f"block-{i:03}.json")
                 ref=mix.read(idx)
                 path=Path(ref["path"])
                 mid.fit.offline.checked(path,ref["sha256"])
@@ -109,7 +120,7 @@ def probe(mode):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("attribution","engineering"))
+    parser.add_argument("mode", choices=("attribution","engineering","cohort"))
     mode=parser.parse_args().mode
     mid.torch.set_num_threads(1)
     with mid.base.p.replay.recover.deferred_opponent_discover(), order.native_support():

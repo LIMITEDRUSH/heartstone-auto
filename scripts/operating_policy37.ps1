@@ -14,6 +14,7 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
+    if ($_.CommandLine -match 'scripts[\\/]train_recorded_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]replicate_locked_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_crown_target37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]continue_compact_native37\.py(\s|$)') {return $true}
@@ -202,6 +203,8 @@ $crownJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_crown_target3
 $recordedJobs = @($jobs | Where-Object { $_.CommandLine -match '(fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37)\.py' })
 $adaptiveDir = Join-Path (Split-Path $ledgerDir) 'adaptive-recorded-training-v1'
 $adaptiveJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_adaptive_rosters37\.py' })
+$operationTrainingDir = Join-Path (Split-Path $ledgerDir) 'recorded-operation-training-v1'
+$operationTrainingJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_recorded_operations37\.py' })
 $survivalCreditJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_survival_credit37\.py' })
 $redrawDir = Join-Path (Split-Path $ledgerDir) 'paid-shop-redraw-v1'
 $redrawJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_paid_shop_redraw37\.py' })
@@ -482,6 +485,22 @@ if ($Action -in 'resume','tick') {
             } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
             $auxFree=$false
             $waveCapacity.Available=[Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.2)/5)))
+        }
+    }
+    $largeCpuJobs = [int]($compactLongJobs.Count -gt 0) + [int]($crownJobs.Count -gt 0) + [int]($stratifiedJobs.Count -gt 0) + [int]($adaptiveJobs.Count -gt 0)
+    if (-not $operationTrainingJobs.Count -and -not $compactStartsThisTick -and $auxFree -and $largeCpuJobs -lt 4 -and
+        $commitGiB -ge 8.4 -and (Test-Path "$operationTrainingDir/engineering.json") -and
+        -not (Test-Path "$operationTrainingDir/dev/results.json") -and
+        (-not (Test-Path "$operationTrainingDir/locked.json") -or (Test-Path "$compactLongDir/29003/update-0640.json"))) {
+        $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
+        if ($null -ne $cpu -and $cpu -lt 65 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.5) {
+            $priorBlas=$env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS='1'
+                Start-Process -FilePath $python -ArgumentList @('-u','-X','utf8','scripts/train_recorded_operations37.py','train') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/recorded-operation-$stamp.out" -RedirectStandardError "$runDir/recorded-operation-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
+            $auxFree=$false
+            $waveCapacity.Available=[Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.4)/5)))
         }
     }
     if ($auxFree -and (Test-Path "$consequenceDir/training-protocol.json") -and (Test-Path "$consequenceDir/prepared.json") -and -not (Test-Path "$consequenceDir/held.json") -and $commitGiB -ge $cpuCommitMinimum -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.5) {
@@ -1127,6 +1146,7 @@ if ($Action -in 'resume','tick') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='recorded-operation-training';worker_pids=@($operationTrainingJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$operationTrainingDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=1024;engineered=(Test-Path "$operationTrainingDir/engineering.json");complete=(Test-Path "$operationTrainingDir/dev/results.json")} | ConvertTo-Json -Compress
     $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
     [pscustomobject]@{job='host-memory';available_ram_gib=[Math]::Round($memory.AvailableMBytes/1024,2);available_commit_gib=[Math]::Round(($memory.CommitLimit-$memory.CommittedBytes)/1GB,2);gpu_research_worker_cap=2;global_pause=(Test-Path $pauseFile)} | ConvertTo-Json -Compress
     [pscustomobject]@{job='central-critic-qualification';worker_pids=@($centralJobs|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$centralDir/*/block-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=96;closed=(Test-Path "$centralDir/results.json")} | ConvertTo-Json -Compress

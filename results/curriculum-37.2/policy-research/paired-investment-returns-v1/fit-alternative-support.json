@@ -1,0 +1,78 @@
+{
+  "updates": [
+    1,
+    64
+  ],
+  "sources": "Originally assigned pre-update stochastic training origins. Fitting data only. Third arm is one random draw given neither upgrade nor refresh; native buy includes any legal shop item. Nonpay rank uses conditional old-policy weights among redraw and all remaining actions. Later payment allowed. Single coupled continuation per branch, with no policy or reward change and no independent benefit claim.",
+  "seeds": {
+    "19001": {
+      "assigned_roots": 2048,
+      "paired_forks": 1730,
+      "actual_third_arm": {
+        "native_buy": 1286,
+        "other_legal_code": 444
+      },
+      "by_predecision_tier": {
+        "1": {
+          "n": 1378,
+          "red_minus_pay": -0.11320754716981132,
+          "conditional_nonpay_minus_pay": -0.06390101193146677,
+          "mean_nonrefresh_fraction_of_nonpay": 0.8498495702665704,
+          "mean_pay_probability": 0.0997711355718196
+        },
+        "2": {
+          "n": 281,
+          "red_minus_pay": 0,
+          "conditional_nonpay_minus_pay": -0.03980339373382218,
+          "mean_nonrefresh_fraction_of_nonpay": 0.9358671833187839,
+          "mean_pay_probability": 0.15767005958272892
+        },
+        "3": {
+          "n": 64,
+          "red_minus_pay": 0.0625,
+          "conditional_nonpay_minus_pay": 0.3242178524202806,
+          "mean_nonrefresh_fraction_of_nonpay": 0.9205219533512579,
+          "mean_pay_probability": 0.26659390330314636
+        },
+        "4": {
+          "n": 7,
+          "red_minus_pay": 0,
+          "conditional_nonpay_minus_pay": -0.5506390588608542,
+          "mean_nonrefresh_fraction_of_nonpay": 0.9124279811776967,
+          "mean_pay_probability": 0.4007519323910986
+        }
+      }
+    },
+    "29003": {
+      "assigned_roots": 2048,
+      "paired_forks": 1257,
+      "actual_third_arm": {
+        "native_buy": 323,
+        "other_legal_code": 934
+      },
+      "by_predecision_tier": {
+        "2": {
+          "n": 150,
+          "red_minus_pay": -0.07333333333333333,
+          "conditional_nonpay_minus_pay": 0.09606688745281396,
+          "mean_nonrefresh_fraction_of_nonpay": 0.9469790378067462,
+          "mean_pay_probability": 0.23465141891191402
+        },
+        "1": {
+          "n": 1103,
+          "red_minus_pay": -0.005439709882139619,
+          "conditional_nonpay_minus_pay": -0.0031702044979115803,
+          "mean_nonrefresh_fraction_of_nonpay": 0.6119106862643451,
+          "mean_pay_probability": 0.2718299887246931
+        },
+        "3": {
+          "n": 4,
+          "red_minus_pay": -0.75,
+          "conditional_nonpay_minus_pay": 0.7115681315287865,
+          "mean_nonrefresh_fraction_of_nonpay": 0.9664582720812736,
+          "mean_pay_probability": 0.23098245449364185
+        }
+      }
+    }
+  }
+}

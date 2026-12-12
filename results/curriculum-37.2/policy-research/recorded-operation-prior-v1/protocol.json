@@ -1,0 +1,19 @@
+{
+  "driver": "01810e820488f70a7ee8163cf48a69380522ce09ca96c94daa76706de38c9db1",
+  "families": [
+    "buy_minion",
+    "buy_spell",
+    "play_minion",
+    "cast_spell",
+    "sell",
+    "refresh"
+  ],
+  "preparation": "460bb22f5aa8aa7ff40997b1e080bbd1470b2429286152d8d0fa491b84da2f8c",
+  "inputs": [
+    "prepared/train-rows.json",
+    "prepared/train-tensors.npz"
+  ],
+  "selection": "Original 129 training sources only. Tier 2..6, turns 1..10, certified immediate predecessor in the same turn. Current and previous actions both belong to the six specified operating families. Estimate the distribution conditional on this support. No upgrade, end, slot, unknown gold, rating or outcome is a training target. Frozen offline test and development examples remain unused.",
+  "estimator": "Compare turn-by-tier counts shrunk toward global counts with prior mass 12 to conditional counts with immediate previous family, shrunk toward the turn-by-tier model with the same mass. Two reciprocal folds by SHA-256 of the existing deduplication/recorder component. Source-equal NLL and accuracy, bootstrap whole components within fold (6000 draws).",
+  "qualification": "Each held fold >=32 sources, >=512 decisions and >=.05 nats source-equal NLL gain; combined cluster 95% lower bound positive. A pass admits a native training comparison of conditional and marginal operation guidance only. Both eventual deployment policies must act autonomously."
+}

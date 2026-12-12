@@ -1,0 +1,53 @@
+{
+  "s": 29003,
+  "i": 1539,
+  "key": 212182292,
+  "trajectory": {
+    "path": "E:\\TavernGym-runs\\policy-research\\market-donor-continuation-v1\\29003\\update-1539.json.gz",
+    "sha256": "765c34ef365283c717fe6296342722f6c0130274d2b98d1372debd6b24b7100e"
+  },
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\market-donor-continuation-v1\\29003\\update-1539.pt",
+    "sha256": "3433cbdad8248b4e6b8f398d8916946edb01a887bd2a16283a62f1a13b0766d2"
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 4.625,
+    "first": 0,
+    "top4": 16,
+    "eighth": 1,
+    "paid_games": 30,
+    "paid": 81,
+    "free": 30,
+    "paid_then_buy_and_play_or_magnetize": 29,
+    "peak_end_tier": {
+      "4": 14,
+      "2": 1,
+      "6": 8,
+      "1": 1,
+      "3": 2,
+      "5": 6
+    }
+  },
+  "cost": {
+    "physical_steps": 6925,
+    "batches": 287,
+    "origins": 32
+  },
+  "seconds": 7.4632834999938495,
+  "metrics": {
+    "decisions": 6913,
+    "optimizer_draws": 13826,
+    "passes": 2,
+    "policy_kl": 0.0020360855851322412,
+    "preupdate_max": 2.86102294921875e-06,
+    "paid_in_batch": 81,
+    "fees_declined": 2119,
+    "losses": [
+      0.007068197351015572,
+      1.4832988232374191,
+      1.3653440241302763,
+      0.188834280573896
+    ]
+  }
+}

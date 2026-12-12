@@ -19,7 +19,7 @@ def scores(actor, f, ids, masks):
         return actor(*(torch.from_numpy(v) for v in (ff,ii,masks,hero))).numpy()
 
 
-def play(engine,field,latest,initial,key,role):
+def play(engine,field,latest,initial,key,role,natural=None):
     env=engine.BatchEnv(N,seed=key,controlled=tuple(range(8)),config=mix.dev.exam.fnd.store.old.full_rules(),threads=2)
     seats=mix.games.SourceSeats(env,field[0],key,field[1])
     filt=c.action_filter(core.p.filter_spec(),env.n_slots)
@@ -48,7 +48,17 @@ def play(engine,field,latest,initial,key,role):
                 turn,tier,price,gold=[int(round(scale*float(x[z]))) for scale,z in ((20,0),(6,10),(10,11),(10,7))]
                 proposed=int(chose[j]);alternative=int(second[j])
                 opened=False
-                if (row["root"] is None and 4<=turn<=8 and x[L.F["pending"][0]]>0 and
+                allow_open=True
+                prefix_action=None
+                if natural is not None and row["root"] is None:
+                    original=natural[lane]
+                    if original["native_seed"]!=row["native_seed"] or k>=len(original["actions"]):
+                        raise ValueError("Shadow prefix did not restore the original opening")
+                    target=original["root"]
+                    allow_open=target is not None and target["index"]==k
+                    if not allow_open:
+                        prefix_action=original["actions"][k]
+                if (allow_open and row["root"] is None and 4<=turn<=8 and x[L.F["pending"][0]]>0 and
                     0<price<=gold and mask[L.A_UPGRADE] and L.A_BUY<=alternative<L.A_SELL and
                     proposed==(L.A_UPGRADE if row["cohort"]=="pay" else alternative)):
                     slot=alternative-L.A_BUY
@@ -60,8 +70,12 @@ def play(engine,field,latest,initial,key,role):
                             offered_card=int(ids[j,L.C["shop"][0]+slot]),both_affordable=(cost+price<=gold),
                             visible=[c.array_sha(t) for t in (x,ids[j],mask)])
                         opened=True
+                if natural is not None and allow_open and row["root"] is None:
+                    raise ValueError("Frozen opportunity missing from the shared prefix")
+                if natural is not None and opened and row["root"]!=natural[lane]["root"]:
+                    raise ValueError("Frozen root input or proposed comparison differs")
                 root=row["root"]
-                a=proposed
+                a=proposed if prefix_action is None else prefix_action
                 if opened and role!="natural":
                     a=L.A_UPGRADE if role.startswith("pay") else root["purchase"]
                 elif (root is not None and role.startswith("hold") and root["turn"]==turn and
@@ -140,14 +154,35 @@ def summary(runs):
     return result
 
 
-def main(mode):
-    checkpoints={s:mix.read(core.OUT/str(s)/"online-064.json")["checkpoint"] for s in core.KEYS}
+def register_original(checkpoints):
     store.freeze(OUT/"protocol.json",dict(driver=r.train.sha(Path(__file__)), start=KEYS, block=N,
         ckpt=checkpoints,cohorts=["natural-pay","natural-minion-buy"],arms=ROLES,
         initial=mix.read(core.OUT/"student-lock.json"),model_evaluation=r.train.sha(core.OUT/"online/screen-064.json"),
         question="Development diagnosis at fixed update 64: for genuinely reached opportunities where a legal cash-paid shop minion and a positive-cost upgrade compete, does paying beat holding when the current policy prefers each? Does the trained controller improve continuation after the identical forced choice?",
         design="Eight fresh blocks of 32 ordinary native starts per seed, all seven unscaled training-bank opponents, same draws by root across all arms. Assign exactly 16 pay-seeking and 16 buy-seeking origins per block before play. Take first T4..8 ordinary decision where upgrade is legal at positive fee, the best nonupgrade is a legal minion buy with positive posted gold price within current gold, and the greedy policy matches its preassigned action type. Keep nonexclusive affordability and identify it. No search, replay outcome or value screening. One root per hall; report all assigned and all eligible, including never reached. 5 arms share the ordinary prefix. Pay or buy starts identically under both continuations; hold excludes subsequent positive-cost upgrades through current turn, free and passive progression preserved. Normal role always acts freely. Initial vs latest continuation switches after the intervention and acts through terminal. Opportunity qualification and divergence are decided only from current owner-visible information.",
         inference="Report each training seed and naturally preferred action separately. Primary index = mean hold rank minus pay rank under the current controller on every eligible root. Postpay controller gain = initial minus latest rank. Raw ranks, first/top4/eighth and paired origin-resampled descriptive 95% intervals. At least 32 exposed roots per stratum/seed for a directional reading. Fixed-bank conditional diagnostic, not novel human sources, hard labels, population CIs or a formal promotion. Original/matched study and sealed gates unchanged."))
+def common_prefix(reference,other):
+    for a,b in zip(reference,other,strict=True):
+        z=a["root"]
+        end=z["index"] if z else len(a["actions"])
+        if a["native_seed"]!=b["native_seed"] or b["root"]!=z or a["actions"][:end]!=b["actions"][:end]:
+            return False
+        if not z and (a["actions"]!=b["actions"] or a["placement"]!=b["placement"]):
+            return False
+    return True
+
+
+def main(mode):
+    checkpoints={s:mix.read(core.OUT/str(s)/"online-064.json")["checkpoint"] for s in core.KEYS}
+    if not (OUT/"protocol.json").exists():
+        register_original(checkpoints)
+    old=mix.read(OUT/"protocol.json")
+    if old["ckpt"]!={str(s):v for s,v in checkpoints.items()} or tuple(old["start"])!=KEYS:
+        raise ValueError("Original keys or fixed endpoint changed")
+    store.freeze(OUT/"common-prefix-protocol.json",dict(driver=r.train.sha(Path(__file__)),
+        original=r.train.sha(OUT/"protocol.json"),original_code="e07daf35",
+        trigger="The first 40 blocks stopped at prefix checking before outcomes were aggregated. In native block 241735256 lane 22, an unexposed trajectory accepted hand action 110 vs 102 at offset 228 when other batch lanes diverged. The potential root was absent in all roles. Source of numerical or scheduling difference not established.",
+        repair="Record the unmodified policy first. Until each prospective intervention, submit that exact previously accepted prefix; if the origin has no eligible decision, keep its complete unmodified action sequence. Recompute and require equal current owner observation, card IDs, mask hashes, natural and alternate proposal at every actual root; no downstream observation is a policy input. Reuse existing tapes only if their entire shared prefix/root and every unexposed outcome already match. For failed tapes replay all 32 lanes of the role and save separately, retaining originals. All 256 origins and fees/arms/metrics unchanged. Log reused and recomputed tape hashes."))
     if mode=="register":
         return
     torch.set_num_threads(1)
@@ -157,7 +192,7 @@ def main(mode):
         field=mix.fields(bank,raw)[0][0]
         store.freeze(OUT/"field.json",dict(bank=ref["replay_banks"]["warmstart"],native=engine.build_info()["source_hash"],
                      filter=core.p.FILTER))
-        results={}
+        results={};provenance={}
         for s in core.KEYS:
             latest,_=core.restore(cat,s,64);initial,_=core.restore(cat,s,0)
             fixture=OUT/f"fixture-{s}.json"
@@ -170,15 +205,36 @@ def main(mode):
                 store.freeze(fixture,dict(key=KEYS[0]-64,identical_full_games=N,fields=fields))
             runs={role:[] for role in ROLES}
             for key in KEYS:
+                natural=None
                 for role in ROLES:
                     if core.paused():
                         return
                     path=OUT/str(s)/role/f"{key}.json.gz"
+                    version="original-v1" if s==19001 else "shared-prefix"
+                    if path.exists():
+                        rows=c.read_gz(path)["rows"]
+                        if natural is not None and not common_prefix(natural,rows):
+                            original_hash=r.train.sha(path)
+                            path=OUT/"common-prefix-repair"/str(s)/role/path.name
+                            version="recomputed_from_"+original_hash
+                    else:
+                        version="shared-prefix"
                     if not path.exists():
-                        c.gzip_write(path,play(engine,field,latest,initial,key,role))
-                    runs[role].append(c.read_gz(path)["rows"])
+                        c.gzip_write(path,play(engine,field,latest,initial,key,role,natural))
+                    rows=c.read_gz(path)["rows"]
+                    if natural is not None and not common_prefix(natural,rows):
+                        raise ValueError("Exact common prefix repair failed")
+                    provenance[f"{s}/{key}/{role}"]=dict(path=path.relative_to(OUT).as_posix(),
+                                                         sha256=r.train.sha(path),version=version)
+                    runs[role].append(rows)
+                    if role=="natural":
+                        natural=rows
             results[s]=summary(runs)
+        store.freeze(OUT/"tapes.json",provenance)
         store.freeze(OUT/"results.json",dict(by_seed=results,scheduled_physical_games=2*len(ROLES)*N*len(KEYS),
+                     extra_recovery_games=N*sum(v["version"].startswith("recomputed_from_") for v in provenance.values()),
+                     fixture_games=4*N,
+                     tapes=r.train.sha(OUT/"tapes.json"),
                      scope="Current compact operator at update 64; descriptive development intervention."))
 
 

@@ -1,0 +1,46 @@
+{
+  "i": 10,
+  "key": 211986580,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\contextual-shop-policy-v1\\29003\\context\\update-010.pt",
+    "sha256": "eae3ea174f232879479d51323ca6e154704ecc64e0a727776de3fd47095c4cfb"
+  },
+  "tape": "bbe9cc73ef262c85bb1a6628ec557b5c223b38c128640e604327d8303e010077",
+  "cost": {
+    "physical_steps": 6606,
+    "batches": 273,
+    "origins": 32
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 4.4375,
+    "first": 0,
+    "top4": 18,
+    "eighth": 0,
+    "paid_games": 30,
+    "paid": 85,
+    "free": 16,
+    "paid_then_buy_and_play_or_magnetize": 27,
+    "peak_end_tier": {
+      "5": 8,
+      "3": 7,
+      "4": 11,
+      "2": 2,
+      "6": 4
+    }
+  },
+  "seconds": 6.308243700012099,
+  "decisions": 6606,
+  "optimizer_draws": 13212,
+  "passes": 2,
+  "policy_kl": 0.0010936673497781157,
+  "preupdate_max": 3.814697265625e-06,
+  "paid_in_batch": 85,
+  "fees_declined": 1612,
+  "losses": [
+    -0.07518669977211036,
+    1.7379552790751824,
+    1.4939562724186823,
+    0.20908886710038552
+  ]
+}

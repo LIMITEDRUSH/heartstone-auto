@@ -35,6 +35,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate|parallel)_postpayment_ppo37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|learn)_purchase_horizon37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_recruit_pair_goals37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]learn_sale_financing37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_menu_purchase_currency37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](prepare|train|evaluate)_reverse_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]check_round_route_repeatability37\.py(\s|$)') {return $true}
@@ -273,6 +274,8 @@ $purchaseHorizonDir = Join-Path (Split-Path $ledgerDir) 'purchase-horizon-v1'
 $purchaseHorizonWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|learn)_purchase_horizon37\.py')
 $pairSkillDir = Join-Path (Split-Path $ledgerDir) 'recruit-pair-goals-v1'
 $pairSkillWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_recruit_pair_goals37\.py')
+$saleFinanceDir = Join-Path (Split-Path $ledgerDir) 'sale-financed-purchase-v1'
+$saleFinanceWorkers = @($jobs | Where-Object CommandLine -Match 'learn_sale_financing37\.py')
 $currencyWorkers = @($jobs | Where-Object CommandLine -Match 'check_menu_purchase_currency37\.py')
 $reverseDir = Join-Path (Split-Path $ledgerDir) 'reverse-recruit-v1'
 $reverseWorkers = @($jobs | Where-Object CommandLine -Match '(prepare|train|evaluate)_reverse_recruit37\.py')
@@ -670,10 +673,14 @@ if ($Action -in 'resume','tick') {
             $waveCapacity.Available=[Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.2)/5)))
         }
     }
-    if ($auxFree -and -not $pairSkillWorkers.Count -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096 -and
-        (Test-Path "$pairSkillDir/19001/skill-engineering.json") -and (Test-Path "$pairSkillDir/29003/skill-engineering.json") -and
-        -not (Test-Path "$pairSkillDir/development/results.json")) {
-        $pairEntry = if (Test-Path "$pairSkillDir/locked.json") {'evaluate_recruit_pair_goals37','run'} else {'train_recruit_pair_goals37','train'}
+    $pairEntry = if (-not $pairSkillWorkers.Count -and (Test-Path "$pairSkillDir/19001/skill-engineering.json") -and
+        (Test-Path "$pairSkillDir/29003/skill-engineering.json") -and -not (Test-Path "$pairSkillDir/development/results.json")) {
+        if (Test-Path "$pairSkillDir/locked.json") {'evaluate_recruit_pair_goals37','run'} else {'train_recruit_pair_goals37','train'}
+    } elseif (-not $saleFinanceWorkers.Count -and (Test-Path "$saleFinanceDir/protocol.json") -and -not (Test-Path "$saleFinanceDir/results.json") -and
+        (-not (Test-Path "$saleFinanceDir/engineering.json") -or (Get-Content "$saleFinanceDir/engineering.json" -Raw|ConvertFrom-Json).eligible)) {
+        'learn_sale_financing37','run'
+    }
+    if ($auxFree -and $pairEntry -and -not ($pairSkillWorkers.Count + $saleFinanceWorkers.Count) -and $commitGiB -ge 5.5 -and $memory.AvailableMBytes -ge 4096) {
         $priorBlas=$env:OPENBLAS_NUM_THREADS
         try {
             $env:OPENBLAS_NUM_THREADS='1'
@@ -1535,6 +1542,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='postpayment-ppo';workers=@($paidPpoWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$paidPpoDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;registered=(Test-Path "$paidPpoDir/protocol.json");locked=(Test-Path "$paidPpoDir/locked.json");screened=(Test-Path "$paidPpoDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='purchase-horizon';workers=@($purchaseHorizonWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$purchaseHorizonDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;weights=@(Get-ChildItem "$purchaseHorizonDir/*/*-weights.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$purchaseHorizonDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recruit-pair-goals';workers=@($pairSkillWorkers|Select-Object ProcessId,CommandLine);epochs=@(Get-ChildItem "$pairSkillDir/*/*/epoch-*.json" -ErrorAction SilentlyContinue).Count;normal_blocks=@(Get-ChildItem "$pairSkillDir/development/*/*/block-*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$pairSkillDir/development/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='sale-financed-purchase';workers=@($saleFinanceWorkers|Select-Object ProcessId,CommandLine);engineering=(Test-Path "$saleFinanceDir/engineering.json");blocks=@(Get-ChildItem "$saleFinanceDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;models=(Test-Path "$saleFinanceDir/models.json");complete=(Test-Path "$saleFinanceDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='reverse-recruit';workers=@($reverseWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$reverseDir/captures/*/*.json" -ErrorAction SilentlyContinue).Count;updates=@(Get-ChildItem "$reverseDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;end=448;evaluated=(Test-Path "$reverseDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress

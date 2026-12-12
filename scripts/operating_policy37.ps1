@@ -14,7 +14,8 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_(early_investment_suffix|prompt_completion)37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_(early_investment_suffix|prompt_completion|sequential_payment)37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]learn_paid_hand_exchange37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recorded_operations37\.py(\s|$)') {return $true}
@@ -207,6 +208,10 @@ $earlyDir = Join-Path (Split-Path $ledgerDir) 'early-investment-suffix-v1'
 $earlyWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_early_investment_suffix37\.py')
 $promptDir = Join-Path (Split-Path $ledgerDir) 'prompt-completion-v1'
 $promptWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_prompt_completion37\.py')
+$paymentDir = Join-Path (Split-Path $ledgerDir) 'sequential-payment-v1'
+$paymentWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_sequential_payment37\.py')
+$exchangeDir = Join-Path (Split-Path $ledgerDir) 'paid-hand-exchange-v1'
+$exchangeWorkers = @($jobs | Where-Object CommandLine -Match 'learn_paid_hand_exchange37\.py')
 $orderFit = @($jobs | Where-Object CommandLine -Match 'train_native_order37\.py train')
 $orderEval = @($jobs | Where-Object CommandLine -Match 'evaluate_native_order37\.py')
 $maskedStudiesParked = (Test-Path "$moveStudy/parked-filtered-runs.json") -and -not (Test-Path "$moveStudy/release-filtered-runs.json")
@@ -436,11 +441,19 @@ if ($Action -in 'resume','tick') {
         } elseif (-not $earlyWorkers.Count -and (Test-Path "$earlyDir/locked.json") -and (Test-Path "$earlyDir/evaluation/protocol.json") -and
                   (Test-Path "$orderDir/evaluation/mid/results.json") -and -not (Test-Path "$earlyDir/evaluation/results.json")) {
             'evaluate_early_investment_suffix37','run'
+        } elseif (-not $paymentWorkers.Count -and (Test-Path "$paymentDir/protocol.json") -and
+                  -not (Test-Path "$paymentDir/locked.json") -and -not (Test-Path "$paymentDir/retired.json")) {
+            'train_sequential_payment37','train'
+        } elseif (-not $paymentWorkers.Count -and (Test-Path "$paymentDir/locked.json") -and (Test-Path "$paymentDir/evaluation/protocol.json") -and
+                  (Test-Path "$orderDir/evaluation/endpoint/results.json") -and -not (Test-Path "$paymentDir/evaluation/results.json")) {
+            'evaluate_sequential_payment37','run'
         } elseif (-not $promptWorkers.Count -and (Test-Path "$promptDir/protocol.json") -and -not (Test-Path "$promptDir/locked.json")) {
             'train_prompt_completion37','train'
         } elseif (-not $promptWorkers.Count -and (Test-Path "$promptDir/locked.json") -and (Test-Path "$promptDir/normal/protocol.json") -and
                   -not (Test-Path "$promptDir/normal/results.json")) {
             'evaluate_prompt_completion37','run'
+        } elseif (-not $exchangeWorkers.Count -and (Test-Path "$exchangeDir/serialization-amendment.json") -and -not (Test-Path "$exchangeDir/results.json")) {
+            'learn_paid_hand_exchange37','train'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1317,6 +1330,8 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='paired-investment-fit';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'fit_paired_investment37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$pairedFitDir/*/prefix-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=256;models_locked=(Test-Path "$pairedFitDir/models.json");complete=(Test-Path "$pairedFitDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='early-investment-suffix';workers=@($earlyWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$earlyDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=128;locked=(Test-Path "$earlyDir/locked.json");comparison=(Test-Path "$earlyDir/evaluation/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='prompt-completion';workers=@($promptWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$promptDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=192;locked=(Test-Path "$promptDir/locked.json");comparison=(Test-Path "$promptDir/normal/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='sequential-payment';workers=@($paymentWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$paymentDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=384;engineering=(Test-Path "$paymentDir/engineering.json");retired=(Test-Path "$paymentDir/retired.json");locked=(Test-Path "$paymentDir/locked.json");comparison=(Test-Path "$paymentDir/evaluation/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='paid-hand-exchange';workers=@($exchangeWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$exchangeDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=72;locked=(Test-Path "$exchangeDir/locked.json");comparison=(Test-Path "$exchangeDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='native-order-ppo';workers=@(($orderFit+$orderEval)|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$orderDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=1024;locked=(Test-Path "$orderDir/locked.json");initial=(Test-Path "$orderDir/evaluation/initial/results.json");parents=(Test-Path "$orderDir/evaluation/parents/results.json");endpoint=(Test-Path "$orderDir/evaluation/endpoint/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='corrected-native-recruit';workers=@($correctedJobs|Select-Object ProcessId,CommandLine);ordinary_updates=@(Get-ChildItem "$correctedDir/ordinary/*/update-*.json" -ErrorAction SilentlyContinue).Count;crown_updates=@(Get-ChildItem "$correctedDir/crown/*/update-*.json" -ErrorAction SilentlyContinue).Count;history_updates=@(Get-ChildItem "$correctedDir/*al/*/update-*.json" -ErrorAction SilentlyContinue).Count;filtered_variants_parked=$maskedStudiesParked} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-long-recruit';worker_pids=@($compactLongJobs|Select-Object -ExpandProperty ProcessId);updates_beyond_384=@(Get-ChildItem "$compactLongDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;milestones=@(768,1536);blocked=(Test-Path "$compactLongDir/recovery-0579/blocked.json");closed=(Test-Path "$compactLongDir/closed.json");fresh_complete=(Test-Path "$compactLongDir/normal/results.json")} | ConvertTo-Json -Compress

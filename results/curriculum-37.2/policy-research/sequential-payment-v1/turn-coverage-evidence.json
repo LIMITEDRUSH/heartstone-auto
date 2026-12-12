@@ -1,0 +1,197 @@
+{
+  "native_observation": "Actual learner END in original training-sampled normal games. Human recordings are observed opposing combat setup, not necessarily identical timing or population. No target labels; no inference that advancing independently causes stronger boards.",
+  "recorded": {
+    "8": {
+      "distinct_sources": 120,
+      "n": 120,
+      "source_median_body": 153.0,
+      "tiers": {
+        "3": 5,
+        "4": 32,
+        "5": 66,
+        "6": 17
+      }
+    },
+    "10": {
+      "distinct_sources": 99,
+      "n": 99,
+      "source_median_body": 652.0,
+      "tiers": {
+        "4": 4,
+        "5": 46,
+        "6": 49
+      }
+    },
+    "12": {
+      "distinct_sources": 93,
+      "n": 93,
+      "source_median_body": 2342.0,
+      "tiers": {
+        "5": 29,
+        "6": 64
+      }
+    },
+    "14": {
+      "distinct_sources": 58,
+      "n": 58,
+      "source_median_body": 7187.5,
+      "tiers": {
+        "4": 1,
+        "5": 14,
+        "6": 43
+      }
+    }
+  },
+  "seeds": {
+    "19001": {
+      "games": 2048,
+      "receipt_set_sha256": "3ccbb2e091ffee13c308f09004ec20363dd8c6eea4eaaa9158f6d893fceb61b2",
+      "turns": {
+        "8": {
+          "at_or_above_recorded_median": 986,
+          "body_p50_p90_p99": [
+            150.0,
+            215.0,
+            299.64999999999986
+          ],
+          "ends": 2046,
+          "tiers": {
+            "1": 1453,
+            "2": 564,
+            "3": 28,
+            "4": 1
+          }
+        },
+        "10": {
+          "at_or_above_recorded_median": 24,
+          "body_p50_p90_p99": [
+            261.0,
+            427.4000000000001,
+            663.6999999999996
+          ],
+          "ends": 1967,
+          "tiers": {
+            "1": 395,
+            "2": 960,
+            "3": 493,
+            "4": 117,
+            "5": 2
+          }
+        },
+        "12": {
+          "at_or_above_recorded_median": 2,
+          "body_p50_p90_p99": [
+            435.0,
+            823.0,
+            1472.999999999999
+          ],
+          "ends": 1121,
+          "tiers": {
+            "1": 61,
+            "2": 303,
+            "3": 380,
+            "4": 291,
+            "5": 72,
+            "6": 14
+          }
+        },
+        "14": {
+          "at_or_above_recorded_median": 0,
+          "body_p50_p90_p99": [
+            853.0,
+            1895.8000000000002,
+            3495.2599999999998
+          ],
+          "ends": 154,
+          "tiers": {
+            "1": 3,
+            "2": 10,
+            "3": 34,
+            "4": 47,
+            "5": 39,
+            "6": 21
+          }
+        }
+      },
+      "updates": [
+        1,
+        64
+      ]
+    },
+    "29003": {
+      "games": 2048,
+      "receipt_set_sha256": "f2dce94bec76366db96b70941c4789efff31c578154f7ff763adb4a538b9d533",
+      "turns": {
+        "8": {
+          "at_or_above_recorded_median": 834,
+          "body_p50_p90_p99": [
+            142.0,
+            208.29999999999995,
+            272.53
+          ],
+          "ends": 2048,
+          "tiers": {
+            "1": 142,
+            "2": 1364,
+            "3": 468,
+            "4": 71,
+            "5": 3
+          }
+        },
+        "10": {
+          "at_or_above_recorded_median": 7,
+          "body_p50_p90_p99": [
+            232.0,
+            396.0,
+            567.619999999999
+          ],
+          "ends": 1968,
+          "tiers": {
+            "1": 5,
+            "2": 367,
+            "3": 721,
+            "4": 729,
+            "5": 138,
+            "6": 8
+          }
+        },
+        "12": {
+          "at_or_above_recorded_median": 0,
+          "body_p50_p90_p99": [
+            364.0,
+            775.4,
+            1219.0
+          ],
+          "ends": 1097,
+          "tiers": {
+            "2": 14,
+            "3": 166,
+            "4": 520,
+            "5": 282,
+            "6": 115
+          }
+        },
+        "14": {
+          "at_or_above_recorded_median": 0,
+          "body_p50_p90_p99": [
+            736.0,
+            1513.0000000000002,
+            4229.940000000014
+          ],
+          "ends": 139,
+          "tiers": {
+            "3": 6,
+            "4": 34,
+            "5": 40,
+            "6": 59
+          }
+        }
+      },
+      "updates": [
+        1,
+        64
+      ]
+    }
+  },
+  "source_bank_sha256": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159"
+}

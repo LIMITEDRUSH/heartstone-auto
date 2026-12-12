@@ -1,0 +1,23 @@
+{
+  "driver": "1e4c0b7852201adc4c4c2b3c456daa6ec3da6a05b54f8d9504d3bc313a0120e4",
+  "native": "74880296a1588459",
+  "evidence": "8aa7fa2581c4c8f1c410cb7107bcfb6d13eb6b54094f25dcc27b586ba8cdeb05",
+  "source_field": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+  "baseline": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\19001\\whole\\update-064.pt",
+      "sha256": "64d16df652879e6c78f322a447adf8028ed469e31de399c1d48d58acb8476660"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\29003\\whole\\update-064.pt",
+      "sha256": "4783a363abbf37bc000f4f529699a569eee7fa4727784011d6f19fe9abebce43"
+    }
+  },
+  "start": 64,
+  "endpoint": 256,
+  "comparison": "ongoing whole native-action PPO, exact same opening keys and budgeted halls",
+  "hypothesis": "At original native PPO updates 1..64, only 2/1967 and 146/1968 T10 ends had reached tier five; 95 of 99 T10 recorded opponent boards were at least tier five. T8 board body was much closer than T10/12. This is a coverage gap, not a human timing label. Single imposed early tier-one purchases followed by suffix-only training failed on paired raw ranks. Its intervention decision itself was never reinforced. Here both spending and holding are sampled and reinforced with full future returns, across multiple consecutive recruitment rounds. Both director and economic continuation get real policy gradients. No synthetic money, teacher or target tier.",
+  "design": "First regular positive-price affordable upgrade menu in each T2..9. A binary learned owner-state gate allocates probability between upgrade and the normalized live actor distribution on ALL other legal actions. Else use ordinary whole-order actor, including any later upgrades. Gold, actual board/shop/hand and prices, remaining genuine item affordability enter the gate. All legal actions available. New head starts at zero plus signed .20 inherited greedy margin. During collection only, a pregenerated per-hall +/-1.6 or zero log-odds shift shared over turns creates multi-investment and multi-hold paths (8/16/8 halls), p=.08+.84*sigmoid(logit). Shift zero at deployment; hierarchical greedy threshold .5. Genuine selected native fee and per-turn accepted alternative logged. The exploration shift and initialization do not demonstrate learned timing. No pay bonus or blocked alternatives. No hidden enemy information.",
+  "learning": "Inherit each native whole-64 weights and AdamW moments. Additional 192x32 normal games per seed with the same environment, utility, actor learning rate, 2-pass clipped PPO, KL guard and sampler sequence as ongoing ordinary whole-65..256. Gate lr .0008. At engineering start verify unchanged initial greedy whole trajectories and that in 64 separate sampled openings per seed at least 6 reach tier four by T8 and 2 reach tier five by T10. If not, retire the unqualified exploration rather than optimize another low-coverage run. Always track all origins.",
+  "evaluation": "At locked absolute update 256 compare 192 fixed ordinary starts per seed against both original parents (canonical and native), own matched whole-256 and whole-64. Also decode the trained economic continuation with always-pay, always-decline, or its own ungated ordinary decoder at those menus, holding all other weights fixed. Require positive raw rank gains per seed vs all four parents, whole64 and whole256, >=.20 equal-seed over respective canonical parents, >=1 first and >=16 exact linkable higher-tier deployments after autonomous payment in each seed. Learned should beat always-pay and always-decline per seed, and joint lower 95% >0 vs its ordinary decoder before claiming this gate adds timing skill. These preliminary conditions do not replace the formal 40 and 39 source gates. No sealed data. Record income, tier trajectory, raw rank/first/top4/eighth and operating behavior."
+}

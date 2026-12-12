@@ -74,7 +74,7 @@ class Exchange(torch.nn.Module):
                        (np.log1p(body) - np.log1p(before)) / 3, affinity / 6, slot / 6, len(candidates) / 5,
                        (incoming_card["tier"] - card["tier"]) / 6,
                        float("battlecry" in incoming_card["text"].lower()), float("end of your turn" in card["text"].lower())]
-            entries[role] = dict(slot=slot, sold_eid=old["eid"], sold_card=old["card"], x=feature)
+            entries[role] = dict(slot=slot, sold_eid=old["eid"], sold_card=old["card"], x=list(map(float, feature)))
         return dict(turn=turn, index=int(self.cursor[h]), paid=buy, hand_slot=j, eid=incoming["eid"],
                     card=incoming["card"], sellers=sell.tolist(), proposal=entries)
 
@@ -263,7 +263,13 @@ def protocol():
     support = evidence.OUT / "results.json"
     if not mix.read(support)["eligible_for_conditional_comparison"]:
         raise ValueError("Insufficient actual undeployed acquisitions")
-    store.freeze(OUT / "protocol.json", dict(driver=r.train.sha(Path(__file__)), support=r.train.sha(support),
+    registration = "fa99ffc6df1c7fc7da0b315b26aca81daf6746d41f248fa7d3770fffc932dbfc"
+    store.freeze(OUT / "serialization-amendment.json", dict(driver=r.train.sha(Path(__file__)), registration=registration,
+        reason="First fit block completed its prefix/action checks but orjson refused numpy.float64 in the frozen "
+               "predecision feature vector; no block, model or held outcome was committed. Convert feature values "
+               "to the identical native Python double before writing, rerun the same opening keys. Original source "
+               "is in Git commit 51c24e3a. No change to fit, model, actions, sample, or evaluation."))
+    store.freeze(OUT / "protocol.json", dict(driver=registration, support=r.train.sha(support),
         native=study.repair.NEW, keys=KEYS, fit=FIT, held=TOTAL-FIT, roles=ROLES,
         design="Each seed independent. From frozen B0 collect 24 fit and then 12 held blocks of 32 fresh full-native "
         "normal starts, same original 185-source field. At first voluntary END with seven units, legal sale and a "

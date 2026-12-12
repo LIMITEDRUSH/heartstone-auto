@@ -37,6 +37,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/]check_routed_timewarp37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_owned_card_trades37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]evaluate_timewarp_delegation37\.py(?:"|\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|assess)_matched_market37\.py(?:"|\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]measure_postpayment_credit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]qualify_mature_continuation37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate|parallel)_postpayment_ppo37\.py(?:"|\s|$)') {return $true}
@@ -300,6 +301,8 @@ $cardTradesDir = Join-Path (Split-Path $ledgerDir) 'owned-card-trades-v1'
 $cardTradesWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_owned_card_trades37\.py')
 $seasonalChooserDir = Join-Path (Split-Path $ledgerDir) 'learned-timewarp-visits-v1/live'
 $seasonalChooserWorkers = @($jobs | Where-Object CommandLine -Match 'evaluate_timewarp_delegation37\.py')
+$matchedMarketDir = Join-Path (Split-Path $ledgerDir) 'matched-market-continuation-v1'
+$matchedMarketWorkers = @($jobs | Where-Object CommandLine -Match '(train|assess)_matched_market37\.py')
 $routedMarketDir = Join-Path (Split-Path $ledgerDir) 'routed-market-ppo-v1'
 $routedMarketWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_routed_market37\.py')
 $earlyPathsDir = Join-Path (Split-Path $ledgerDir) 'early-path-credit-v1'
@@ -737,6 +740,9 @@ if ($Action -in 'resume','tick') {
     } elseif (-not $seasonalChooserWorkers.Count -and (Test-Path "$seasonalChooserDir/29003/engineering.json") -and
         -not (Test-Path "$seasonalChooserDir/results.json")) {
         'evaluate_timewarp_delegation37','run'
+    } elseif (-not $matchedMarketWorkers.Count -and (Test-Path "$matchedMarketDir/ready.json") -and
+        -not (Test-Path "$matchedMarketDir/insufficient.json") -and -not (Test-Path "$matchedMarketDir/assessment/results.json")) {
+        if (Test-Path "$matchedMarketDir/locked.json") {'assess_matched_market37','run'} else {'train_matched_market37','train'}
     } elseif (-not $earlyPathWorkers.Count -and (Test-Path "$earlyPathsDir/19001/block-001.json") -and
         ((Test-Path "$saleFinanceDir/results.json") -or (Test-Path "$marketOperatorDir/results.json")) -and -not (Test-Path "$earlyPathsDir/results.json")) {
         'measure_early_recruit_paths37','run'
@@ -746,8 +752,9 @@ if ($Action -in 'resume','tick') {
     $economicWorkers += [int]($seasonalWorkers.Count -gt 0)
     $economicWorkers += [int]($cardTradesWorkers.Count -gt 0)
     $economicWorkers += [int]($seasonalChooserWorkers.Count -gt 0)
+    $economicWorkers += [int]($matchedMarketWorkers.Count -gt 0)
     $economicLimit = if ($releasedPaidLane -and $commitGiB -ge 8.5) {2+$releasedEvaluations} elseif ($releasedPaidLane) {2} else {1}
-    if ($pairEntry -and $pairEntry[0] -in @('check_routed_timewarp37','train_owned_card_trades37','evaluate_owned_card_trades37','evaluate_timewarp_delegation37') -and $releasedEvaluations -eq 2 -and
+    if ($pairEntry -and $pairEntry[0] -in @('check_routed_timewarp37','train_owned_card_trades37','evaluate_owned_card_trades37','evaluate_timewarp_delegation37','train_matched_market37','assess_matched_market37') -and $releasedEvaluations -eq 2 -and
         $commitGiB -ge 7 -and $memory.AvailableMBytes -ge 6000 -and
         (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime -lt 55) {
         $economicLimit = [Math]::Max(4,$economicLimit)
@@ -1627,6 +1634,7 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='routed-timewarp';workers=@($seasonalWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$seasonalDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;complete=((Test-Path "$seasonalDir/results.json") -or (Test-Path "$seasonalDir/insufficient.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='postinvestment-card-trades';workers=@($cardTradesWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$cardTradesDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;locked=(Test-Path "$cardTradesDir/locked.json");complete=((Test-Path "$cardTradesDir/development/results.json") -or (Test-Path "$cardTradesDir/insufficient.json"))} | ConvertTo-Json -Compress
     [pscustomobject]@{job='learned-timewarp-visits';workers=@($seasonalChooserWorkers|Select-Object ProcessId,CommandLine);receipts=@(Get-ChildItem "$seasonalChooserDir/*/*/*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$seasonalChooserDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='matched-market-continuation';workers=@($matchedMarketWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$matchedMarketDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;locked=(Test-Path "$matchedMarketDir/locked.json");testing_blocks=@(Get-ChildItem "$matchedMarketDir/assessment/*/block-*.json" -ErrorAction SilentlyContinue).Count;complete=(Test-Path "$matchedMarketDir/assessment/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='normal-market-operator';workers=@($marketOperatorWorkers|Select-Object ProcessId,CommandLine);engineering=(Test-Path "$marketOperatorDir/29003/prefix-engineering.json");blocks=@(Get-ChildItem "$marketOperatorDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;complete=(Test-Path "$marketOperatorDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='early-recruit-paths';workers=@($earlyPathWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$earlyPathsDir/*/block-*.json" -ErrorAction SilentlyContinue).Count;scheduled=64;complete=(Test-Path "$earlyPathsDir/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='reverse-recruit';workers=@($reverseWorkers|Select-Object ProcessId,CommandLine);blocks=@(Get-ChildItem "$reverseDir/captures/*/*.json" -ErrorAction SilentlyContinue).Count;updates=@(Get-ChildItem "$reverseDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;end=448;evaluated=(Test-Path "$reverseDir/development/results.json")} | ConvertTo-Json -Compress

@@ -1,0 +1,8 @@
+{
+  "scope": "Run-directory creation before acquiring the Windows stage lock, prior to loading checkpoints or seeing evaluation outcomes",
+  "error": "First interim evaluation stopped with FileNotFoundError opening interim/.stage-a.lock",
+  "registered_evaluator_sha256": "0e5c153960fa9e0f34d7ebf1fbb05e258da917b3d6b9c7ab9ef6e8c27ee6ae98",
+  "unchanged_protocol_sha256": "aa0d50eaf6efaa0587968e6c1bf0452cdcbb1090332bfe53e2b1fd8cfa837fce",
+  "recovery": "Create interim and endpoint directories before standard evaluation dispatch; rerun the same frozen entrypoint and keys",
+  "games_at_failure": 0
+}

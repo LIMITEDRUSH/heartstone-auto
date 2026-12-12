@@ -1,0 +1,57 @@
+{
+  "i": 204,
+  "seed": 19001,
+  "key": 581761149,
+  "costs": {
+    "physical_steps": 7496,
+    "batches": 328,
+    "origins": 32
+  },
+  "coverage": {
+    "origins": 32,
+    "real_gate_menus": 168,
+    "early_actual_payments": 9,
+    "early_nonpayments": 159,
+    "tier4_by8": 0,
+    "tier5_by10": 0
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 5.0,
+    "first": 0,
+    "top4": 14,
+    "eighth": 0,
+    "paid_games": 20,
+    "paid": 30,
+    "free": 24,
+    "paid_then_buy_and_play_or_magnetize": 19,
+    "peak_end_tier": {
+      "4": 5,
+      "3": 14,
+      "1": 5,
+      "2": 7,
+      "5": 1
+    }
+  },
+  "tape": {
+    "path": "E:\\TavernGym-runs\\policy-research\\sequential-payment-v1\\19001\\update-204.json.gz",
+    "sha256": "e714f90b5d5b223edc378751bdd7fb3eeb91bdc3f8b2cc532b6279560fea8e3c"
+  },
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\sequential-payment-v1\\19001\\update-204.pt",
+    "sha256": "0d75838b44e9ce194ee0fedd57745b04de89d07e419f7617cf4d3f09205b989e"
+  },
+  "decisions": 7483,
+  "optimizer_draws": 14966,
+  "passes": 2,
+  "policy_kl": 0.004778863862156868,
+  "preupdate_max": 2.9802322387695312e-06,
+  "paid_in_batch": 30,
+  "fees_declined": 1227,
+  "losses": [
+    -0.014321503130486236,
+    1.5480278491973878,
+    1.088692714770635,
+    0.3444471523165703
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "i": 126,
+  "s": 19001,
+  "role": "whole",
+  "key": 581751165,
+  "cost": {
+    "physical_steps": 8000,
+    "batches": 353,
+    "origins": 32
+  },
+  "tape": "51128430b40fde97833274772ff318dd95274029386c9872b1873fbf914a03eb",
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\native-order-ppo-v1\\19001\\whole\\update-126.pt",
+    "sha256": "1f27ad989464f50f7d7114a48a6e718cc32bad368f8ddfefe0794070d9a2b2e9"
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 4.90625,
+    "first": 0,
+    "top4": 16,
+    "eighth": 1,
+    "paid_games": 20,
+    "paid": 36,
+    "free": 28,
+    "paid_then_buy_and_play_or_magnetize": 16,
+    "peak_end_tier": {
+      "3": 9,
+      "4": 7,
+      "5": 3,
+      "6": 1,
+      "2": 8,
+      "1": 4
+    }
+  },
+  "seconds": 8.430801299982704,
+  "decisions": 7987,
+  "optimizer_draws": 15974,
+  "passes": 2,
+  "policy_kl": 0.005757790990173817,
+  "preupdate_max": 1.9073486328125e-06,
+  "paid_in_batch": 36,
+  "fees_declined": 884,
+  "losses": [
+    0.03583531484036939,
+    1.5092158522456884,
+    1.1329319793730974,
+    0.36914346367120743
+  ]
+}

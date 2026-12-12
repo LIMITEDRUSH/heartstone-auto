@@ -1,0 +1,42 @@
+{
+  "i": 171,
+  "key": 251756888,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\adaptive-recorded-training-v1\\19001\\course\\update-171.pt",
+    "sha256": "9649f6dcc920da4e2b8741ce886fc34189a44e6c2ddbe2c9366bec185c1ea49e"
+  },
+  "tape": "b93d197cada50b13b54918f8370690ad3ef71ee21590f2e4e3dc21cfb224f695",
+  "seconds": 22.018460499995854,
+  "origins": 32,
+  "terminals": 88,
+  "forks": 28,
+  "win_mass": 0.1005498394370079,
+  "top4_mass": 21.390071338042617,
+  "cost": {
+    "active_lane_steps": 16066,
+    "batches": 1028,
+    "allocated_lane_capacity": 29956
+  },
+  "course": {
+    "quantile": 0.4,
+    "curriculum_batch": true,
+    "level": 1,
+    "next_level": 1,
+    "window_origins": 192,
+    "window_win_mass": 6.2583502400666475,
+    "window_top4_mass": 111.90448350459337
+  },
+  "optimizer_draws": 6144,
+  "unique_sampled_decisions": 6144,
+  "raw_nontrivial_decisions": 16045,
+  "mass_weighted_decisions": 7173.59033203125,
+  "paid_draws": 95,
+  "fractional_rank_targets": 1407,
+  "preupdate_max": 2.294778823852539e-06,
+  "losses": [
+    -0.3704836244384448,
+    1.8035831252733867,
+    1.4825066725413005,
+    0.5122836244602998
+  ]
+}

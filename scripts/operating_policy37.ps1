@@ -18,7 +18,7 @@ $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Obje
     if ($_.CommandLine -match 'scripts[\\/]replicate_locked_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_crown_target37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]continue_compact_native37\.py(\s|$)') {return $true}
-    if ($_.CommandLine -match 'scripts[\\/](fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37)\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37|measure_endpoint_payment_value37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_adaptive_rosters37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_stratified_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]probe_compact_investment37\.py(\s|$)') {return $true}
@@ -200,7 +200,8 @@ $compactLongDir = Join-Path (Split-Path $ledgerDir) 'compact-long-recruit-v1'
 $compactLongJobs = @($jobs | Where-Object { $_.CommandLine -match 'continue_compact_native37\.py' })
 $crownDir = Join-Path (Split-Path $ledgerDir) 'compact-crown-target-v1'
 $crownJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_crown_target37\.py' })
-$recordedJobs = @($jobs | Where-Object { $_.CommandLine -match '(fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37)\.py' })
+$recordedJobs = @($jobs | Where-Object { $_.CommandLine -match '(fit_paired_investment37|trace_compact_deployments37|trace_compact_endpoint37|measure_endpoint_payment_value37)\.py' })
+$paymentValueDir = Join-Path (Split-Path $ledgerDir) 'endpoint-payment-value-v1'
 $adaptiveDir = Join-Path (Split-Path $ledgerDir) 'adaptive-recorded-training-v1'
 $adaptiveJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_adaptive_rosters37\.py' })
 $operationTrainingDir = Join-Path (Split-Path $ledgerDir) 'recorded-operation-training-v1'
@@ -459,10 +460,11 @@ if ($Action -in 'resume','tick') {
             elseif ((-not (Test-Path "$pairedFitDir/models.json") -and (Test-Path "$stratifiedDir/29003/stratified/update-064.json")) -or
                     (-not (Test-Path "$pairedFitDir/results.json") -and (Test-Path "$stratifiedDir/29003/stratified/update-128.json"))) {'fit_paired_investment37'}
             elseif ((Test-Path "$compactDir/online/first-paid-timing-384.json") -and -not (Test-Path "$compactDir/online/endpoint-entities/results.json")) {'trace_compact_endpoint37'}
+            elseif ((Test-Path "$paymentValueDir/protocol.json") -and -not (Test-Path "$paymentValueDir/results.json")) {'measure_endpoint_payment_value37'}
         $cpu = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($recordedScript -and $null -ne $cpu -and $cpu -lt 68 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5) {
             $argsForRun = @('-u','-X','utf8',"scripts/$recordedScript.py")
-            if ($recordedScript -eq 'fit_paired_investment37') {$argsForRun += 'run'}
+            if ($recordedScript -in @('fit_paired_investment37','measure_endpoint_payment_value37')) {$argsForRun += 'run'}
             $priorBlas = $env:OPENBLAS_NUM_THREADS
             try {
                 $env:OPENBLAS_NUM_THREADS='1'

@@ -1,0 +1,48 @@
+{
+  "s": 29003,
+  "i": 535,
+  "key": 212053780,
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\compact-long-recruit-v1\\29003\\update-0535.pt",
+    "sha256": "eab4a3c1f59d72d60631cf30f52022d3c24b07dc50db9569b714a5a9c562f643"
+  },
+  "tape": "451756ad1279597d11507fd420fb290fd21c70843b5bf8a1e2dc098a5cc53f2f",
+  "seconds": 10.904369299998507,
+  "cost": {
+    "physical_steps": 6464,
+    "batches": 330,
+    "origins": 32
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 5.15625,
+    "first": 0,
+    "top4": 12,
+    "eighth": 4,
+    "paid_games": 20,
+    "paid": 35,
+    "free": 32,
+    "paid_then_buy_and_play_or_magnetize": 15,
+    "peak_end_tier": {
+      "5": 3,
+      "3": 11,
+      "4": 6,
+      "2": 10,
+      "6": 1,
+      "1": 1
+    }
+  },
+  "decisions": 6454,
+  "optimizer_draws": 12908,
+  "passes": 2,
+  "policy_kl": 0.0023839280474931,
+  "preupdate_max": 1.9073486328125e-06,
+  "paid_in_batch": 35,
+  "fees_declined": 2029,
+  "losses": [
+    0.04645480410769009,
+    1.6817053120869856,
+    1.6166465488763957,
+    0.21532661381822366
+  ]
+}

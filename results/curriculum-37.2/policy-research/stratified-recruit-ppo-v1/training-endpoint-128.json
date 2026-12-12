@@ -1,0 +1,58 @@
+{
+  "lock": "b286e9ee199248d0e9ad561ef8d44859743845617012c14945098337f0dbaffe",
+  "scope": "All completed on-policy training updates. Each independent cold origin contributes total mass one. A branched root has three realized stochastic terminal suffixes; paid draws are actual optimization draws, including conditionally assigned pivots. Training trajectories are not independent evaluation.",
+  "arms": {
+    "19001-iid": {
+      "origins": 4096,
+      "forks": 3474,
+      "terminals": 11044,
+      "optimizer_draws": 786432,
+      "raw_nontrivial_decisions": 1677628,
+      "mass_weighted_decisions": 798242.6318359375,
+      "unique_sampled_decisions": 782577,
+      "paid_draws": 11282,
+      "fractional_rank_targets": 121848,
+      "win_mass": 17.000000178813934,
+      "max_preupdate_logprob_error": 5.7220458984375e-06
+    },
+    "19001-stratified": {
+      "origins": 4096,
+      "forks": 3618,
+      "terminals": 11332,
+      "optimizer_draws": 786432,
+      "raw_nontrivial_decisions": 1663251,
+      "mass_weighted_decisions": 751350.7045898438,
+      "unique_sampled_decisions": 772059,
+      "paid_draws": 14694,
+      "fractional_rank_targets": 189019,
+      "win_mass": 15.53169252537191,
+      "max_preupdate_logprob_error": 6.4373016357421875e-06
+    },
+    "29003-iid": {
+      "origins": 4096,
+      "forks": 3094,
+      "terminals": 10284,
+      "optimizer_draws": 786432,
+      "raw_nontrivial_decisions": 1634139,
+      "mass_weighted_decisions": 785988.9658203125,
+      "unique_sampled_decisions": 779949,
+      "paid_draws": 14283,
+      "fractional_rank_targets": 87949,
+      "win_mass": 9.00000011920929,
+      "max_preupdate_logprob_error": 5.245208740234375e-06
+    },
+    "29003-stratified": {
+      "origins": 4096,
+      "forks": 2903,
+      "terminals": 9902,
+      "optimizer_draws": 786432,
+      "raw_nontrivial_decisions": 1588219,
+      "mass_weighted_decisions": 802784.8784179688,
+      "unique_sampled_decisions": 783947,
+      "paid_draws": 10411,
+      "fractional_rank_targets": 152842,
+      "win_mass": 6.897435829043388,
+      "max_preupdate_logprob_error": 4.76837158203125e-06
+    }
+  }
+}

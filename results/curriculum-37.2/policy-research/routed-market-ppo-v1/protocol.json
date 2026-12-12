@@ -1,0 +1,90 @@
+{
+  "driver": "c79b67b0f11016f068c541811f565a09cfb0cfcaa8498f2c8c8c25756b60ba6e",
+  "assessment_code": "42644eaf1c0e536371c374f2d40f8883f975dfdfbe94d522395d3f3078fe9cba",
+  "actor_code": "d1b25865879e7f4672dec496522d12cb7ddfcdf0b13a3b626e863b53fa4bb1d8",
+  "base_experiment": "085352c836e77045d03ed1268bc7a24330b3f03e32d0078cc3aa9b3777adeb9c",
+  "native": "74880296a1588459",
+  "bank": "cfd795be0e38d216d4c2b89e113d657de6e4045c3a78a739b2f4df656fd4e159",
+  "actors": {
+    "19001/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\observed\\epoch-06.pt",
+      "sha256": "f34c57e8d42b75881c4f3c84a9c358024cddeec5cb2f80364c1fc94e0fdc1482"
+    },
+    "19001/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\departure\\epoch-06.pt",
+      "sha256": "b43e4f230eb9176d3f5fe78dd885f9ddcdc792c52183ec69382fb0c946e0aec3"
+    },
+    "29003/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\observed\\epoch-06.pt",
+      "sha256": "15ca36a905b134fa844025bcc256737b1acbd46792711597d1a424cc06776372"
+    },
+    "29003/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\departure\\epoch-06.pt",
+      "sha256": "9665caaaea7cf5d4d9b2724bca5467bf2eca6ad3f87a02a93255f98c61ff679c"
+    }
+  },
+  "clones": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\19001\\bc\\epoch-04.pt",
+      "sha256": "9c4da66c48c874a08c2169eda4abf55f4242fe3465a943cb3b2ddbf1ccd5e7bf"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\29003\\bc\\epoch-04.pt",
+      "sha256": "4a0dfc4bd2cd7a989b550a1ba5525d706f0963c8ac1dd386eb45a8e08200288c"
+    }
+  },
+  "traders": {
+    "19001-ordinary": {
+      "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\19001\\update-1536.pt",
+      "sha256": "ae9d30ad35f2c1561574a7f112bb36aa37e707a4060ebd7ffe6da0d73c073f75"
+    },
+    "29003-ordinary": {
+      "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\ordinary\\29003\\update-1536.pt",
+      "sha256": "a4fd2d1c01754bebe5dfe97d85a33592a1ee7dd0a3811bf60a225bafa4020fce"
+    }
+  },
+  "seeds": {
+    "19001": 1709735037,
+    "29003": 1719735037
+  },
+  "validation": [
+    1729735037,
+    1729735101,
+    1729735165,
+    1729735229,
+    1729735293,
+    1729735357,
+    1729735421,
+    1729735485,
+    1729735549,
+    1729735613,
+    1729735677,
+    1729735741,
+    1729735805,
+    1729735869,
+    1729735933,
+    1729735997,
+    1729736061,
+    1729736125,
+    1729736189,
+    1729736253,
+    1729736317,
+    1729736381,
+    1729736445,
+    1729736509,
+    1729736573,
+    1729736637,
+    1729736701,
+    1729736765,
+    1729736829,
+    1729736893,
+    1729736957,
+    1729737021
+  ],
+  "updates": 384,
+  "draws": 1024,
+  "rationale": "The learned market operator trained on an earlier restricted stand-alone policy improved in a different full-native composite at deployment. The complete composite reaches top four frequently on the training bank but first rarely. Now collect and optimize the trader INSIDE its actual investment, prompt and repeat-menu controller. Compare adapting from T1 versus retaining the successful greedy opening and adapting from T8. Prior postpayment and T5-10 tests used another, weaker controller. No change to investment scores and no action-frequency reward.",
+  "learning": "For each arm/seed/update run 32 new normal full-rule lobbies with trained investor and revisits. On ordinary first visits where the investor proposes a market action and >=2 eligible trades, sample the trader's conditional legal softmax during the arm's active window. Use the frozen greedy donor otherwise. Only optimizer and policy noise differ from greedy deployment in that window. Whole uses every turn; late requires turn >=8, irrespective of fee, board or result. Opponents and opening RNG independent by training seed, shared across arms within seed. Lane-indexed per-update categorical action RNG. Public logits for the entire market, not isolated forced interventions. No privileges, target labels, added caps, reset starting states or outcome filtering.",
+  "objective": "Full-terminal MC actor advantage (4.5-rank+2.1*first)/4 minus preupdate public rank-distribution value. Fixed 1024 optimizer decisions per arm/update, permutation without replacement when possible; include all then uniform replacement if fewer. Scale actor mean by number of eligible choices/(32*64). PPO clip .15, entropy .002, public rank cross entropy .20, clip gradient norm 1, four batches of 256. AdamW lr .00012, wd .0002 reset identically from each seed's market-1536; no intermediate selection. Preserve real rank, wins, paid and post-fee coverage, root and decision counts, optimizer and next keyed RNG. Frozen donor still serves earlier turns in late.",
+  "assessment": "After both seeds/arms lock, take 1024 shared new normal training-bank development openings. Report complete rank/first/top4/eighth, verified wallet fees, free/tier and higher-tier same-EID play by next turn. Two primary contrasts versus the frozen current early1536 package; paired root 97.5% percentile intervals, equal seed within each common root. Qualify only if both seed raw-rank gains >0, average >=.10 with lower>0, each seed first >=1 and not fewer than warm, top4/eighth point protection 2pp and >=32 paid, >=16 higher-tier plays. Prioritize whole unless late alone qualifies or both qualify and late's pooled mean placement improves at least .05 over whole with both seed gains >0. No standalone first claim without required 2pp and confirmation. All development, no sealed use."
+}

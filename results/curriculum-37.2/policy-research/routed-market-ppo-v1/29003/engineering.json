@@ -1,0 +1,56 @@
+{
+  "whole": {
+    "parity": 32,
+    "original": "db13779536c96ba67f62a883a70210a782095338c6a74806f228ce588ae04015",
+    "sampled": {
+      "physical_steps": 5021,
+      "batches": 239,
+      "origins": 32
+    },
+    "greedy": {
+      "physical_steps": 5084,
+      "batches": 271,
+      "origins": 32
+    },
+    "metrics": {
+      "available": 3448,
+      "draws": 1024,
+      "distinct": 1024,
+      "preupdate_error": 1.6093254089355469e-06,
+      "gradient": 0.44055046886205673,
+      "trained_origins": 32,
+      "first_draws": 0,
+      "post_fee_draws": 169,
+      "t1_7_draws": 551
+    },
+    "paid": 26,
+    "discarded": true
+  },
+  "late": {
+    "parity": 32,
+    "original": "db13779536c96ba67f62a883a70210a782095338c6a74806f228ce588ae04015",
+    "sampled": {
+      "physical_steps": 4957,
+      "batches": 240,
+      "origins": 32
+    },
+    "greedy": {
+      "physical_steps": 5084,
+      "batches": 271,
+      "origins": 32
+    },
+    "metrics": {
+      "available": 1746,
+      "draws": 1024,
+      "distinct": 1024,
+      "preupdate_error": 1.6689300537109375e-06,
+      "gradient": 0.30895618349313736,
+      "trained_origins": 32,
+      "first_draws": 31,
+      "post_fee_draws": 470,
+      "t1_7_draws": 0
+    },
+    "paid": 27,
+    "discarded": true
+  }
+}

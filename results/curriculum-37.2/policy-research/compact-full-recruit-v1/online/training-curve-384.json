@@ -1,0 +1,145 @@
+{
+  "scope": "On-policy categorical training outcomes per consecutive 96 updates, disjoint starts and changing weights; separate from fixed greedy deployment evaluation.",
+  "seeds": {
+    "19001": {
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-384.pt",
+        "sha256": "58a21a7c3f1176d039c6c3fe6b506505470c43af2f1419b25ddb73b5c9ab985d"
+      },
+      "training_windows": [
+        {
+          "first_update": 1,
+          "last_update": 96,
+          "games": 3072,
+          "raw_decisions": 590918,
+          "optimizer_draws": 1181836,
+          "rank": 5.340494791666667,
+          "first": 10,
+          "top4": 969,
+          "eighth": 341,
+          "paid_games": 3066,
+          "paid": 10366,
+          "free": 775,
+          "paid_then_buy_and_play_or_magnetize": 3049
+        },
+        {
+          "first_update": 97,
+          "last_update": 192,
+          "games": 3072,
+          "raw_decisions": 598891,
+          "optimizer_draws": 1197782,
+          "rank": 5.21875,
+          "first": 14,
+          "top4": 1074,
+          "eighth": 293,
+          "paid_games": 2986,
+          "paid": 7543,
+          "free": 2010,
+          "paid_then_buy_and_play_or_magnetize": 2921
+        },
+        {
+          "first_update": 193,
+          "last_update": 288,
+          "games": 3072,
+          "raw_decisions": 600457,
+          "optimizer_draws": 1200914,
+          "rank": 5.218098958333333,
+          "first": 8,
+          "top4": 1076,
+          "eighth": 278,
+          "paid_games": 2989,
+          "paid": 7524,
+          "free": 2599,
+          "paid_then_buy_and_play_or_magnetize": 2908
+        },
+        {
+          "first_update": 289,
+          "last_update": 384,
+          "games": 3072,
+          "raw_decisions": 640538,
+          "optimizer_draws": 1281076,
+          "rank": 5.0966796875,
+          "first": 13,
+          "top4": 1159,
+          "eighth": 248,
+          "paid_games": 2663,
+          "paid": 5626,
+          "free": 2918,
+          "paid_then_buy_and_play_or_magnetize": 2413
+        }
+      ],
+      "actual_decisions": 2430804,
+      "optimizer_draws": 4861608
+    },
+    "29003": {
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\29003\\online-384.pt",
+        "sha256": "9f285362589e73d441fa5a750edbc402fe573c565520cf798af5b579d6db3dad"
+      },
+      "training_windows": [
+        {
+          "first_update": 1,
+          "last_update": 96,
+          "games": 3072,
+          "raw_decisions": 620252,
+          "optimizer_draws": 1240504,
+          "rank": 5.288411458333333,
+          "first": 9,
+          "top4": 1003,
+          "eighth": 275,
+          "paid_games": 3010,
+          "paid": 8542,
+          "free": 1225,
+          "paid_then_buy_and_play_or_magnetize": 2933
+        },
+        {
+          "first_update": 97,
+          "last_update": 192,
+          "games": 3072,
+          "raw_decisions": 609792,
+          "optimizer_draws": 1219584,
+          "rank": 5.340494791666667,
+          "first": 6,
+          "top4": 962,
+          "eighth": 329,
+          "paid_games": 3042,
+          "paid": 9178,
+          "free": 1780,
+          "paid_then_buy_and_play_or_magnetize": 2995
+        },
+        {
+          "first_update": 193,
+          "last_update": 288,
+          "games": 3072,
+          "raw_decisions": 629197,
+          "optimizer_draws": 1258394,
+          "rank": 5.178059895833333,
+          "first": 7,
+          "top4": 1121,
+          "eighth": 271,
+          "paid_games": 2853,
+          "paid": 6509,
+          "free": 2516,
+          "paid_then_buy_and_play_or_magnetize": 2679
+        },
+        {
+          "first_update": 289,
+          "last_update": 384,
+          "games": 3072,
+          "raw_decisions": 584180,
+          "optimizer_draws": 1168360,
+          "rank": 5.123046875,
+          "first": 11,
+          "top4": 1100,
+          "eighth": 200,
+          "paid_games": 2908,
+          "paid": 6753,
+          "free": 2714,
+          "paid_then_buy_and_play_or_magnetize": 2744
+        }
+      ],
+      "actual_decisions": 2443421,
+      "optimizer_draws": 4886842
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "old_native": "6c2afe6701810e7c",
+  "new_native": "74880296a1588459",
+  "trigger": "Pre-evaluation training deadlock at ordinary 19001 update 579, exact action 34 on native seed 14007272080183665583, update 578 saved. Only Timewarped Reflector casting another spell is corrected. Player spell counters and after-player-cast hooks must not be raised by the minion under the ordinary full rules.",
+  "training_cut": 512,
+  "reason_for_cut": "Original normal, crown, marginal-history and conditional-history protocols have the same 384 origins, 32 normal halls per update and seed schedule. Update 512 exactly completes the human guidance phase and a crown controller window. New version begins at 513 for every arm. Preserve every older checkpoint, including those beyond 512; do not reuse their training suffix, ranks or PPO tape as new-build evidence.",
+  "seeds": [19001, 29003],
+  "ordinary": {"milestones": [768,1536], "development_protocol": "compact-long-recruit-v1/protocol.json", "fresh_first_key": 541735037, "fresh_blocks": 16},
+  "crown": {"milestones": [768], "development_protocol": "compact-crown-target-v1/protocol.json", "fresh_first_key": 551735037, "fresh_blocks": 16},
+  "history": {"milestones": [640], "development_protocol": "recorded-operation-training-v1/protocol.json", "fresh_first_key": 561735037, "fresh_blocks": 8},
+  "comparators": "Re-execute both frozen 6M parents, economic Gen24, compact 384 and any required initializer, matched normal, and matched marginal-history actors on the corrected binary for all pairings. Preserve the original absolute, economic, first-place, post-payment follow-through and relative gates and long-run stop rule. No past normal outcomes are reused as corrected baselines. Reuse development keys for method selection, not independent inference. Only after a complete joint development pass use its separate new keys spaced by 64, 32 halls each. Independent candidates lock before opening unused samples. New run does not alter formal quality requirements, development sources or one-time sealed exposure.",
+  "recovery": "Restart from last committed receipt and hash-verified weights/AdamW/controller state; sampling and minibatch randomness are keyed by original seed and update. Training uses full rules with the same unscaled 185-source bank, source schedule, filter and owner-only public actor. Fresh evaluation includes no forced payments. Old-engine incomplete runs have no completed result on the broken batch."
+}

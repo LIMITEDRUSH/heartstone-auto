@@ -1,0 +1,22 @@
+{
+  "location": "19001 update 579, batch advancement 250",
+  "control_process": 17856,
+  "reproducing_process": 47896,
+  "reason": "Original main Python thread waiting while one native thread used CPU for over eight minutes, no new receipt. Separate exact checkpoint/sampling replay reached and remained inside env.step at batch 250. No terminal or update is assumed. Both seed checkpoints and original trajectory hashes verified before stopping the two stuck research processes.",
+  "timestamp": 1797051509.199345,
+  "checkpoints": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-long-recruit-v1\\19001\\update-0578.pt",
+      "sha256": "35c8ae338d0af7d9606537b5bc994ba1873cf1e7ea4295ee508f3cf07714443f"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-long-recruit-v1\\29003\\update-0578.pt",
+      "sha256": "5ff7d8f3a646b810c46bb2d055933ee6eb38d39bdda90ea3972cb5417ff238df"
+    }
+  },
+  "pending": "fb285aa414d221987a238e1757a863d02c5f0075f40898d213b57775806596eb",
+  "lane_archive": {
+    "path": "E:\\TavernGym-runs\\policy-research\\compact-long-recruit-v1\\recovery-19001-0579\\lanes.bin",
+    "sha256": "20d45bf57a8a69703b07d85ea2736bbd9db49d609ff4b2b9291d5c734a4bc077"
+  }
+}

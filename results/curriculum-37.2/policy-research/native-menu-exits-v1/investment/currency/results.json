@@ -1,0 +1,22 @@
+{
+  "code": "550354a78b7541200758e9002ee8a22fbeeadd8fb629817088cd535efa56823d",
+  "by_seed": {
+    "19001": {
+      "alternative_buy": {
+        "matched_debit": 505
+      },
+      "natural_paid": {
+        "matched_debit": 342
+      }
+    },
+    "29003": {
+      "alternative_buy": {
+        "matched_debit": 508
+      },
+      "natural_paid": {
+        "matched_debit": 481
+      }
+    }
+  },
+  "scope": "Reproduced actual historical actions, terminal and opponent source stream. Compare posted amount to the own native player's cumulative gold_spent_total change across exactly one submitted action. Any compound payment with a different total remains separate. No input to a policy, root exclusion, new sampled future or change of outcome."
+}

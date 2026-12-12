@@ -1,0 +1,57 @@
+{
+  "code": "7239fc9bc240c512e133625ea0c6cb50d270ac1bca00f466a4acf027595b5d22",
+  "evidence": "75daa673909df9940a74ca82d6d147cf71560fba7530fc84c592e191c19b55c0",
+  "native": "74880296a1588459",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ],
+    "timewarp_enabled": true
+  },
+  "filter": {
+    "move_cap": 0,
+    "cancel_cap": 0,
+    "no_refreeze": false
+  },
+  "roles": [
+    "direct",
+    "whole"
+  ],
+  "seeds": {
+    "19001": 581735037,
+    "29003": 591735037
+  },
+  "start": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\19001\\online-384.pt",
+      "sha256": "58a21a7c3f1176d039c6c3fe6b506505470c43af2f1419b25ddb73b5c9ab985d"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\compact-full-recruit-v1\\29003\\online-384.pt",
+      "sha256": "9f285362589e73d441fa5a750edbc402fe573c565520cf798af5b579d6db3dad"
+    }
+  },
+  "updates": 256,
+  "origins_per_update": 32,
+  "fresh_keys": [
+    601735037,
+    601735101,
+    601735165,
+    601735229,
+    601735293,
+    601735357,
+    601735421,
+    601735485,
+    601735549,
+    601735613,
+    601735677,
+    601735741,
+    601735805,
+    601735869,
+    601735933,
+    601735997
+  ],
+  "intervention": "Train complete public recruit policies on the native legal set; no trainer move/cancel/refreeze quotas in either training or deployment. Retain the same original native 50-action rules, Timewarp and 185-source unscaled field. At original update 384 an unmodified frozen policy selected no paid upgrade in 128 new full-move games per seed; native funded turn caps were reached in every game. Replace its symmetric move scores in both training arms, retaining all economic choices, policy weights and inherited AdamW state. A shared zero-initialized per-unit seven-slot preference gives exactly the same initial action probabilities and initial greedy non-move behavior to both arms. The direct arm scores just the mover's new minus old slot value. The whole arm scores the sum of changes for every unit displaced by the native remove-and-insert operation. Since every greedy move must increase that board's scalar slot utility, a pure sequence on a fixed warband cannot profitably cycle. All legal moves remain eligible stochastically. This property is an architectural prior, not learned tactical evidence. No fixed best board, family of purchases or upgrade rule.",
+  "learning": "For both roles, move logit = best legal nonmove logit - log(number of legal moves) - .15 + 4*slot_score_difference. Other logits inherited. Fit the complete policy with the exact 40% ordinary and 60% temperature-.35 softmax mixture for action sampling and PPO log probabilities; both components share the same argmax. The scheduled 32 whole native games, rank CE, unmodified rank plus first utility, minibatch RNG, two-pass KL rule and clip follow compact PPO. New slot head AdamW .0008; original actor and optimizer .00018. Log actual effective draws. No search, labels, private inputs or reward for paying.",
+  "evaluation": "Frozen 256-update endpoint per seed and role. Diagnose initial and update 64 on development only. Use the prior 192 ordinary development openings; re-execute the original two 6M parents with the same pure native support, retain the corrected canonical-filter parents for the original formal standard. Include the untouched compact 384 without filtering, the shared zero-slot initializer and, with each endpoint's other weights fixed, zero its order logits for attribution. Primary whole arm must beat both native parents, own canonical parent, own zero-slot initializer and equal-budget direct on mean for each seed, mean gain vs own native parent >=.20, >=1 first, >=32 naturally paid games, >=16 paid-then-buy-and-play games and <=10% roots with a native cap close at >=3 gold per seed. Order-specific gains vs endpoint zero-slot are reported independently. Never attribute the initialization's effect to learning. Only after a joint pass lock both weights and use the disjoint 512 new training-bank openings with identical comparisons and gates. Formal 40/39-source rank, championship and safety gates plus payment attribution remain additional."
+}

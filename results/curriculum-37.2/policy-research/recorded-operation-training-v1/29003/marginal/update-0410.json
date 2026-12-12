@@ -1,0 +1,54 @@
+{
+  "s": 29003,
+  "i": 410,
+  "role": "marginal",
+  "key": 212037780,
+  "seconds": 10.14198449999094,
+  "cost": {
+    "physical_steps": 5842,
+    "batches": 265,
+    "origins": 32
+  },
+  "tape": "44c4ad221984205611647b2524a8b9ebf05fbd2478f9c21649c052c3f3cb73b5",
+  "checkpoint": {
+    "path": "E:\\TavernGym-runs\\policy-research\\recorded-operation-training-v1\\29003\\marginal\\update-0410.pt",
+    "sha256": "72dbb19e4aa6a8f16ce295f3f177dbcba774498d3d16600ecd95d17193e645f8"
+  },
+  "absolute": {
+    "games": 32,
+    "rank": 5.75,
+    "first": 0,
+    "top4": 4,
+    "eighth": 3,
+    "paid_games": 29,
+    "paid": 58,
+    "free": 30,
+    "paid_then_buy_and_play_or_magnetize": 27,
+    "peak_end_tier": {
+      "3": 8,
+      "4": 16,
+      "5": 4,
+      "6": 1,
+      "2": 3
+    }
+  },
+  "guidance": {
+    "eligible": 1009,
+    "draws": 512,
+    "loss": 2.450878381729126,
+    "prior_gradient": 0.2356758862733841
+  },
+  "decisions": 5835,
+  "optimizer_draws": 11670,
+  "passes": 2,
+  "policy_kl": 0.0022667529992759228,
+  "preupdate_max": 1.9073486328125e-06,
+  "paid_in_batch": 58,
+  "fees_declined": 2218,
+  "losses": [
+    0.10739678095864214,
+    1.477542809818102,
+    1.663325828054677,
+    0.21845182549694311
+  ]
+}

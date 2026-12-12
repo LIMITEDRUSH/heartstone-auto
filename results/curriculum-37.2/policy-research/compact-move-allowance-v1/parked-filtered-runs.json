@@ -1,0 +1,79 @@
+{
+  "verified_before_stop": {
+    "adaptive-recorded-training-v1/19001/course": {
+      "update": 231,
+      "receipt": "results\\curriculum-37.2\\policy-research\\adaptive-recorded-training-v1\\19001\\course\\update-231.json",
+      "digest": "a878f6f5c7ad79cc76647b54a8d6f2a0f4b945be783a3dc36aeebf2c79b65799",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\adaptive-recorded-training-v1\\19001\\course\\update-231.pt",
+        "sha256": "da3ac427cf82e0ab918b9043fee435fc423679a0ac79592d1c8aab0dd68bc129"
+      }
+    },
+    "adaptive-recorded-training-v1/29003/course": {
+      "update": 231,
+      "receipt": "results\\curriculum-37.2\\policy-research\\adaptive-recorded-training-v1\\29003\\course\\update-231.json",
+      "digest": "b5f0ee41d3629348a22e3a25b3655f779f11b69db5e5408ee17d3ab0ab42b181",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\adaptive-recorded-training-v1\\29003\\course\\update-231.pt",
+        "sha256": "64182b3ddd25deeca256a046a78bdaad087136c7c8a0711b13e063cd5b5a6541"
+      }
+    },
+    "recorded-operation-training-v1/19001/marginal": {
+      "update": 435,
+      "receipt": "results\\curriculum-37.2\\policy-research\\recorded-operation-training-v1\\19001\\marginal\\update-0435.json",
+      "digest": "10e00cfd5b523a55ef70e556af473c18c0979ba8db9c3dabf26a9a0e2c0b8c9f",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\recorded-operation-training-v1\\19001\\marginal\\update-0435.pt",
+        "sha256": "ff3b0579d338462209f8a57ec10be27d745d0f48ec7a830bd8745228d5d7cbc9"
+      }
+    },
+    "recorded-operation-training-v1/19001/conditional": {
+      "update": 434,
+      "receipt": "results\\curriculum-37.2\\policy-research\\recorded-operation-training-v1\\19001\\conditional\\update-0434.json",
+      "digest": "55f378a1aa63a3533c0037282ef54dc77a8097750f676d68a2c52bc0d8c8eb8f",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\recorded-operation-training-v1\\19001\\conditional\\update-0434.pt",
+        "sha256": "c1ffcc56ac26aca9232a013b8705a12efc87b74920965b71920a29959432e030"
+      }
+    },
+    "recorded-operation-training-v1/29003/marginal": {
+      "update": 434,
+      "receipt": "results\\curriculum-37.2\\policy-research\\recorded-operation-training-v1\\29003\\marginal\\update-0434.json",
+      "digest": "31d8281ba045e6451b7e8767e1a85aa2037d68eef535eea06b65d387bace51e1",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\recorded-operation-training-v1\\29003\\marginal\\update-0434.pt",
+        "sha256": "b3e191b867829d64fc47768d032d14cfbf6f6966a318ea9e8085665ead14edd9"
+      }
+    },
+    "recorded-operation-training-v1/29003/conditional": {
+      "update": 434,
+      "receipt": "results\\curriculum-37.2\\policy-research\\recorded-operation-training-v1\\29003\\conditional\\update-0434.json",
+      "digest": "5aa80aa9659c024774a228907a288c2ffe34b4aeb93b1ebe39c0c82dbabfc3f6",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\recorded-operation-training-v1\\29003\\conditional\\update-0434.pt",
+        "sha256": "38491ea797ccd27e6e61a90d5f9bb47bda5ba59cffc4b065c218eb10d86bad56"
+      }
+    },
+    "reflector-rules-v2/crown/19001": {
+      "update": 546,
+      "receipt": "results\\curriculum-37.2\\policy-research\\reflector-rules-v2\\crown\\19001\\update-0546.json",
+      "digest": "687b74166d6ea764cd5915433e8d93a35840fab40f063a11f84a8c3ffd485f0a",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\crown\\19001\\update-0546.pt",
+        "sha256": "cc5ffb744a7d5e689d2574b9a7f132a27738a6d0e28d87fe2e83e8249149d5ed"
+      }
+    },
+    "reflector-rules-v2/crown/29003": {
+      "update": 545,
+      "receipt": "results\\curriculum-37.2\\policy-research\\reflector-rules-v2\\crown\\29003\\update-0545.json",
+      "digest": "57541c9a1577e11bbb7f53e230da7449419cf20a49c6cb1a572af31583b276c9",
+      "checkpoint": {
+        "path": "E:\\TavernGym-runs\\policy-research\\reflector-rules-v2\\crown\\29003\\update-0545.pt",
+        "sha256": "3d2671c6ec24e490de2c41d9d486ab2c11c8f8ed0de1119afd7b99544339dd0a"
+      }
+    }
+  },
+  "reason": "Both frozen compact greedy policies collapse to zero paid games on the full native move support in all 128 new openings. Dedicate CPU/GPU to learning operations without the extra cap. Arms are parked, not negative results; recovery uses the latest committed verified update (possibly one later than this snapshot). Corrected ordinary branch retained as a control.",
+  "evidence": "75daa673909df9940a74ca82d6d147cf71560fba7530fc84c592e191c19b55c0",
+  "time": "2026-12-12T05:21:27.098264+00:00"
+}

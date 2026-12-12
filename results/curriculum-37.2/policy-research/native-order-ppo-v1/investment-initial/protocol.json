@@ -1,0 +1,22 @@
+{
+  "code": "a4200a0f578cee0a96ad19485a017435644aae9c087dca6833a837613a242001",
+  "native": "74880296a1588459",
+  "models": "shared order initializer at 384",
+  "inputs": "83ead2d8b001892444d4601f8987b673948b487a155560fba6533d77b0472e68",
+  "keys": [
+    611735037,
+    611735101,
+    611735165,
+    611735229
+  ],
+  "roles": [
+    "natural",
+    "wait_turn",
+    "pay_at_end",
+    "no_cash"
+  ],
+  "block": 32,
+  "reason": "The same full-native initializer has regained autonomous payments and continued recruiting. Previously the actor depended on six trainer moves and the payment attribution only tested depriving it of its actual payments. Here also test an explicit naturally chosen End Turn while an actual positive-fee upgrade is legal.",
+  "arms": "Natural vs first naturally selected positive payment delayed to the following recruit (highest currently legal non-payment until then), vs all voluntary payments suppressed, vs force one payment instead of the first natural explicit End Turn with a legal paid upgrade. All turns and never-exposed halls retained. There is no inference from merely declining an upgrade and then possibly buying it later in the same turn. At the end-turn contrast, force exactly one legal payment then immediately return all control to identical autonomous weights. Future streams and source draws are paired by the 128 new native openings; no hidden state for decisions. Fixed 32-row padded inference across all branches. Check actual common prefixes, natural root metadata, accepted structured upgrade and the resulting tier and wallet. Outcomes never become labels.",
+  "analysis": "Positive = intervened placement minus natural placement. Report all openings and exposed group. Resample whole opening IDs, same indices across seeds, equal seed means; report 95% intervals. For interpreting both kinds of timing simultaneously require >=32 affected roots per seed per timing contrast, positive each seed, and positive lower 2.5% bootstrap quantile per equal-seed contrast (two directional comparisons). The small screen is descriptive, cannot qualify a trained model; a null does not rule out state subgroups."
+}

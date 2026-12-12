@@ -14,7 +14,8 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    if ($_.CommandLine -match 'scripts[\\/](continue|evaluate)_reflector_rules37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_order37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recorded_operations37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]replicate_locked_recruit37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_crown_target37\.py(\s|$)') {return $true}
@@ -199,7 +200,13 @@ $stratifiedJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_stratifi
 $pairedFitDir = Join-Path (Split-Path $ledgerDir) 'paired-investment-returns-v1'
 $compactLongDir = Join-Path (Split-Path $ledgerDir) 'compact-long-recruit-v1'
 $correctedDir = Join-Path (Split-Path $ledgerDir) 'reflector-rules-v2'
-$correctedJobs = @($jobs | Where-Object CommandLine -Match '(continue|evaluate)_reflector_rules37\.py')
+$moveStudy = Join-Path (Split-Path $ledgerDir) 'compact-move-allowance-v1'
+$orderDir = Join-Path (Split-Path $ledgerDir) 'native-order-ppo-v1'
+$orderFit = @($jobs | Where-Object CommandLine -Match 'train_native_order37\.py train')
+$orderEval = @($jobs | Where-Object CommandLine -Match 'evaluate_native_order37\.py')
+$maskedStudiesParked = (Test-Path "$moveStudy/parked-filtered-runs.json") -and -not (Test-Path "$moveStudy/release-filtered-runs.json")
+$reserveOrderBaseline = (Test-Path "$orderDir/evaluation-protocol.json") -and -not (Test-Path "$orderDir/evaluation/parents/results.json")
+$correctedJobs = @($jobs | Where-Object CommandLine -Match '((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py')
 $compactLongJobs = @($jobs | Where-Object { $_.CommandLine -match 'continue_compact_native37\.py' })
 $crownDir = Join-Path (Split-Path $ledgerDir) 'compact-crown-target-v1'
 $crownJobs = @($jobs | Where-Object { $_.CommandLine -match 'train_crown_target37\.py' })
@@ -314,7 +321,8 @@ if ($Action -in 'resume','tick') {
         elseif ($_.CommandLine -match 'scripts[\\/](evaluate_sequential_recruit37)\.py') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](evaluate_compact_native37)\.py') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](replicate_locked_recruit37)\.py') { $Matches[1] }
-        elseif ($_.CommandLine -match 'scripts[\\/](evaluate_reflector_rules37)\.py') { $Matches[1] }
+        elseif ($_.CommandLine -match 'scripts[\\/](evaluate_reflector_rules37|evaluate_corrected_parents37)\.py') { $Matches[1] }
+        elseif ($_.CommandLine -match 'scripts[\\/](evaluate_native_order37)\.py (parents|endpoint|fresh)') { $Matches[1] }
         elseif ($_.CommandLine -match 'scripts[\\/](continue_compact_native37)\.py\s+fresh') { $Matches[1] }
     } | Select-Object -Unique)
     $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
@@ -327,8 +335,21 @@ if ($Action -in 'resume','tick') {
         Start-Process -FilePath $python -ArgumentList $Arguments -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/$LogName-$stamp.out" -RedirectStandardError "$runDir/$LogName-$stamp.err"
         $waveCapacity.Available--
     }
+    if (-not $orderEval.Count -and $waveCapacity.Available -gt 0 -and
+        (Test-Path "$orderDir/evaluation-protocol.json") -and (Test-Path "$correctedDir/benchmarks/baseline/results.json") -and
+        (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.5) {
+        $stage = if (-not (Test-Path "$orderDir/evaluation/parents/results.json")) {'parents'}
+                 elseif ((Test-Path "$orderDir/locked.json") -and -not (Test-Path "$orderDir/evaluation/endpoint/results.json")) {'endpoint'}
+                 elseif ((Test-Path "$orderDir/evaluation/endpoint/results.json") -and
+                         (Get-Content -Raw "$orderDir/evaluation/endpoint/results.json"|ConvertFrom-Json).qualifies -and
+                         -not (Test-Path "$orderDir/evaluation/fresh/results.json")) {'fresh'}
+        if ($stage -and [int](@(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits)[0]) -ge 3500) {
+            Start-NativeResearchWorker @('-u','-X','utf8','scripts/evaluate_native_order37.py',$stage) "native-order-$stage"
+            $commitGiB-=5
+        }
+    }
     if ($waveCapacity.Available -gt 0 -and (Test-Path "$correctedDir/benchmarks/protocol.json") -and
-        -not @($correctedJobs | Where-Object CommandLine -Match 'evaluate_reflector_rules37').Count -and
+        -not @($correctedJobs | Where-Object CommandLine -Match 'evaluate_(reflector_rules|corrected_parents)37').Count -and
         (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.5) {
         $evalCmd = if (-not (Test-Path "$correctedDir/benchmarks/baseline/results.json")) {@('baseline')} else {
             foreach ($case in 'history-640','ordinary-768','crown-768','ordinary-1536') {
@@ -344,7 +365,7 @@ if ($Action -in 'resume','tick') {
             }
         }
         if ($evalCmd -and [int](@(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits)[0]) -ge 3500) {
-            Start-NativeResearchWorker (@('-u','-X','utf8','scripts/evaluate_reflector_rules37.py') + @($evalCmd)) 'corrected-normal'
+            Start-NativeResearchWorker (@('-u','-X','utf8','scripts/evaluate_corrected_parents37.py') + @($evalCmd)) 'corrected-normal'
             $commitGiB-=5
         }
     }
@@ -404,10 +425,32 @@ if ($Action -in 'resume','tick') {
     $cpuCommitMinimum = if ($activeWorkers.Count -eq 2 -and $waveCapacity.Available -eq 0) {10} else {19}
     $auxFree = -not ($compactJobs.Count + $sequenceFitJobs.Count + $consequenceJobs.Count + $legacyCalJobs.Count + $centralJobs.Count + $recordedJobs.Count)
     $compactStartsThisTick = 0
+    if ($auxFree -and $commitGiB -ge 8.2 -and (Test-Path "$orderDir/protocol.json") -and
+        (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5) {
+        $orderLaunch = if (-not $orderFit.Count -and -not (Test-Path "$orderDir/locked.json")) {
+            'scripts/train_native_order37.py','train'
+        } elseif (-not $orderEval.Count -and (Test-Path "$orderDir/evaluation-protocol.json")) {
+            if (-not (Test-Path "$orderDir/evaluation/initial/results.json")) {'scripts/evaluate_native_order37.py','initial'}
+            elseif ((Test-Path "$orderDir/29003/whole/update-064.json") -and -not (Test-Path "$orderDir/evaluation/mid/results.json")) {
+                'scripts/evaluate_native_order37.py','mid'
+            }
+        }
+        if ($orderLaunch) {
+            $priorBlas=$env:OPENBLAS_NUM_THREADS
+            try {
+                $env:OPENBLAS_NUM_THREADS='1'
+                Start-Process -FilePath $python -ArgumentList (@('-u','-X','utf8')+@($orderLaunch)) -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/order-$($orderLaunch[1])-$stamp.out" -RedirectStandardError "$runDir/order-$($orderLaunch[1])-$stamp.err"
+            } finally {$env:OPENBLAS_NUM_THREADS=$priorBlas}
+            $auxFree=$false
+            $compactStartsThisTick++
+            $waveCapacity.Available=[Math]::Min($waveCapacity.Available,[Math]::Max(0,[Math]::Floor(($commitGiB-8.2)/5)))
+        }
+    }
     if ($auxFree -and $commitGiB -ge 8.5 -and (Test-Path "$correctedDir/protocol.json") -and
         (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 5.5 -and
         (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime -lt 70) {
         foreach ($family in @('ordinary','crown','history')) {
+            if ($maskedStudiesParked -and $family -ne 'ordinary') {continue}
             $folder=Join-Path $correctedDir "runs/$family"
             if (@($correctedJobs | Where-Object CommandLine -Match "continue_reflector_rules37\.py train $family\b").Count) {continue}
             if ($family -eq 'history' -and -not (Test-Path "$operationTrainingDir/29003/conditional/update-0512.json")) {continue}
@@ -492,7 +535,7 @@ if ($Action -in 'resume','tick') {
         }
     }
     $cpuActors = [int]($compactJobs.Count -gt 0) + [int]($contextShopJobs.Count -gt 0) + [int]($stratifiedJobs.Count -gt 0)
-    if (-not $adaptiveJobs.Count -and $cpuActors -lt 3 -and -not $compactStartsThisTick -and $commitGiB -ge 8.8 -and (Test-Path "$adaptiveDir/protocol.json") -and -not (Test-Path "$adaptiveDir/dev-384/results.json")) {
+    if (-not $maskedStudiesParked -and -not $adaptiveJobs.Count -and $cpuActors -lt 3 -and -not $compactStartsThisTick -and $commitGiB -ge 8.8 -and (Test-Path "$adaptiveDir/protocol.json") -and -not (Test-Path "$adaptiveDir/dev-384/results.json")) {
         $canContinue = -not (Test-Path "$adaptiveDir/29003/course/update-384.json") -or (Test-Path "$stratifiedDir/29003/stratified/update-128.json")
         $cpuload = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime
         if ($canContinue -and $null -ne $cpuload -and $cpuload -lt 68 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 6) {
@@ -556,7 +599,7 @@ if ($Action -in 'resume','tick') {
         }
     }
     $largeCpuJobs = [int]($compactLongJobs.Count -gt 0) + [int]($crownJobs.Count -gt 0) + [int]($stratifiedJobs.Count -gt 0) + [int]($adaptiveJobs.Count -gt 0)
-    if (-not ((Test-Path "$correctedDir/design.json") -and (Test-Path "$operationTrainingDir/29003/conditional/update-0512.json")) -and
+    if (-not $maskedStudiesParked -and -not ((Test-Path "$correctedDir/design.json") -and (Test-Path "$operationTrainingDir/29003/conditional/update-0512.json")) -and
         -not $operationTrainingJobs.Count -and -not $compactStartsThisTick -and $auxFree -and $largeCpuJobs -lt 4 -and
         $commitGiB -ge 8.4 -and (Test-Path "$operationTrainingDir/engineering.json") -and
         -not (Test-Path "$operationTrainingDir/dev/results.json") -and
@@ -706,20 +749,20 @@ if ($Action -in 'resume','tick') {
             }
         }
     }
-    if (-not $survivalCreditJobs.Count -and (Test-Path "$survivalCreditDir/protocol.json") -and -not (Test-Path "$survivalCreditDir/normal/results.json")) {
+    if (-not $reserveOrderBaseline -and -not $survivalCreditJobs.Count -and (Test-Path "$survivalCreditDir/protocol.json") -and -not (Test-Path "$survivalCreditDir/normal/results.json")) {
         $ram = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
         $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($gpu.Count -and [int]$gpu[0] -ge 3500 -and $ram -ge 4.8 -and $waveCapacity.Available -gt 0) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_survival_credit37.py','train') 'survival-credit'
         }
     }
-    if (-not $redrawJobs.Count -and (Test-Path "$redrawDir/training-protocol.json") -and -not (Test-Path "$redrawDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
+    if (-not $reserveOrderBaseline -and -not $redrawJobs.Count -and (Test-Path "$redrawDir/training-protocol.json") -and -not (Test-Path "$redrawDir/normal/results.json") -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.0) {
         $freeGpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
         if ($freeGpu.Count -and [int]$freeGpu[0] -ge 2200) {
             Start-NativeResearchWorker @('-u','-X','utf8','scripts/train_paid_shop_redraw37.py','train') 'paid-shop-redraw'
         }
     }
-    if (-not $consequencePpoJobs.Count -and (Test-Path "$consequencePpoDir/protocol.json") -and (Test-Path "$consequenceDir/held.json") -and -not (Test-Path "$consequencePpoDir/skipped.json") -and -not (Test-Path "$consequencePpoDir/normal/results.json")) {
+    if (-not $reserveOrderBaseline -and -not $consequencePpoJobs.Count -and (Test-Path "$consequencePpoDir/protocol.json") -and (Test-Path "$consequenceDir/held.json") -and -not (Test-Path "$consequencePpoDir/skipped.json") -and -not (Test-Path "$consequencePpoDir/normal/results.json")) {
         if ((Get-Content -Raw "$consequenceDir/held.json" | ConvertFrom-Json).qualifies) {
             $gpu = @(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>$null)
             if ($waveCapacity.Available -gt 0 -and $gpu.Count -and [int]$gpu[0] -ge 3500 -and (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB -ge 4.8) {
@@ -1243,7 +1286,8 @@ if ($Action -eq 'status') {
     [pscustomobject]@{job='paid-deployment-followup';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'trace_compact_deployments37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$compactProbeDir/deployment-followup/*/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=16;complete=(Test-Path "$compactProbeDir/deployment-followup/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-384-entities';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'trace_compact_endpoint37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$compactDir/online/endpoint-entities/*/deployments/*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=12;complete=(Test-Path "$compactDir/online/endpoint-entities/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='paired-investment-fit';worker_pids=@($recordedJobs|Where-Object CommandLine -Match 'fit_paired_investment37'|Select-Object -ExpandProperty ProcessId);blocks=@(Get-ChildItem "$pairedFitDir/*/prefix-*.json.gz" -ErrorAction SilentlyContinue).Count;scheduled=256;models_locked=(Test-Path "$pairedFitDir/models.json");complete=(Test-Path "$pairedFitDir/results.json")} | ConvertTo-Json -Compress
-    [pscustomobject]@{job='corrected-native-recruit';workers=@($correctedJobs|Select-Object ProcessId,CommandLine);ordinary_updates=@(Get-ChildItem "$correctedDir/ordinary/*/update-*.json" -ErrorAction SilentlyContinue).Count;crown_updates=@(Get-ChildItem "$correctedDir/crown/*/update-*.json" -ErrorAction SilentlyContinue).Count;history_updates=@(Get-ChildItem "$correctedDir/*al/*/update-*.json" -ErrorAction SilentlyContinue).Count} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='native-order-ppo';workers=@(($orderFit+$orderEval)|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$orderDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=1024;locked=(Test-Path "$orderDir/locked.json");initial=(Test-Path "$orderDir/evaluation/initial/results.json");parents=(Test-Path "$orderDir/evaluation/parents/results.json");endpoint=(Test-Path "$orderDir/evaluation/endpoint/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='corrected-native-recruit';workers=@($correctedJobs|Select-Object ProcessId,CommandLine);ordinary_updates=@(Get-ChildItem "$correctedDir/ordinary/*/update-*.json" -ErrorAction SilentlyContinue).Count;crown_updates=@(Get-ChildItem "$correctedDir/crown/*/update-*.json" -ErrorAction SilentlyContinue).Count;history_updates=@(Get-ChildItem "$correctedDir/*al/*/update-*.json" -ErrorAction SilentlyContinue).Count;filtered_variants_parked=$maskedStudiesParked} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-long-recruit';worker_pids=@($compactLongJobs|Select-Object -ExpandProperty ProcessId);updates_beyond_384=@(Get-ChildItem "$compactLongDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;milestones=@(768,1536);blocked=(Test-Path "$compactLongDir/recovery-0579/blocked.json");closed=(Test-Path "$compactLongDir/closed.json");fresh_complete=(Test-Path "$compactLongDir/normal/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='compact-crown-target';worker_pids=@($crownJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$crownDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=768;locked=(Test-Path "$crownDir/locked.json");complete=(Test-Path "$crownDir/development/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='adaptive-recorded-training';worker_pids=@($adaptiveJobs|Select-Object -ExpandProperty ProcessId);course=@(Get-ChildItem "$adaptiveDir/*/course/update-*.json" -ErrorAction SilentlyContinue).Count;normal_extension=@(Get-ChildItem "$adaptiveDir/*/normal/update-*.json" -ErrorAction SilentlyContinue).Count;engineered=(Test-Path "$adaptiveDir/engineering.json");complete=(Test-Path "$adaptiveDir/dev-384/results.json")} | ConvertTo-Json -Compress

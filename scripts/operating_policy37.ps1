@@ -14,8 +14,9 @@ if ($Action -in 'resume','tick') {
 try {
 if ($Action -eq 'tick' -and (Test-Path -LiteralPath $pauseFile)) {return}
 $jobs = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object {
-    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_(early_investment_suffix|prompt_completion|sequential_payment|gem_economy)37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_(early_investment_suffix|prompt_completion|sequential_payment|gem_economy|sustained_investment)37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]learn_paid_hand_exchange37\.py(\s|$)') {return $true}
+    if ($_.CommandLine -match 'scripts[\\/]qualify_native_first_prefix37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/](train|evaluate)_native_order37\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]((continue|evaluate)_reflector_rules37|evaluate_corrected_parents37)\.py(\s|$)') {return $true}
     if ($_.CommandLine -match 'scripts[\\/]train_recorded_operations37\.py(\s|$)') {return $true}
@@ -212,6 +213,10 @@ $paymentDir = Join-Path (Split-Path $ledgerDir) 'sequential-payment-v1'
 $paymentWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_sequential_payment37\.py')
 $gemDir = Join-Path (Split-Path $ledgerDir) 'gem-economy-v1'
 $gemWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_gem_economy37\.py')
+$sustainedDir = Join-Path (Split-Path $ledgerDir) 'sustained-investment-v1'
+$sustainedWorkers = @($jobs | Where-Object CommandLine -Match '(train|evaluate)_sustained_investment37\.py')
+$firstPrefixDir = Join-Path (Split-Path $ledgerDir) 'first-place-prefix-v1'
+$firstPrefixWorkers = @($jobs | Where-Object CommandLine -Match 'qualify_native_first_prefix37\.py')
 $exchangeDir = Join-Path (Split-Path $ledgerDir) 'paid-hand-exchange-v1'
 $exchangeWorkers = @($jobs | Where-Object CommandLine -Match 'learn_paid_hand_exchange37\.py')
 $orderFit = @($jobs | Where-Object CommandLine -Match 'train_native_order37\.py train')
@@ -461,6 +466,13 @@ if ($Action -in 'resume','tick') {
             'train_gem_economy37','train'
         } elseif (-not $gemWorkers.Count -and (Test-Path "$gemDir/locked.json") -and (Test-Path "$gemDir/evaluation/protocol.json") -and -not (Test-Path "$gemDir/evaluation/results.json")) {
             'evaluate_gem_economy37','run'
+        } elseif (-not $sustainedWorkers.Count -and (Test-Path "$sustainedDir/evaluation-protocol.json") -and -not (Test-Path "$sustainedDir/retired.json") -and -not (Test-Path "$sustainedDir/endpoint/results.json")) {
+            if (-not (Test-Path "$sustainedDir/interim-locked.json")) {'train_sustained_investment37','train'}
+            elseif (-not (Test-Path "$sustainedDir/interim/results.json")) {'evaluate_sustained_investment37','interim'}
+            elseif (-not (Test-Path "$sustainedDir/locked.json")) {'train_sustained_investment37','train'}
+            elseif (-not (Test-Path "$sustainedDir/endpoint/results.json")) {'evaluate_sustained_investment37','endpoint'}
+        } elseif (-not $firstPrefixWorkers.Count -and (Test-Path "$firstPrefixDir/protocol.json") -and -not (Test-Path "$firstPrefixDir/results.json")) {
+            'qualify_native_first_prefix37','run'
         }
         if ($targetedLaunch) {
             $targetScript=$targetedLaunch[0]
@@ -1307,6 +1319,8 @@ if ($Action -in 'resume','tick') {
     }
 }
 if ($Action -eq 'status') {
+    [pscustomobject]@{job='first-place-prefix';workers=@($firstPrefixWorkers|Select-Object ProcessId,CommandLine);pairs=@(Get-ChildItem "$firstPrefixDir/*/futures-*.json.gz" -ErrorAction SilentlyContinue).Count;finished=(Test-Path "$firstPrefixDir/results.json")} | ConvertTo-Json -Compress
+    [pscustomobject]@{job='sustained-investment';workers=@($sustainedWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$sustainedDir/*/update-*.json" -ErrorAction SilentlyContinue).Count;interim=(Test-Path "$sustainedDir/interim/results.json");retired=(Test-Path "$sustainedDir/retired.json");endpoint=(Test-Path "$sustainedDir/endpoint/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='gem-economy';workers=@($gemWorkers|Select-Object ProcessId,CommandLine);updates=@(Get-ChildItem "$gemDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=512;locked=(Test-Path "$gemDir/locked.json");retired=(Test-Path "$gemDir/retired.json");evaluation=(Test-Path "$gemDir/evaluation/results.json")} | ConvertTo-Json -Compress
     [pscustomobject]@{job='recorded-operation-training';worker_pids=@($operationTrainingJobs|Select-Object -ExpandProperty ProcessId);updates=@(Get-ChildItem "$operationTrainingDir/*/*/update-*.json" -ErrorAction SilentlyContinue).Count;scheduled=1024;engineered=(Test-Path "$operationTrainingDir/engineering.json");complete=(Test-Path "$operationTrainingDir/dev/results.json")} | ConvertTo-Json -Compress
     $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory

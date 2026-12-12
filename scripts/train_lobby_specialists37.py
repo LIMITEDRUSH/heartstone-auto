@@ -70,7 +70,7 @@ class Collector(exam.MenuPolicy):
         self.role=role
         self.coins=np.random.default_rng([137007,key]).integers(2,size=32).astype(bool)
         self.tribes=[None]*32
-        self.training=training
+        self.capture_training_history=training
         self.steps=[Counter() for _ in range(32)]
         self.extra=[]
 
@@ -88,7 +88,7 @@ class Collector(exam.MenuPolicy):
             if self.tribes[h] is not None and flag!=self.tribes[h]: raise ValueError("Lobby tribe changed")
             self.tribes[h]=flag
             if window[j]: self.steps[h][int(group[j])]+=1
-        if self.training:
+        if self.capture_training_history:
             # Exactly the accepted earlier actions on this same public menu. The frozen head is additive.
             previous=np.zeros((len(lanes),L.N_ACTIONS),np.uint8)
             for j,counts in enumerate(self.previous):

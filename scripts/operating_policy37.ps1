@@ -340,6 +340,16 @@ if ($Action -eq 'pause') {
 if ($Action -in 'resume','tick') {
     if ($Action -eq 'resume' -and (Test-Path -LiteralPath $pauseFile)) {Remove-Item -LiteralPath $pauseFile}
     if (Test-Path -LiteralPath $pauseFile) {return}
+    if ($Action -eq 'resume') {
+        $watcher = @(Get-CimInstance Win32_Process -Filter "Name='pwsh.exe' OR Name='powershell.exe'" | Where-Object {
+            $_.CommandLine -match '-File\s+"?(?:[^"]*[\\/])?watch_operating_policy37\.ps1"?\s*$'
+        })
+        if (-not $watcher.Count) {
+            $watchStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
+            $shellPath = (Get-Process -Id $PID).Path
+            Start-Process -FilePath $shellPath -ArgumentList @('-NoLogo','-NoProfile','-File','scripts/watch_operating_policy37.ps1') -WorkingDirectory $workspace -WindowStyle Hidden -RedirectStandardOutput "$runDir/queue-watch-$watchStamp.out" -RedirectStandardError "$runDir/queue-watch-$watchStamp.err"
+        }
+    }
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
     if ($operationTrainingJobs.Count -and (Test-Path "$correctedDir/design.json") -and (Test-Path "$operationTrainingDir/29003/conditional/update-0512.json")) {
         foreach ($originalSeed in 19001,29003) {

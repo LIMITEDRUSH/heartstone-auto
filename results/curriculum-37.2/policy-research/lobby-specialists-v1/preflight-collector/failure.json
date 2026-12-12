@@ -1,0 +1,8 @@
+{
+  "initialization_receipt": "3f7da2c79962c3c6c239a7e93bfeb53f1043f1a4db331baddb20e288ffdf5419",
+  "evaluation_receipt": "1b1414755b9e4a5b1c3349a2c89511ecb58cf72a291857f5f4eb4002a371f4e9",
+  "stderr": "E:\\TavernGym-runs\\policy-research\\buy-head-v1\\train_lobby_specialists37-20261212-110440-015.err",
+  "stderr_sha256": "e7a965d4486997e6150acbf156242325bd3d60d2a28d4992cc86658ab80f1d44",
+  "failure": "Inference-mode selection in the rollout set nn.Module.training=false, which also disabled collection of the predecision history used for optimizer replay. First stochastic engineering trace rejected before the first optimizer call.",
+  "resolution": "Use a separate immutable collection flag; inference mode and collection of causal inputs are independent. Same opening and future keys, networks, gradients, budget and locked outcome protocol. No formal training or evaluation outcomes opened."
+}

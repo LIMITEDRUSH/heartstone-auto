@@ -1,0 +1,38 @@
+{
+  "code": "e76402d90167297f888742d6ff6249a80f39bfbed25858c3ef071a5e030de021",
+  "eval_code": "a5f8b5a2b6964d2641f98b52eb22124685b7c649553b515c5548bc8e049bd822",
+  "coverage": "4789a93764457054134aa71b1cf5ee44d3471e2112c898155cab5966085eaf83",
+  "source": "bf1b128f397069312d11d3ddfaa8f018044f15f4f974046c96ad196ae3fc53e7",
+  "menu": {
+    "19001/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\observed\\epoch-06.pt",
+      "sha256": "f34c57e8d42b75881c4f3c84a9c358024cddeec5cb2f80364c1fc94e0fdc1482"
+    },
+    "19001/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\19001\\departure\\epoch-06.pt",
+      "sha256": "b43e4f230eb9176d3f5fe78dd885f9ddcdc792c52183ec69382fb0c946e0aec3"
+    },
+    "29003/observed": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\observed\\epoch-06.pt",
+      "sha256": "15ca36a905b134fa844025bcc256737b1acbd46792711597d1a424cc06776372"
+    },
+    "29003/departure": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-menu-exits-v1\\29003\\departure\\epoch-06.pt",
+      "sha256": "9665caaaea7cf5d4d9b2724bca5467bf2eca6ad3f87a02a93255f98c61ff679c"
+    }
+  },
+  "clones": {
+    "19001": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\19001\\bc\\epoch-04.pt",
+      "sha256": "9c4da66c48c874a08c2169eda4abf55f4242fe3465a943cb3b2ddbf1ccd5e7bf"
+    },
+    "29003": {
+      "path": "E:\\TavernGym-runs\\policy-research\\native-implicit-value-v1\\29003\\bc\\epoch-04.pt",
+      "sha256": "4a0dfc4bd2cd7a989b550a1ba5525d706f0963c8ac1dd386eb45a8e08200288c"
+    }
+  },
+  "examples": "Use earliest successful two-round menu per fitting native opening, at most one window per original root. Uniformly choose an accomplished pair if several. Matched control is given a uniform feasible pair drawn independently of which succeeded; retain accidental matches. Same successful native actions in both roles. Uniformly subsample up to 64 distinct elective decisions across current and next turn at each start. Equal weight per original root. Includes non-goal buys, rearrangements, freeze, sale and timing decisions. Post-purchase qualification, ranks and paid outcomes never select the actual goal. Hindsight outcomes are training-only. They cannot show an effect of requesting an arbitrary pair in a new shop.",
+  "network": "Each arm starts at same original full-menu history policy, with zero-initialized learned residual scores for all 245 actions. Symmetric goals, no instance IDs. State includes visible global and own zone summaries and the count of goal types on board, hand or shop. Action records whether its own visible source or target matches the goal and where both types are currently available. 32-unit MLP emits 16 family scores and 8 action-relation coefficients per family. Rescore full legal set through T+1; return to frozen parent at first T+2 observation. No forced economic decision in either learned arm. Same public causal repeated-menu reference, fixed capacity 32. Ten epochs AdamW .001 wd .001, norm 1.5, root-equal action NLL plus .03 KL(reference||option), bounded 8*tanh(residual/8), minibatch 256. Save each full epoch and optimizer. Fixed endpoints, no model choice on predictive metrics.",
+  "test": "Four arms (fixed natural, simple buy/play, unrelated goal training, requested goal training); 1024 new normal full-native openings per seed from 185 training sources. One preassigned T4..10 per root, first eligible ordinary menu, uniformly choose a feasible pair before the future. All arms share turn, entire prefix and assigned pair; no offer implies no changes. Buy/play control prioritizes any requested type absent from visible board/hand when legally buyable, then plays a requested hand type not already fielded using highest base logit, otherwise parent. Stop both at T+2. Report all real ranks, first/top4/eighth, natural payments, same-entity utilization, actual acquisitions, missing T+2, and assembly. Primary binary is both printed types bought through T+1 and on same first observed elective ordinary T+2 board, zeros for unreached/unfinished goals. This is a skill under an explicitly assigned research goal, not free play.",
+  "gate": "Each seed >=128 assigned and >=20 actual completed requested goals. Each requested learner improves all-opening completion rate over BOTH natural and same-budget unrelated policy. Equal-seed gains >=.035 vs each with lower bound positive in 98.33% opening bootstrap; lower bound >=-.04 vs simple buy/play. Each seed's requested mean rank no worse than natural by >.20. Only a pass permits learning when and which goal to pursue for terminal rank, with abstention. No promotion on completion frequency. Do not relax the gate if the simple policy matches or beats the learned one. No sealed or 40-source reads."
+}
